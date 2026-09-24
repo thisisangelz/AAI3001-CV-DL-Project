@@ -18,8 +18,10 @@ def _wandb_worker(head_idx, proj, group, run_name, cfg, save_dir, q: mp.Queue, d
     os.environ.setdefault("WANDB_CONSOLE","off")  # quiet logs in worker
     if disabled:
         os.environ["WANDB_DISABLED"] = "true"
+    # WANDB_MODE=disabled|offline lets runs work without a W&B account (e.g. on Colab)
+    mode = "disabled" if disabled else os.environ.get("WANDB_MODE", "online")
     run = wandb.init(
-        project=proj, group=group, name=run_name, config=cfg, dir=save_dir, mode="disabled" if disabled else "online"
+        project=proj, group=group, name=run_name, config=cfg, dir=save_dir, mode=mode
         # mode="offline",  # if you need it sometimes
     )
 
