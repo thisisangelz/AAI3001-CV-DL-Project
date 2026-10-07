@@ -13,6 +13,7 @@ data/*.pth.tar
 data/samples/
 data/ChimpACT_release/
 data/ChimpACT_release_v1/
+"C:\Users\ganwe\Documents\GitHub\AAI3001-CV-DL-Project\data\ChimpACT_release"
 data/raw/
 data/snippets/
 features/
