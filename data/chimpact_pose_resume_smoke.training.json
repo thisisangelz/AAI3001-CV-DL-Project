@@ -1,0 +1,49 @@
+{
+  "checkpoint": "data\\chimpact_pose_resume_smoke.pth",
+  "device": "cuda",
+  "training_frames": 1,
+  "missing_training_videos": [
+    "Azibo_ObsChimp_2015_11_25_d_clip_6000_7000.mp4",
+    "Azibo_ObsChimp_2016_08_02_c_clip_28000_29000.mp4",
+    "Azibo_ObsChimp_2016_08_04_a_clip_10000_11000.mp4",
+    "Azibo_ObsChimp_2016_08_04_a_clip_11000_12000.mp4",
+    "Azibo_ObsChimp_2016_08_04_a_clip_13000_14000.mp4",
+    "Azibo_ObsChimp_2016_08_04_a_clip_4000_5000.mp4",
+    "Azibo_ObsChimp_2016_10_07_b_clip_0_1000.mp4",
+    "Azibo_ObsChimp_2016_10_07_b_clip_3000_4000.mp4",
+    "Azibo_ObsChimp_2017_02_27_a_clip_5000_6000.mp4",
+    "Azibo_ObsChimp_2017_05_27_b_clip_0_1000.mp4",
+    "Azibo_ObsChimp_2017_05_27_b_clip_10000_11000.mp4",
+    "Azibo_ObsChimp_2017_05_27_b_clip_1000_2000.mp4",
+    "Azibo_ObsChimp_2017_05_27_b_clip_11000_12000.mp4",
+    "Azibo_ObsChimp_2017_05_27_b_clip_2000_3000.mp4",
+    "Azibo_ObsChimp_2017_05_27_b_clip_3000_4000.mp4",
+    "Azibo_ObsChimp_2017_05_27_b_clip_4000_5000.mp4",
+    "Azibo_ObsChimp_2017_05_27_b_clip_7000_8000.mp4",
+    "Azibo_ObsChimp_2017_05_27_b_clip_8000_9000.mp4",
+    "Azibo_ObsChimp_2017_05_27_b_clip_9000_10000.mp4",
+    "Azibo_ObsChimp_2017_06_14_c_clip_1000_2000.mp4",
+    "Azibo_ObsChimp_2017_06_14_c_clip_19000_19572.mp4",
+    "Azibo_ObsChimp_2017_06_14_c_clip_7000_8000.mp4",
+    "Azibo_ObsChimp_2017_09_04_a_clip_1000_2000.mp4",
+    "Azibo_ObsChimp_2017_09_04_a_clip_26000_27000.mp4",
+    "Azibo_ObsChimp_2017_09_04_a_clip_29000_30000.mp4",
+    "Azibo_ObsChimp_2017_09_04_a_clip_4000_5000.mp4",
+    "Azibo_ObsChimp_2017_09_13_b_clip_23000_24000.mp4",
+    "Azibo_ObsChimp_2017_09_13_b_clip_25000_26000.mp4",
+    "Azibo_ObsChimp_2018_06_26_a_clip_6000_7000.mp4",
+    "Azibo_ObsChimp_2018_06_26_a_clip_8000_9000.mp4",
+    "Azibo_ObsNatascha_2018_07_16_c_clip_0_1000.mp4",
+    "Azibo_ObsNatascha_2018_07_16_c_clip_1000_2000.mp4"
+  ],
+  "epochs_this_run": 1,
+  "start_epoch": 2,
+  "final_epoch": 2,
+  "resumed_from": "data/chimpact_pose_smoke.pth",
+  "history": [
+    {
+      "epoch": 2,
+      "train_loss": 8.5704927444458
+    }
+  ]
+}

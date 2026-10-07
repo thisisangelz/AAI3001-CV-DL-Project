@@ -1,0 +1,338 @@
+video,chimp_id,partner_chimp_id,action,samples,estimated_seconds
+my_chimp_video.mp4,1,unknown,aggressing,2,0.16
+my_chimp_video.mp4,1,unknown,being carried,2,0.16
+my_chimp_video.mp4,1,unknown,carrying,2,0.16
+my_chimp_video.mp4,1,unknown,nursing,2,0.16
+my_chimp_video.mp4,10,5,aggressing,3,0.24
+my_chimp_video.mp4,10,5,being carried,2,0.16
+my_chimp_video.mp4,10,5,carrying,1,0.08
+my_chimp_video.mp4,10,5,embracing,2,0.16
+my_chimp_video.mp4,10,5,nursing,3,0.24
+my_chimp_video.mp4,10,5,playing,3,0.24
+my_chimp_video.mp4,11,5,aggressing,1,0.08
+my_chimp_video.mp4,11,5,carrying,1,0.08
+my_chimp_video.mp4,12,13,aggressing,2,0.16
+my_chimp_video.mp4,12,13,being carried,1,0.08
+my_chimp_video.mp4,12,13,carrying,1,0.08
+my_chimp_video.mp4,12,13,playing,1,0.08
+my_chimp_video.mp4,12,14,aggressing,6,0.48
+my_chimp_video.mp4,12,14,carrying,3,0.24
+my_chimp_video.mp4,12,14,playing,2,0.16
+my_chimp_video.mp4,12,15,aggressing,1,0.08
+my_chimp_video.mp4,12,15,playing,1,0.08
+my_chimp_video.mp4,12,16,aggressing,1,0.08
+my_chimp_video.mp4,12,16,playing,1,0.08
+my_chimp_video.mp4,12,17,aggressing,2,0.16
+my_chimp_video.mp4,12,17,carrying,1,0.08
+my_chimp_video.mp4,12,18,aggressing,1,0.08
+my_chimp_video.mp4,12,18,carrying,2,0.16
+my_chimp_video.mp4,12,18,playing,4,0.32
+my_chimp_video.mp4,12,19,aggressing,7,0.56
+my_chimp_video.mp4,12,19,being carried,1,0.08
+my_chimp_video.mp4,12,19,carrying,7,0.56
+my_chimp_video.mp4,12,19,losing object,1,0.08
+my_chimp_video.mp4,12,20,being carried,1,0.08
+my_chimp_video.mp4,12,20,playing,1,0.08
+my_chimp_video.mp4,12,21,aggressing,10,0.8
+my_chimp_video.mp4,12,21,carrying,3,0.24
+my_chimp_video.mp4,12,21,playing,1,0.08
+my_chimp_video.mp4,12,22,aggressing,1,0.08
+my_chimp_video.mp4,12,22,carrying,1,0.08
+my_chimp_video.mp4,12,22,playing,1,0.08
+my_chimp_video.mp4,12,23,aggressing,1,0.08
+my_chimp_video.mp4,12,23,carrying,1,0.08
+my_chimp_video.mp4,12,25,aggressing,1,0.08
+my_chimp_video.mp4,12,25,playing,1,0.08
+my_chimp_video.mp4,12,5,aggressing,7,0.56
+my_chimp_video.mp4,12,5,carrying,5,0.4
+my_chimp_video.mp4,12,5,losing object,1,0.08
+my_chimp_video.mp4,12,5,playing,3,0.24
+my_chimp_video.mp4,13,12,aggressing,2,0.16
+my_chimp_video.mp4,13,12,being carried,1,0.08
+my_chimp_video.mp4,13,12,nursing,2,0.16
+my_chimp_video.mp4,14,5,aggressing,8,0.64
+my_chimp_video.mp4,14,5,being carried,1,0.08
+my_chimp_video.mp4,14,5,nursing,4,0.32
+my_chimp_video.mp4,14,5,playing,3,0.24
+my_chimp_video.mp4,15,12,aggressing,1,0.08
+my_chimp_video.mp4,16,5,aggressing,1,0.08
+my_chimp_video.mp4,16,5,carrying,1,0.08
+my_chimp_video.mp4,16,5,nursing,1,0.08
+my_chimp_video.mp4,16,5,taking object,1,0.08
+my_chimp_video.mp4,17,12,aggressing,2,0.16
+my_chimp_video.mp4,17,12,nursing,1,0.08
+my_chimp_video.mp4,18,12,aggressing,5,0.4
+my_chimp_video.mp4,18,12,being carried,4,0.32
+my_chimp_video.mp4,18,12,nursing,2,0.16
+my_chimp_video.mp4,19,12,aggressing,5,0.4
+my_chimp_video.mp4,19,12,carrying,4,0.32
+my_chimp_video.mp4,19,12,losing object,1,0.08
+my_chimp_video.mp4,19,12,nursing,1,0.08
+my_chimp_video.mp4,19,12,taking object,1,0.08
+my_chimp_video.mp4,19,18,aggressing,3,0.24
+my_chimp_video.mp4,19,20,aggressing,1,0.08
+my_chimp_video.mp4,19,21,aggressing,5,0.4
+my_chimp_video.mp4,19,21,carrying,1,0.08
+my_chimp_video.mp4,19,21,losing object,1,0.08
+my_chimp_video.mp4,19,21,nursing,2,0.16
+my_chimp_video.mp4,19,21,playing,1,0.08
+my_chimp_video.mp4,19,21,touching,2,0.16
+my_chimp_video.mp4,19,22,aggressing,1,0.08
+my_chimp_video.mp4,19,5,aggressing,6,0.48
+my_chimp_video.mp4,19,5,being carried,5,0.4
+my_chimp_video.mp4,19,5,carrying,1,0.08
+my_chimp_video.mp4,19,5,embracing,3,0.24
+my_chimp_video.mp4,19,5,nursing,4,0.32
+my_chimp_video.mp4,19,5,playing,6,0.48
+my_chimp_video.mp4,19,5,touching,4,0.32
+my_chimp_video.mp4,2,unknown,aggressing,1,0.08
+my_chimp_video.mp4,2,unknown,nursing,1,0.08
+my_chimp_video.mp4,20,12,aggressing,1,0.08
+my_chimp_video.mp4,20,12,nursing,1,0.08
+my_chimp_video.mp4,21,19,aggressing,3,0.24
+my_chimp_video.mp4,21,19,being carried,1,0.08
+my_chimp_video.mp4,21,19,carrying,2,0.16
+my_chimp_video.mp4,21,19,grooming,1,0.08
+my_chimp_video.mp4,21,19,losing object,1,0.08
+my_chimp_video.mp4,21,19,touching,2,0.16
+my_chimp_video.mp4,21,23,aggressing,2,0.16
+my_chimp_video.mp4,21,23,being carried,2,0.16
+my_chimp_video.mp4,21,23,being groomed,1,0.08
+my_chimp_video.mp4,21,23,carrying,2,0.16
+my_chimp_video.mp4,21,23,embracing,2,0.16
+my_chimp_video.mp4,21,23,nursing,1,0.08
+my_chimp_video.mp4,21,23,playing,1,0.08
+my_chimp_video.mp4,21,23,touching,1,0.08
+my_chimp_video.mp4,21,24,aggressing,1,0.08
+my_chimp_video.mp4,21,24,being carried,1,0.08
+my_chimp_video.mp4,21,24,being groomed,1,0.08
+my_chimp_video.mp4,21,24,embracing,1,0.08
+my_chimp_video.mp4,21,24,nursing,1,0.08
+my_chimp_video.mp4,21,24,playing,1,0.08
+my_chimp_video.mp4,21,24,touching,1,0.08
+my_chimp_video.mp4,21,5,aggressing,5,0.4
+my_chimp_video.mp4,21,5,being carried,1,0.08
+my_chimp_video.mp4,21,5,being groomed,1,0.08
+my_chimp_video.mp4,21,5,carrying,2,0.16
+my_chimp_video.mp4,21,5,grooming,1,0.08
+my_chimp_video.mp4,21,5,nursing,2,0.16
+my_chimp_video.mp4,21,5,playing,1,0.08
+my_chimp_video.mp4,22,12,aggressing,1,0.08
+my_chimp_video.mp4,22,12,nursing,1,0.08
+my_chimp_video.mp4,23,21,aggressing,2,0.16
+my_chimp_video.mp4,23,21,being carried,2,0.16
+my_chimp_video.mp4,23,21,being groomed,1,0.08
+my_chimp_video.mp4,23,21,carrying,1,0.08
+my_chimp_video.mp4,23,21,embracing,2,0.16
+my_chimp_video.mp4,23,21,losing object,1,0.08
+my_chimp_video.mp4,23,21,playing,2,0.16
+my_chimp_video.mp4,23,21,touching,1,0.08
+my_chimp_video.mp4,24,21,embracing,1,0.08
+my_chimp_video.mp4,24,21,grooming,1,0.08
+my_chimp_video.mp4,25,12,grooming,1,0.08
+my_chimp_video.mp4,25,12,playing,1,0.08
+my_chimp_video.mp4,26,27,aggressing,26,2.08
+my_chimp_video.mp4,26,27,being begged from,1,0.08
+my_chimp_video.mp4,26,27,being carried,4,0.32
+my_chimp_video.mp4,26,27,being groomed,1,0.08
+my_chimp_video.mp4,26,27,embracing,6,0.48
+my_chimp_video.mp4,26,27,grooming,2,0.16
+my_chimp_video.mp4,26,27,losing object,24,1.92
+my_chimp_video.mp4,26,27,nursing,3,0.24
+my_chimp_video.mp4,26,27,playing,18,1.44
+my_chimp_video.mp4,26,27,touching,4,0.32
+my_chimp_video.mp4,26,31,being carried,1,0.08
+my_chimp_video.mp4,26,31,embracing,1,0.08
+my_chimp_video.mp4,26,31,losing object,1,0.08
+my_chimp_video.mp4,26,31,playing,1,0.08
+my_chimp_video.mp4,26,32,aggressing,1,0.08
+my_chimp_video.mp4,26,32,losing object,1,0.08
+my_chimp_video.mp4,26,32,nursing,1,0.08
+my_chimp_video.mp4,26,32,playing,1,0.08
+my_chimp_video.mp4,26,32,touching,1,0.08
+my_chimp_video.mp4,26,36,being carried,1,0.08
+my_chimp_video.mp4,26,36,carrying,1,0.08
+my_chimp_video.mp4,26,36,embracing,1,0.08
+my_chimp_video.mp4,26,36,losing object,1,0.08
+my_chimp_video.mp4,26,36,playing,2,0.16
+my_chimp_video.mp4,26,37,being carried,1,0.08
+my_chimp_video.mp4,26,37,playing,1,0.08
+my_chimp_video.mp4,26,39,being carried,2,0.16
+my_chimp_video.mp4,26,39,embracing,1,0.08
+my_chimp_video.mp4,26,39,grooming,1,0.08
+my_chimp_video.mp4,26,39,losing object,1,0.08
+my_chimp_video.mp4,26,39,playing,2,0.16
+my_chimp_video.mp4,27,26,aggressing,23,1.84
+my_chimp_video.mp4,27,26,being begged from,4,0.32
+my_chimp_video.mp4,27,26,being carried,11,0.88
+my_chimp_video.mp4,27,26,being groomed,1,0.08
+my_chimp_video.mp4,27,26,carrying,5,0.4
+my_chimp_video.mp4,27,26,grooming,5,0.4
+my_chimp_video.mp4,27,26,losing object,22,1.76
+my_chimp_video.mp4,27,26,playing,11,0.88
+my_chimp_video.mp4,27,26,touching,4,0.32
+my_chimp_video.mp4,27,33,aggressing,1,0.08
+my_chimp_video.mp4,27,33,being carried,1,0.08
+my_chimp_video.mp4,27,33,embracing,1,0.08
+my_chimp_video.mp4,27,33,grooming,1,0.08
+my_chimp_video.mp4,27,33,losing object,1,0.08
+my_chimp_video.mp4,27,33,playing,1,0.08
+my_chimp_video.mp4,27,39,being carried,2,0.16
+my_chimp_video.mp4,27,39,carrying,1,0.08
+my_chimp_video.mp4,27,39,embracing,1,0.08
+my_chimp_video.mp4,27,unknown,aggressing,1,0.08
+my_chimp_video.mp4,27,unknown,losing object,1,0.08
+my_chimp_video.mp4,28,27,aggressing,2,0.16
+my_chimp_video.mp4,28,27,being begged from,1,0.08
+my_chimp_video.mp4,28,27,being carried,1,0.08
+my_chimp_video.mp4,28,27,being groomed,1,0.08
+my_chimp_video.mp4,28,27,carrying,2,0.16
+my_chimp_video.mp4,28,27,losing object,2,0.16
+my_chimp_video.mp4,28,27,taking object,2,0.16
+my_chimp_video.mp4,29,27,aggressing,5,0.4
+my_chimp_video.mp4,29,27,being begged from,3,0.24
+my_chimp_video.mp4,29,27,being carried,6,0.48
+my_chimp_video.mp4,29,27,carrying,3,0.24
+my_chimp_video.mp4,29,27,embracing,1,0.08
+my_chimp_video.mp4,29,27,grooming,1,0.08
+my_chimp_video.mp4,29,27,taking object,3,0.24
+my_chimp_video.mp4,29,30,aggressing,1,0.08
+my_chimp_video.mp4,29,30,being carried,1,0.08
+my_chimp_video.mp4,29,30,carrying,1,0.08
+my_chimp_video.mp4,3,5,aggressing,20,1.6
+my_chimp_video.mp4,3,5,being carried,10,0.8
+my_chimp_video.mp4,3,5,carrying,8,0.64
+my_chimp_video.mp4,3,5,embracing,1,0.08
+my_chimp_video.mp4,3,5,losing object,2,0.16
+my_chimp_video.mp4,3,5,nursing,13,1.04
+my_chimp_video.mp4,3,5,playing,8,0.64
+my_chimp_video.mp4,3,5,touching,4,0.32
+my_chimp_video.mp4,3,7,aggressing,1,0.08
+my_chimp_video.mp4,3,7,being carried,1,0.08
+my_chimp_video.mp4,3,7,carrying,1,0.08
+my_chimp_video.mp4,3,7,playing,1,0.08
+my_chimp_video.mp4,3,7,touching,1,0.08
+my_chimp_video.mp4,3,8,aggressing,1,0.08
+my_chimp_video.mp4,3,8,being carried,1,0.08
+my_chimp_video.mp4,3,8,nursing,1,0.08
+my_chimp_video.mp4,3,8,playing,1,0.08
+my_chimp_video.mp4,3,9,aggressing,1,0.08
+my_chimp_video.mp4,3,9,embracing,1,0.08
+my_chimp_video.mp4,3,9,nursing,1,0.08
+my_chimp_video.mp4,3,9,playing,1,0.08
+my_chimp_video.mp4,3,unknown,aggressing,6,0.48
+my_chimp_video.mp4,3,unknown,being carried,4,0.32
+my_chimp_video.mp4,3,unknown,carrying,3,0.24
+my_chimp_video.mp4,3,unknown,nursing,1,0.08
+my_chimp_video.mp4,3,unknown,taking object,1,0.08
+my_chimp_video.mp4,30,29,aggressing,1,0.08
+my_chimp_video.mp4,30,29,being carried,1,0.08
+my_chimp_video.mp4,30,29,losing object,1,0.08
+my_chimp_video.mp4,31,26,being carried,1,0.08
+my_chimp_video.mp4,31,26,being groomed,1,0.08
+my_chimp_video.mp4,31,26,embracing,1,0.08
+my_chimp_video.mp4,31,26,playing,1,0.08
+my_chimp_video.mp4,32,26,aggressing,1,0.08
+my_chimp_video.mp4,32,26,being groomed,1,0.08
+my_chimp_video.mp4,32,26,grooming,1,0.08
+my_chimp_video.mp4,32,26,losing object,1,0.08
+my_chimp_video.mp4,32,26,nursing,1,0.08
+my_chimp_video.mp4,32,26,playing,1,0.08
+my_chimp_video.mp4,32,26,touching,1,0.08
+my_chimp_video.mp4,33,27,aggressing,1,0.08
+my_chimp_video.mp4,33,27,being carried,1,0.08
+my_chimp_video.mp4,33,27,embracing,1,0.08
+my_chimp_video.mp4,33,27,losing object,1,0.08
+my_chimp_video.mp4,33,27,playing,1,0.08
+my_chimp_video.mp4,34,27,aggressing,1,0.08
+my_chimp_video.mp4,34,27,being carried,2,0.16
+my_chimp_video.mp4,34,27,carrying,2,0.16
+my_chimp_video.mp4,34,27,losing object,1,0.08
+my_chimp_video.mp4,35,27,aggressing,2,0.16
+my_chimp_video.mp4,35,27,being carried,2,0.16
+my_chimp_video.mp4,36,26,being carried,2,0.16
+my_chimp_video.mp4,36,26,being groomed,1,0.08
+my_chimp_video.mp4,36,26,playing,3,0.24
+my_chimp_video.mp4,37,26,being carried,1,0.08
+my_chimp_video.mp4,37,26,embracing,1,0.08
+my_chimp_video.mp4,37,26,nursing,1,0.08
+my_chimp_video.mp4,37,26,playing,2,0.16
+my_chimp_video.mp4,39,26,aggressing,1,0.08
+my_chimp_video.mp4,39,26,being carried,2,0.16
+my_chimp_video.mp4,39,26,grooming,1,0.08
+my_chimp_video.mp4,39,26,losing object,2,0.16
+my_chimp_video.mp4,39,26,playing,2,0.16
+my_chimp_video.mp4,4,unknown,aggressing,1,0.08
+my_chimp_video.mp4,4,unknown,nursing,1,0.08
+my_chimp_video.mp4,5,10,aggressing,3,0.24
+my_chimp_video.mp4,5,10,being carried,1,0.08
+my_chimp_video.mp4,5,10,embracing,2,0.16
+my_chimp_video.mp4,5,10,nursing,3,0.24
+my_chimp_video.mp4,5,10,playing,3,0.24
+my_chimp_video.mp4,5,11,aggressing,1,0.08
+my_chimp_video.mp4,5,11,carrying,1,0.08
+my_chimp_video.mp4,5,11,taking object,1,0.08
+my_chimp_video.mp4,5,12,aggressing,13,1.04
+my_chimp_video.mp4,5,12,carrying,3,0.24
+my_chimp_video.mp4,5,12,losing object,1,0.08
+my_chimp_video.mp4,5,12,nursing,4,0.32
+my_chimp_video.mp4,5,13,aggressing,2,0.16
+my_chimp_video.mp4,5,14,aggressing,8,0.64
+my_chimp_video.mp4,5,14,nursing,8,0.64
+my_chimp_video.mp4,5,16,aggressing,1,0.08
+my_chimp_video.mp4,5,16,being carried,1,0.08
+my_chimp_video.mp4,5,16,embracing,1,0.08
+my_chimp_video.mp4,5,16,nursing,1,0.08
+my_chimp_video.mp4,5,16,playing,1,0.08
+my_chimp_video.mp4,5,17,aggressing,1,0.08
+my_chimp_video.mp4,5,17,nursing,1,0.08
+my_chimp_video.mp4,5,18,aggressing,1,0.08
+my_chimp_video.mp4,5,19,aggressing,6,0.48
+my_chimp_video.mp4,5,19,being carried,6,0.48
+my_chimp_video.mp4,5,19,embracing,1,0.08
+my_chimp_video.mp4,5,19,nursing,6,0.48
+my_chimp_video.mp4,5,19,playing,5,0.4
+my_chimp_video.mp4,5,19,touching,4,0.32
+my_chimp_video.mp4,5,21,aggressing,2,0.16
+my_chimp_video.mp4,5,21,nursing,1,0.08
+my_chimp_video.mp4,5,24,aggressing,1,0.08
+my_chimp_video.mp4,5,3,aggressing,18,1.44
+my_chimp_video.mp4,5,3,being carried,1,0.08
+my_chimp_video.mp4,5,3,carrying,11,0.88
+my_chimp_video.mp4,5,3,losing object,3,0.24
+my_chimp_video.mp4,5,3,nursing,12,0.96
+my_chimp_video.mp4,5,3,playing,10,0.8
+my_chimp_video.mp4,5,3,taking object,2,0.16
+my_chimp_video.mp4,5,7,aggressing,2,0.16
+my_chimp_video.mp4,5,7,being carried,2,0.16
+my_chimp_video.mp4,5,7,carrying,1,0.08
+my_chimp_video.mp4,5,7,embracing,1,0.08
+my_chimp_video.mp4,5,7,nursing,2,0.16
+my_chimp_video.mp4,5,7,playing,2,0.16
+my_chimp_video.mp4,5,8,aggressing,1,0.08
+my_chimp_video.mp4,5,8,nursing,1,0.08
+my_chimp_video.mp4,5,8,playing,1,0.08
+my_chimp_video.mp4,5,9,aggressing,1,0.08
+my_chimp_video.mp4,5,9,nursing,1,0.08
+my_chimp_video.mp4,5,9,playing,1,0.08
+my_chimp_video.mp4,5,unknown,aggressing,3,0.24
+my_chimp_video.mp4,5,unknown,being carried,1,0.08
+my_chimp_video.mp4,5,unknown,carrying,1,0.08
+my_chimp_video.mp4,5,unknown,losing object,1,0.08
+my_chimp_video.mp4,5,unknown,taking object,1,0.08
+my_chimp_video.mp4,6,3,aggressing,1,0.08
+my_chimp_video.mp4,6,3,nursing,1,0.08
+my_chimp_video.mp4,7,3,aggressing,1,0.08
+my_chimp_video.mp4,7,3,playing,1,0.08
+my_chimp_video.mp4,7,5,aggressing,2,0.16
+my_chimp_video.mp4,7,5,being carried,2,0.16
+my_chimp_video.mp4,7,5,nursing,2,0.16
+my_chimp_video.mp4,7,5,playing,2,0.16
+my_chimp_video.mp4,8,3,being carried,1,0.08
+my_chimp_video.mp4,8,3,embracing,1,0.08
+my_chimp_video.mp4,8,3,nursing,1,0.08
+my_chimp_video.mp4,8,3,playing,1,0.08
+my_chimp_video.mp4,9,3,aggressing,1,0.08
+my_chimp_video.mp4,9,3,being carried,1,0.08
+my_chimp_video.mp4,9,3,nursing,1,0.08
+my_chimp_video.mp4,9,3,playing,1,0.08
