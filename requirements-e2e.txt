@@ -1,0 +1,8 @@
+# Python 3.12 end-to-end raw-video environment.
+-r requirements-fusion.txt
+torch==2.5.1
+torchvision==0.20.1
+opencv-python>=4.10
+pillow>=11
+transformers>=4.45,<5
+huggingface_hub>=0.26

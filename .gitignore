@@ -17,6 +17,9 @@ data/raw/
 data/snippets/
 features/
 data/checkpoints/
+data/fusion_stats/
+data/*.joblib
+data/*.metrics.json
 wandb/
 notebooks/grounding_dino/output_detections
 

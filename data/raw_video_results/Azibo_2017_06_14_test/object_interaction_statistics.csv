@@ -1,0 +1,6 @@
+video,chimp_id,object,relation,samples,estimated_seconds
+Azibo_ObsChimp_2017_06_14_c_clip_0_1000.mp4,4,puzzle_feeder,interacting,13,5.2
+Azibo_ObsChimp_2017_06_14_c_clip_0_1000.mp4,4,puzzle_feeder,near,2,0.8
+Azibo_ObsChimp_2017_06_14_c_clip_0_1000.mp4,5,puzzle_feeder,interacting,2,0.8
+Azibo_ObsChimp_2017_06_14_c_clip_0_1000.mp4,6,puzzle_feeder,near,3,1.2
+Azibo_ObsChimp_2017_06_14_c_clip_0_1000.mp4,7,rope_hose,interacting,3,1.2

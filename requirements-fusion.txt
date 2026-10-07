@@ -1,0 +1,5 @@
+# Lightweight environment for privi.fusion_baseline only.
+# This deliberately excludes PyTorch, torchvision, decord, and the PriVi video stack.
+numpy>=2.1
+scikit-learn>=1.5
+joblib>=1.4

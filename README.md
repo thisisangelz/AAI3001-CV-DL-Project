@@ -14,6 +14,8 @@ video clip ──► PriVi backbone (ViT-L, frozen) ──► features ──►
 - ✅ ChimpACT converted to the format PriVi reads ([`privi/preprocessing/chimpact.py`](privi/preprocessing/chimpact.py))
 - ✅ PriVi's data loader reads all three splits
 - ✅ Colab notebook that trains the behaviour classifier and evaluates it on the test set ([`notebooks/train_chimpact_colab.ipynb`](notebooks/train_chimpact_colab.ipynb))
+- ✅ Pose + object late-fusion baseline and per-chimp statistics exporter ([`docs/FUSION_BASELINE.md`](docs/FUSION_BASELINE.md))
+- ✅ Raw-video pose training and end-to-end inference entry points ([`docs/END_TO_END_VIDEO.md`](docs/END_TO_END_VIDEO.md))
 - ⏳ First full training run and test mAP
 
 ---
@@ -77,6 +79,11 @@ git checkout chimpact-testout
 python -m venv .venv
 ```
 
+Before creating the environment, verify `python --version` prints Python 3.12.
+On Windows, do not use a bare `pip` command: Microsoft Store aliases can make
+`pip` target a different Python installation. Use `python -m pip` after
+activating `.venv`.
+
 Activate it:
 
 | OS | Command |
@@ -92,16 +99,23 @@ Pick **one** PyTorch line:
 
 ```bash
 # No NVIDIA GPU (most laptops, including Macs):
-pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
 
 # NVIDIA GPU:
-pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu118
+python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu118
 ```
 
 Then:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+```
+
+If you only need the pose + object fusion baseline, Python 3.13 is also fine
+and the large video-model dependencies are unnecessary:
+
+```bash
+python -m pip install -r requirements-fusion.txt
 ```
 
 > **Conda instead?** `conda env create -f environment.yml && conda activate privi` also works (it installs the CUDA build of torch).

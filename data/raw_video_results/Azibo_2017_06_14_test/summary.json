@@ -1,0 +1,27 @@
+{
+  "source": "raw_video:Azibo_ObsChimp_2017_06_14_c_clip_0_1000.mp4",
+  "videos": 1,
+  "video_names": [
+    "Azibo_ObsChimp_2017_06_14_c_clip_0_1000.mp4"
+  ],
+  "chimp_tracks": 9,
+  "observations": 40,
+  "sample_seconds": 0.4,
+  "action_rows": 83,
+  "object_interaction_rows": 5,
+  "social_interaction_rows": 45,
+  "notes": [
+    "ChimpACT behaviours are multi-label, so action percentages can sum above 100%.",
+    "Seconds are estimates from annotated keyframes, not continuous-frame measurements.",
+    "Social partners are inferred as the nearest visible chimp by spatial proximity.",
+    "Object interaction requires both predicted/annotated object-interaction behaviour and pose/box contact."
+  ],
+  "raw_video": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data\\ChimpACT_release_v1\\videos_full\\Azibo_ObsChimp_2017_06_14_c_clip_0_1000.mp4",
+  "device": "cuda",
+  "pose_checkpoint": "data/chimpact_pose_stage1.pth",
+  "fusion_model": "data/fusion_baseline_py312.joblib",
+  "frame_stride": 10,
+  "object_model": "IDEA-Research/grounding-dino-tiny",
+  "anonymous_tracks": true,
+  "max_frames": 300
+}
