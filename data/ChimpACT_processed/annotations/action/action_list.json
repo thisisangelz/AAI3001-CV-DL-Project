@@ -1,0 +1,117 @@
+[
+  {
+    "name": "moving",
+    "id": 1,
+    "label_type": "Locomotion"
+  },
+  {
+    "name": "climbing",
+    "id": 2,
+    "label_type": "Locomotion"
+  },
+  {
+    "name": "resting",
+    "id": 3,
+    "label_type": "Locomotion"
+  },
+  {
+    "name": "sleeping",
+    "id": 4,
+    "label_type": "Locomotion"
+  },
+  {
+    "name": "solitary object playing",
+    "id": 5,
+    "label_type": "Object Interaction"
+  },
+  {
+    "name": "eating",
+    "id": 6,
+    "label_type": "Object Interaction"
+  },
+  {
+    "name": "manipulating object",
+    "id": 7,
+    "label_type": "Object Interaction"
+  },
+  {
+    "name": "grooming",
+    "id": 8,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "being groomed",
+    "id": 9,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "aggressing",
+    "id": 10,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "embracing",
+    "id": 11,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "begging",
+    "id": 12,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "being begged from",
+    "id": 13,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "taking object",
+    "id": 14,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "losing object",
+    "id": 15,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "carrying",
+    "id": 16,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "being carried",
+    "id": 17,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "nursing",
+    "id": 18,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "being nursed",
+    "id": 19,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "playing",
+    "id": 20,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "touching",
+    "id": 21,
+    "label_type": "Social Interaction"
+  },
+  {
+    "name": "erection",
+    "id": 22,
+    "label_type": "Others"
+  },
+  {
+    "name": "displaying",
+    "id": 23,
+    "label_type": "Others"
+  }
+]

@@ -1,0 +1,22 @@
+# pip alternative to environment.yml (Python 3.12).
+# Install torch first, picking CPU or CUDA wheels -- see README "Setup".
+torch==2.5.1
+torchvision==0.20.1
+numpy>=2.1
+einops>=0.8
+pandas>=2.2
+scipy
+scikit-learn>=1.5
+scikit-image
+opencv-python
+pillow>=11
+pyyaml>=6
+tqdm>=4
+wandb
+fire
+filelock
+av
+torchmetrics>=1
+decord==0.6.0
+submitit
+huggingface_hub

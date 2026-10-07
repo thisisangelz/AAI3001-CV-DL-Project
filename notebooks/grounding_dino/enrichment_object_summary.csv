@@ -1,0 +1,40 @@
+video_name,object,total_detections,first_seen_frame,last_seen_frame,first_seen_sec,max_confidence,avg_confidence
+Azibo_ObsChimp_2015_11_25_d_clip_1000_2000.mp4,puzzle_feeder,67,0,990,0.0,0.513,0.483
+Azibo_ObsChimp_2015_11_25_d_clip_1000_2000.mp4,rope rope,12,90,840,3.6,0.362,0.356
+Azibo_ObsChimp_2015_11_25_d_clip_1000_2000.mp4,cloth blanket,3,240,285,9.6,0.373,0.36
+Azibo_ObsChimp_2015_11_25_d_clip_1000_2000.mp4,bedding_sack,3,570,885,22.8,0.463,0.396
+Azibo_ObsChimp_2015_11_25_d_clip_20000_21000.mp4,puzzle_feeder,67,0,990,0.0,0.603,0.589
+Azibo_ObsChimp_2015_11_25_d_clip_21000_22000.mp4,puzzle_feeder,67,0,990,0.0,0.607,0.584
+Azibo_ObsChimp_2015_11_25_d_clip_21000_22000.mp4,bedding_sack,1,975,975,39.0,0.363,0.363
+Azibo_ObsChimp_2015_11_25_d_clip_23000_24000.mp4,bedding_sack,5,0,240,0.0,0.563,0.446
+Azibo_ObsChimp_2015_11_25_d_clip_23000_24000.mp4,puzzle_feeder,79,0,990,0.0,0.409,0.367
+Azibo_ObsChimp_2015_11_25_d_clip_23000_24000.mp4,rope_hose,1,60,60,2.4,0.442,0.442
+Azibo_ObsChimp_2015_11_25_d_clip_5000_6000.mp4,puzzle_feeder,67,0,990,0.0,0.521,0.479
+Azibo_ObsChimp_2015_11_25_d_clip_5000_6000.mp4,bedding_sack,3,480,945,19.2,0.365,0.358
+Azibo_ObsChimp_2015_11_25_d_clip_6000_7000.mp4,puzzle_feeder,67,0,990,0.0,0.539,0.491
+Azibo_ObsChimp_2015_11_25_d_clip_6000_7000.mp4,bedding_sack,1,330,330,13.2,0.354,0.354
+Azibo_ObsChimp_2015_11_25_d_clip_6000_7000.mp4,burlap sack blanket,4,780,870,31.2,0.376,0.364
+Azibo_ObsChimp_2015_11_25_d_clip_7000_8000.mp4,puzzle_feeder,67,0,990,0.0,0.543,0.497
+Azibo_ObsChimp_2015_11_25_d_clip_7000_8000.mp4,bedding_sack,1,990,990,39.6,0.395,0.395
+Azibo_ObsChimp_2015_11_25_d_clip_8000_9000.mp4,puzzle_feeder,79,0,990,0.0,0.627,0.446
+Azibo_ObsChimp_2015_11_25_d_clip_8000_9000.mp4,bedding_sack,11,225,960,9.0,0.439,0.389
+Azibo_ObsChimp_2015_11_25_d_clip_8000_9000.mp4,plastic tube plastic container,1,540,540,21.6,0.372,0.372
+Azibo_ObsChimp_2015_11_25_d_clip_9000_10000.mp4,puzzle_feeder,91,0,990,0.0,0.496,0.402
+Azibo_ObsChimp_2015_11_25_d_clip_9000_10000.mp4,bedding_sack,24,0,675,0.0,0.42,0.381
+Azibo_ObsChimp_2015_11_26_a_clip_0_1000.mp4,feeder puzzle feeder,1,0,0,0.0,0.535,0.535
+Azibo_ObsChimp_2015_11_26_a_clip_0_1000.mp4,bedding_sack,8,0,960,0.0,0.46,0.381
+Azibo_ObsChimp_2015_11_26_a_clip_0_1000.mp4,puzzle_feeder,66,15,990,0.6,0.617,0.476
+Azibo_ObsChimp_2015_11_26_a_clip_0_1000.mp4,barrel container,1,15,15,0.6,0.521,0.521
+Azibo_ObsChimp_2015_11_26_a_clip_0_1000.mp4,bu barrel,1,30,30,1.2,0.358,0.358
+Azibo_ObsChimp_2015_11_26_a_clip_0_1000.mp4,burlap sack blanket,5,180,705,7.2,0.41,0.386
+Azibo_ObsChimp_2015_11_26_a_clip_1000_2000.mp4,puzzle_feeder,67,0,990,0.0,0.602,0.48
+Azibo_ObsChimp_2015_11_26_a_clip_1000_2000.mp4,bedding_sack,6,60,765,2.4,0.379,0.367
+Azibo_ObsChimp_2015_11_26_a_clip_1000_2000.mp4,burlap sack blanket,1,150,150,6.0,0.389,0.389
+Azibo_ObsChimp_2015_11_26_a_clip_2000_3000.mp4,puzzle_feeder,67,0,990,0.0,0.553,0.512
+Azibo_ObsChimp_2015_11_26_a_clip_2000_3000.mp4,bedding_sack,9,30,990,1.2,0.391,0.363
+Azibo_ObsChimp_2015_11_26_a_clip_3000_4000.mp4,puzzle_feeder,67,0,990,0.0,0.538,0.503
+Azibo_ObsChimp_2015_11_26_a_clip_3000_4000.mp4,bedding_sack,2,330,720,13.2,0.417,0.41
+Azibo_ObsChimp_2015_11_26_a_clip_4000_5000.mp4,puzzle_feeder,67,0,990,0.0,0.561,0.511
+Azibo_ObsChimp_2015_11_26_a_clip_4000_5000.mp4,bedding_sack,1,930,930,37.2,0.351,0.351
+Azibo_ObsChimp_2015_11_26_a_clip_5000_6000.mp4,puzzle_feeder,67,0,990,0.0,0.546,0.511
+Azibo_ObsChimp_2015_11_26_a_clip_5000_6000.mp4,bedding_sack,6,45,900,1.8,0.378,0.363

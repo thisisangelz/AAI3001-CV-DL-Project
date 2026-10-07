@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Model checkpoints (download instead, see README)
+data/*.pth
+data/*.pth.tar
+*.pt
+
+# Videos and generated outputs
+data/samples/
+data/ChimpACT_release/
+data/ChimpACT_release_v1/
+data/raw/
+data/snippets/
+features/
+data/checkpoints/
+wandb/
+notebooks/grounding_dino/output_detections
+
+# Keep empty data folders
+!data/raw/yt/.gitkeep
+!data/snippets/.gitkeep
