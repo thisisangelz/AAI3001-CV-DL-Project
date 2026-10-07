@@ -18,8 +18,11 @@ data/snippets/
 features/
 data/checkpoints/
 data/fusion_stats/
+data/raw_video_results/
+data/my_videos/
 data/*.joblib
 data/*.metrics.json
+data/*.training.json
 wandb/
 notebooks/grounding_dino/output_detections
 
