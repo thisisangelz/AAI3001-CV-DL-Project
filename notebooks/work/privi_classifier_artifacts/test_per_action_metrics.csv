@@ -1,0 +1,23 @@
+action,action_id,label_type,support,ap,precision@0.5,recall@0.5,f1@0.5
+manipulating object,7,Object Interaction,1,1.0,1.0,1.0,1.0
+nursing,18,Social Interaction,1,1.0,0.5,1.0,0.6666666666666666
+climbing,2,Locomotion,23,0.9536225953970896,0.9444444444444444,0.7391304347826086,0.8292682926829268
+sleeping,4,Locomotion,16,0.8230789553140097,0.8,0.75,0.7741935483870968
+moving,1,Locomotion,7,0.7246031746031747,0.5,0.8571428571428571,0.631578947368421
+carrying,16,Social Interaction,2,0.7,0.25,0.5,0.3333333333333333
+losing object,15,Social Interaction,2,0.7,0.4,1.0,0.5714285714285714
+resting,3,Locomotion,5,0.6722222222222223,0.42857142857142855,0.6,0.5
+being nursed,19,Social Interaction,7,0.6565868771751124,0.5454545454545454,0.8571428571428571,0.6666666666666666
+solitary object playing,5,Object Interaction,9,0.6011243386243387,0.6666666666666666,0.6666666666666666,0.6666666666666666
+aggressing,10,Social Interaction,4,0.5428571428571429,0.5,1.0,0.6666666666666666
+being carried,17,Social Interaction,2,0.5416666666666666,0.5,0.5,0.5
+playing,20,Social Interaction,7,0.5107376283846872,0.5,0.5714285714285714,0.5333333333333333
+being begged from,13,Social Interaction,1,0.5,0.0,0.0,0.0
+taking object,14,Social Interaction,1,0.3333333333333333,0.0,0.0,0.0
+eating,6,Object Interaction,3,0.1987012987012987,0.0,0.0,0.0
+begging,12,Social Interaction,1,0.1,0.0,0.0,0.0
+being groomed,9,Social Interaction,0,,0.0,0.0,0.0
+embracing,11,Social Interaction,0,,0.0,0.0,0.0
+erection,22,Others,0,,0.0,0.0,0.0
+grooming,8,Social Interaction,0,,0.0,0.0,0.0
+touching,21,Social Interaction,0,,0.0,0.0,0.0
