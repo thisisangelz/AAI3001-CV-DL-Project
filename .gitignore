@@ -8,6 +8,8 @@ __pycache__/
 data/*.pth
 data/*.pth.tar
 *.pt
+#notebooks/privi-main/data/privi_original.pth
+notebooks/privi-main/data/*.pth
 
 # Videos and generated outputs
 data/samples/
