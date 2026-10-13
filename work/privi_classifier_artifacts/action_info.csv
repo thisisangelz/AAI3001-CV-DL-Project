@@ -1,0 +1,23 @@
+action,action_id,label_type
+climbing,2,Locomotion
+sleeping,4,Locomotion
+playing,20,Social Interaction
+moving,1,Locomotion
+being nursed,19,Social Interaction
+resting,3,Locomotion
+solitary object playing,5,Object Interaction
+aggressing,10,Social Interaction
+manipulating object,7,Object Interaction
+grooming,8,Social Interaction
+eating,6,Object Interaction
+losing object,15,Social Interaction
+being carried,17,Social Interaction
+carrying,16,Social Interaction
+nursing,18,Social Interaction
+erection,22,Others
+begging,12,Social Interaction
+being groomed,9,Social Interaction
+being begged from,13,Social Interaction
+embracing,11,Social Interaction
+taking object,14,Social Interaction
+touching,21,Social Interaction
