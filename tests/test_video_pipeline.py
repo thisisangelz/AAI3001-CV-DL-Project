@@ -18,6 +18,7 @@ from notebooks.video_pipeline.chimpact import (
     ChimpACTAnnotationError,
     ManifestValidationError,
     build_chimpact_manifest,
+    build_per_chimp_manifest,
     extract_chimpact_actions,
     parse_chimpact_action_list,
     validate_video_manifest,
@@ -25,14 +26,34 @@ from notebooks.video_pipeline.chimpact import (
 from notebooks.video_pipeline.video import (
     VideoDecodeError,
     VideoPreprocessingError,
+    crop_rgb_frames,
+    expand_and_clip_bbox_xyxy,
     prepare_video_for_privi,
     preprocess_frames_for_privi,
+    read_video_centered,
     read_video_uniform,
+    sample_centered_frame_indices,
     sample_frame_indices,
 )
 
 
 class VideoPipelineTests(unittest.TestCase):
+    def test_centered_indices_are_symmetric_and_clamped(self) -> None:
+        self.assertEqual(sample_centered_frame_indices(100, 50, 5, 21), [40, 45, 50, 55, 60])
+        self.assertEqual(sample_centered_frame_indices(10, 0, 5, 9), [0, 0, 0, 2, 4])
+        self.assertEqual(sample_centered_frame_indices(10, 9, 5, 9), [5, 7, 9, 9, 9])
+        with self.assertRaises(VideoPreprocessingError):
+            sample_centered_frame_indices(10, 10, 5, 9)
+
+    def test_bbox_expansion_clipping_and_fixed_crop(self) -> None:
+        self.assertEqual(expand_and_clip_bbox_xyxy((2, 1, 6, 5), 8, 6, 1.5), (1, 0, 7, 6))
+        frames = np.arange(2 * 6 * 8 * 3, dtype=np.uint8).reshape(2, 6, 8, 3)
+        cropped = crop_rgb_frames(frames, (2, 1, 6, 5), context_scale=1.5)
+        self.assertEqual(cropped.shape, (2, 6, 6, 3))
+        np.testing.assert_array_equal(cropped, frames[:, 0:6, 1:7, :])
+        with self.assertRaises(VideoPreprocessingError):
+            expand_and_clip_bbox_xyxy((2, 2, 2, 4), 8, 6)
+
     def test_uniform_indices_repeat_real_short_video_positions(self) -> None:
         self.assertEqual(sample_frame_indices(3, 6), [0, 0, 0, 1, 1, 2])
         self.assertEqual(sample_frame_indices(5, 3), [0, 2, 4])
@@ -93,6 +114,13 @@ class VideoPipelineTests(unittest.TestCase):
             self.assertEqual(tensor.shape, (3, 5, 4, 4))
             self.assertEqual(tensor.dtype, torch.float32)
             self.assertEqual(tensor.device.type, "cpu")
+
+            centred = read_video_centered(
+                video_path, centre_frame=0, num_frames=5, temporal_window_frames=5
+            )
+            self.assertEqual(centred.shape, (5, 6, 8, 3))
+            self.assertGreaterEqual(int(centred[0, 0, 0, 0]), 250)
+            self.assertGreaterEqual(int(centred[2, 0, 0, 0]), 250)
 
     def test_empty_file_is_not_treated_as_a_black_video(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -159,6 +187,74 @@ class ChimpACTAdapterTests(unittest.TestCase):
             self.assertEqual([path.name for path in result.unmatched_video_files], ["unmatched_video.mp4"])
             self.assertEqual([path.name for path in result.unmatched_label_files], ["unmatched_label.json"])
             self.assertEqual(dict(result.unknown_behavior_ids), {})
+
+    def test_per_chimp_manifest_uses_official_split_and_merges_actions(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            videos, labels, splits = root / "videos", root / "labels", root / "splits"
+            videos.mkdir()
+            labels.mkdir()
+            splits.mkdir()
+            action_list = self._write_action_list(root)
+            video_id = "group_clip_0_1000"
+            (videos / f"{video_id}.mp4").touch()
+            (labels / f"{video_id}.json").write_text(
+                json.dumps(
+                    {
+                        "images": [
+                            {
+                                "id": 5,
+                                "width": 100,
+                                "height": 80,
+                                "file_name": f"{video_id}/images/000003.jpg",
+                            }
+                        ],
+                        "annotations": [
+                            {
+                                "image_id": 5,
+                                "bbox_id": 7,
+                                "bbox_id_ori": "track-a",
+                                "bbox": [10, 20, 30, 40],
+                                "behaviors": [0, 1],
+                            },
+                            {
+                                "image_id": 5,
+                                "bbox_id": 7,
+                                "bbox_id_ori": "track-a",
+                                "bbox": [10, 20, 30, 40],
+                                "behaviors": [2],
+                            },
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            split_paths = {}
+            for split in ("train", "val", "test"):
+                path = splits / f"{split}.csv"
+                path.write_text(
+                    f"{video_id}.mp4,30,0,0,1,1,1,7\n" if split == "train" else "",
+                    encoding="utf-8",
+                )
+                split_paths[split] = path
+
+            result = build_per_chimp_manifest(
+                videos,
+                labels,
+                action_list,
+                split_csv_paths=split_paths,
+                path_root=root,
+            )
+            self.assertEqual(result.split_source, "repository official AVA video mapping")
+            self.assertIsNone(result.split_warning)
+            self.assertEqual(len(result.manifest), 1)
+            row = result.manifest.iloc[0]
+            self.assertEqual(row["centre_frame"], 30)
+            self.assertEqual(row["chimp_id"], "track-a")
+            self.assertEqual(row["bbox_xyxy"], [10.0, 20.0, 40.0, 60.0])
+            self.assertEqual(row["action_ids"], [1, 2])
+            self.assertEqual(row["actions"], ["moving", "grooming"])
+            self.assertEqual(row["split"], "train")
 
     def test_manifest_validation_rejects_missing_paths_and_required_labels(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

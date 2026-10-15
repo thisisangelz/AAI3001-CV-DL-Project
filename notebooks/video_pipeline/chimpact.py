@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
+import csv
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -36,6 +38,15 @@ class ChimpACTManifestResult:
     unmatched_video_files: tuple[Path, ...]
     unmatched_label_files: tuple[Path, ...]
     unknown_behavior_ids: Counter[int]
+
+
+@dataclass(frozen=True)
+class PerChimpManifestResult:
+    """Per-chimp samples and the source of their train/val/test assignment."""
+
+    manifest: pd.DataFrame
+    split_source: str
+    split_warning: str | None = None
 
 
 def _require_file(path: str | Path, description: str) -> Path:
@@ -183,6 +194,240 @@ def _files_by_stem(directory: Path, suffixes: set[str]) -> dict[str, Path]:
 def _recording_group(video_id: str) -> str:
     match = _CLIP_RE.fullmatch(video_id)
     return match.group("group") if match else video_id
+
+
+def _read_ava_split_mapping(
+    split_csv_paths: Mapping[str, str | Path],
+) -> dict[str, str] | None:
+    expected = {"train", "val", "test"}
+    if set(split_csv_paths) != expected:
+        raise ManifestValidationError(
+            f"split_csv_paths must contain exactly {sorted(expected)}."
+        )
+    paths = {split: Path(path) for split, path in split_csv_paths.items()}
+    if not all(path.is_file() for path in paths.values()):
+        return None
+
+    mapping: dict[str, str] = {}
+    for split, path in paths.items():
+        with path.open("r", encoding="utf-8", newline="") as handle:
+            for line_number, row in enumerate(csv.reader(handle), start=1):
+                if not row:
+                    continue
+                video_id = Path(row[0].replace("\\", "/")).stem
+                previous = mapping.get(video_id)
+                if previous is not None and previous != split:
+                    raise ManifestValidationError(
+                        f"{video_id!r} appears in both {previous} and {split} "
+                        f"({path}:{line_number})."
+                    )
+                mapping[video_id] = split
+    return mapping
+
+
+def _fallback_group_splits(video_ids: list[str], seed: int) -> dict[str, str]:
+    groups = sorted({_recording_group(video_id) for video_id in video_ids})
+    if len(groups) < 3:
+        raise ManifestValidationError(
+            "At least three recording groups are needed for the fallback split."
+        )
+    ranked = sorted(
+        groups,
+        key=lambda group: hashlib.sha256(f"{seed}:{group}".encode()).hexdigest(),
+    )
+    train_end = min(len(ranked) - 2, max(1, round(0.70 * len(ranked))))
+    val_count = min(len(ranked) - train_end - 1, max(1, round(0.15 * len(ranked))))
+    val_end = train_end + val_count
+    group_to_split = {
+        group: "train" if index < train_end else "val" if index < val_end else "test"
+        for index, group in enumerate(ranked)
+    }
+    return {
+        video_id: group_to_split[_recording_group(video_id)] for video_id in video_ids
+    }
+
+
+def _portable_path(path: Path, path_root: str | Path | None) -> str:
+    if path_root is None:
+        return str(path.resolve())
+    try:
+        return path.resolve().relative_to(Path(path_root).resolve()).as_posix()
+    except ValueError:
+        return str(path.resolve())
+
+
+def build_per_chimp_manifest(
+    video_dir: str | Path,
+    label_dir: str | Path,
+    action_list_path: str | Path,
+    *,
+    split_csv_paths: Mapping[str, str | Path] | None = None,
+    annotation_frame_stride: int = 10,
+    seed: int = 42,
+    path_root: str | Path | None = None,
+) -> PerChimpManifestResult:
+    """Build one compact row per video, annotated frame, and chimp track.
+
+    Raw ChimpACT boxes are converted from ``xywh`` to clipped ``xyxy``. The
+    stable ``bbox_id_ori`` track identifier is used as ``chimp_id``. Behaviour
+    0 is background and is omitted; all other IDs must exist in the supplied
+    action list. Duplicate annotations for the same sample are merged.
+
+    Official AVA CSVs are used when all three paths are available. Otherwise,
+    complete recording groups are assigned deterministically to 70/15/15
+    train/validation/test splits and a warning is returned to the caller.
+    """
+
+    if isinstance(annotation_frame_stride, bool) or annotation_frame_stride <= 0:
+        raise ManifestValidationError("annotation_frame_stride must be a positive integer.")
+
+    videos_root, labels_root = Path(video_dir), Path(label_dir)
+    if not videos_root.is_dir():
+        raise NotADirectoryError(f"Video directory does not exist: {videos_root}")
+    if not labels_root.is_dir():
+        raise NotADirectoryError(f"Label directory does not exist: {labels_root}")
+
+    action_map = parse_chimpact_action_list(action_list_path)
+    videos = _files_by_stem(videos_root, _VIDEO_SUFFIXES)
+    labels = _files_by_stem(labels_root, {".json"})
+    if set(videos) != set(labels):
+        missing_videos = sorted(set(labels) - set(videos))
+        missing_labels = sorted(set(videos) - set(labels))
+        raise ManifestValidationError(
+            "Video/annotation stems do not match exactly. "
+            f"Missing videos={missing_videos[:5]}, missing labels={missing_labels[:5]}"
+        )
+    video_ids = sorted(videos)
+    if not video_ids:
+        raise ManifestValidationError("No matched ChimpACT videos and annotations were found.")
+
+    split_map = (
+        _read_ava_split_mapping(split_csv_paths) if split_csv_paths is not None else None
+    )
+    if split_map is None:
+        split_map = _fallback_group_splits(video_ids, seed)
+        split_source = "deterministic recording-group fallback"
+        split_warning = (
+            "Official train/validation/test AVA CSVs were unavailable; using a "
+            "deterministic recording-group split."
+        )
+    else:
+        missing = sorted(set(video_ids) - set(split_map))
+        if missing:
+            raise ManifestValidationError(
+                f"Official split CSVs do not cover these videos: {missing[:10]}"
+            )
+        split_source = "repository official AVA video mapping"
+        split_warning = None
+
+    merged: dict[tuple[str, int, str], dict[str, object]] = {}
+    for video_id in video_ids:
+        label_path = labels[video_id]
+        stored_video_path = _portable_path(videos[video_id], path_root)
+        try:
+            payload = json.loads(label_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ChimpACTAnnotationError(f"Could not parse {label_path}") from exc
+        if not isinstance(payload, Mapping):
+            raise ChimpACTAnnotationError(f"Annotation root must be an object: {label_path}")
+        images = payload.get("images")
+        annotations = payload.get("annotations")
+        if not isinstance(images, list) or not isinstance(annotations, list):
+            raise ChimpACTAnnotationError(
+                f"images and annotations must be lists: {label_path}"
+            )
+        image_by_id = {
+            image.get("id"): image for image in images if isinstance(image, Mapping)
+        }
+
+        for index, annotation in enumerate(annotations):
+            context = f"{label_path.name}: annotations[{index}]"
+            if not isinstance(annotation, Mapping):
+                raise ChimpACTAnnotationError(f"{context} must be an object.")
+            image = image_by_id.get(annotation.get("image_id"))
+            if image is None:
+                raise ChimpACTAnnotationError(f"{context} references an unknown image.")
+            try:
+                width, height = int(image["width"]), int(image["height"])
+                frame_name = Path(str(image["file_name"]).replace("\\", "/")).stem
+                centre_frame = int(frame_name) * int(annotation_frame_stride)
+                x, y, box_width, box_height = map(float, annotation["bbox"])
+                if box_width <= 0 or box_height <= 0:
+                    raise ValueError("bounding box has non-positive area")
+                bbox = [
+                    max(0.0, x),
+                    max(0.0, y),
+                    min(float(width), x + box_width),
+                    min(float(height), y + box_height),
+                ]
+                if bbox[2] <= bbox[0] or bbox[3] <= bbox[1]:
+                    raise ValueError("bounding box is outside the image")
+                chimp_id = str(annotation.get("bbox_id_ori", "")).strip()
+                if not chimp_id:
+                    chimp_id = str(annotation["bbox_id"])
+                raw_behaviours = annotation.get("behaviors")
+                if not isinstance(raw_behaviours, list):
+                    raise ValueError("behaviors must be a list")
+                action_ids: set[int] = set()
+                for raw_id in raw_behaviours:
+                    if isinstance(raw_id, bool) or not isinstance(raw_id, int):
+                        raise ValueError(f"invalid behaviour ID {raw_id!r}")
+                    if raw_id == 0:
+                        continue
+                    if raw_id not in action_map:
+                        raise ValueError(f"unknown behaviour ID {raw_id}")
+                    action_ids.add(raw_id)
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ChimpACTAnnotationError(f"Invalid {context}: {exc}") from exc
+
+            key = (video_id, centre_frame, chimp_id)
+            if key in merged:
+                existing = merged[key]
+                if any(
+                    abs(float(left) - float(right)) > 1.0
+                    for left, right in zip(existing["bbox_xyxy"], bbox)
+                ):
+                    raise ChimpACTAnnotationError(
+                        f"Duplicate sample {key} has conflicting bounding boxes."
+                    )
+                existing["action_ids"].update(action_ids)
+                continue
+            merged[key] = {
+                "sample_id": f"{video_id}__f{centre_frame:06d}__chimp{chimp_id}",
+                "video_id": video_id,
+                "video_path": stored_video_path,
+                "centre_frame": centre_frame,
+                "chimp_id": chimp_id,
+                "bbox_xyxy": bbox,
+                "action_ids": action_ids,
+                "split": split_map[video_id],
+            }
+
+    rows: list[dict[str, object]] = []
+    for sample in merged.values():
+        row = dict(sample)
+        row["action_ids"] = sorted(row["action_ids"])
+        row["actions"] = [action_map[action_id]["name"] for action_id in row["action_ids"]]
+        rows.append(row)
+    columns = [
+        "sample_id",
+        "video_id",
+        "video_path",
+        "centre_frame",
+        "chimp_id",
+        "bbox_xyxy",
+        "action_ids",
+        "actions",
+        "split",
+    ]
+    manifest = pd.DataFrame(rows, columns=columns).sort_values(
+        ["split", "video_id", "chimp_id", "centre_frame"]
+    ).reset_index(drop=True)
+    if manifest.empty:
+        raise ManifestValidationError("Per-chimp manifest is empty.")
+    if manifest["sample_id"].duplicated().any():
+        raise ManifestValidationError("Per-chimp manifest contains duplicate sample IDs.")
+    return PerChimpManifestResult(manifest, split_source, split_warning)
 
 
 def build_chimpact_manifest(

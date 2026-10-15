@@ -32,3 +32,5 @@ notebooks/work/privi_classifier_artifacts/privi_original_with_epoch.pth
 # Keep empty data folders
 !data/raw/yt/.gitkeep
 !data/snippets/.gitkeep
+notebooks/work/privi_per_chimp_classifier_artifacts/privi_original_with_epoch.pth
+notebooks/work/privi_whole_video_baseline_artifacts/privi_original_with_epoch.pth
