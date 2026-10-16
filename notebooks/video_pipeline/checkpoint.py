@@ -27,6 +27,7 @@ def prepare_privi_checkpoint(
     if source.resolve() == destination.resolve():
         raise ValueError("destination_path must differ from source_path.")
     if destination.exists():
+        print(f"Found {destination.name} at {destination}")
         return destination
 
     checkpoint = torch.load(source, map_location="cpu", weights_only=False)
