@@ -26,7 +26,7 @@ data/*.joblib
 data/*.metrics.json
 #data/*.training.json
 wandb/
-notebooks/grounding_dino/output_detections
+notebooks/exploration/grounding_dino/output_detections
 notebooks/work/privi_classifier_artifacts/privi_original_with_epoch.pth
 
 # Keep empty data folders
