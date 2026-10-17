@@ -1,4 +1,4 @@
-"""Reusable, CPU-only video and ChimpACT data-preparation helpers."""
+"""Reusable video, ChimpACT, PriVi-feature, and evaluation helpers."""
 
 from .chimpact import (
     ChimpACTAnnotationError,
@@ -7,11 +7,35 @@ from .chimpact import (
     PerChimpManifestResult,
     build_chimpact_manifest,
     build_per_chimp_manifest,
+    audit_manifest_splits,
     extract_chimpact_actions,
+    load_per_chimp_manifest,
     parse_chimpact_action_list,
+    recording_group_from_video_id,
+    save_per_chimp_manifest,
+    summarize_action_support,
+    validate_per_chimp_manifest,
     validate_video_manifest,
 )
 from .checkpoint import prepare_privi_checkpoint
+from .datasets import PerChimpRGBDataset, collate_per_chimp_samples, encode_multilabel_target
+from .evaluation import (
+    multilabel_metrics,
+    no_skill_macro_ap,
+    per_class_average_precision,
+    select_global_threshold,
+    threshold_diagnostics,
+)
+from .features import (
+    PriViFeatureConfig,
+    checkpoint_file_id,
+    extract_privi_features,
+    feature_cache_mismatches,
+    load_compatible_feature_cache,
+    load_frozen_privi,
+    pool_privi_tokens,
+    save_feature_cache,
+)
 from .video import (
     VideoDecodeError,
     VideoPreprocessingError,
@@ -32,18 +56,40 @@ __all__ = [
     "PerChimpManifestResult",
     "VideoDecodeError",
     "VideoPreprocessingError",
+    "PerChimpRGBDataset",
+    "PriViFeatureConfig",
+    "audit_manifest_splits",
     "build_chimpact_manifest",
     "build_per_chimp_manifest",
+    "checkpoint_file_id",
+    "collate_per_chimp_samples",
+    "encode_multilabel_target",
+    "extract_privi_features",
     "extract_chimpact_actions",
+    "feature_cache_mismatches",
     "crop_rgb_frames",
     "expand_and_clip_bbox_xyxy",
+    "load_compatible_feature_cache",
+    "load_frozen_privi",
+    "load_per_chimp_manifest",
+    "multilabel_metrics",
+    "no_skill_macro_ap",
     "parse_chimpact_action_list",
+    "per_class_average_precision",
+    "pool_privi_tokens",
     "prepare_privi_checkpoint",
     "prepare_video_for_privi",
     "preprocess_frames_for_privi",
     "read_video_centered",
     "read_video_uniform",
+    "recording_group_from_video_id",
     "sample_centered_frame_indices",
     "sample_frame_indices",
+    "save_feature_cache",
+    "save_per_chimp_manifest",
+    "select_global_threshold",
+    "summarize_action_support",
+    "threshold_diagnostics",
+    "validate_per_chimp_manifest",
     "validate_video_manifest",
 ]

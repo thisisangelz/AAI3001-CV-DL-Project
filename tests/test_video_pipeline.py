@@ -21,8 +21,10 @@ from notebooks.video_pipeline.chimpact import (
     build_per_chimp_manifest,
     extract_chimpact_actions,
     parse_chimpact_action_list,
+    recording_group_from_video_id,
     validate_video_manifest,
 )
+from notebooks.video_pipeline.checkpoint import prepare_privi_checkpoint
 from notebooks.video_pipeline.video import (
     VideoDecodeError,
     VideoPreprocessingError,
@@ -38,6 +40,24 @@ from notebooks.video_pipeline.video import (
 
 
 class VideoPipelineTests(unittest.TestCase):
+    def test_checkpoint_copy_adds_epoch_without_changing_source(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            source = root / "original.pth"
+            destination = root / "patched.pth"
+            torch.save({"weights": torch.tensor([1.0])}, source)
+
+            result = prepare_privi_checkpoint(source, destination, epoch_value="baseline")
+            original = torch.load(source, map_location="cpu", weights_only=False)
+            patched = torch.load(result, map_location="cpu", weights_only=False)
+
+            self.assertEqual(result, destination)
+            self.assertNotIn("epoch", original)
+            self.assertEqual(patched["epoch"], "baseline")
+            torch.testing.assert_close(patched["weights"], original["weights"])
+            with self.assertRaises(ValueError):
+                prepare_privi_checkpoint(source, source)
+
     def test_centered_indices_are_symmetric_and_clamped(self) -> None:
         self.assertEqual(sample_centered_frame_indices(100, 50, 5, 21), [40, 45, 50, 55, 60])
         self.assertEqual(sample_centered_frame_indices(10, 0, 5, 9), [0, 0, 0, 2, 4])
@@ -187,6 +207,13 @@ class ChimpACTAdapterTests(unittest.TestCase):
             self.assertEqual([path.name for path in result.unmatched_video_files], ["unmatched_video.mp4"])
             self.assertEqual([path.name for path in result.unmatched_label_files], ["unmatched_label.json"])
             self.assertEqual(dict(result.unknown_behavior_ids), {})
+
+    def test_recording_group_parser_handles_clips_and_plain_ids(self) -> None:
+        self.assertEqual(
+            recording_group_from_video_id("Azibo_ObsChimp_2018_06_26_a_clip_6000_7000"),
+            "Azibo_ObsChimp_2018_06_26_a",
+        )
+        self.assertEqual(recording_group_from_video_id("already-a-group"), "already-a-group")
 
     def test_per_chimp_manifest_uses_official_split_and_merges_actions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

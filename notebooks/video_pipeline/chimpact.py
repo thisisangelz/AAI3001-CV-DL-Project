@@ -9,7 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from typing import Any, Mapping
+from typing import Any, Iterable, Mapping, Sequence
 
 import pandas as pd
 
@@ -28,6 +28,18 @@ _NAME_RE = re.compile(r'\bname\s*:\s*"([^"]+)"')
 _TYPE_RE = re.compile(r'\blabel_type\s*:\s*(?:"([^"]+)"|([^\r\n}]+))')
 _CLIP_RE = re.compile(r"^(?P<group>.+)_clip_\d+_\d+$")
 _VIDEO_SUFFIXES = {".avi", ".m4v", ".mkv", ".mov", ".mp4", ".mpeg", ".mpg", ".webm"}
+_PER_CHIMP_COLUMNS = (
+    "sample_id",
+    "video_id",
+    "video_path",
+    "centre_frame",
+    "chimp_id",
+    "bbox_xyxy",
+    "action_ids",
+    "actions",
+    "split",
+)
+_PER_CHIMP_LIST_COLUMNS = ("bbox_xyxy", "action_ids", "actions")
 
 
 @dataclass(frozen=True)
@@ -191,7 +203,9 @@ def _files_by_stem(directory: Path, suffixes: set[str]) -> dict[str, Path]:
     return by_stem
 
 
-def _recording_group(video_id: str) -> str:
+def recording_group_from_video_id(video_id: str) -> str:
+    """Return the parent recording-session name for a ChimpACT clip ID."""
+
     match = _CLIP_RE.fullmatch(video_id)
     return match.group("group") if match else video_id
 
@@ -226,7 +240,7 @@ def _read_ava_split_mapping(
 
 
 def _fallback_group_splits(video_ids: list[str], seed: int) -> dict[str, str]:
-    groups = sorted({_recording_group(video_id) for video_id in video_ids})
+    groups = sorted({recording_group_from_video_id(video_id) for video_id in video_ids})
     if len(groups) < 3:
         raise ManifestValidationError(
             "At least three recording groups are needed for the fallback split."
@@ -243,7 +257,8 @@ def _fallback_group_splits(video_ids: list[str], seed: int) -> dict[str, str]:
         for index, group in enumerate(ranked)
     }
     return {
-        video_id: group_to_split[_recording_group(video_id)] for video_id in video_ids
+        video_id: group_to_split[recording_group_from_video_id(video_id)]
+        for video_id in video_ids
     }
 
 
@@ -465,7 +480,7 @@ def build_chimpact_manifest(
             {
                 "video_id": video_id,
                 "video_path": str(videos[video_id]),
-                "recording_group": _recording_group(video_id),
+                "recording_group": recording_group_from_video_id(video_id),
                 "actions": actions,
                 "label_path": str(labels[video_id]),
             }
@@ -535,3 +550,296 @@ def validate_video_manifest(
             raise ManifestValidationError(f"recording_group is missing at row {row_index}.")
 
     return result
+
+
+def validate_per_chimp_manifest(
+    manifest: pd.DataFrame,
+    *,
+    valid_action_ids: Iterable[int] | None = None,
+    allowed_splits: Sequence[str] = ("train", "val", "test"),
+    path_root: str | Path | None = None,
+    require_video_paths: bool = False,
+) -> pd.DataFrame:
+    """Validate and normalise the common per-chimp manifest contract.
+
+    The returned copy has numeric centre frames, float ``xyxy`` boxes, sorted
+    integer action IDs, and list-valued action names. Portable relative video
+    paths are allowed. Set ``require_video_paths`` and optionally ``path_root``
+    when the caller needs to verify that every referenced video exists.
+    """
+
+    if not isinstance(manifest, pd.DataFrame):
+        raise ManifestValidationError("manifest must be a pandas DataFrame.")
+    missing = set(_PER_CHIMP_COLUMNS) - set(manifest.columns)
+    if missing:
+        raise ManifestValidationError(
+            f"Per-chimp manifest is missing required columns: {sorted(missing)}"
+        )
+    if manifest.empty:
+        raise ManifestValidationError("Per-chimp manifest contains no samples.")
+
+    result = manifest.copy()
+    for column in ("sample_id", "video_id", "video_path", "chimp_id", "split"):
+        if result[column].isna().any() or (result[column].astype(str).str.strip() == "").any():
+            raise ManifestValidationError(f"Every {column} value must be non-empty.")
+        result[column] = result[column].astype(str)
+
+    if result["sample_id"].duplicated().any():
+        duplicates = result.loc[result["sample_id"].duplicated(), "sample_id"].head(5).tolist()
+        raise ManifestValidationError(f"Duplicate sample_id values: {duplicates}")
+
+    allowed = set(map(str, allowed_splits))
+    unexpected_splits = sorted(set(result["split"]) - allowed)
+    if unexpected_splits:
+        raise ManifestValidationError(f"Unexpected split names: {unexpected_splits}")
+
+    valid_ids = None if valid_action_ids is None else {int(value) for value in valid_action_ids}
+    root = Path(path_root) if path_root is not None else None
+    normalised_boxes: list[list[float]] = []
+    normalised_ids: list[list[int]] = []
+    normalised_actions: list[list[str]] = []
+    normalised_frames: list[int] = []
+
+    for row_index, row in result.iterrows():
+        centre_frame = row["centre_frame"]
+        if isinstance(centre_frame, bool):
+            raise ManifestValidationError(f"centre_frame at row {row_index} must be an integer.")
+        try:
+            numeric_frame = int(centre_frame)
+        except (TypeError, ValueError) as exc:
+            raise ManifestValidationError(
+                f"centre_frame at row {row_index} must be an integer."
+            ) from exc
+        if numeric_frame < 0 or float(centre_frame) != numeric_frame:
+            raise ManifestValidationError(
+                f"centre_frame at row {row_index} must be a non-negative integer."
+            )
+        normalised_frames.append(numeric_frame)
+
+        box = row["bbox_xyxy"]
+        if not isinstance(box, (list, tuple)) or len(box) != 4:
+            raise ManifestValidationError(
+                f"bbox_xyxy at row {row_index} must contain four values."
+            )
+        try:
+            numeric_box = [float(value) for value in box]
+        except (TypeError, ValueError) as exc:
+            raise ManifestValidationError(
+                f"bbox_xyxy at row {row_index} must be numeric."
+            ) from exc
+        if numeric_box[2] <= numeric_box[0] or numeric_box[3] <= numeric_box[1]:
+            raise ManifestValidationError(
+                f"bbox_xyxy at row {row_index} has non-positive area."
+            )
+        normalised_boxes.append(numeric_box)
+
+        action_ids = row["action_ids"]
+        if not isinstance(action_ids, (list, tuple, set)):
+            raise ManifestValidationError(
+                f"action_ids at row {row_index} must be a collection."
+            )
+        row_ids: list[int] = []
+        for action_id in action_ids:
+            if isinstance(action_id, bool):
+                raise ManifestValidationError(
+                    f"action_ids at row {row_index} contains a boolean."
+                )
+            try:
+                numeric_id = int(action_id)
+            except (TypeError, ValueError) as exc:
+                raise ManifestValidationError(
+                    f"action_ids at row {row_index} contains a non-integer value."
+                ) from exc
+            if float(action_id) != numeric_id:
+                raise ManifestValidationError(
+                    f"action_ids at row {row_index} contains a non-integer value."
+                )
+            if valid_ids is not None and numeric_id not in valid_ids:
+                raise ManifestValidationError(
+                    f"action_ids at row {row_index} contains unknown ID {numeric_id}."
+                )
+            row_ids.append(numeric_id)
+        normalised_ids.append(sorted(set(row_ids)))
+
+        actions = row["actions"]
+        if not isinstance(actions, (list, tuple, set)) or not all(
+            isinstance(action, str) and action.strip() for action in actions
+        ):
+            raise ManifestValidationError(
+                f"actions at row {row_index} must be a collection of non-empty strings."
+            )
+        normalised_actions.append([str(action).strip() for action in actions])
+
+        if require_video_paths:
+            video_path = Path(row["video_path"])
+            resolved = video_path if video_path.is_absolute() or root is None else root / video_path
+            if not resolved.is_file():
+                raise ManifestValidationError(
+                    f"video_path at row {row_index} is missing: {resolved}"
+                )
+
+    result["centre_frame"] = normalised_frames
+    result["bbox_xyxy"] = normalised_boxes
+    result["action_ids"] = normalised_ids
+    result["actions"] = normalised_actions
+    if result.groupby("video_id")["split"].nunique().max() != 1:
+        raise ManifestValidationError("Samples from the same video occur in multiple splits.")
+    return result
+
+
+def load_per_chimp_manifest(
+    path: str | Path,
+    *,
+    valid_action_ids: Iterable[int] | None = None,
+    path_root: str | Path | None = None,
+    require_video_paths: bool = False,
+    validate: bool = True,
+) -> pd.DataFrame:
+    """Load a per-chimp CSV and restore its JSON-encoded list columns."""
+
+    manifest_path = _require_file(path, "Per-chimp manifest")
+    manifest = pd.read_csv(manifest_path)
+    for column in _PER_CHIMP_LIST_COLUMNS:
+        if column not in manifest.columns:
+            raise ManifestValidationError(f"Per-chimp manifest is missing column {column!r}.")
+        restored: list[list[Any]] = []
+        for row_index, value in manifest[column].items():
+            if isinstance(value, list):
+                restored.append(value)
+                continue
+            try:
+                decoded = json.loads(value)
+            except (TypeError, json.JSONDecodeError) as exc:
+                raise ManifestValidationError(
+                    f"{column} at row {row_index} is not a JSON list."
+                ) from exc
+            if not isinstance(decoded, list):
+                raise ManifestValidationError(
+                    f"{column} at row {row_index} is not a JSON list."
+                )
+            restored.append(decoded)
+        manifest[column] = restored
+    if not validate:
+        return manifest
+    return validate_per_chimp_manifest(
+        manifest,
+        valid_action_ids=valid_action_ids,
+        path_root=path_root,
+        require_video_paths=require_video_paths,
+    )
+
+
+def save_per_chimp_manifest(
+    manifest: pd.DataFrame,
+    path: str | Path,
+    *,
+    valid_action_ids: Iterable[int] | None = None,
+    validate: bool = True,
+) -> Path:
+    """Save a per-chimp manifest with stable JSON list-column encoding."""
+
+    frame = (
+        validate_per_chimp_manifest(manifest, valid_action_ids=valid_action_ids)
+        if validate
+        else manifest.copy()
+    )
+    for column in _PER_CHIMP_LIST_COLUMNS:
+        if column not in frame.columns:
+            raise ManifestValidationError(f"Per-chimp manifest is missing column {column!r}.")
+        frame[column] = frame[column].map(json.dumps)
+    destination = Path(path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(destination, index=False)
+    return destination
+
+
+def audit_manifest_splits(
+    manifest: pd.DataFrame,
+    *,
+    splits: Sequence[str] = ("train", "val", "test"),
+    examples_limit: int = 3,
+) -> pd.DataFrame:
+    """Report video, chimp-track, and recording-session overlap by split pair."""
+
+    if examples_limit < 0:
+        raise ValueError("examples_limit must be non-negative.")
+    required = {"split", "video_id", "chimp_id"}
+    missing = required - set(manifest.columns)
+    if missing:
+        raise ManifestValidationError(f"Manifest is missing audit columns: {sorted(missing)}")
+
+    audit = manifest.loc[:, ["split", "video_id", "chimp_id"]].copy()
+    audit["recording_group"] = audit["video_id"].astype(str).map(
+        recording_group_from_video_id
+    )
+    rows: list[dict[str, object]] = []
+    for left_index, left_split in enumerate(splits):
+        for right_split in splits[left_index + 1 :]:
+            for unit, column in (
+                ("video", "video_id"),
+                ("chimp ID", "chimp_id"),
+                ("recording group", "recording_group"),
+            ):
+                left = set(audit.loc[audit["split"] == left_split, column].astype(str))
+                right = set(audit.loc[audit["split"] == right_split, column].astype(str))
+                overlap = sorted(left & right)
+                rows.append(
+                    {
+                        "split_pair": f"{left_split} vs {right_split}",
+                        "unit": unit,
+                        "overlap_count": len(overlap),
+                        "examples": "; ".join(overlap[:examples_limit]),
+                    }
+                )
+    return pd.DataFrame(rows, columns=["split_pair", "unit", "overlap_count", "examples"])
+
+
+def summarize_action_support(
+    manifest: pd.DataFrame,
+    action_info: pd.DataFrame,
+    *,
+    splits: Sequence[str] = ("train", "val", "test"),
+    train_split: str = "train",
+    min_train_positives: int = 20,
+) -> pd.DataFrame:
+    """Count per-action positives and attach a compact support-status label."""
+
+    if min_train_positives < 1:
+        raise ValueError("min_train_positives must be at least one.")
+    if train_split not in splits:
+        raise ValueError("train_split must be included in splits.")
+    if "action_ids" not in manifest.columns:
+        raise ManifestValidationError("Manifest is missing action_ids.")
+    required_info = {"action_id", "action"}
+    missing_info = required_info - set(action_info.columns)
+    if missing_info:
+        raise ManifestValidationError(
+            f"action_info is missing required columns: {sorted(missing_info)}"
+        )
+
+    rows: list[dict[str, object]] = []
+    for info in action_info.loc[:, ["action_id", "action"]].itertuples(index=False):
+        action_id = int(info.action_id)
+        counts = {
+            split: int(
+                manifest.loc[manifest["split"] == split, "action_ids"]
+                .map(lambda values, target=action_id: target in values)
+                .sum()
+            )
+            for split in splits
+        }
+        train_count = counts[train_split]
+        evaluation_counts = [count for split, count in counts.items() if split != train_split]
+        if train_count == 0:
+            status = "no train positives"
+        elif train_count < min_train_positives:
+            status = "low train support"
+        elif any(count == 0 for count in evaluation_counts):
+            status = "missing evaluation positives"
+        else:
+            status = "supported"
+        row: dict[str, object] = {"action_id": action_id, "action": str(info.action)}
+        row.update({f"{split}_positives": counts[split] for split in splits})
+        row["support_status"] = status
+        rows.append(row)
+    return pd.DataFrame(rows)
