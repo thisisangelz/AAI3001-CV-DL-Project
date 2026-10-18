@@ -1,1 +1,2 @@
-*.ipynb filter=lfs diff=lfs merge=lfs -text
+notebooks/Chimp_predict_1.ipynb filter=lfs diff=lfs merge=lfs -text
+notebooks/label_viewing.ipynb filter=lfs diff=lfs merge=lfs -text
