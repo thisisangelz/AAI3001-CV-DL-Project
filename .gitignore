@@ -8,6 +8,8 @@ __pycache__/
 data/*.pth
 data/*.pth.tar
 *.pt
+#notebooks/privi-main/data/privi_original.pth
+notebooks/privi-main/data/*.pth
 
 # Videos and generated outputs
 data/samples/
@@ -24,8 +26,13 @@ data/*.joblib
 data/*.metrics.json
 #data/*.training.json
 wandb/
-notebooks/grounding_dino/output_detections
+notebooks/exploration/grounding_dino/output_detections
+notebooks/work/privi_classifier_artifacts/privi_original_with_epoch.pth
 
 # Keep empty data folders
 !data/raw/yt/.gitkeep
 !data/snippets/.gitkeep
+notebooks/work/privi_per_chimp_classifier_artifacts/privi_original_with_epoch.pth
+notebooks/work/privi_whole_video_baseline_artifacts/privi_original_with_epoch.pth
+notebooks/work/shared_privi/privi_original_with_epoch.pth
+/data/external_videos

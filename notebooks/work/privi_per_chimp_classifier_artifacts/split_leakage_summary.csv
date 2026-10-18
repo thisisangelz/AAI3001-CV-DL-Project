@@ -1,0 +1,10 @@
+split_pair,unit,overlap_count,examples
+train vs val,video,0,
+train vs val,chimp ID,0,
+train vs val,recording group,6,Azibo_ObsChimp_2015_11_25_d; Azibo_ObsChimp_2015_11_26_a; Azibo_ObsChimp_2016_08_02_c
+train vs test,video,0,
+train vs test,chimp ID,0,
+train vs test,recording group,8,Azibo_ObsChimp_2015_11_25_d; Azibo_ObsChimp_2015_11_26_a; Azibo_ObsChimp_2016_08_02_c
+val vs test,video,0,
+val vs test,chimp ID,0,
+val vs test,recording group,9,Azibo_ObsChimp_2015_11_25_d; Azibo_ObsChimp_2015_11_26_a; Azibo_ObsChimp_2016_08_02_c

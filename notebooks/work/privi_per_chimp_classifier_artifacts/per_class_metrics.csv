@@ -1,0 +1,93 @@
+head,split,action_id,action,support,average_precision
+linear,val,1,moving,70,0.5546213181806761
+linear,val,2,climbing,201,0.4243684993615911
+linear,val,3,resting,4,0.020405189348111724
+linear,val,4,sleeping,81,0.42662765376393186
+linear,val,5,solitary object playing,52,0.20318759074822507
+linear,val,6,eating,12,0.04852138409304934
+linear,val,7,manipulating object,58,0.2187825459525371
+linear,val,8,grooming,61,0.16772910803733868
+linear,val,9,being groomed,36,0.06528466311433634
+linear,val,10,aggressing,6,0.4799697656840513
+linear,val,11,embracing,40,0.0529301444351223
+linear,val,12,begging,42,0.041418892794046695
+linear,val,13,being begged from,7,0.015310791231321013
+linear,val,14,taking object,7,0.006847131399283111
+linear,val,15,losing object,5,0.30099114818621475
+linear,val,16,carrying,5,0.44026251526251525
+linear,val,17,being carried,20,0.23026677072328444
+linear,val,18,nursing,10,0.08007926092863708
+linear,val,19,being nursed,49,0.5842294209246132
+linear,val,20,playing,86,0.4354708560255916
+linear,val,21,touching,0,
+linear,val,22,erection,36,0.16434625140825865
+linear,val,23,displaying,0,
+linear,test,1,moving,14,0.2731389077191484
+linear,test,2,climbing,247,0.5616280682519227
+linear,test,3,resting,9,0.5041612567404756
+linear,test,4,sleeping,121,0.40039328749609576
+linear,test,5,solitary object playing,42,0.4249728443842656
+linear,test,6,eating,16,0.03924218074552214
+linear,test,7,manipulating object,42,0.14695417973203923
+linear,test,8,grooming,39,0.13728634624345298
+linear,test,9,being groomed,1,0.004608294930875576
+linear,test,10,aggressing,16,0.5380899611487063
+linear,test,11,embracing,5,0.00837703412600009
+linear,test,12,begging,5,0.0067333583813846964
+linear,test,13,being begged from,0,
+linear,test,14,taking object,0,
+linear,test,15,losing object,10,0.2637791721319248
+linear,test,16,carrying,5,0.354025974025974
+linear,test,17,being carried,10,0.12922755586820922
+linear,test,18,nursing,10,0.06655935646833981
+linear,test,19,being nursed,41,0.5232170924878261
+linear,test,20,playing,126,0.25997210382958214
+linear,test,21,touching,1,0.002079002079002079
+linear,test,22,erection,53,0.08270827231383432
+linear,test,23,displaying,0,
+mlp,val,1,moving,70,0.6521994219279106
+mlp,val,2,climbing,201,0.43836058193554545
+mlp,val,3,resting,4,0.017867426830473588
+mlp,val,4,sleeping,81,0.45551512402636735
+mlp,val,5,solitary object playing,52,0.1829146204609403
+mlp,val,6,eating,12,0.07779835318794506
+mlp,val,7,manipulating object,58,0.15216124660692235
+mlp,val,8,grooming,61,0.14742590814835657
+mlp,val,9,being groomed,36,0.047030202017235956
+mlp,val,10,aggressing,6,0.22024772089326078
+mlp,val,11,embracing,40,0.07635523253770289
+mlp,val,12,begging,42,0.04725887066337829
+mlp,val,13,being begged from,7,0.012008468553758598
+mlp,val,14,taking object,7,0.009046848011301793
+mlp,val,15,losing object,5,0.1475064935064935
+mlp,val,16,carrying,5,0.4465437788018433
+mlp,val,17,being carried,20,0.6845677738899574
+mlp,val,18,nursing,10,0.6496409337788648
+mlp,val,19,being nursed,49,0.5465221498694102
+mlp,val,20,playing,86,0.3951233581785953
+mlp,val,21,touching,0,
+mlp,val,22,erection,36,0.18718363708001112
+mlp,val,23,displaying,0,
+mlp,test,1,moving,14,0.24020777687976058
+mlp,test,2,climbing,247,0.655008824085727
+mlp,test,3,resting,9,0.5172954491667943
+mlp,test,4,sleeping,121,0.3688655187934528
+mlp,test,5,solitary object playing,42,0.1523056925382116
+mlp,test,6,eating,16,0.04031263099989953
+mlp,test,7,manipulating object,42,0.13724890650546853
+mlp,test,8,grooming,39,0.15103920180115635
+mlp,test,9,being groomed,1,0.002288329519450801
+mlp,test,10,aggressing,16,0.5011594837263874
+mlp,test,11,embracing,5,0.02689665049770391
+mlp,test,12,begging,5,0.00892815456336861
+mlp,test,13,being begged from,0,
+mlp,test,14,taking object,0,
+mlp,test,15,losing object,10,0.24279169849758087
+mlp,test,16,carrying,5,0.39006734006734006
+mlp,test,17,being carried,10,0.3045474783214721
+mlp,test,18,nursing,10,0.26444104361112036
+mlp,test,19,being nursed,41,0.4681636317659465
+mlp,test,20,playing,126,0.27878667385911693
+mlp,test,21,touching,1,0.0041841004184100415
+mlp,test,22,erection,53,0.11978725647551244
+mlp,test,23,displaying,0,

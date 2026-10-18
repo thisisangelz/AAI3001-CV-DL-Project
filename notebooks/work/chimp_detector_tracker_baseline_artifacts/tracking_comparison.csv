@@ -1,0 +1,3 @@
+Input to tracker,Track coverage,ID switches,Fragmentation,Predicted tracks
+Ground-truth boxes,1.0,7,5,14
+Detector boxes,0.561038961038961,24,18,72
