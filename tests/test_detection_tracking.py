@@ -13,7 +13,12 @@ from notebooks.video_pipeline.detection import (
     build_frame_detection_manifest,
     greedy_iou_match,
 )
-from notebooks.video_pipeline.tracking import IoUTracker, summarize_tracking
+from notebooks.video_pipeline.tracking import (
+    ConfidenceIoUTracker,
+    IoUTracker,
+    MotionIoUTracker,
+    summarize_tracking,
+)
 
 
 class DetectionHelperTests(unittest.TestCase):
@@ -42,6 +47,29 @@ class DetectionHelperTests(unittest.TestCase):
 
 
 class TrackerTests(unittest.TestCase):
+    def test_low_confidence_detection_can_extend_but_not_start_a_track(self) -> None:
+        tracker = ConfidenceIoUTracker(
+            high_score_threshold=0.9,
+            min_iou=0.3,
+            low_min_iou=0.1,
+            max_missed=1,
+        )
+        self.assertEqual(tracker.update([[0, 0, 10, 10]], [0.95]), [1])
+        self.assertEqual(tracker.update([[1, 0, 11, 10]], [0.70]), [1])
+        self.assertEqual(tracker.update([[30, 30, 40, 40]], [0.70]), [-1])
+
+    def test_motion_tracker_reconnects_after_a_short_occlusion(self) -> None:
+        tracker = MotionIoUTracker(
+            min_iou=0.3,
+            max_missed=2,
+            max_center_distance=0.5,
+            velocity_momentum=0.0,
+        )
+        self.assertEqual(tracker.update([[0, 0, 10, 10]]), [1])
+        self.assertEqual(tracker.update([[4, 0, 14, 10]]), [1])
+        self.assertEqual(tracker.update([]), [])
+        self.assertEqual(tracker.update([[12, 0, 22, 10]]), [1])
+
     def test_tracker_retains_then_expires_a_missing_track(self) -> None:
         tracker = IoUTracker(min_iou=0.3, max_missed=1)
         self.assertEqual(tracker.update([[0, 0, 10, 10]]), [1])
@@ -72,6 +100,7 @@ class TrackerTests(unittest.TestCase):
         self.assertEqual(metrics["identity_merges"], 0)
         self.assertAlmostEqual(metrics["identity_purity"], 1.0)
         self.assertAlmostEqual(metrics["identity_assignment_coverage"], 0.6)
+        self.assertAlmostEqual(metrics["identity_f1"], 0.6)
         self.assertAlmostEqual(metrics["track_coverage"], 0.8)
         self.assertEqual(metrics["unmatched_detector_tracks"], 1)
 
@@ -96,6 +125,7 @@ class TrackerTests(unittest.TestCase):
         self.assertAlmostEqual(metrics["identity_purity"], 0.5)
         self.assertAlmostEqual(metrics["identity_consistent_coverage"], 0.5)
         self.assertAlmostEqual(metrics["identity_assignment_coverage"], 0.5)
+        self.assertAlmostEqual(metrics["identity_f1"], 0.5)
 
 
 if __name__ == "__main__":

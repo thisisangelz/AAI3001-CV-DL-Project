@@ -7,6 +7,9 @@ import pandas as pd
 
 from notebooks.predict_privi_raw_video import (
     build_sampling_plan,
+    load_pose_threshold_setting,
+    load_confidence_tracker_settings,
+    load_tracker_method_setting,
     load_tracker_settings,
     summarize_action_durations,
 )
@@ -37,6 +40,27 @@ class PriViRawVideoStatisticsTests(unittest.TestCase):
             )
 
             self.assertEqual(load_tracker_settings(path), (0.15, 5))
+            self.assertIsNone(load_pose_threshold_setting(path))
+            self.assertEqual(load_tracker_method_setting(path), ("iou", 0.5))
+            self.assertEqual(load_confidence_tracker_settings(path), (0.9, 0.1))
+
+            path.write_text(
+                json.dumps(
+                    {
+                        "selected_pose_threshold": 0.75,
+                        "selected_tracker_iou": 0.15,
+                        "selected_max_missed": 5,
+                        "selected_tracker_type": "motion",
+                        "selected_max_center_distance": 0.75,
+                        "selected_high_score_threshold": 0.85,
+                        "selected_low_match_iou": 0.2,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(load_pose_threshold_setting(path), 0.75)
+            self.assertEqual(load_tracker_method_setting(path), ("motion", 0.75))
+            self.assertEqual(load_confidence_tracker_settings(path), (0.85, 0.2))
 
     def test_multilabel_durations_are_counted_per_track(self) -> None:
         predictions = pd.DataFrame(

@@ -23,7 +23,9 @@ from torchvision.ops import nms
 
 from notebooks.exploration.train_chimpact_pose import KEYPOINT_NAMES, build_pose_model
 from notebooks.video_pipeline import (
+    ConfidenceIoUTracker,
     IoUTracker,
+    MotionIoUTracker,
     crop_rgb_frames,
     decode_action_probabilities,
     load_action_head,
@@ -91,6 +93,43 @@ def load_tracker_settings(path: str | Path) -> tuple[float, int]:
     return tracker_iou, max_missed
 
 
+def load_pose_threshold_setting(path: str | Path) -> float | None:
+    """Return a jointly calibrated detector threshold when the file provides one."""
+
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    value = payload.get("selected_pose_threshold")
+    if value is None:
+        return None
+    threshold = float(value)
+    if not 0.0 <= threshold <= 1.0:
+        raise ValueError("Selected pose threshold must be between zero and one.")
+    return threshold
+
+
+def load_tracker_method_setting(path: str | Path) -> tuple[str, float]:
+    """Load optional tracker method fields, retaining IoU compatibility."""
+
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    tracker_type = str(payload.get("selected_tracker_type", "iou"))
+    if tracker_type not in {"iou", "motion", "confidence"}:
+        raise ValueError("Selected tracker type must be iou, motion, or confidence.")
+    center_distance = float(payload.get("selected_max_center_distance", 0.5))
+    if center_distance <= 0.0:
+        raise ValueError("Selected maximum centre distance must be positive.")
+    return tracker_type, center_distance
+
+
+def load_confidence_tracker_settings(path: str | Path) -> tuple[float, float]:
+    """Load optional high-score and second-stage IoU thresholds."""
+
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    high_threshold = float(payload.get("selected_high_score_threshold", 0.9))
+    low_iou = float(payload.get("selected_low_match_iou", 0.1))
+    if not 0.0 <= high_threshold <= 1.0 or not 0.0 <= low_iou <= 1.0:
+        raise ValueError("Confidence-tracker thresholds must be between zero and one.")
+    return high_threshold, low_iou
+
+
 def _resolve_device(name: str) -> torch.device:
     if name == "auto":
         return torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -138,11 +177,31 @@ def _detect_and_track(
     nms_iou: float,
     tracker_iou: float,
     tracker_max_missed: int,
+    tracker_type: str,
+    tracker_center_distance: float,
+    tracker_high_threshold: float,
+    tracker_low_iou: float,
 ) -> pd.DataFrame:
     capture = cv2.VideoCapture(str(video_path))
     if not capture.isOpened():
         raise FileNotFoundError(f"Could not open video: {video_path}")
-    tracker = IoUTracker(min_iou=tracker_iou, max_missed=tracker_max_missed)
+    if tracker_type == "iou":
+        tracker = IoUTracker(min_iou=tracker_iou, max_missed=tracker_max_missed)
+    elif tracker_type == "motion":
+        tracker = MotionIoUTracker(
+            min_iou=tracker_iou,
+            max_missed=tracker_max_missed,
+            max_center_distance=tracker_center_distance,
+        )
+    elif tracker_type == "confidence":
+        tracker = ConfidenceIoUTracker(
+            high_score_threshold=tracker_high_threshold,
+            min_iou=tracker_iou,
+            low_min_iou=tracker_low_iou,
+            max_missed=tracker_max_missed,
+        )
+    else:
+        raise ValueError("tracker_type must be iou, motion, or confidence.")
     rows: list[dict[str, float | int]] = []
     try:
         for sample_index, frame_number in enumerate(centre_frames):
@@ -175,8 +234,13 @@ def _detect_and_track(
                 kept_boxes = np.empty((0, 4), dtype=np.float32)
                 kept_scores = np.empty((0,), dtype=np.float32)
 
-            track_ids = tracker.update(kept_boxes)
+            if tracker_type == "confidence":
+                track_ids = tracker.update(kept_boxes, kept_scores)
+            else:
+                track_ids = tracker.update(kept_boxes)
             for box, score, track_id in zip(kept_boxes, kept_scores, track_ids):
+                if track_id < 0:
+                    continue
                 rows.append(
                     {
                         "sample_index": sample_index,
@@ -371,6 +435,10 @@ def predict_video(
     pose_nms_iou: float = 0.4,
     tracker_iou: float = 0.3,
     tracker_max_missed: int = 2,
+    tracker_type: str = "iou",
+    tracker_center_distance: float = 0.5,
+    tracker_high_threshold: float = 0.9,
+    tracker_low_iou: float = 0.1,
     max_samples: int | None = None,
     device_name: str = "auto",
     annotated_video: bool = True,
@@ -402,6 +470,10 @@ def predict_video(
         nms_iou=pose_nms_iou,
         tracker_iou=tracker_iou,
         tracker_max_missed=effective_tracker_max_missed,
+        tracker_type=tracker_type,
+        tracker_center_distance=tracker_center_distance,
+        tracker_high_threshold=tracker_high_threshold,
+        tracker_low_iou=tracker_low_iou,
     )
     del pose_model
     if device.type == "cuda":
@@ -474,6 +546,10 @@ def predict_video(
         "tracker_iou": tracker_iou,
         "tracker_max_missed": tracker_max_missed,
         "effective_tracker_max_missed": effective_tracker_max_missed,
+        "tracker_type": tracker_type,
+        "tracker_center_distance": tracker_center_distance,
+        "tracker_high_threshold": tracker_high_threshold,
+        "tracker_low_iou": tracker_low_iou,
         "action_head": threshold_config.head,
         "threshold_method": threshold_config.method,
         "duration_note": (
@@ -536,6 +612,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--tracker-iou", type=float, default=0.3)
     parser.add_argument("--tracker-max-missed", type=int, default=2)
     parser.add_argument(
+        "--tracker-type", choices=("iou", "motion", "confidence"), default="iou"
+    )
+    parser.add_argument("--tracker-center-distance", type=float, default=0.5)
+    parser.add_argument("--tracker-high-threshold", type=float, default=0.9)
+    parser.add_argument("--tracker-low-iou", type=float, default=0.1)
+    parser.add_argument(
         "--tracker-settings",
         type=Path,
         help="selected_tracker_settings.json from notebooks.calibrate_pose_tracker",
@@ -549,8 +631,22 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     tracker_iou, tracker_max_missed = args.tracker_iou, args.tracker_max_missed
+    pose_threshold = args.pose_threshold
+    tracker_type = args.tracker_type
+    tracker_center_distance = args.tracker_center_distance
+    tracker_high_threshold = args.tracker_high_threshold
+    tracker_low_iou = args.tracker_low_iou
     if args.tracker_settings is not None:
         tracker_iou, tracker_max_missed = load_tracker_settings(args.tracker_settings)
+        tracker_type, tracker_center_distance = load_tracker_method_setting(
+            args.tracker_settings
+        )
+        tracker_high_threshold, tracker_low_iou = load_confidence_tracker_settings(
+            args.tracker_settings
+        )
+        calibrated_pose_threshold = load_pose_threshold_setting(args.tracker_settings)
+        if calibrated_pose_threshold is not None:
+            pose_threshold = calibrated_pose_threshold
     summary = predict_video(
         args.video,
         args.output_dir,
@@ -561,10 +657,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         threshold_path=args.thresholds,
         frame_stride=args.frame_stride,
         tracking_stride=args.tracking_stride,
-        pose_threshold=args.pose_threshold,
+        pose_threshold=pose_threshold,
         pose_nms_iou=args.pose_nms_iou,
         tracker_iou=tracker_iou,
         tracker_max_missed=tracker_max_missed,
+        tracker_type=tracker_type,
+        tracker_center_distance=tracker_center_distance,
+        tracker_high_threshold=tracker_high_threshold,
+        tracker_low_iou=tracker_low_iou,
         max_samples=args.max_samples,
         device_name=args.device,
         annotated_video=not args.no_annotated_video,

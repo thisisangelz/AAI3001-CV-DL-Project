@@ -24,10 +24,16 @@ data/raw_video_results/
 data/privi_raw_video_results/
 data/pose_evaluation/
 data/tracker_calibration/
+data/tracker_comparison/**/annotated_samples.mp4
+data/tracker_comparison/**/detections.csv
+data/tracker_comparison/**/frame_predictions.csv
+data/tracker_comparison/**/track_statistics.csv
+data/tracker_comparison/**/action_statistics.csv
+data/tracker_comparison/**/summary.json
 data/my_videos/
 data/*.joblib
 data/*.metrics.json
-#data/*.training.json
+data/*.training.json
 wandb/
 notebooks/exploration/grounding_dino/output_detections
 notebooks/work/privi_classifier_artifacts/privi_original_with_epoch.pth

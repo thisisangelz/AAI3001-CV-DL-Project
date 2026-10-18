@@ -1,0 +1,4 @@
+method,videos,ground_truth_tracks_total,predicted_tracks_total,track_count_error_total,identity_f1_mean,track_coverage_mean,identity_assignment_coverage_mean,identity_purity_mean,id_switches_total,fragmentation_total,identity_merges_total,unmatched_detector_tracks_total,missed_ground_truth_observations_total
+bytetrack_inspired,5,33,62,29,0.6759540714957325,0.702681879416662,0.6125853825049224,0.9315223976225339,43,30,9,12,495
+calibrated_iou,5,33,75,42,0.6652490750065925,0.6629318497587573,0.576378463176942,0.94988769271664,41,35,8,19,563
+motion_aware,5,33,50,17,0.6729014414475796,0.6629318497587573,0.5836488429995714,0.9372140816055289,28,23,13,11,563

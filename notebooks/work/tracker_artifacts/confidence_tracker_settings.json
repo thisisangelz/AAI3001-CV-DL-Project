@@ -1,0 +1,48 @@
+{
+  "selected_pose_threshold": 0.75,
+  "selected_tracker_type": "confidence",
+  "selected_max_center_distance": 0.5,
+  "selected_high_score_threshold": 0.9,
+  "selected_low_match_iou": 0.3,
+  "selected_tracker_iou": 0.3,
+  "selected_max_missed": 10,
+  "match_iou": 0.5,
+  "selection_split": "val",
+  "selection_rule": "maximize identity F1 (one-to-one identity matches balanced against all ground-truth and predicted observations), then identity-assignment coverage, identity consistency, and purity; minimize identity errors",
+  "selected_metrics": {
+    "ground_truth_tracks": 41.0,
+    "predicted_tracks": 93.0,
+    "id_switches": 91.0,
+    "fragmentation": 49.0,
+    "identity_merges": 21.0,
+    "identity_purity": 0.9458128078817734,
+    "identity_consistent_coverage": 0.5682574916759157,
+    "identity_assignment_coverage": 0.4776174620791713,
+    "identity_f1": 0.5201450443190975,
+    "average_predicted_track_length": 24.311827956989248,
+    "track_coverage": 0.6008139104698483,
+    "missed_ground_truth_observations": 1079.0,
+    "unmatched_detector_tracks": 31.0,
+    "predicted_observations": 2261.0,
+    "track_count_error": 52.0
+  },
+  "detector_cache_metadata": {
+    "split": "val",
+    "checkpoint": "data\\chimpact_pose_stage1_augmented.pth",
+    "score_threshold": 0.5,
+    "nms_iou": 0.4,
+    "device": "cuda",
+    "evaluated_frames": 900,
+    "evaluated_videos": 9,
+    "missing_validation_videos": [
+      "Azibo_ObsChimp_2017_02_27_a_clip_13000_14000.mp4",
+      "Azibo_ObsChimp_2018_07_11_c_clip_0_1000.mp4",
+      "Azibo_ObsChimp_2018_07_11_c_clip_1000_2000.mp4",
+      "Azibo_ObsChimp_2018_07_11_c_clip_17000_18000.mp4",
+      "Azibo_ObsChimp_2018_07_11_c_clip_18000_19000.mp4",
+      "Azibo_ObsChimp_2018_07_11_c_clip_3000_4000.mp4",
+      "Azibo_ObsChimp_2018_07_11_c_clip_6000_7000.mp4",
+      "Azibo_ObsChimp_2018_08_06_a_clip_7000_8000.mp4"
+    ]
+  }
+}

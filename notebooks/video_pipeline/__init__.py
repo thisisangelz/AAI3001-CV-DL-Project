@@ -70,7 +70,7 @@ from .video import (
     sample_centered_frame_indices,
     sample_frame_indices,
 )
-from .tracking import IoUTracker, summarize_tracking
+from .tracking import ConfidenceIoUTracker, IoUTracker, MotionIoUTracker, summarize_tracking
 
 __all__ = [
     "ChimpACTManifestResult",
@@ -132,5 +132,7 @@ __all__ = [
     "validate_per_chimp_manifest",
     "validate_video_manifest",
     "IoUTracker",
+    "ConfidenceIoUTracker",
+    "MotionIoUTracker",
     "summarize_tracking",
 ]

@@ -1,0 +1,15 @@
+metric,calibrated_iou,bytetrack_inspired,motion_aware,direction
+ground_truth_tracks,8,8,8,reference
+predicted_tracks,14,12,9,lower_toward_8
+track_count_error,6,4,1,lower
+predicted_observations,269,283,269,context
+track_coverage,0.7398843931,0.7630057803,0.7398843931,higher
+identity_f1,0.5560975610,0.5278219396,0.6373983740,higher
+identity_assignment_coverage,0.4942196532,0.4797687861,0.5664739884,higher
+identity_purity,0.8437500000,0.7537878788,0.8359375000,higher
+id_switches,14,14,12,lower
+fragmentation,10,9,8,lower
+identity_merges,5,5,7,lower
+unmatched_detector_tracks,2,1,1,lower
+average_predicted_track_length,19.2142857143,23.5833333333,29.8888888889,context
+missed_ground_truth_observations,90,82,90,lower

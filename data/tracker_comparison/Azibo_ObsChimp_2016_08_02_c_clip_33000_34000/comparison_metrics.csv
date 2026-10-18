@@ -1,0 +1,4 @@
+video_id,method,match_iou,ground_truth_tracks,predicted_tracks,id_switches,fragmentation,identity_merges,identity_purity,identity_consistent_coverage,identity_assignment_coverage,identity_f1,average_predicted_track_length,track_coverage,missed_ground_truth_observations,unmatched_detector_tracks,predicted_observations,track_count_error
+Azibo_ObsChimp_2016_08_02_c_clip_33000_34000,calibrated_iou,0.5,4,5,4,3,1,0.9157894736842105,0.5576923076923077,0.5512820512820513,0.6852589641434262,38.0,0.6089743589743589,122,0,190,1
+Azibo_ObsChimp_2016_08_02_c_clip_33000_34000,bytetrack_inspired,0.5,4,4,3,2,1,0.917098445595855,0.5673076923076923,0.5641025641025641,0.6956521739130435,48.5,0.6185897435897436,119,0,194,0
+Azibo_ObsChimp_2016_08_02_c_clip_33000_34000,motion_aware,0.5,4,4,3,2,1,0.9157894736842105,0.5576923076923077,0.5544871794871795,0.6892430278884463,47.5,0.6089743589743589,122,0,190,0
