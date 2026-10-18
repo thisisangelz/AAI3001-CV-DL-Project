@@ -55,6 +55,18 @@ Then run the baseline training job:
 python -m privi.train_chimpact_pose --labels-dir data/ChimpACT_release_v1/labels --videos-dir data/ChimpACT_release_v1/videos_full --output data/chimpact_pose_keypointrcnn.pth --epochs 10 --batch-size 2 --device cuda
 ```
 
+The trainer has three selectable augmentation profiles:
+
+- `--augmentation-profile none` disables augmentation;
+- `--augmentation-profile flip` reproduces the original 50% horizontal-flip baseline;
+- `--augmentation-profile robust` adds mild scale/translation jitter,
+  brightness/contrast and colour variation, occasional blur/noise, and the
+  left/right-aware horizontal flip.
+
+All geometric transforms update the chimp boxes and 16 keypoints together.
+For a controlled augmentation experiment, keep the sample count, seed, epochs,
+backbone setting and learning rate the same, and change only this profile.
+
 The first run downloads TorchVision's pretrained Keypoint R-CNN weights. The
 checkpoint is updated after every epoch, so an interrupted run retains the most
 recent completed epoch. `data/chimpact_pose_keypointrcnn.training.json` records

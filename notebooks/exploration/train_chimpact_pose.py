@@ -22,6 +22,123 @@ KEYPOINT_NAMES = (
     "r_elbow", "r_wrist", "l_shoulder", "l_elbow", "l_wrist",
 )
 FLIP_JOINT = (0, 3, 4, 1, 2, 5, 6, 7, 9, 8, 13, 14, 15, 10, 11, 12)
+AUGMENTATION_PROFILES = ("none", "flip", "robust")
+
+
+def _horizontal_flip(rgb: Any, boxes: Any, keypoints: Any) -> tuple[Any, Any, Any]:
+    """Flip an image and its ChimpACT box/keypoint targets."""
+
+    import torch
+
+    width = rgb.shape[1]
+    rgb = rgb[:, ::-1].copy()
+    old_boxes = boxes.clone()
+    boxes[:, 0] = width - old_boxes[:, 2]
+    boxes[:, 2] = width - old_boxes[:, 0]
+    flipped = keypoints[:, list(FLIP_JOINT), :].clone()
+    visible = flipped[:, :, 2] > 0
+    flipped[:, :, 0] = torch.where(visible, width - flipped[:, :, 0], flipped[:, :, 0])
+    return rgb, boxes, flipped
+
+
+def _scale_translate(rgb: Any, boxes: Any, keypoints: Any) -> tuple[Any, Any, Any]:
+    """Apply mild scale/translation jitter while keeping targets aligned."""
+
+    import cv2
+    import numpy as np
+    import torch
+
+    height, width = rgb.shape[:2]
+    scale = random.uniform(0.90, 1.10)
+    translate_x = random.uniform(-0.04, 0.04) * width
+    translate_y = random.uniform(-0.04, 0.04) * height
+    matrix = np.asarray(
+        [
+            [scale, 0.0, (1.0 - scale) * width / 2.0 + translate_x],
+            [0.0, scale, (1.0 - scale) * height / 2.0 + translate_y],
+        ],
+        dtype=np.float32,
+    )
+    rgb = cv2.warpAffine(
+        rgb, matrix, (width, height), flags=cv2.INTER_LINEAR,
+        borderMode=cv2.BORDER_REFLECT_101,
+    )
+
+    boxes = boxes.clone()
+    boxes[:, [0, 2]] = boxes[:, [0, 2]] * scale + float(matrix[0, 2])
+    boxes[:, [1, 3]] = boxes[:, [1, 3]] * scale + float(matrix[1, 2])
+    boxes[:, 0] = boxes[:, 0].clamp(0.0, float(width - 1))
+    boxes[:, 1] = boxes[:, 1].clamp(0.0, float(height - 1))
+    boxes[:, 2] = boxes[:, 2].clamp(0.0, float(width))
+    boxes[:, 3] = boxes[:, 3].clamp(0.0, float(height))
+    boxes[:, 2] = torch.maximum(boxes[:, 2], boxes[:, 0] + 1.0).clamp(max=float(width))
+    boxes[:, 3] = torch.maximum(boxes[:, 3], boxes[:, 1] + 1.0).clamp(max=float(height))
+
+    keypoints = keypoints.clone()
+    visible = keypoints[:, :, 2] > 0
+    keypoints[:, :, 0] = torch.where(
+        visible, keypoints[:, :, 0] * scale + float(matrix[0, 2]), keypoints[:, :, 0]
+    )
+    keypoints[:, :, 1] = torch.where(
+        visible, keypoints[:, :, 1] * scale + float(matrix[1, 2]), keypoints[:, :, 1]
+    )
+    inside = (
+        visible
+        & (keypoints[:, :, 0] >= 0.0)
+        & (keypoints[:, :, 0] < width)
+        & (keypoints[:, :, 1] >= 0.0)
+        & (keypoints[:, :, 1] < height)
+    )
+    keypoints[:, :, 0] = torch.where(inside, keypoints[:, :, 0], 0.0)
+    keypoints[:, :, 1] = torch.where(inside, keypoints[:, :, 1], 0.0)
+    keypoints[:, :, 2] = torch.where(inside, keypoints[:, :, 2], 0.0)
+    return rgb, boxes, keypoints
+
+
+def _photometric_jitter(rgb: Any) -> Any:
+    """Apply mild enclosure-realistic colour, blur, and sensor variation."""
+
+    import cv2
+    import numpy as np
+
+    image = rgb.astype(np.float32) / 255.0
+    contrast = random.uniform(0.82, 1.18)
+    brightness = random.uniform(-0.10, 0.10)
+    image = np.clip(image * contrast + brightness, 0.0, 1.0)
+    rgb = np.rint(image * 255.0).astype(np.uint8)
+
+    if random.random() < 0.60:
+        hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV).astype(np.float32)
+        hsv[:, :, 0] = (hsv[:, :, 0] + random.uniform(-5.0, 5.0)) % 180.0
+        hsv[:, :, 1] = np.clip(hsv[:, :, 1] * random.uniform(0.80, 1.20), 0.0, 255.0)
+        rgb = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB)
+    if random.random() < 0.15:
+        rgb = cv2.GaussianBlur(rgb, (3, 3), sigmaX=random.uniform(0.2, 1.0))
+    if random.random() < 0.20:
+        noise = np.random.normal(0.0, random.uniform(2.0, 7.0), rgb.shape)
+        rgb = np.clip(rgb.astype(np.float32) + noise, 0.0, 255.0).astype(np.uint8)
+    return rgb
+
+
+def apply_pose_augmentation(
+    rgb: Any,
+    boxes: Any,
+    keypoints: Any,
+    profile: str,
+) -> tuple[Any, Any, Any]:
+    """Apply a named augmentation profile to an image and aligned targets."""
+
+    if profile not in AUGMENTATION_PROFILES:
+        raise ValueError(f"unknown augmentation profile: {profile}")
+    if profile == "none":
+        return rgb, boxes, keypoints
+    if profile == "robust" and random.random() < 0.80:
+        rgb, boxes, keypoints = _scale_translate(rgb, boxes, keypoints)
+    if random.random() < 0.50:
+        rgb, boxes, keypoints = _horizontal_flip(rgb, boxes, keypoints)
+    if profile == "robust":
+        rgb = _photometric_jitter(rgb)
+    return rgb, boxes, keypoints
 
 
 def build_pose_model(pretrained: bool = True) -> Any:
@@ -60,6 +177,7 @@ class ChimpACTPoseDataset:
         videos_dir: str | Path,
         split: str,
         augment: bool = False,
+        augmentation_profile: str | None = None,
         max_samples: int | None = None,
     ):
         try:
@@ -71,7 +189,9 @@ class ChimpACTPoseDataset:
         self.labels_dir = Path(labels_dir)
         self.videos_dir = Path(videos_dir)
         self.split = split
-        self.augment = augment
+        self.augmentation_profile = augmentation_profile or ("flip" if augment else "none")
+        if self.augmentation_profile not in AUGMENTATION_PROFILES:
+            raise ValueError(f"unknown augmentation profile: {self.augmentation_profile}")
         self.samples: list[dict[str, Any]] = []
         self._captures: dict[str, Any] = {}
         self.missing_videos: list[str] = []
@@ -131,11 +251,10 @@ class ChimpACTPoseDataset:
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         height, width = rgb.shape[:2]
 
-        boxes, keypoints, areas = [], [], []
+        boxes, keypoints = [], []
         for annotation in sample["annotations"]:
             x, y, box_width, box_height = (float(value) for value in annotation["bbox"])
             boxes.append([x, y, x + box_width, y + box_height])
-            areas.append(box_width * box_height)
             flat = list(annotation.get("keypoints", []))
             joints = []
             for joint in range(len(KEYPOINT_NAMES)):
@@ -148,15 +267,14 @@ class ChimpACTPoseDataset:
 
         boxes_tensor = torch.as_tensor(boxes, dtype=torch.float32)
         keypoints_tensor = torch.as_tensor(keypoints, dtype=torch.float32)
-        if self.augment and random.random() < 0.5:
-            rgb = rgb[:, ::-1].copy()
-            old_boxes = boxes_tensor.clone()
-            boxes_tensor[:, 0] = width - old_boxes[:, 2]
-            boxes_tensor[:, 2] = width - old_boxes[:, 0]
-            flipped = keypoints_tensor[:, list(FLIP_JOINT), :].clone()
-            visible = flipped[:, :, 2] > 0
-            flipped[:, :, 0] = torch.where(visible, width - flipped[:, :, 0], flipped[:, :, 0])
-            keypoints_tensor = flipped
+        rgb, boxes_tensor, keypoints_tensor = apply_pose_augmentation(
+            rgb, boxes_tensor, keypoints_tensor, self.augmentation_profile
+        )
+
+        augmented_areas = (
+            (boxes_tensor[:, 2] - boxes_tensor[:, 0])
+            * (boxes_tensor[:, 3] - boxes_tensor[:, 1])
+        )
 
         image_tensor = torch.from_numpy(rgb).permute(2, 0, 1).float().div(255.0)
         target = {
@@ -164,7 +282,7 @@ class ChimpACTPoseDataset:
             "labels": torch.ones((len(boxes),), dtype=torch.int64),
             "keypoints": keypoints_tensor,
             "image_id": torch.tensor([sample["image_id"]], dtype=torch.int64),
-            "area": torch.as_tensor(areas, dtype=torch.float32),
+            "area": augmented_areas.to(dtype=torch.float32),
             "iscrowd": torch.zeros((len(boxes),), dtype=torch.int64),
         }
         return image_tensor, target
@@ -191,6 +309,7 @@ def train_pose(
     freeze_backbone: bool = False,
     max_samples: int | None = None,
     resume: str | Path | None = None,
+    augmentation_profile: str = "flip",
 ) -> dict[str, Any]:
     try:
         import torch
@@ -203,7 +322,8 @@ def train_pose(
         "cpu" if device_name == "auto" else device_name
     )
     dataset = ChimpACTPoseDataset(
-        labels_dir, videos_dir, "train", augment=True, max_samples=max_samples
+        labels_dir, videos_dir, "train", augmentation_profile=augmentation_profile,
+        max_samples=max_samples,
     )
     if not dataset.samples:
         raise ValueError("no training samples found; check --labels-dir and --videos-dir")
@@ -265,6 +385,7 @@ def train_pose(
                     "epoch": epoch,
                     "train_loss": mean_loss,
                     "history": history,
+                    "augmentation_profile": augmentation_profile,
                 },
                 output,
             )
@@ -280,6 +401,7 @@ def train_pose(
         "start_epoch": start_epoch,
         "final_epoch": final_epoch,
         "resumed_from": str(resume) if resume is not None else None,
+        "augmentation_profile": augmentation_profile,
         "history": history,
     }
     output.with_suffix(".training.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
@@ -299,6 +421,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--freeze-backbone", action="store_true")
     parser.add_argument("--max-samples", type=int, help="limit randomly selected frames for a smoke test")
     parser.add_argument("--resume", help="continue from a checkpoint; optimizer restarts with the requested LR")
+    parser.add_argument(
+        "--augmentation-profile", choices=AUGMENTATION_PROFILES, default="flip",
+        help="none disables augmentation, flip reproduces the baseline, robust adds mild geometric and colour jitter",
+    )
     return parser
 
 
@@ -316,6 +442,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         freeze_backbone=args.freeze_backbone,
         max_samples=args.max_samples,
         resume=args.resume,
+        augmentation_profile=args.augmentation_profile,
     )
     print(json.dumps(result, indent=2))
     return 0
