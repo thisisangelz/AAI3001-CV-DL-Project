@@ -215,7 +215,7 @@ class ChimpACTAdapterTests(unittest.TestCase):
         )
         self.assertEqual(recording_group_from_video_id("already-a-group"), "already-a-group")
 
-    def test_per_chimp_manifest_uses_official_split_and_merges_actions(self) -> None:
+    def test_per_chimp_manifest_uses_provided_split_and_merges_actions(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             videos, labels, splits = root / "videos", root / "labels", root / "splits"
@@ -272,7 +272,7 @@ class ChimpACTAdapterTests(unittest.TestCase):
                 split_csv_paths=split_paths,
                 path_root=root,
             )
-            self.assertEqual(result.split_source, "repository official AVA video mapping")
+            self.assertEqual(result.split_source, "provided recording-group-safe video mapping")
             self.assertIsNone(result.split_warning)
             self.assertEqual(len(result.manifest), 1)
             row = result.manifest.iloc[0]
@@ -282,6 +282,59 @@ class ChimpACTAdapterTests(unittest.TestCase):
             self.assertEqual(row["action_ids"], [1, 2])
             self.assertEqual(row["actions"], ["moving", "grooming"])
             self.assertEqual(row["split"], "train")
+
+    def test_split_files_reject_recording_group_leakage(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            videos, labels, splits = root / "videos", root / "labels", root / "splits"
+            videos.mkdir()
+            labels.mkdir()
+            splits.mkdir()
+            action_list = self._write_action_list(root)
+            video_ids = ["session_clip_0_1000", "session_clip_1000_2000"]
+            for index, video_id in enumerate(video_ids):
+                (videos / f"{video_id}.mp4").touch()
+                (labels / f"{video_id}.json").write_text(
+                    json.dumps(
+                        {
+                            "images": [
+                                {
+                                    "id": index,
+                                    "width": 100,
+                                    "height": 80,
+                                    "file_name": f"{video_id}/images/000001.jpg",
+                                }
+                            ],
+                            "annotations": [
+                                {
+                                    "image_id": index,
+                                    "bbox_id": index,
+                                    "bbox_id_ori": f"track-{index}",
+                                    "bbox": [10, 20, 30, 40],
+                                    "behaviors": [1],
+                                }
+                            ],
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+            split_paths = {
+                "train": splits / "train.csv",
+                "val": splits / "val.csv",
+                "test": splits / "test.csv",
+            }
+            split_paths["train"].write_text(f"{video_ids[0]}\n", encoding="utf-8")
+            split_paths["val"].write_text(f"{video_ids[1]}\n", encoding="utf-8")
+            split_paths["test"].write_text("", encoding="utf-8")
+
+            with self.assertRaisesRegex(ManifestValidationError, "Recording groups"):
+                build_per_chimp_manifest(
+                    videos,
+                    labels,
+                    action_list,
+                    split_csv_paths=split_paths,
+                    path_root=root,
+                )
 
     def test_manifest_validation_rejects_missing_paths_and_required_labels(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:

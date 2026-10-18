@@ -203,15 +203,20 @@ def box_iou_matrix(boxes_a: Sequence[Sequence[float]], boxes_b: Sequence[Sequenc
 
 
 def greedy_iou_match(
-    predicted_boxes: Sequence[Sequence[float]],
-    ground_truth_boxes: Sequence[Sequence[float]],
+    predicted_boxes: Sequence[Sequence[float]],   # boxes produced by detector
+    ground_truth_boxes: Sequence[Sequence[float]],# annotated boxes
     *,
-    min_iou: float = 0.5,
-) -> tuple[list[tuple[int, int, float]], list[int], list[int]]:
+    min_iou: float = 0.5,  # minimum overlap to be counted as valid match
+) -> tuple[
+        list[tuple[int, int, float]], 
+        list[int], 
+        list[int]
+    ]:
     """Greedily make one-to-one matches in descending IoU order."""
 
     if not 0.0 <= min_iou <= 1.0:
         raise ValueError("min_iou must be between zero and one.")
+    
     ious = box_iou_matrix(predicted_boxes, ground_truth_boxes)
     candidates = [
         (float(ious[pred_index, gt_index]), pred_index, gt_index)
@@ -235,9 +240,9 @@ def greedy_iou_match(
 
 def build_fasterrcnn_detector(
     *,
-    num_classes: int = 2,
+    num_classes: int = 2,   # background or chimps
     pretrained: bool = True,
-    trainable_backbone_layers: int = 3,
+    trainable_backbone_layers: int = 3,  # how much of ResNet 50 is tuned
     min_size: int = 480,
     max_size: int = 800,
 ):
@@ -268,10 +273,10 @@ def build_fasterrcnn_detector(
     model.roi_heads.box_predictor = FastRCNNPredictor(in_features, num_classes)
 
     trainable_names = ["layer4", "layer3", "layer2", "layer1", "conv1"][
-        :trainable_backbone_layers
+        :trainable_backbone_layers   
     ]
     if trainable_backbone_layers == 5:
-        trainable_names.append("bn1")
+        trainable_names.append("bn1")  # batch norm layer only when whole resnet backbone being fine tuned
     for name, parameter in model.backbone.body.named_parameters():
-        parameter.requires_grad = any(name.startswith(layer) for layer in trainable_names)
+        parameter.requires_grad = any(name.startswith(layer) for layer in trainable_names)  # set require_grad to True if its in trainable_names
     return model

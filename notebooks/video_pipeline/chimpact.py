@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 from typing import Any, Iterable, Mapping, Sequence
@@ -210,7 +211,7 @@ def recording_group_from_video_id(video_id: str) -> str:
     return match.group("group") if match else video_id
 
 
-def _read_ava_split_mapping(
+def _read_split_mapping(
     split_csv_paths: Mapping[str, str | Path],
 ) -> dict[str, str] | None:
     expected = {"train", "val", "test"}
@@ -229,6 +230,8 @@ def _read_ava_split_mapping(
                 if not row:
                     continue
                 video_id = Path(row[0].replace("\\", "/")).stem
+                if video_id.lower() == "video_id":
+                    continue
                 previous = mapping.get(video_id)
                 if previous is not None and previous != split:
                     raise ManifestValidationError(
@@ -236,6 +239,22 @@ def _read_ava_split_mapping(
                         f"({path}:{line_number})."
                     )
                 mapping[video_id] = split
+
+    group_splits: dict[str, set[str]] = {}
+    for video_id, split in mapping.items():
+        group = recording_group_from_video_id(video_id)
+        group_splits.setdefault(group, set()).add(split)
+    overlapping_groups = {
+        group: sorted(splits)
+        for group, splits in group_splits.items()
+        if len(splits) > 1
+    }
+    if overlapping_groups:
+        examples = list(overlapping_groups.items())[:5]
+        raise ManifestValidationError(
+            "Recording groups must not cross train/validation/test boundaries. "
+            f"Overlapping groups: {examples}"
+        )
     return mapping
 
 
@@ -266,7 +285,7 @@ def _portable_path(path: Path, path_root: str | Path | None) -> str:
     if path_root is None:
         return str(path.resolve())
     try:
-        return path.resolve().relative_to(Path(path_root).resolve()).as_posix()
+        return Path(os.path.relpath(path.resolve(), Path(path_root).resolve())).as_posix()
     except ValueError:
         return str(path.resolve())
 
@@ -288,7 +307,8 @@ def build_per_chimp_manifest(
     0 is background and is omitted; all other IDs must exist in the supplied
     action list. Duplicate annotations for the same sample are merged.
 
-    Official AVA CSVs are used when all three paths are available. Otherwise,
+    Supplied split CSVs are used when all three paths are available, after
+    verifying that no recording group crosses a split boundary. Otherwise,
     complete recording groups are assigned deterministically to 70/15/15
     train/validation/test splits and a warning is returned to the caller.
     """
@@ -317,22 +337,22 @@ def build_per_chimp_manifest(
         raise ManifestValidationError("No matched ChimpACT videos and annotations were found.")
 
     split_map = (
-        _read_ava_split_mapping(split_csv_paths) if split_csv_paths is not None else None
+        _read_split_mapping(split_csv_paths) if split_csv_paths is not None else None
     )
     if split_map is None:
         split_map = _fallback_group_splits(video_ids, seed)
         split_source = "deterministic recording-group fallback"
         split_warning = (
-            "Official train/validation/test AVA CSVs were unavailable; using a "
+            "Complete train/validation/test split CSVs were unavailable; using a "
             "deterministic recording-group split."
         )
     else:
         missing = sorted(set(video_ids) - set(split_map))
         if missing:
             raise ManifestValidationError(
-                f"Official split CSVs do not cover these videos: {missing[:10]}"
+                f"Provided split CSVs do not cover these videos: {missing[:10]}"
             )
-        split_source = "repository official AVA video mapping"
+        split_source = "provided recording-group-safe video mapping"
         split_warning = None
 
     merged: dict[tuple[str, int, str], dict[str, object]] = {}
