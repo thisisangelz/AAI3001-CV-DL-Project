@@ -35,3 +35,4 @@ notebooks/work/privi_classifier_artifacts/privi_original_with_epoch.pth
 notebooks/work/privi_per_chimp_classifier_artifacts/privi_original_with_epoch.pth
 notebooks/work/privi_whole_video_baseline_artifacts/privi_original_with_epoch.pth
 notebooks/work/shared_privi/privi_original_with_epoch.pth
+/data/external_videos

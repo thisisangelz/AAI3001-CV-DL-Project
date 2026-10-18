@@ -19,6 +19,15 @@ from .chimpact import (
 )
 from .checkpoint import prepare_privi_checkpoint
 from .datasets import PerChimpRGBDataset, collate_per_chimp_samples, encode_multilabel_target
+from .detection import (
+    ChimpDetectionDataset,
+    box_iou_matrix,
+    build_fasterrcnn_detector,
+    build_frame_detection_manifest,
+    collate_detection_samples,
+    greedy_iou_match,
+    sample_frames_across_videos,
+)
 from .evaluation import (
     multilabel_metrics,
     no_skill_macro_ap,
@@ -48,6 +57,7 @@ from .video import (
     sample_centered_frame_indices,
     sample_frame_indices,
 )
+from .tracking import IoUTracker, summarize_tracking
 
 __all__ = [
     "ChimpACTManifestResult",
@@ -57,15 +67,21 @@ __all__ = [
     "VideoDecodeError",
     "VideoPreprocessingError",
     "PerChimpRGBDataset",
+    "ChimpDetectionDataset",
     "PriViFeatureConfig",
     "audit_manifest_splits",
+    "box_iou_matrix",
     "build_chimpact_manifest",
+    "build_fasterrcnn_detector",
+    "build_frame_detection_manifest",
     "build_per_chimp_manifest",
     "checkpoint_file_id",
     "collate_per_chimp_samples",
+    "collate_detection_samples",
     "encode_multilabel_target",
     "extract_privi_features",
     "extract_chimpact_actions",
+    "greedy_iou_match",
     "feature_cache_mismatches",
     "crop_rgb_frames",
     "expand_and_clip_bbox_xyxy",
@@ -83,6 +99,7 @@ __all__ = [
     "read_video_centered",
     "read_video_uniform",
     "recording_group_from_video_id",
+    "sample_frames_across_videos",
     "sample_centered_frame_indices",
     "sample_frame_indices",
     "save_feature_cache",
@@ -92,4 +109,6 @@ __all__ = [
     "threshold_diagnostics",
     "validate_per_chimp_manifest",
     "validate_video_manifest",
+    "IoUTracker",
+    "summarize_tracking",
 ]
