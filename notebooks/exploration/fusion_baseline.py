@@ -12,14 +12,14 @@ Examples
 --------
 Train a baseline (requires the packages in requirements.txt)::
 
-    python -m privi.fusion_baseline train \
+    python -m notebooks.exploration.fusion_baseline train \
       --labels-dir data/ChimpACT_release_v1/labels \
       --objects notebooks/grounding_dino/video_item_detections.json \
       --model-out data/fusion_baseline.joblib
 
 Create statistics from model predictions::
 
-    python -m privi.fusion_baseline stats \
+    python -m notebooks.exploration.fusion_baseline stats \
       --labels-dir data/ChimpACT_release_v1/labels \
       --objects notebooks/grounding_dino/video_item_detections.json \
       --model data/fusion_baseline.joblib \

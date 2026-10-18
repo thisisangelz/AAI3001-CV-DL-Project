@@ -8,18 +8,32 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-from privi.fusion_baseline import (
-    ACTION_NAMES,
-    Observation,
-    _choose_social_partner,
-    _object_features,
-    _pose_features,
-    _predict,
-    _social_features,
-    canonical_object_label,
-    write_statistics,
-)
-from privi.train_chimpact_pose import KEYPOINT_NAMES, build_pose_model
+try:
+    from .fusion_baseline import (
+        ACTION_NAMES,
+        Observation,
+        _choose_social_partner,
+        _object_features,
+        _pose_features,
+        _predict,
+        _social_features,
+        canonical_object_label,
+        write_statistics,
+    )
+    from .train_chimpact_pose import KEYPOINT_NAMES, build_pose_model
+except ImportError:  # Allows direct execution from notebooks/exploration.
+    from fusion_baseline import (
+        ACTION_NAMES,
+        Observation,
+        _choose_social_partner,
+        _object_features,
+        _pose_features,
+        _predict,
+        _social_features,
+        canonical_object_label,
+        write_statistics,
+    )
+    from train_chimpact_pose import KEYPOINT_NAMES, build_pose_model
 
 
 OBJECT_PROMPT = (

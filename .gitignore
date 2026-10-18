@@ -21,6 +21,7 @@ features/
 data/checkpoints/
 data/fusion_stats/
 data/raw_video_results/
+data/pose_evaluation/
 data/my_videos/
 data/*.joblib
 data/*.metrics.json

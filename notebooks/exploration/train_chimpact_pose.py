@@ -13,7 +13,10 @@ import random
 from pathlib import Path
 from typing import Any, Sequence
 
-from privi.fusion_baseline import KEYFRAME_STRIDE, split_of
+try:
+    from .fusion_baseline import KEYFRAME_STRIDE, split_of
+except ImportError:  # Allows direct execution from notebooks/exploration.
+    from fusion_baseline import KEYFRAME_STRIDE, split_of
 
 
 KEYPOINT_NAMES = (

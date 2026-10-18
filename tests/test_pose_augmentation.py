@@ -5,7 +5,7 @@ import cv2  # noqa: F401
 import numpy as np
 import torch
 
-from privi.train_chimpact_pose import apply_pose_augmentation
+from notebooks.exploration.train_chimpact_pose import apply_pose_augmentation
 
 
 class PoseAugmentationTests(unittest.TestCase):

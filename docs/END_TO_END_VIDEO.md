@@ -46,13 +46,13 @@ The trainer reports and skips missing videos instead of failing silently.
 Run a one-epoch smoke test first:
 
 ```powershell
-python -m privi.train_chimpact_pose --labels-dir data/ChimpACT_release_v1/labels --videos-dir data/ChimpACT_release_v1/videos_full --output data/chimpact_pose_smoke.pth --epochs 1 --batch-size 2 --freeze-backbone --max-samples 200
+python -m notebooks.exploration.train_chimpact_pose --labels-dir data/ChimpACT_release_v1/labels --videos-dir data/ChimpACT_release_v1/videos_full --output data/chimpact_pose_smoke.pth --epochs 1 --batch-size 2 --freeze-backbone --max-samples 200
 ```
 
 Then run the baseline training job:
 
 ```powershell
-python -m privi.train_chimpact_pose --labels-dir data/ChimpACT_release_v1/labels --videos-dir data/ChimpACT_release_v1/videos_full --output data/chimpact_pose_keypointrcnn.pth --epochs 10 --batch-size 2 --device cuda
+python -m notebooks.exploration.train_chimpact_pose --labels-dir data/ChimpACT_release_v1/labels --videos-dir data/ChimpACT_release_v1/videos_full --output data/chimpact_pose_keypointrcnn.pth --epochs 10 --batch-size 2 --device cuda
 ```
 
 The trainer has three selectable augmentation profiles:
@@ -77,13 +77,34 @@ epoch history continue; the optimizer intentionally restarts at the newly
 specified learning rate. This also supports staged training, for example a
 frozen-backbone head stage followed by a lower-learning-rate unfrozen stage.
 
+### Compare pose checkpoints on validation data
+
+Use labelled ChimpACT validation frames to measure whether augmentation helped.
+For a quick comparison, evaluate the same fixed-seed sample of 300 frames:
+
+```powershell
+python -m notebooks.exploration.evaluate_pose_detector --labels-dir data/ChimpACT_release_v1/labels --videos-dir data/ChimpACT_release_v1/videos_full --checkpoint baseline=data/chimpact_pose_stage1.pth --checkpoint augmented=data/chimpact_pose_stage1_augmented.pth --output-dir data/pose_evaluation/stage1 --split val --max-samples 300 --device cuda
+```
+
+Remove `--max-samples 300` for the full validation split. The command writes:
+
+- `pose_model_comparison.csv`: one aggregate row per model and confidence threshold;
+- `pose_frame_errors.csv`: frame-level false positives, false negatives, IoU and PCK;
+- `pose_model_comparison.json`: configuration, checkpoint metadata and aggregate results.
+
+Detection matches use box IoU 0.5 by default. Keypoint accuracy is PCK@0.2,
+normalised by the longest side of the matched ground-truth chimp box. Model
+inference time excludes video decoding. Use the validation results to select a
+confidence threshold; keep the test split untouched until the final comparison.
+
 ## 2. Run one raw video
 
-The fusion checkpoint from `python -m privi.fusion_baseline train ...` is also
+The fusion checkpoint from
+`python -m notebooks.exploration.fusion_baseline train ...` is also
 required. Then run:
 
 ```powershell
-python -m privi.predict_raw_video --video path/to/new_video.mp4 --pose-checkpoint data/chimpact_pose_keypointrcnn.pth --fusion-model data/fusion_baseline.joblib --output-dir data/raw_video_results/example
+python -m notebooks.exploration.predict_raw_video --video path/to/new_video.mp4 --pose-checkpoint data/chimpact_pose_keypointrcnn.pth --fusion-model data/fusion_baseline.joblib --output-dir data/raw_video_results/example
 ```
 
 On first use, GroundingDINO Tiny is downloaded from Hugging Face. For a fast
