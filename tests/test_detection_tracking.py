@@ -69,8 +69,33 @@ class TrackerTests(unittest.TestCase):
         metrics = summarize_tracking(assignments, observations)
         self.assertEqual(metrics["id_switches"], 1)
         self.assertEqual(metrics["fragmentation"], 1)
+        self.assertEqual(metrics["identity_merges"], 0)
+        self.assertAlmostEqual(metrics["identity_purity"], 1.0)
+        self.assertAlmostEqual(metrics["identity_assignment_coverage"], 0.6)
         self.assertAlmostEqual(metrics["track_coverage"], 0.8)
         self.assertEqual(metrics["unmatched_detector_tracks"], 1)
+
+    def test_tracking_summary_penalises_one_track_merging_two_chimps(self) -> None:
+        assignments = pd.DataFrame(
+            [
+                ["v", 0, "a", 1],
+                ["v", 10, "a", 1],
+                ["v", 20, "b", 1],
+                ["v", 30, "b", 1],
+            ],
+            columns=["video_id", "frame", "gt_chimp_id", "pred_track_id"],
+        )
+        observations = pd.DataFrame(
+            [["v", frame, 1] for frame in (0, 10, 20, 30)],
+            columns=["video_id", "frame", "pred_track_id"],
+        )
+
+        metrics = summarize_tracking(assignments, observations)
+
+        self.assertEqual(metrics["identity_merges"], 1)
+        self.assertAlmostEqual(metrics["identity_purity"], 0.5)
+        self.assertAlmostEqual(metrics["identity_consistent_coverage"], 0.5)
+        self.assertAlmostEqual(metrics["identity_assignment_coverage"], 0.5)
 
 
 if __name__ == "__main__":

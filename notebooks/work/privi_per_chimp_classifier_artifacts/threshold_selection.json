@@ -1,0 +1,7 @@
+{
+  "selected_head": "mlp",
+  "head_validation_macro_ap": 0.2663465786145845,
+  "selected_method": "per_class_validation",
+  "selection_metric": "validation micro_f1; precision tie-break; simpler method tie-break",
+  "min_validation_support_for_per_class_threshold": 50
+}

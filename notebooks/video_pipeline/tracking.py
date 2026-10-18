@@ -7,6 +7,7 @@ from typing import Sequence
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import linear_sum_assignment
 
 from .detection import greedy_iou_match
 
@@ -126,13 +127,60 @@ def summarize_tracking(
         map(tuple, predictions[["video_id", "pred_track_id"]].drop_duplicates().to_numpy())
     )
     lengths = predictions.groupby(["video_id", "pred_track_id"]).size()
+    identity_merges = 0
+    identity_consistent_matches = 0
+    identity_assignment_matches = 0
+    if len(matched):
+        association_counts = (
+            matched.groupby(["video_id", "pred_track_id", "gt_chimp_id"])
+            .size()
+            .rename("observations")
+            .reset_index()
+        )
+        for _key, group in association_counts.groupby(
+            ["video_id", "pred_track_id"], sort=False
+        ):
+            identity_merges += max(0, len(group) - 1)
+            identity_consistent_matches += int(group["observations"].max())
+
+        # A one-to-one, maximum-weight identity assignment penalises both
+        # directions of failure: one predicted track absorbing several real
+        # chimps and one real chimp being fragmented across predicted tracks.
+        for _video_id, group in matched.groupby("video_id", sort=False):
+            association = pd.crosstab(group["gt_chimp_id"], group["pred_track_id"])
+            if association.size:
+                rows, columns = linear_sum_assignment(-association.to_numpy())
+                identity_assignment_matches += int(
+                    association.to_numpy()[rows, columns].sum()
+                )
+
+    total_ground_truth_observations = len(assignments)
+    matched_ground_truth_observations = len(matched)
     return {
         "ground_truth_tracks": int(gt_track_count),
         "predicted_tracks": int(predicted_track_count),
         "id_switches": int(switches),
         "fragmentation": int(fragmentation),
+        "identity_merges": int(identity_merges),
+        "identity_purity": (
+            float(identity_consistent_matches / matched_ground_truth_observations)
+            if matched_ground_truth_observations else 0.0
+        ),
+        "identity_consistent_coverage": (
+            float(identity_consistent_matches / total_ground_truth_observations)
+            if total_ground_truth_observations else 0.0
+        ),
+        "identity_assignment_coverage": (
+            float(identity_assignment_matches / total_ground_truth_observations)
+            if total_ground_truth_observations else 0.0
+        ),
         "average_predicted_track_length": float(lengths.mean()) if len(lengths) else 0.0,
-        "track_coverage": float(len(matched) / len(assignments)) if len(assignments) else 0.0,
-        "missed_ground_truth_observations": int(len(assignments) - len(matched)),
+        "track_coverage": (
+            float(matched_ground_truth_observations / total_ground_truth_observations)
+            if total_ground_truth_observations else 0.0
+        ),
+        "missed_ground_truth_observations": int(
+            total_ground_truth_observations - matched_ground_truth_observations
+        ),
         "unmatched_detector_tracks": int(len(all_tracks - matched_tracks)),
     }

@@ -1,0 +1,24 @@
+head,method,action_id,action,threshold
+mlp,per_class_validation,1,moving,0.9
+mlp,per_class_validation,2,climbing,0.35
+mlp,per_class_validation,3,resting,0.65
+mlp,per_class_validation,4,sleeping,0.75
+mlp,per_class_validation,5,solitary object playing,0.8
+mlp,per_class_validation,6,eating,0.65
+mlp,per_class_validation,7,manipulating object,0.3
+mlp,per_class_validation,8,grooming,0.35
+mlp,per_class_validation,9,being groomed,0.65
+mlp,per_class_validation,10,aggressing,0.65
+mlp,per_class_validation,11,embracing,0.65
+mlp,per_class_validation,12,begging,0.65
+mlp,per_class_validation,13,being begged from,0.65
+mlp,per_class_validation,14,taking object,0.65
+mlp,per_class_validation,15,losing object,0.65
+mlp,per_class_validation,16,carrying,0.65
+mlp,per_class_validation,17,being carried,0.65
+mlp,per_class_validation,18,nursing,0.65
+mlp,per_class_validation,19,being nursed,0.65
+mlp,per_class_validation,20,playing,0.65
+mlp,per_class_validation,21,touching,0.65
+mlp,per_class_validation,22,erection,0.65
+mlp,per_class_validation,23,displaying,0.65

@@ -18,6 +18,12 @@ from .chimpact import (
     validate_video_manifest,
 )
 from .checkpoint import prepare_privi_checkpoint
+from .classification import (
+    LinearActionHead,
+    MLPActionHead,
+    load_action_head,
+    predict_action_probabilities,
+)
 from .datasets import PerChimpRGBDataset, collate_per_chimp_samples, encode_multilabel_target
 from .detection import (
     ChimpDetectionDataset,
@@ -29,10 +35,12 @@ from .detection import (
     sample_frames_across_videos,
 )
 from .evaluation import (
+    calibrated_multilabel_metrics,
     multilabel_metrics,
     no_skill_macro_ap,
     per_class_average_precision,
     select_global_threshold,
+    select_per_class_thresholds,
     threshold_diagnostics,
 )
 from .features import (
@@ -44,6 +52,11 @@ from .features import (
     load_frozen_privi,
     pool_privi_tokens,
     save_feature_cache,
+)
+from .inference import (
+    ActionThresholdConfig,
+    decode_action_probabilities,
+    load_action_thresholds,
 )
 from .video import (
     VideoDecodeError,
@@ -68,7 +81,10 @@ __all__ = [
     "VideoPreprocessingError",
     "PerChimpRGBDataset",
     "ChimpDetectionDataset",
+    "LinearActionHead",
+    "MLPActionHead",
     "PriViFeatureConfig",
+    "ActionThresholdConfig",
     "audit_manifest_splits",
     "box_iou_matrix",
     "build_chimpact_manifest",
@@ -79,6 +95,7 @@ __all__ = [
     "collate_per_chimp_samples",
     "collate_detection_samples",
     "encode_multilabel_target",
+    "decode_action_probabilities",
     "extract_privi_features",
     "extract_chimpact_actions",
     "greedy_iou_match",
@@ -87,7 +104,10 @@ __all__ = [
     "expand_and_clip_bbox_xyxy",
     "load_compatible_feature_cache",
     "load_frozen_privi",
+    "load_action_thresholds",
+    "load_action_head",
     "load_per_chimp_manifest",
+    "calibrated_multilabel_metrics",
     "multilabel_metrics",
     "no_skill_macro_ap",
     "parse_chimpact_action_list",
@@ -95,6 +115,7 @@ __all__ = [
     "pool_privi_tokens",
     "prepare_privi_checkpoint",
     "prepare_video_for_privi",
+    "predict_action_probabilities",
     "preprocess_frames_for_privi",
     "read_video_centered",
     "read_video_uniform",
@@ -105,6 +126,7 @@ __all__ = [
     "save_feature_cache",
     "save_per_chimp_manifest",
     "select_global_threshold",
+    "select_per_class_thresholds",
     "summarize_action_support",
     "threshold_diagnostics",
     "validate_per_chimp_manifest",

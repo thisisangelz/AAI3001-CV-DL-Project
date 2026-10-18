@@ -27,10 +27,12 @@ from notebooks.video_pipeline.datasets import (
     encode_multilabel_target,
 )
 from notebooks.video_pipeline.evaluation import (
+    calibrated_multilabel_metrics,
     multilabel_metrics,
     no_skill_macro_ap,
     per_class_average_precision,
     select_global_threshold,
+    select_per_class_thresholds,
     threshold_diagnostics,
 )
 from notebooks.video_pipeline.features import (
@@ -42,6 +44,10 @@ from notebooks.video_pipeline.features import (
     load_frozen_privi,
     pool_privi_tokens,
     save_feature_cache,
+)
+from notebooks.video_pipeline.inference import (
+    ActionThresholdConfig,
+    decode_action_probabilities,
 )
 
 
@@ -215,6 +221,57 @@ class EvaluationReuseTests(unittest.TestCase):
         )
         self.assertEqual(threshold, 0.7)
         self.assertEqual(diagnostics["threshold"].tolist(), [0.3, 0.5, 0.7])
+
+    def test_per_class_thresholds_optimize_supported_classes_and_fallback(self) -> None:
+        targets = np.array(
+            [[1, 1], [1, 0], [0, 0], [0, 0]], dtype=np.int64
+        )
+        probabilities = np.array(
+            [[0.45, 0.8], [0.4, 0.5], [0.3, 0.4], [0.2, 0.1]], dtype=np.float64
+        )
+        selected, table = select_per_class_thresholds(
+            targets,
+            probabilities,
+            thresholds=[0.3, 0.4, 0.5, 0.8],
+            class_names=["moving", "grooming"],
+            action_ids=[1, 2],
+            min_support=2,
+            fallback_threshold=0.6,
+        )
+
+        np.testing.assert_allclose(selected, [0.4, 0.6])
+        self.assertEqual(
+            table["selection_status"].tolist(),
+            ["optimized on validation", "global fallback: support < 2"],
+        )
+        self.assertEqual(table["action_id"].tolist(), [1, 2])
+
+        metrics = calibrated_multilabel_metrics(targets, probabilities, selected)
+        self.assertAlmostEqual(metrics["micro_precision"], 1.0)
+        self.assertAlmostEqual(metrics["micro_recall"], 1.0)
+        self.assertAlmostEqual(metrics["micro_f1"], 1.0)
+
+    def test_calibrated_metrics_reject_wrong_threshold_shape(self) -> None:
+        with self.assertRaisesRegex(ValueError, "one value per class"):
+            calibrated_multilabel_metrics(
+                self.targets, self.probabilities, thresholds=[0.5, 0.5, 0.5]
+            )
+
+    def test_inference_decoder_applies_one_threshold_per_action(self) -> None:
+        config = ActionThresholdConfig(
+            head="mlp",
+            method="per_class_validation",
+            action_ids=(1, 2),
+            action_names=("moving", "climbing"),
+            thresholds=(0.8, 0.35),
+        )
+        labels = decode_action_probabilities(
+            np.array([[0.79, 0.36], [0.81, 0.20]], dtype=np.float64), config
+        )
+        self.assertEqual(labels, [("climbing",), ("moving",)])
+
+        with self.assertRaisesRegex(ValueError, "class count"):
+            decode_action_probabilities(np.array([[0.9, 0.8, 0.7]]), config)
 
 
 class FeatureReuseTests(unittest.TestCase):

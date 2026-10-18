@@ -1,0 +1,41 @@
+{
+  "selected_tracker_iou": 0.3,
+  "selected_max_missed": 5,
+  "match_iou": 0.5,
+  "selection_split": "val",
+  "selection_rule": "maximize one-to-one identity-assignment coverage, identity-consistent coverage, and identity purity; then minimize ID switches, fragmentation, identity merges, unmatched detector tracks, and track-count error",
+  "selected_metrics": {
+    "ground_truth_tracks": 41.0,
+    "predicted_tracks": 129.0,
+    "id_switches": 75.0,
+    "fragmentation": 57.0,
+    "identity_merges": 18.0,
+    "identity_purity": 0.9377564979480164,
+    "identity_consistent_coverage": 0.5072142064372919,
+    "identity_assignment_coverage": 0.42508324084350724,
+    "average_predicted_track_length": 13.806201550387597,
+    "track_coverage": 0.5408805031446541,
+    "missed_ground_truth_observations": 1241.0,
+    "unmatched_detector_tracks": 56.0,
+    "track_count_error": 88.0
+  },
+  "detector_cache_metadata": {
+    "split": "val",
+    "checkpoint": "data\\chimpact_pose_stage1_augmented.pth",
+    "score_threshold": 0.9,
+    "nms_iou": 0.4,
+    "device": "cuda",
+    "evaluated_frames": 900,
+    "evaluated_videos": 9,
+    "missing_validation_videos": [
+      "Azibo_ObsChimp_2017_02_27_a_clip_13000_14000.mp4",
+      "Azibo_ObsChimp_2018_07_11_c_clip_0_1000.mp4",
+      "Azibo_ObsChimp_2018_07_11_c_clip_1000_2000.mp4",
+      "Azibo_ObsChimp_2018_07_11_c_clip_17000_18000.mp4",
+      "Azibo_ObsChimp_2018_07_11_c_clip_18000_19000.mp4",
+      "Azibo_ObsChimp_2018_07_11_c_clip_3000_4000.mp4",
+      "Azibo_ObsChimp_2018_07_11_c_clip_6000_7000.mp4",
+      "Azibo_ObsChimp_2018_08_06_a_clip_7000_8000.mp4"
+    ]
+  }
+}
