@@ -1,24 +1,24 @@
 action_id,action,train_positives,val_positives,test_positives,support_status
-1,moving,84,70,14,supported
-2,climbing,1590,201,247,supported
-3,resting,461,4,9,supported
-4,sleeping,728,81,121,supported
-5,solitary object playing,261,52,42,supported
-6,eating,43,12,16,supported
-7,manipulating object,255,58,42,supported
-8,grooming,226,61,39,supported
-9,being groomed,3,36,1,low train support
-10,aggressing,411,6,16,supported
-11,embracing,0,40,5,no train positives
-12,begging,1,42,5,low train support
-13,being begged from,7,7,0,low train support
+1,moving,318,38,64,supported
+2,climbing,84,70,14,supported
+3,resting,1590,201,247,supported
+4,sleeping,461,4,9,supported
+5,solitary object playing,728,81,121,supported
+6,eating,261,52,42,supported
+7,manipulating object,43,12,16,supported
+8,grooming,255,58,42,supported
+9,being groomed,226,61,39,supported
+10,aggressing,3,36,1,low train support
+11,embracing,411,6,16,supported
+12,begging,0,40,5,no train positives
+13,being begged from,1,42,5,low train support
 14,taking object,7,7,0,low train support
-15,losing object,29,5,10,supported
-16,carrying,24,5,5,supported
-17,being carried,68,20,10,supported
-18,nursing,61,10,10,supported
-19,being nursed,311,49,41,supported
-20,playing,289,86,126,supported
-21,touching,0,0,1,no train positives
-22,erection,4,36,53,low train support
-23,displaying,0,0,0,no train positives
+15,losing object,7,7,0,low train support
+16,carrying,29,5,10,supported
+17,being carried,24,5,5,supported
+18,nursing,68,20,10,supported
+19,being nursed,61,10,10,supported
+20,playing,311,49,41,supported
+21,touching,289,86,126,supported
+22,erection,0,0,1,no train positives
+23,displaying,4,36,53,low train support

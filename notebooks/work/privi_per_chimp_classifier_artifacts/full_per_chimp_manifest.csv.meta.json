@@ -1,0 +1,5 @@
+{
+  "format_version": 2,
+  "raw_behavior_encoding": "zero-based action-list index",
+  "manifest_action_ids": "one-based action_list.txt IDs"
+}

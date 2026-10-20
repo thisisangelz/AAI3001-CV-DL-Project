@@ -204,6 +204,10 @@ Check you have everything: both folders should contain **163** files.
 
 - **163 videos** of about 20 chimpanzees at Leipzig Zoo (2015–2018), mostly 1000 frames each, 720×576.
 - **Every 10th frame is labelled**: a bounding box for each visible chimp, its identity, a 16-point pose and one or more behaviours.
+- Raw JSON `behaviors` values are **zero-based class indices (`0..22`)**. The
+  `action_list.txt` and processed AVA files use **one-based action IDs
+  (`1..23`)**. Convert at the raw-annotation import boundary; downstream
+  manifests use the one-based IDs.
 - **23 behaviours** in 4 groups:
 
 | Group | Behaviours |

@@ -41,6 +41,9 @@ _PER_CHIMP_COLUMNS = (
     "split",
 )
 _PER_CHIMP_LIST_COLUMNS = ("bbox_xyxy", "action_ids", "actions")
+PER_CHIMP_MANIFEST_FORMAT_VERSION = 2
+_PER_CHIMP_MANIFEST_METADATA_SUFFIX = ".meta.json"
+_CHIMPACT_BEHAVIOR_ENCODING = "zero-based action-list index"
 
 
 @dataclass(frozen=True)
@@ -128,7 +131,7 @@ def _annotation_behavior_values(annotation: Mapping[str, Any]) -> list[Any]:
     return []
 
 
-def _as_behavior_id(value: Any) -> int | None:
+def _as_behavior_index(value: Any) -> int | None:
     if isinstance(value, bool):
         return None
     if isinstance(value, int):
@@ -138,15 +141,47 @@ def _as_behavior_id(value: Any) -> int | None:
     return None
 
 
+def chimpact_behavior_index_to_action_id(
+    behavior_index: int,
+    action_map: Mapping[int, Mapping[str, str]],
+) -> int:
+    """Convert a raw ChimpACT ``behaviors`` index to an action-list ID.
+
+    ChimpACT's COCO JSON stores zero-based class indices (0..22), whereas
+    ``action_list.txt`` and AVA annotations use one-based IDs (1..23). This is
+    the single import boundary where those two representations are reconciled;
+    manifests and all downstream APIs use canonical action-list IDs.
+    """
+
+    if isinstance(behavior_index, bool) or not isinstance(behavior_index, int):
+        raise ChimpACTAnnotationError(
+            f"ChimpACT behavior index must be an integer, got {behavior_index!r}."
+        )
+    ordered_action_ids = sorted(int(action_id) for action_id in action_map)
+    expected_action_ids = list(range(1, len(ordered_action_ids) + 1))
+    if ordered_action_ids != expected_action_ids:
+        raise ChimpACTAnnotationError(
+            "ChimpACT action-list IDs must be contiguous and one-based; "
+            f"found {ordered_action_ids}."
+        )
+    if behavior_index < 0 or behavior_index >= len(ordered_action_ids):
+        raise ChimpACTAnnotationError(
+            f"Unknown ChimpACT behavior index {behavior_index}; expected "
+            f"0..{len(ordered_action_ids) - 1}."
+        )
+    return ordered_action_ids[behavior_index]
+
+
 def extract_chimpact_actions(
     label_path: str | Path, action_map: Mapping[int, Mapping[str, str]]
 ) -> tuple[list[str], Counter[int]]:
     """Extract unique action names and unknown behaviour-ID counts from one JSON.
 
-    Only behaviour fields are interpreted. Object category_id is intentionally
-    ignored. Behaviour ID 0 is ChimpACT background and is ignored. The second
-    returned value explicitly reports numeric behaviour IDs absent from
-    action_map. Unknown IDs do not become labels.
+    Only behaviour fields are interpreted. Object ``category_id`` is
+    intentionally ignored. Numeric values in raw ``behaviors`` fields are
+    zero-based action-list indices and are converted here to canonical,
+    one-based action IDs. The second returned value reports invalid raw
+    behaviour indices. Invalid indices do not become labels.
 
     Raises FileNotFoundError for a missing JSON and ChimpACTAnnotationError for
     invalid JSON or an annotation structure that is not a list.
@@ -174,15 +209,16 @@ def extract_chimpact_actions(
                 f"annotations[{index}] must be an object: {json_path}"
             )
         for value in _annotation_behavior_values(annotation):
-            behavior_id = _as_behavior_id(value)
-            if behavior_id is not None:
-                if behavior_id == 0:
-                    continue
-                action = action_map.get(behavior_id)
-                if action is None:
-                    unknown_ids[behavior_id] += 1
+            behavior_index = _as_behavior_index(value)
+            if behavior_index is not None:
+                try:
+                    action_id = chimpact_behavior_index_to_action_id(
+                        behavior_index, action_map
+                    )
+                except ChimpACTAnnotationError:
+                    unknown_ids[behavior_index] += 1
                 else:
-                    actions.add(action["name"])
+                    actions.add(action_map[action_id]["name"])
             elif isinstance(value, str) and value.strip() in known_names:
                 actions.add(value.strip())
 
@@ -213,6 +249,8 @@ def recording_group_from_video_id(video_id: str) -> str:
 
 def _read_split_mapping(
     split_csv_paths: Mapping[str, str | Path],
+    *,
+    allow_recording_group_overlap: bool = False,
 ) -> dict[str, str] | None:
     expected = {"train", "val", "test"}
     if set(split_csv_paths) != expected:
@@ -249,7 +287,7 @@ def _read_split_mapping(
         for group, splits in group_splits.items()
         if len(splits) > 1
     }
-    if overlapping_groups:
+    if overlapping_groups and not allow_recording_group_overlap:
         examples = list(overlapping_groups.items())[:5]
         raise ManifestValidationError(
             "Recording groups must not cross train/validation/test boundaries. "
@@ -299,18 +337,21 @@ def build_per_chimp_manifest(
     annotation_frame_stride: int = 10,
     seed: int = 42,
     path_root: str | Path | None = None,
+    allow_recording_group_overlap: bool = False,
 ) -> PerChimpManifestResult:
     """Build one compact row per video, annotated frame, and chimp track.
 
     Raw ChimpACT boxes are converted from ``xywh`` to clipped ``xyxy``. The
-    stable ``bbox_id_ori`` track identifier is used as ``chimp_id``. Behaviour
-    0 is background and is omitted; all other IDs must exist in the supplied
-    action list. Duplicate annotations for the same sample are merged.
+    stable ``bbox_id_ori`` track identifier is used as ``chimp_id``. Raw
+    ``behaviors`` values are zero-based class indices and are converted to the
+    one-based IDs from ``action_list.txt``. Duplicate annotations for the same
+    sample are merged.
 
-    Supplied split CSVs are used when all three paths are available, after
-    verifying that no recording group crosses a split boundary. Otherwise,
-    complete recording groups are assigned deterministically to 70/15/15
-    train/validation/test splits and a warning is returned to the caller.
+    Supplied split CSVs are used when all three paths are available. Recording
+    groups are disjoint by default; callers reproducing ChimpACT's official
+    clip-level split must opt in with ``allow_recording_group_overlap=True``.
+    Otherwise, complete recording groups are assigned deterministically to
+    70/15/15 train/validation/test splits and a warning is returned.
     """
 
     if isinstance(annotation_frame_stride, bool) or annotation_frame_stride <= 0:
@@ -337,7 +378,12 @@ def build_per_chimp_manifest(
         raise ManifestValidationError("No matched ChimpACT videos and annotations were found.")
 
     split_map = (
-        _read_split_mapping(split_csv_paths) if split_csv_paths is not None else None
+        _read_split_mapping(
+            split_csv_paths,
+            allow_recording_group_overlap=allow_recording_group_overlap,
+        )
+        if split_csv_paths is not None
+        else None
     )
     if split_map is None:
         split_map = _fallback_group_splits(video_ids, seed)
@@ -352,8 +398,15 @@ def build_per_chimp_manifest(
             raise ManifestValidationError(
                 f"Provided split CSVs do not cover these videos: {missing[:10]}"
             )
-        split_source = "provided recording-group-safe video mapping"
-        split_warning = None
+        if allow_recording_group_overlap:
+            split_source = "provided clip-level video mapping"
+            split_warning = (
+                "Recording-group overlap was explicitly allowed for the provided "
+                "clip-level split; review the split audit."
+            )
+        else:
+            split_source = "provided recording-group-safe video mapping"
+            split_warning = None
 
     merged: dict[tuple[str, int, str], dict[str, object]] = {}
     for video_id in video_ids:
@@ -404,14 +457,14 @@ def build_per_chimp_manifest(
                 if not isinstance(raw_behaviours, list):
                     raise ValueError("behaviors must be a list")
                 action_ids: set[int] = set()
-                for raw_id in raw_behaviours:
-                    if isinstance(raw_id, bool) or not isinstance(raw_id, int):
-                        raise ValueError(f"invalid behaviour ID {raw_id!r}")
-                    if raw_id == 0:
-                        continue
-                    if raw_id not in action_map:
-                        raise ValueError(f"unknown behaviour ID {raw_id}")
-                    action_ids.add(raw_id)
+                for raw_index in raw_behaviours:
+                    try:
+                        action_id = chimpact_behavior_index_to_action_id(
+                            raw_index, action_map
+                        )
+                    except ChimpACTAnnotationError as exc:
+                        raise ValueError(str(exc)) from exc
+                    action_ids.add(action_id)
             except (KeyError, TypeError, ValueError) as exc:
                 raise ChimpACTAnnotationError(f"Invalid {context}: {exc}") from exc
 
@@ -714,10 +767,42 @@ def load_per_chimp_manifest(
     path_root: str | Path | None = None,
     require_video_paths: bool = False,
     validate: bool = True,
+    require_current_format: bool = False,
 ) -> pd.DataFrame:
-    """Load a per-chimp CSV and restore its JSON-encoded list columns."""
+    """Load a per-chimp CSV and restore its JSON-encoded list columns.
+
+    Set ``require_current_format`` for reusable caches. It rejects manifests
+    created before the raw-zero-based/canonical-one-based label boundary was
+    made explicit, so silently mislabelled cached CSVs cannot be reused.
+    """
 
     manifest_path = _require_file(path, "Per-chimp manifest")
+    if require_current_format:
+        metadata_path = Path(f"{manifest_path}{_PER_CHIMP_MANIFEST_METADATA_SUFFIX}")
+        try:
+            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        except FileNotFoundError as exc:
+            raise ManifestValidationError(
+                f"Per-chimp manifest metadata is missing: {metadata_path}"
+            ) from exc
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ManifestValidationError(
+                f"Per-chimp manifest metadata is invalid: {metadata_path}"
+            ) from exc
+        if not isinstance(metadata, Mapping):
+            raise ManifestValidationError(
+                f"Per-chimp manifest metadata must be an object: {metadata_path}"
+            )
+        if metadata.get("format_version") != PER_CHIMP_MANIFEST_FORMAT_VERSION:
+            raise ManifestValidationError(
+                "Per-chimp manifest uses an obsolete format version; rebuild it "
+                "from the raw ChimpACT annotations."
+            )
+        if metadata.get("raw_behavior_encoding") != _CHIMPACT_BEHAVIOR_ENCODING:
+            raise ManifestValidationError(
+                "Per-chimp manifest has an incompatible raw-behavior encoding; "
+                "rebuild it from the raw ChimpACT annotations."
+            )
     manifest = pd.read_csv(manifest_path)
     for column in _PER_CHIMP_LIST_COLUMNS:
         if column not in manifest.columns:
@@ -756,7 +841,7 @@ def save_per_chimp_manifest(
     valid_action_ids: Iterable[int] | None = None,
     validate: bool = True,
 ) -> Path:
-    """Save a per-chimp manifest with stable JSON list-column encoding."""
+    """Save a versioned per-chimp manifest with stable list-column encoding."""
 
     frame = (
         validate_per_chimp_manifest(manifest, valid_action_ids=valid_action_ids)
@@ -770,6 +855,19 @@ def save_per_chimp_manifest(
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     frame.to_csv(destination, index=False)
+    metadata_path = Path(f"{destination}{_PER_CHIMP_MANIFEST_METADATA_SUFFIX}")
+    metadata_path.write_text(
+        json.dumps(
+            {
+                "format_version": PER_CHIMP_MANIFEST_FORMAT_VERSION,
+                "raw_behavior_encoding": _CHIMPACT_BEHAVIOR_ENCODING,
+                "manifest_action_ids": "one-based action_list.txt IDs",
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     return destination
 
 
