@@ -1,0 +1,106 @@
+[
+  {
+    "fold": 1,
+    "train_miniclips": 7352,
+    "test_miniclips": 1835,
+    "shared_identical_miniclips": 0,
+    "train_original_sequences": 688,
+    "test_original_sequences": 211,
+    "shared_original_sequences": 4,
+    "shared_original_sequence_ids": [
+      "Colebe4_154_213.mp4",
+      "Colebe5_1224_1700.mp4",
+      "Colebe6_2498_4130.mp4",
+      "Colebe7_8311_8997.mp4"
+    ],
+    "shared_candidate_recording_prefixes": 7
+  },
+  {
+    "fold": 2,
+    "train_miniclips": 7352,
+    "test_miniclips": 1835,
+    "shared_identical_miniclips": 0,
+    "train_original_sequences": 690,
+    "test_original_sequences": 215,
+    "shared_original_sequences": 10,
+    "shared_original_sequence_ids": [
+      "Colebe4_154_213.mp4",
+      "Colebe4_241_325.mp4",
+      "Colebe5_1224_1700.mp4",
+      "Colebe6_2498_4130.mp4",
+      "Colebe7_8311_8997.mp4",
+      "Colebe8_12105_12366.mp4",
+      "Fahamu4_5899_5941.mp4",
+      "Fahamu6_21158_22316.mp4",
+      "Fahamu7_3206_3471.mp4",
+      "Garissa4_1776_1883.mp4"
+    ],
+    "shared_candidate_recording_prefixes": 12
+  },
+  {
+    "fold": 3,
+    "train_miniclips": 7352,
+    "test_miniclips": 1835,
+    "shared_identical_miniclips": 0,
+    "train_original_sequences": 731,
+    "test_original_sequences": 174,
+    "shared_original_sequences": 10,
+    "shared_original_sequence_ids": [
+      "Colebe4_241_325.mp4",
+      "Colebe4_3027_3115.mp4",
+      "Colebe8_12105_12366.mp4",
+      "Fahamu4_5899_5941.mp4",
+      "Fahamu6_21158_22316.mp4",
+      "Fahamu7_3206_3471.mp4",
+      "Garissa4_1776_1883.mp4",
+      "Garissa5_17005_17208.mp4",
+      "Jacky1_7017_7735.mp4",
+      "Jacky5_199_287.mp4"
+    ],
+    "shared_candidate_recording_prefixes": 15
+  },
+  {
+    "fold": 4,
+    "train_miniclips": 7352,
+    "test_miniclips": 1835,
+    "shared_identical_miniclips": 0,
+    "train_original_sequences": 783,
+    "test_original_sequences": 123,
+    "shared_original_sequences": 11,
+    "shared_original_sequence_ids": [
+      "Colebe4_3027_3115.mp4",
+      "Garissa4_4090_4335.mp4",
+      "Garissa5_17005_17208.mp4",
+      "Jacky1_7017_7735.mp4",
+      "Jacky5_199_287.mp4",
+      "Jacky8_2760_2863.mp4",
+      "Jacky8_3344_6411.mp4",
+      "Kume1_1684_2193.mp4",
+      "Kume1_2868_3013.mp4",
+      "Kume3_6528_6611.mp4",
+      "Xindra6_516_595.mp4"
+    ],
+    "shared_candidate_recording_prefixes": 17
+  },
+  {
+    "fold": 5,
+    "train_miniclips": 7352,
+    "test_miniclips": 1835,
+    "shared_identical_miniclips": 0,
+    "train_original_sequences": 715,
+    "test_original_sequences": 189,
+    "shared_original_sequences": 9,
+    "shared_original_sequence_ids": [
+      "Garissa4_4090_4335.mp4",
+      "Jacky8_2760_2863.mp4",
+      "Jacky8_3344_6411.mp4",
+      "Kume1_1684_2193.mp4",
+      "Kume1_2868_3013.mp4",
+      "Kume3_6528_6611.mp4",
+      "Xindra6_516_595.mp4",
+      "Xindra9_8271_8383.mp4",
+      "Xindra9_8702_8788.mp4"
+    ],
+    "shared_candidate_recording_prefixes": 10
+  }
+]

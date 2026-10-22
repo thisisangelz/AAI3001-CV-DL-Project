@@ -1,0 +1,21 @@
+{
+  "unique_supplied_clips": 9187,
+  "unique_held_out_clips": 9175,
+  "held_out_frequency_distribution": {
+    "1": 9175
+  },
+  "never_held_out_clips": [
+    "Kitoko1_3998_4051_climbing_down_clip_0_19.mp4",
+    "Kitoko1_3998_4051_climbing_down_clip_20_39.mp4",
+    "Xindra6_4920_4996_climbing_up_clip_0_19.mp4",
+    "Xindra6_4920_4996_climbing_up_clip_20_39.mp4",
+    "Xindra6_4920_4996_climbing_up_clip_40_59.mp4",
+    "Xindra8_1365_1386_climbing_up_clip_0_19.mp4",
+    "Xindra8_696_730_climbing_down_clip_0_19.mp4",
+    "Xindra9_8271_8383_walking_clip_60_79.mp4",
+    "Xindra9_8271_8383_walking_clip_80_99.mp4",
+    "Xindra9_8702_8788_standing_clip_20_39.mp4",
+    "Xindra9_8702_8788_standing_clip_40_59.mp4",
+    "Xindra9_8702_8788_standing_clip_60_79.mp4"
+  ]
+}

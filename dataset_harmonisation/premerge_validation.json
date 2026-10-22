@@ -1,0 +1,98 @@
+{
+  "created_at_utc": "2026-10-21T14:59:59.452550+00:00",
+  "repository_commit": "bd45f992ce9871f02e9e424f79377f1c0d75d33c",
+  "chimp_instances": 56324,
+  "panaf_instances": 140629,
+  "chimp_action_annotations": 64289,
+  "chimp_label_cardinality": {
+    "1": 48710,
+    "2": 7251,
+    "0": 4,
+    "3": 359
+  },
+  "split_instances": {
+    "PanAf500": {
+      "train": 112104,
+      "validation": 14744,
+      "test": 13781
+    },
+    "ChimpACT": {
+      "test": 5998,
+      "train": 44668,
+      "validation": 5658
+    }
+  },
+  "chimpact_moving_instances": 3415,
+  "raw_ids_seen": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "historical_bug_sample": {
+    "dataset": "ChimpACT",
+    "split": "validation",
+    "video_id": "Azibo_ObsChimp_2015_11_26_a_clip_1000_2000",
+    "source_video_path": "data/ChimpACT_release_v1/videos_full/Azibo_ObsChimp_2015_11_26_a_clip_1000_2000.mp4",
+    "frame_index": 280,
+    "timestamp": 11.2,
+    "track_id": "28a1117a-50b9-464c-a501-7b8e48750c78",
+    "bbox_id_ori": "28a1117a-50b9-464c-a501-7b8e48750c78",
+    "local_bbox_id": 11,
+    "species": "chimpanzee",
+    "bbox_x1": 379.18872,
+    "bbox_y1": 327.542976,
+    "bbox_x2": 640.84032,
+    "bbox_y2": 576.0,
+    "raw_action_id": "[0]",
+    "model_class_index": "[0]",
+    "action_list_id": "[1]",
+    "original_action": "[\"moving\"]",
+    "annotation_source_file": "data/ChimpACT_release_v1/labels/Azibo_ObsChimp_2015_11_26_a_clip_1000_2000.json",
+    "source_annotation_index": 115,
+    "source_annotation_id": 3006,
+    "source_image_id": 1028,
+    "source_image_file_name": "Azibo_ObsChimp_2015_11_26_a_clip_1000_2000/images/000028.jpg",
+    "source_bbox_xywh": "[379.18872, 327.542976, 261.65160000000003, 248.457024]",
+    "label_status": "labelled",
+    "video_fps": 25.0,
+    "timestamp_source": "derived_from_zero_based_video_frame_and_fps"
+  },
+  "chimp_recording_sessions": 23,
+  "chimp_cross_split_sessions": 11,
+  "cross_dataset_pairs": 58517,
+  "overlap_classifications": {
+    "no evidence of overlap": 58517
+  },
+  "panaf_cross_split_similarity_candidates": 14,
+  "panaf_cross_split_candidate_classifications": {
+    "uncertain": 14
+  },
+  "metadata_sample_failures": 0,
+  "protected_inputs": 1764,
+  "protected_inputs_unchanged": true,
+  "exact_cross_dataset_action_equivalences": 0,
+  "candidate_mappings_applied": false,
+  "frames_resampled": false,
+  "splits_changed": false,
+  "models_trained": false
+}

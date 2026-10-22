@@ -37,6 +37,9 @@ data/*.training.json
 wandb/
 notebooks/exploration/grounding_dino/output_detections
 notebooks/work/privi_classifier_artifacts/privi_original_with_epoch.pth
+data/PanAf500/
+data/PanAf500_chimp/
+data/chimpbehave/
 
 # Keep empty data folders
 !data/raw/yt/.gitkeep
@@ -45,3 +48,12 @@ notebooks/work/privi_per_chimp_classifier_artifacts/privi_original_with_epoch.pt
 notebooks/work/privi_whole_video_baseline_artifacts/privi_original_with_epoch.pth
 notebooks/work/shared_privi/privi_original_with_epoch.pth
 /data/external_videos
+
+# Large generated harmonisation artifacts
+dataset_harmonisation/chimpbehave_panaf500_overlap.csv
+dataset_harmonisation/chimpbehave_canonical_annotations.csv
+dataset_harmonisation/chimpbehave_chimpact_overlap.csv
+dataset_harmonisation/chimpbehave_extension_frame_fingerprints.csv
+dataset_harmonisation/chimpact_chimp_annotations.csv
+dataset_harmonisation/panaf500_chimp_annotations.csv
+dataset_harmonisation/chimpact_panaf500_overlap.csv

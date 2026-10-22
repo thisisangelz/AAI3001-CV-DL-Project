@@ -1,0 +1,251 @@
+{
+  "canonical_rows": 193590,
+  "unique_frame_box_instances": 193372,
+  "duplicate_expansion_rows": 218,
+  "duplicate_label_rows": [
+    {
+      "source_label_row_index": 1022,
+      "duplicate_of_source_row": 379,
+      "new_filename_with_ext": "Kume5_428_628.mp4",
+      "class": "sitting",
+      "class_id": "0"
+    },
+    {
+      "source_label_row_index": 1023,
+      "duplicate_of_source_row": 653,
+      "new_filename_with_ext": "Kume5_75_91.mp4",
+      "class": "walking",
+      "class_id": "2"
+    }
+  ],
+  "out_of_bounds_canonical_rows": 1693,
+  "action_counts": {
+    "walking": 21334,
+    "sitting": 146124,
+    "climbing_up": 1235,
+    "standing": 21367,
+    "climbing_down": 707,
+    "hanging": 2215,
+    "running": 608
+  },
+  "unique_frame_action_counts": {
+    "walking": 21317,
+    "sitting": 145923,
+    "climbing_up": 1235,
+    "standing": 21367,
+    "climbing_down": 707,
+    "hanging": 2215,
+    "running": 608
+  },
+  "action_video_counts": {
+    "walking": 326,
+    "sitting": 455,
+    "climbing_up": 27,
+    "standing": 154,
+    "climbing_down": 21,
+    "hanging": 24,
+    "running": 14
+  },
+  "fold_row_counts": {
+    "CB_OOD_all_cls": 183940,
+    "CB_OOD_head_cls": 180000,
+    "CB_test_cv5": 36900,
+    "CB_test_cv5_head_cls_balanced": 10880,
+    "CB_train_cv1": 147240,
+    "CB_train_cv1_head_cls_balanced": 43560,
+    "CB_train_cv2": 147240,
+    "CB_train_cv2_head_cls_balanced": 43580,
+    "CB_train_cv3": 147240,
+    "CB_train_cv3_head_cls_balanced": 43560,
+    "CB_train_cv4": 147240,
+    "CB_train_cv4_head_cls_balanced": 43560,
+    "CB_test_cv4": 36700,
+    "CB_test_cv4_head_cls_balanced": 10860,
+    "CB_train_cv5": 147040,
+    "CB_train_cv5_head_cls_balanced": 43560,
+    "CB_test_cv3": 36700,
+    "CB_test_cv3_head_cls_balanced": 10860,
+    "CB_test_cv2": 36700,
+    "CB_test_cv2_head_cls_balanced": 10860,
+    "CB_test_cv1": 36700,
+    "CB_test_cv1_head_cls_balanced": 10860
+  },
+  "action_fold_counts": {
+    "walking": {
+      "CB_OOD_all_cls": 18140,
+      "CB_OOD_head_cls": 18140,
+      "CB_test_cv5": 3620,
+      "CB_test_cv5_head_cls_balanced": 3620,
+      "CB_train_cv1": 14520,
+      "CB_train_cv1_head_cls_balanced": 14520,
+      "CB_train_cv2": 14520,
+      "CB_train_cv2_head_cls_balanced": 14520,
+      "CB_train_cv3": 14520,
+      "CB_train_cv3_head_cls_balanced": 14520,
+      "CB_train_cv4": 14520,
+      "CB_train_cv4_head_cls_balanced": 14520,
+      "CB_test_cv4": 3620,
+      "CB_test_cv4_head_cls_balanced": 3620,
+      "CB_train_cv5": 14520,
+      "CB_train_cv5_head_cls_balanced": 14520,
+      "CB_test_cv3": 3620,
+      "CB_test_cv3_head_cls_balanced": 3620,
+      "CB_test_cv2": 3620,
+      "CB_test_cv2_head_cls_balanced": 3620,
+      "CB_test_cv1": 3620,
+      "CB_test_cv1_head_cls_balanced": 3620
+    },
+    "sitting": {
+      "CB_OOD_all_cls": 142000,
+      "CB_OOD_head_cls": 142000,
+      "CB_test_cv3": 28360,
+      "CB_train_cv1": 113640,
+      "CB_train_cv2": 113640,
+      "CB_train_cv4": 113640,
+      "CB_train_cv5": 113440,
+      "CB_test_cv2": 28360,
+      "CB_train_cv3": 113640,
+      "CB_train_cv1_head_cls_balanced": 14520,
+      "CB_train_cv5_head_cls_balanced": 14520,
+      "CB_test_cv2_head_cls_balanced": 3620,
+      "CB_train_cv3_head_cls_balanced": 14520,
+      "CB_train_cv4_head_cls_balanced": 14520,
+      "CB_train_cv2_head_cls_balanced": 14540,
+      "CB_test_cv3_head_cls_balanced": 3620,
+      "CB_test_cv5": 28560,
+      "CB_test_cv5_head_cls_balanced": 3640,
+      "CB_test_cv1": 28360,
+      "CB_test_cv1_head_cls_balanced": 3620,
+      "CB_test_cv4": 28360,
+      "CB_test_cv4_head_cls_balanced": 3620
+    },
+    "climbing_up": {
+      "CB_OOD_all_cls": 980,
+      "CB_train_cv1": 800,
+      "CB_train_cv2": 800,
+      "CB_train_cv3": 800,
+      "CB_train_cv4": 800,
+      "CB_train_cv5": 800,
+      "CB_test_cv1": 180,
+      "CB_test_cv3": 180,
+      "CB_test_cv5": 180,
+      "CB_test_cv2": 180,
+      "CB_test_cv4": 180
+    },
+    "standing": {
+      "CB_OOD_all_cls": 19860,
+      "CB_OOD_head_cls": 19860,
+      "CB_test_cv1": 3960,
+      "CB_test_cv1_head_cls_balanced": 3620,
+      "CB_train_cv2": 15900,
+      "CB_train_cv3": 15900,
+      "CB_train_cv3_head_cls_balanced": 14520,
+      "CB_train_cv4": 15900,
+      "CB_train_cv4_head_cls_balanced": 14520,
+      "CB_train_cv5": 15900,
+      "CB_train_cv5_head_cls_balanced": 14520,
+      "CB_train_cv2_head_cls_balanced": 14520,
+      "CB_test_cv4": 3960,
+      "CB_test_cv4_head_cls_balanced": 3620,
+      "CB_train_cv1": 15900,
+      "CB_train_cv1_head_cls_balanced": 14520,
+      "CB_test_cv2": 3960,
+      "CB_test_cv2_head_cls_balanced": 3620,
+      "CB_test_cv5": 3960,
+      "CB_test_cv5_head_cls_balanced": 3620,
+      "CB_test_cv3": 3960,
+      "CB_test_cv3_head_cls_balanced": 3620
+    },
+    "climbing_down": {
+      "CB_OOD_all_cls": 460,
+      "CB_test_cv4": 80,
+      "CB_train_cv1": 380,
+      "CB_train_cv2": 380,
+      "CB_train_cv3": 380,
+      "CB_train_cv5": 380,
+      "CB_test_cv1": 80,
+      "CB_train_cv4": 380,
+      "CB_test_cv5": 80,
+      "CB_test_cv3": 80,
+      "CB_test_cv2": 80
+    },
+    "hanging": {
+      "CB_OOD_all_cls": 2000,
+      "CB_test_cv3": 400,
+      "CB_train_cv1": 1600,
+      "CB_train_cv2": 1600,
+      "CB_train_cv4": 1600,
+      "CB_train_cv5": 1600,
+      "CB_test_cv4": 400,
+      "CB_train_cv3": 1600,
+      "CB_test_cv5": 400,
+      "CB_test_cv1": 400,
+      "CB_test_cv2": 400
+    },
+    "running": {
+      "CB_OOD_all_cls": 500,
+      "CB_test_cv3": 100,
+      "CB_train_cv1": 400,
+      "CB_train_cv2": 400,
+      "CB_train_cv4": 400,
+      "CB_train_cv5": 400,
+      "CB_test_cv1": 100,
+      "CB_train_cv3": 400,
+      "CB_test_cv4": 100,
+      "CB_test_cv5": 100,
+      "CB_test_cv2": 100
+    }
+  },
+  "count_unit": "source_label_row_x_focal_frame_box_including_duplicates",
+  "created_at_utc": "2026-10-22T12:25:23.157653+00:00",
+  "protected_inputs": 19103,
+  "protected_inputs_unchanged": true,
+  "old_taxonomy_rows_reused": 32,
+  "three_dataset_taxonomy_rows": 39,
+  "baseline_candidate_ids_retained": 26,
+  "availability_rows": 65,
+  "new_overlap": {
+    "PanAf500": {
+      "pairs": 366539,
+      "classifications": {
+        "no evidence of overlap": 366539
+      }
+    },
+    "ChimpACT": {
+      "pairs": 166423,
+      "classifications": {
+        "no evidence of overlap": 166423
+      }
+    }
+  },
+  "new_overlap_candidates": 0,
+  "sampling_error_videos": 0,
+  "old_dataset_pair_analysis_repeated": false,
+  "mappings_applied": false,
+  "raw_files_modified": false,
+  "duplicates_removed": false,
+  "boxes_clipped": false,
+  "splits_created": false,
+  "models_trained": false,
+  "official_cv_held_out_coverage": {
+    "unique_supplied_clips": 9187,
+    "unique_held_out_clips": 9175,
+    "held_out_frequency_distribution": {
+      "1": 9175
+    },
+    "never_held_out_clips": [
+      "Kitoko1_3998_4051_climbing_down_clip_0_19.mp4",
+      "Kitoko1_3998_4051_climbing_down_clip_20_39.mp4",
+      "Xindra6_4920_4996_climbing_up_clip_0_19.mp4",
+      "Xindra6_4920_4996_climbing_up_clip_20_39.mp4",
+      "Xindra6_4920_4996_climbing_up_clip_40_59.mp4",
+      "Xindra8_1365_1386_climbing_up_clip_0_19.mp4",
+      "Xindra8_696_730_climbing_down_clip_0_19.mp4",
+      "Xindra9_8271_8383_walking_clip_60_79.mp4",
+      "Xindra9_8271_8383_walking_clip_80_99.mp4",
+      "Xindra9_8702_8788_standing_clip_20_39.mp4",
+      "Xindra9_8702_8788_standing_clip_40_59.mp4",
+      "Xindra9_8702_8788_standing_clip_60_79.mp4"
+    ]
+  }
+}
