@@ -22,13 +22,15 @@ def prepare_privi_checkpoint(
 
     source = Path(source_path)
     destination = Path(destination_path)
-    if not source.is_file():
-        raise FileNotFoundError(f"Checkpoint does not exist: {source}")
     if source.resolve() == destination.resolve():
         raise ValueError("destination_path must differ from source_path.")
-    if destination.exists():
+    if destination.is_file():
         print(f"Found {destination.name} at {destination}")
         return destination
+    if destination.exists():
+        raise ValueError(f"Checkpoint destination is not a file: {destination}")
+    if not source.is_file():
+        raise FileNotFoundError(f"Checkpoint does not exist: {source}")
 
     checkpoint = torch.load(source, map_location="cpu", weights_only=False)
     if not isinstance(checkpoint, dict):

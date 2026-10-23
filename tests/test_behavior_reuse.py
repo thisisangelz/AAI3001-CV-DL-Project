@@ -104,7 +104,13 @@ class ManifestReuseTests(unittest.TestCase):
             path = Path(temp_dir) / "manifest.csv"
             original = _manifest()
             save_per_chimp_manifest(original, path, valid_action_ids={1, 2})
-            loaded = load_per_chimp_manifest(path, valid_action_ids={1, 2})
+            metadata_path = Path(f"{path}.meta.json")
+            self.assertTrue(metadata_path.is_file())
+            loaded = load_per_chimp_manifest(
+                path,
+                valid_action_ids={1, 2},
+                require_current_format=True,
+            )
             self.assertEqual(loaded.loc[0, "bbox_xyxy"], [0.0, 0.0, 8.0, 6.0])
             self.assertEqual(loaded.loc[0, "action_ids"], [1])
             self.assertEqual(loaded.loc[1, "actions"], ["grooming"])
@@ -124,6 +130,10 @@ class ManifestReuseTests(unittest.TestCase):
             ).set_index("action_id")
             self.assertEqual(support.loc[1, "support_status"], "low train support")
             self.assertEqual(support.loc[2, "support_status"], "no train positives")
+
+            metadata_path.unlink()
+            with self.assertRaisesRegex(ValueError, "metadata is missing"):
+                load_per_chimp_manifest(path, require_current_format=True)
 
     def test_multilabel_encoding_supports_primary_action_subsets(self) -> None:
         target = encode_multilabel_target(

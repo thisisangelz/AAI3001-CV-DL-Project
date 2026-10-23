@@ -19,6 +19,7 @@ from notebooks.video_pipeline.chimpact import (
     ManifestValidationError,
     build_chimpact_manifest,
     build_per_chimp_manifest,
+    chimpact_behavior_index_to_action_id,
     extract_chimpact_actions,
     parse_chimpact_action_list,
     recording_group_from_video_id,
@@ -57,6 +58,17 @@ class VideoPipelineTests(unittest.TestCase):
             torch.testing.assert_close(patched["weights"], original["weights"])
             with self.assertRaises(ValueError):
                 prepare_privi_checkpoint(source, source)
+
+    def test_existing_patched_checkpoint_does_not_require_original(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            missing_source = root / "missing_original.pth"
+            patched = root / "privi_original_with_epoch.pth"
+            torch.save({"epoch": "unknown", "weights": torch.tensor([1.0])}, patched)
+
+            result = prepare_privi_checkpoint(missing_source, patched)
+
+            self.assertEqual(result, patched)
 
     def test_centered_indices_are_symmetric_and_clamped(self) -> None:
         self.assertEqual(sample_centered_frame_indices(100, 50, 5, 21), [40, 45, 50, 55, 60])
@@ -160,17 +172,19 @@ class ChimpACTAdapterTests(unittest.TestCase):
         )
         return path
 
-    def test_parse_and_extract_behaviors_ignoring_background_and_category(self) -> None:
+    def test_raw_behavior_indices_are_converted_to_action_list_ids(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             action_map = parse_chimpact_action_list(self._write_action_list(root))
+            self.assertEqual(chimpact_behavior_index_to_action_id(0, action_map), 1)
+            self.assertEqual(chimpact_behavior_index_to_action_id(1, action_map), 2)
             label_path = root / "clip.json"
             label_path.write_text(
                 json.dumps(
                     {
                         "annotations": [
                             {"category_id": 999, "behaviors": [0, 1, 8]},
-                            {"category_id": 123, "behaviors": [2, 1]},
+                            {"category_id": 123, "behaviors": [1]},
                         ]
                     }
                 ),
@@ -192,7 +206,7 @@ class ChimpACTAdapterTests(unittest.TestCase):
             (videos / f"{matched_stem}.mp4").touch()
             (videos / "unmatched_video.mp4").touch()
             (labels / f"{matched_stem}.json").write_text(
-                json.dumps({"annotations": [{"behaviors": [1]}]}), encoding="utf-8"
+                json.dumps({"annotations": [{"behaviors": [0]}]}), encoding="utf-8"
             )
             (labels / "unmatched_label.json").write_text(
                 json.dumps({"annotations": []}), encoding="utf-8"
@@ -242,14 +256,14 @@ class ChimpACTAdapterTests(unittest.TestCase):
                                 "bbox_id": 7,
                                 "bbox_id_ori": "track-a",
                                 "bbox": [10, 20, 30, 40],
-                                "behaviors": [0, 1],
+                                "behaviors": [0],
                             },
                             {
                                 "image_id": 5,
                                 "bbox_id": 7,
                                 "bbox_id_ori": "track-a",
                                 "bbox": [10, 20, 30, 40],
-                                "behaviors": [2],
+                                "behaviors": [1],
                             },
                         ],
                     }
@@ -311,7 +325,7 @@ class ChimpACTAdapterTests(unittest.TestCase):
                                     "bbox_id": index,
                                     "bbox_id_ori": f"track-{index}",
                                     "bbox": [10, 20, 30, 40],
-                                    "behaviors": [1],
+                                    "behaviors": [0],
                                 }
                             ],
                         }
@@ -335,6 +349,18 @@ class ChimpACTAdapterTests(unittest.TestCase):
                     split_csv_paths=split_paths,
                     path_root=root,
                 )
+
+            allowed = build_per_chimp_manifest(
+                videos,
+                labels,
+                action_list,
+                split_csv_paths=split_paths,
+                path_root=root,
+                allow_recording_group_overlap=True,
+            )
+            self.assertEqual(set(allowed.manifest["split"]), {"train", "val"})
+            self.assertIn("clip-level", allowed.split_source)
+            self.assertIsNotNone(allowed.split_warning)
 
     def test_manifest_validation_rejects_missing_paths_and_required_labels(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
