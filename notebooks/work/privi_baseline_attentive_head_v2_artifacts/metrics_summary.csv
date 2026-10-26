@@ -1,0 +1,7 @@
+,,best_epoch,best_epoch,minutes,minutes,macro_ap,macro_ap,macro_ap_well_supported,macro_ap_well_supported,weighted_ap,weighted_ap,micro_f1@0.5,micro_f1@0.5,group_ap: Locomotion,group_ap: Locomotion,group_ap: Object Interaction,group_ap: Object Interaction,group_ap: Others,group_ap: Others,group_ap: Social Interaction,group_ap: Social Interaction
+,,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+split,head,,,,,,,,,,,,,,,,,,,,
+test,attentive,11.3333,3.0551,57.011,10.3336,0.2359,0.033,0.2931,0.0405,0.3782,0.0207,0.3273,0.0183,0.4823,0.0709,0.2425,0.0346,0.0904,0.0286,0.1764,0.031
+test,linear,7.0,5.5678,0.2051,0.2245,0.2677,0.0105,0.3425,0.0141,0.3922,0.0054,0.3224,0.0189,0.5263,0.0612,0.2792,0.0383,0.0579,0.0068,0.2136,0.0485
+val,attentive,11.3333,3.0551,57.011,10.3336,0.2955,0.0363,0.3634,0.0603,0.3612,0.0059,0.3126,0.0073,0.4195,0.041,0.3198,0.0229,0.1432,0.0839,0.2657,0.0436
+val,linear,7.0,5.5678,0.2051,0.2245,0.2821,0.0083,0.3545,0.0079,0.3371,0.0083,0.3027,0.0273,0.3827,0.0264,0.239,0.0465,0.265,0.0889,0.2638,0.0241

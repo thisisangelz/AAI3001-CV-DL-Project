@@ -1,0 +1,41 @@
+{
+  "cache": {
+    "feature_layer": 23,
+    "num_frames": 16,
+    "frames_per_clip": 16,
+    "temporal_window_frames": 64,
+    "image_size": 224,
+    "context_scale": 1.4,
+    "checkpoint_bytes": 2534953853,
+    "labels": "one-based action_list IDs (post fix)"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "warmup_epochs": 1,
+  "weight_decay": 0.01,
+  "max_epochs": 20,
+  "patience": 5,
+  "pos_weight_cap": 50.0,
+  "head_config": {
+    "embed_dim": 64,
+    "depth": 3,
+    "norm_input": true,
+    "query_token_mode": "per_class",
+    "num_scales": 1
+  },
+  "parameters": {
+    "linear": 25623,
+    "attentive": 220759
+  },
+  "samples": {
+    "train": 4633,
+    "val": 718,
+    "test": 697
+  },
+  "smoke_test": false
+}
