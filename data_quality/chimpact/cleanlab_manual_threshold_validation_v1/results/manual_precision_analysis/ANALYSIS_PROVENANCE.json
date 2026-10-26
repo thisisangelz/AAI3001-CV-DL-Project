@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "created_utc": "2026-10-26T11:13:43.426977+00:00",
+  "validation": {
+    "review_rows": 30,
+    "unique_case_ids": 30,
+    "tier_case_counts": {
+      "A": 10,
+      "B": 10,
+      "C": 10
+    },
+    "tier_overlap_violations": 0,
+    "invalid_decisions": 0,
+    "unmatched_case_ids": 0,
+    "duplicate_review_rows": 0,
+    "reviewer_names": [
+      "yc"
+    ],
+    "required_reason_weaknesses": [],
+    "optional_notes_no_additional_note": 30,
+    "hidden_fields_in_export": [],
+    "visible_metadata_comparison": "All immutable exported fields exact; all public columns additionally match frozen selection/prepared tables. Fields not exported by the UI cannot prove what a reviewer actually saw historically.",
+    "public_export_has_direction": false,
+    "prior_review_outcomes_used": false,
+    "cleanlab_api_called": false,
+    "native_zero": "moving",
+    "source_export_sha256": "725218b94fb7f32c9d26836ebfb1737179565fd5d9ccd85dc0fac8edf5d55919"
+  },
+  "source_files_modified": 0,
+  "protected_input_count": 2185,
+  "source_snapshot_sha256": "f7cf9ef2f396cf885d8a5af776b5611ae7e5104819c37324859b43abbc96b290",
+  "new_output_directory": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\cleanlab_manual_threshold_validation_v1\\results\\manual_precision_analysis",
+  "classification": "NON_MONOTONIC",
+  "all_original_human_literals_preserved": true,
+  "annotations_modified": false,
+  "model_or_oof_or_cleanlab_rerun": false,
+  "media_regenerated": false,
+  "cohort_changed": false,
+  "tiers_changed": false,
+  "hypothesis_tests_performed": false,
+  "threshold_selected": false,
+  "coordinator_only": true,
+  "output_sha256": {
+    "analyse_completed.py": "71e00e091792306af1f395ceb7404a18d6952240e22b389791364071e433897a",
+    "ANALYSIS_DATA.json": "701ec68d1ec0f1edebd78fa22ecac367ce92aaa88e973c5b972c7963939d4fb9",
+    "ANALYSIS_INPUTS.json": "1f38b8106ce642656fb439dd987e360e2389982541d9a5e9344ced692d096479",
+    "ANALYSIS_INTEGRITY.md": "3081bbe0e76719c25a381dee1954afbad057301c0be39d23d2a4655235e21849",
+    "ARTIFACT_VALIDATION.json": "b0476f71e344e077b610d48f0427313a1e3011274a3f3b8794d3db0e029d3264",
+    "author_results.mjs": "69a31c61e2e6be8d2f74b4ef303112dcaded0bf6dd6c341b298228d5adc57587",
+    "CASE_OUTCOMES.csv": "bd80112b2725667d70f65cd4eb3029d39292bc7fc2afc184bb9f44ab4a20980e",
+    "CLASS_RESULTS.csv": "dd3a3f5376aa824ab69b2baae68fb8f26e08f2f1a46e435f6466727f96073b39",
+    "DIRECTION_RESULTS.csv": "d0be5cf48f762fc479ebb47b1d46cdde379f1d25d2b130837d87a7a346f1f3bd",
+    "MANUAL_PRECISION_REPORT.md": "6846444eb102bbbf6f85d340e82d0ddc247749d2ae3dd85eee588e92ac035816",
+    "QUALITY_SCORE_SUMMARY.csv": "cca1c7eb2f3a016823dfe2a0805e34eef5707104fac4bcd59d6d19a5fabd8bbd",
+    "REVIEW_JOINED_HIDDEN.csv": "f50bbab5a6e4b8a21ad4f4bba1cacb9d72e5d0c2de24c9463b4b981be816618c",
+    "SOURCE_INTEGRITY_BEFORE.json": "f7cf9ef2f396cf885d8a5af776b5611ae7e5104819c37324859b43abbc96b290",
+    "TABLES.json": "6bc6fa8195601f2ed07f501c5fd29fb62bb0a0b427ff092e20a5fa6e58e02f45",
+    "TIER_RESULTS.csv": "fea29a791c4f80695fa97c4bc2433107571f51cb57837206a6157c86c25aec92"
+  },
+  "self_hash_note": "Provenance excluded from own hash map to avoid circularity"
+}

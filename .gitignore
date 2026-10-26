@@ -57,3 +57,87 @@ dataset_harmonisation/chimpbehave_extension_frame_fingerprints.csv
 dataset_harmonisation/chimpact_chimp_annotations.csv
 dataset_harmonisation/panaf500_chimp_annotations.csv
 dataset_harmonisation/chimpact_panaf500_overlap.csv
+
+# Local scratch, downloaded archives and workspace-maintenance outputs
+.pytest_cache/
+/tmp/
+/workspace_maintenance/
+/TEAM_DATA_AUDIT_HANDOFF/
+/TEAM_DATA_AUDIT_HANDOFF.zip
+/data/*.zip
+/data/*.7z
+/data/*.tar
+/data/*.tar.gz
+/data/old_stuff/**/*.mp4
+
+# Final audit handoff: conclusions and reusable implementation only.
+# Override the local .git/info/exclude without publishing working evidence.
+!/data_audit/
+/data_audit/**
+!/data_audit/**/
+!/data_audit/scripts/*.py
+!/data_audit/chimpact_individual/CHIMPACT_AUDIT_REPORT.md
+!/data_audit/chimpact_post_audit/CHIMPACT_POST_AUDIT_REPORT.md
+!/data_audit/chimpact_post_audit/LEGACY_PARSER_IMPACT.md
+!/data_audit/chimpbehave_individual/CHIMPBEHAVE_AUDIT_REPORT.md
+!/data_audit/chimpbehave_post_audit/CHIMPBEHAVE_POST_AUDIT_REPORT.md
+!/data_audit/panaf500_individual/PANAF500_AUDIT_REPORT.md
+!/data_audit/panaf500_post_audit/PANAF500_POST_AUDIT_REPORT.md
+!/data_audit/panaf500_post_audit/MISSING_PROVENANCE_REQUIREMENTS.md
+/data_audit/sampled_frames/
+/data_audit/*/sampled_frames/
+/data_audit/**/pytest_tmp/
+/data_audit/**/pytest_final/
+
+# Frozen cross-dataset mapping. CSV opens directly in Excel.
+# Earlier review packages/templates and reconciliation drafts stay local.
+/manual_mapping_review/
+/dataset_harmonisation/manual_mapping_template.xlsx
+/dataset_harmonisation/cross_dataset_mapping_reconciliation_v2/
+/dataset_harmonisation/cross_dataset_mapping_final_v1/*
+!/dataset_harmonisation/cross_dataset_mapping_final_v1/FINAL_MAPPING_DECISIONS.csv
+!/dataset_harmonisation/cross_dataset_mapping_final_v1/FINAL_MAPPING_REPORT.md
+!/dataset_harmonisation/cross_dataset_mapping_final_v1/MAPPING_PROVENANCE_FINAL.json
+!/dataset_harmonisation/cross_dataset_mapping_final_v1/REVIEWER_DECISIONS_LONG.csv
+!/dataset_harmonisation/cross_dataset_mapping_final_v1/reconcile_final.py
+
+# Retain reusable Python/review-interface source,
+# final findings, completed human decisions and compact final result tables.
+# OOF tensors/rankings, diagnostics, media, blank review forms, snapshots,
+# spreadsheet-authoring intermediates and logs stay local, unchanged.
+/data_quality/**
+!/data_quality/**/
+!/data_quality/**/*.py
+!/data_quality/**/*.html
+!/data_quality/**/*.js
+!/data_quality/**/*.css
+!/data_quality/chimpact/LABEL_COOCCURRENCE_REPORT.md
+!/data_quality/chimpact/label_cooccurrence_v1/pair_summary.csv
+!/data_quality/chimpact/label_cooccurrence_v1/class_prevalence.csv
+!/data_quality/chimpact/label_cooccurrence_v1/cooccurrence_counts_23x23.csv
+!/data_quality/chimpact/label_cooccurrence_v1/conditional_percent_23x23.csv
+!/data_quality/chimpact/label_cooccurrence_v1/cooccurrence_sessions_23x23.csv
+!/data_quality/chimpact/full_oof_v1/FULL_OOF_REPORT.md
+!/data_quality/chimpact/full_oof_v1/class_order_v1.json
+!/data_quality/chimpact/full_oof_v1/fold_design_v1.json
+!/data_quality/chimpact/full_oof_v1/head_oof_provenance.json
+!/data_quality/chimpact/cleanlab_v1/CLEANLAB_ANALYSIS_REPORT.md
+!/data_quality/chimpact/cleanlab_threshold_diagnostic_v1/CLEANLAB_THRESHOLD_DIAGNOSTIC.md
+!/data_quality/chimpact/cleanlab_ethogram_v1/CLEANLAB_ETHOGRAM_DIAGNOSTIC.md
+!/data_quality/chimpact/target_attribution_v1/TARGET_ATTRIBUTION_REPORT.md
+!/data_quality/chimpact/cleanlab_validation_v1/review_decisions.csv
+!/data_quality/chimpact/cleanlab_validation_v1/blinded_review_manifest.csv
+!/data_quality/chimpact/cleanlab_validation_v1/review_group_mapping.csv
+!/data_quality/chimpact/cleanlab_manual_threshold_validation_v1/results/HUMAN_REVIEW_COMPLETED.csv
+!/data_quality/chimpact/cleanlab_manual_threshold_validation_v1/results/manual_precision_analysis/MANUAL_PRECISION_REPORT.md
+!/data_quality/chimpact/cleanlab_manual_threshold_validation_v1/results/manual_precision_analysis/ANALYSIS_INTEGRITY.md
+!/data_quality/chimpact/cleanlab_manual_threshold_validation_v1/results/manual_precision_analysis/ANALYSIS_PROVENANCE.json
+!/data_quality/chimpact/cleanlab_manual_threshold_validation_v1/results/manual_precision_analysis/CASE_OUTCOMES.csv
+!/data_quality/chimpact/cleanlab_manual_threshold_validation_v1/results/manual_precision_analysis/TIER_RESULTS.csv
+!/data_quality/chimpact/cleanlab_manual_threshold_validation_v1/results/manual_precision_analysis/CLASS_RESULTS.csv
+!/data_quality/chimpact/cleanlab_manual_threshold_validation_v1/results/manual_precision_analysis/DIRECTION_RESULTS.csv
+!/data_quality/chimpact/cleanlab_manual_threshold_validation_v1/results/manual_precision_analysis/QUALITY_SCORE_SUMMARY.csv
+!/data_quality/chimpact/cleanlab_manual_threshold_validation_v1/results/manual_precision_analysis/REVIEW_JOINED_HIDDEN.csv
+/data_quality/chimpact/full_oof_v1/features/
+/data_quality/chimpact/cleanlab_manual_threshold_validation_v1/media/
+/PRE_CLEANLAB_FEASIBILITY_REPORT.md

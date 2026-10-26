@@ -1,0 +1,152 @@
+{
+  "selected_folds": 4,
+  "structural_selection_key": "avoidable zero-positive; avoidable conservative; masked sample/class pairs; fold count",
+  "summaries": [
+    {
+      "n_folds": 3,
+      "session_leakage_violations": 0,
+      "held_out_exactly_once": true,
+      "held_out_samples": [
+        14837,
+        15146,
+        14685
+      ],
+      "held_out_sessions": [
+        6,
+        7,
+        6
+      ],
+      "no_positive_class_fold_combinations": 11,
+      "unavoidable_no_positive_lower_bound": 11,
+      "avoidable_zero_positive_combinations": 0,
+      "weak_class_fold_combinations": 14,
+      "conservative_masked_class_fold_combinations": 25,
+      "avoidable_conservative_combinations": 4,
+      "masked_sample_class_pairs": 372338,
+      "held_out_positives_without_training_positives": 22
+    },
+    {
+      "n_folds": 4,
+      "session_leakage_violations": 0,
+      "held_out_exactly_once": true,
+      "held_out_samples": [
+        11352,
+        10837,
+        11453,
+        11026
+      ],
+      "held_out_sessions": [
+        5,
+        4,
+        5,
+        5
+      ],
+      "no_positive_class_fold_combinations": 13,
+      "unavoidable_no_positive_lower_bound": 13,
+      "avoidable_zero_positive_combinations": 0,
+      "weak_class_fold_combinations": 15,
+      "conservative_masked_class_fold_combinations": 28,
+      "avoidable_conservative_combinations": 0,
+      "masked_sample_class_pairs": 312676,
+      "held_out_positives_without_training_positives": 22
+    },
+    {
+      "n_folds": 5,
+      "session_leakage_violations": 0,
+      "held_out_exactly_once": true,
+      "held_out_samples": [
+        9219,
+        8762,
+        9200,
+        8753,
+        8734
+      ],
+      "held_out_sessions": [
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      "no_positive_class_fold_combinations": 15,
+      "unavoidable_no_positive_lower_bound": 15,
+      "avoidable_zero_positive_combinations": 0,
+      "weak_class_fold_combinations": 21,
+      "conservative_masked_class_fold_combinations": 36,
+      "avoidable_conservative_combinations": 1,
+      "masked_sample_class_pairs": 321876,
+      "held_out_positives_without_training_positives": 22
+    }
+  ],
+  "chosen_before_training": true,
+  "model_scores_used": false,
+  "conservative_support": "at least 3 positive training sessions and some negatives",
+  "settings": {
+    "seed": 42,
+    "epochs": 20,
+    "batch_size": 256,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.001,
+    "loss": "BCEWithLogitsLoss",
+    "pos_weight_cap": 50.0,
+    "zero_positive_weight": 1.0,
+    "early_stopping": false,
+    "calibration": false,
+    "threshold_selection": false,
+    "head": "LayerNorm(1024) -> Linear(1024,23)",
+    "session_rule": "strip anchored _clip_<start>_<end> suffix",
+    "annotation_frame_stride": 10,
+    "rare_positive_session_cutoff": 2
+  },
+  "input_hashes": {
+    "feature_hash": "e12195a6e5ad5688a4bd16cd18628f9ed6033942d626815880470116b6d33fe4",
+    "target_hash": "e98a9dc5a0fc53d70a594a562f160724e5a1be43b17eb5046e24e27b1b00ef56",
+    "target_csv_hash": "5884fb66739cfd02cf3a1fa3053da2c71b4d6945eeea945670a4f67cf3b4dace",
+    "class_order_hash": "388a3f09a40e1cf22dc6995837cc6189593e237a8b8406dd32e00401ef55041e",
+    "population_hash": "0018b85c135d1a4b595c63b3de60dca7a203dd61eacea0a22bb7166b2118e85b",
+    "feature_index_hash": "774ded24d3ef15fb211b7aad1bdca24188bf3e5e872333e3ee8bfdda9de95bdf"
+  },
+  "prior_structural_artifacts": [
+    {
+      "original_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\OOF_FOLD_DESIGN_REPORT.md",
+      "preserved_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\previous_structural_design_v1\\OOF_FOLD_DESIGN_REPORT.md",
+      "sha256": "299497eda13aff69a7dd100e083550851096527647c586d26c632cb43fdcc550"
+    },
+    {
+      "original_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\candidate_fold_class_support.csv",
+      "preserved_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\previous_structural_design_v1\\candidate_fold_class_support.csv",
+      "sha256": "4ca8bd99dba8f54eea2ff50ad15d348145bfcf1893c2b2a979b6117e49e55832"
+    },
+    {
+      "original_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\candidate_fold_design_summary.csv",
+      "preserved_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\previous_structural_design_v1\\candidate_fold_design_summary.csv",
+      "sha256": "8e02222dc23fb35d89a0ee52785b483810029a7f512237dae06f15404397ccac"
+    },
+    {
+      "original_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\fold_design_v1.json",
+      "preserved_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\previous_structural_design_v1\\fold_design_v1.json",
+      "sha256": "ed52d0754750d729cdfd9834642e1608e5d86aeb072fae929abb99db25657121"
+    },
+    {
+      "original_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\fold_class_support.csv",
+      "preserved_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\previous_structural_design_v1\\fold_class_support.csv",
+      "sha256": "2dd919abb14b80cc4311f759b1c44d3b712aecaa7cf1d68da82244ab8c071c5c"
+    },
+    {
+      "original_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\oof_fold_assignment.csv",
+      "preserved_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\previous_structural_design_v1\\oof_fold_assignment.csv",
+      "sha256": "88323f7569af3a227b040d8269be9c9e3124eed190e3379f1c511590b5023576"
+    },
+    {
+      "original_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\oof_class_supported_mask.npy",
+      "preserved_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\previous_structural_design_v1\\oof_class_supported_mask.npy",
+      "sha256": "4716661db61c5a213243eb48d6100324fa6a0bde7c50c05aeb3dad5464952a85"
+    },
+    {
+      "original_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\oof_class_has_training_examples_mask.npy",
+      "preserved_path": "C:\\Users\\user\\Desktop\\AAI\\AAI Y2T1\\CVDL\\AAI3001-CV-DL-Project\\data_quality\\chimpact\\full_oof_v1\\previous_structural_design_v1\\oof_class_has_training_examples_mask.npy",
+      "sha256": "f9c9c86132e9fd80dda0518c22ce78c2f8a6bc0d7650ec45ae3cec1c2573ab75"
+    }
+  ]
+}

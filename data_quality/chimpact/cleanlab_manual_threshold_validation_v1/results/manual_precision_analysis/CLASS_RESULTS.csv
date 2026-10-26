@@ -1,0 +1,17 @@
+﻿candidate_class,reviewed_count,flag_correct,flag_incorrect,ambiguous,insufficient_visual_evidence,binary_adjudicated_count,manual_precision,ambiguous_rate,insufficient_visual_evidence_rate,tiers_represented,directions_represented,sample_size_note
+being carried,1,0,1,0,0,1,0,0,0,C,QUESTION_EXISTING_POSITIVE,TINY: 1 cases; no class-specific performance estimate
+being groomed,2,0,2,0,0,2,0,0,0,A;C,QUESTION_EXISTING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+being nursed,2,0,2,0,0,2,0,0,0,A;B,QUESTION_EXISTING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+carrying,1,0,1,0,0,1,0,0,0,C,QUESTION_EXISTING_POSITIVE,TINY: 1 cases; no class-specific performance estimate
+climbing,2,0,2,0,0,2,0,0,0,A;B,MISSING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+eating,2,0,2,0,0,2,0,0,0,A;B,QUESTION_EXISTING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+embracing,2,0,2,0,0,2,0,0,0,B;C,MISSING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+grooming,2,0,2,0,0,2,0,0,0,A;B,QUESTION_EXISTING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+manipulating object,2,0,2,0,0,2,0,0,0,A;C,MISSING_POSITIVE;QUESTION_EXISTING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+moving,2,2,0,0,0,2,1,0,0,A;B,MISSING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+nursing,2,0,2,0,0,2,0,0,0,B;C,QUESTION_EXISTING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+playing,2,0,2,0,0,2,0,0,0,A;B,QUESTION_EXISTING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+resting,2,0,1,1,0,1,0,0.5,0,B;C,MISSING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+sleeping,2,0,2,0,0,2,0,0,0,B;C,QUESTION_EXISTING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+solitary object playing,2,0,2,0,0,2,0,0,0,A;C,MISSING_POSITIVE,TINY: 2 cases; no class-specific performance estimate
+touching,2,0,2,0,0,2,0,0,0,A;C,MISSING_POSITIVE;QUESTION_EXISTING_POSITIVE,TINY: 2 cases; no class-specific performance estimate

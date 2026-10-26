@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChimpACT annotation review</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<header><div><p class="eyebrow">LOCAL ANNOTATION REVIEW</p><h1>ChimpACT temporal review</h1>
+<p>Judge the annotation at the highlighted centre frame. Surrounding frames provide context; do not infer a preferred answer.</p></div>
+<div class="progress"><strong id="progress">Loading…</strong><a href="/api/export.csv" download="review_decisions.csv">Export saved decisions</a></div></header>
+<main>
+<nav><button id="previous">← Previous</button><label>Review item <select id="jump" aria-label="Review item"></select></label>
+<button id="next">Next →</button><button id="unreviewed">Next unreviewed</button></nav>
+<article><div class="sample-heading"><h2 id="item-title">Loading review data…</h2><span id="save-state" role="status"></span></div>
+<dl id="metadata"></dl><div class="given"><strong>Original native labels</strong><p id="labels"></p></div>
+<figure><a id="context-link" target="_blank" rel="noopener" aria-label="Open full-size nine-frame context"><img id="context" alt="Nine chronological source frames, with the annotated chimp marked and the centre frame highlighted"></a>
+<figcaption>Cyan boxes identify the annotated chimp in raw JSON at each frame. The centre frame is highlighted. Boundary frames may repeat; missing boxes are stated.</figcaption></figure>
+<button id="longer">Open longer original video excerpt</button>
+<section id="video-section" hidden><p id="video-caption"></p><video id="excerpt" controls preload="metadata"></video>
+<button id="seek-center">Go to annotated centre</button><button id="close-video">Close excerpt</button>
+<p class="muted">This full-frame excerpt is re-encoded for browser playback, not a model output. Original file: <span id="original-path"></span></p></section>
+</article>
+<aside><h2>Your adjudication</h2><p class="muted">No decision is supplied automatically. Saving records your reviewer name and time.</p>
+<form id="review-form"><label>Reviewer <input id="reviewer" maxlength="100" autocomplete="name" required></label>
+<label>Decision <select id="decision" required><option value="">Choose a decision…</option>
+<option value="CORRECT">CORRECT — existing annotation is correct</option>
+<option value="CONFIRMED_ERROR">CONFIRMED_ERROR — clear annotation error</option>
+<option value="MODEL_ERROR">MODEL_ERROR — labels correct; model-error hypothesis</option>
+<option value="AMBIGUOUS">AMBIGUOUS — cannot adjudicate confidently</option>
+<option value="INSUFFICIENT_CONTEXT">INSUFFICIENT_CONTEXT — more context needed</option>
+<option value="ANNOTATION_POLICY_UNCERTAIN">ANNOTATION_POLICY_UNCERTAIN — annotation rule unresolved</option></select></label>
+<p class="muted">No model output is shown. Use CORRECT when the annotation is correct; MODEL_ERROR is only a reviewer hypothesis until a separate later check.</p>
+<p class="muted">For ANNOTATION_POLICY_UNCERTAIN, explain the unresolved rule in Notes and leave corrected labels off. Consult CHIMPACT_ANNOTATION_REVIEW_GUIDE.md in the project root.</p>
+<fieldset><legend>Corrected native labels, if appropriate</legend><label class="inline"><input type="checkbox" id="provide-labels"> Explicitly provide corrected labels</label>
+<p class="muted">For a confirmed error, enable this and choose labels. No boxes selected then means an explicit empty action set.</p><div id="class-options"></div></fieldset>
+<label>Notes <textarea id="notes" rows="5" maxlength="10000" placeholder="Describe visible evidence, ambiguity, or additional context needed."></textarea></label>
+<button type="submit" class="primary">Save decision</button><p id="message" role="status" aria-live="polite"></p></form>
+</aside></main><footer>Saved decisions stay on this computer, keyed by the stable sample ID. Original annotations and official splits are never edited.</footer>
+<script src="/app.js"></script></body></html>

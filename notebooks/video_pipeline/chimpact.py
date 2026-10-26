@@ -140,12 +140,13 @@ def _as_behavior_id(value: Any) -> int | None:
 def extract_chimpact_actions(
     label_path: str | Path, action_map: Mapping[int, Mapping[str, str]]
 ) -> tuple[list[str], Counter[int]]:
-    """Extract unique action names and unknown behaviour-ID counts from one JSON.
+    """Extract unique action names using raw zero-based ChimpACT behaviour IDs.
 
     Only behaviour fields are interpreted. Object category_id is intentionally
-    ignored. Behaviour ID 0 is ChimpACT background and is ignored. The second
-    returned value explicitly reports numeric behaviour IDs absent from
-    action_map. Unknown IDs do not become labels.
+    ignored. Raw 0 is moving, not background. ``action_map`` retains the official
+    action-list namespace 1..23, so raw r is looked up at r + 1 exactly once.
+    Invalid numeric IDs raise instead of silently producing shifted/partial
+    labels. The empty Counter is retained for the existing return-value API.
 
     Raises FileNotFoundError for a missing JSON and ChimpACTAnnotationError for
     invalid JSON or an annotation structure that is not a list.
@@ -175,15 +176,25 @@ def extract_chimpact_actions(
         for value in _annotation_behavior_values(annotation):
             behavior_id = _as_behavior_id(value)
             if behavior_id is not None:
-                if behavior_id == 0:
-                    continue
-                action = action_map.get(behavior_id)
+                action = action_map.get(behavior_id + 1)
+                if not 0 <= behavior_id <= 22:
+                    raise ChimpACTAnnotationError(
+                        f"{json_path.name}: annotations[{index}] has invalid raw "
+                        f"behaviour ID {behavior_id}; expected 0..22."
+                    )
                 if action is None:
-                    unknown_ids[behavior_id] += 1
+                    raise ChimpACTAnnotationError(
+                        f"{json_path.name}: raw behaviour ID {behavior_id} requires "
+                        f"action-list ID {behavior_id + 1}, absent from action_map."
+                    )
                 else:
                     actions.add(action["name"])
             elif isinstance(value, str) and value.strip() in known_names:
                 actions.add(value.strip())
+            else:
+                raise ChimpACTAnnotationError(
+                    f"{json_path.name}: annotations[{index}] has invalid behaviour value {value!r}."
+                )
 
     return sorted(actions), unknown_ids
 
@@ -284,9 +295,11 @@ def build_per_chimp_manifest(
     """Build one compact row per video, annotated frame, and chimp track.
 
     Raw ChimpACT boxes are converted from ``xywh`` to clipped ``xyxy``. The
-    stable ``bbox_id_ori`` track identifier is used as ``chimp_id``. Behaviour
-    0 is background and is omitted; all other IDs must exist in the supplied
-    action list. Duplicate annotations for the same sample are merged.
+    stable ``bbox_id_ori`` track identifier is used as ``chimp_id``. Raw IDs
+    0..22 are all retained. For compatibility with existing notebook target
+    encoders, emitted ``action_ids`` are explicitly ONE-BASED action-list IDs:
+    raw r -> manifest action_id r+1 -> model class index r. They are not raw
+    behaviour IDs. Duplicate annotations for the same sample are merged.
 
     Official AVA CSVs are used when all three paths are available. Otherwise,
     complete recording groups are assigned deterministically to 70/15/15
@@ -387,11 +400,9 @@ def build_per_chimp_manifest(
                 for raw_id in raw_behaviours:
                     if isinstance(raw_id, bool) or not isinstance(raw_id, int):
                         raise ValueError(f"invalid behaviour ID {raw_id!r}")
-                    if raw_id == 0:
-                        continue
-                    if raw_id not in action_map:
-                        raise ValueError(f"unknown behaviour ID {raw_id}")
-                    action_ids.add(raw_id)
+                    if not 0 <= raw_id <= 22 or raw_id + 1 not in action_map:
+                        raise ValueError(f"invalid/unmapped raw behaviour ID {raw_id}; expected 0..22 with action-list ID r+1")
+                    action_ids.add(raw_id + 1)
             except (KeyError, TypeError, ValueError) as exc:
                 raise ChimpACTAnnotationError(f"Invalid {context}: {exc}") from exc
 
@@ -452,8 +463,9 @@ def build_chimpact_manifest(
 
     The manifest always has video_id, video_path, recording_group, and actions
     columns, plus label_path. No fuzzy filename fallback is used. Unmatched
-    video/JSON files and unknown behaviour IDs are returned as diagnostics rather
-    than silently discarded. The manifest contains matched items only.
+    video/JSON files are returned as diagnostics. Invalid behaviour IDs fail
+    clearly, rather than silently creating incomplete labels. The manifest
+    contains matched items only.
 
     Raises FileNotFoundError, NotADirectoryError, ChimpACTAnnotationError, or
     ManifestValidationError for invalid inputs.

@@ -160,7 +160,7 @@ class ChimpACTAdapterTests(unittest.TestCase):
         )
         return path
 
-    def test_parse_and_extract_behaviors_ignoring_background_and_category(self) -> None:
+    def test_parse_and_extract_behaviors_preserving_zero_ignoring_category(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
             action_map = parse_chimpact_action_list(self._write_action_list(root))
@@ -169,8 +169,8 @@ class ChimpACTAdapterTests(unittest.TestCase):
                 json.dumps(
                     {
                         "annotations": [
-                            {"category_id": 999, "behaviors": [0, 1, 8]},
-                            {"category_id": 123, "behaviors": [2, 1]},
+                            {"category_id": 999, "behaviors": [0, 1]},
+                            {"category_id": 123, "behaviors": [1, 0]},
                         ]
                     }
                 ),
@@ -178,7 +178,7 @@ class ChimpACTAdapterTests(unittest.TestCase):
             )
             actions, unknown_ids = extract_chimpact_actions(label_path, action_map)
             self.assertEqual(actions, ["grooming", "moving"])
-            self.assertEqual(dict(unknown_ids), {8: 1})
+            self.assertEqual(dict(unknown_ids), {})
 
     def test_manifest_uses_exact_stems_and_recording_groups(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -192,7 +192,7 @@ class ChimpACTAdapterTests(unittest.TestCase):
             (videos / f"{matched_stem}.mp4").touch()
             (videos / "unmatched_video.mp4").touch()
             (labels / f"{matched_stem}.json").write_text(
-                json.dumps({"annotations": [{"behaviors": [1]}]}), encoding="utf-8"
+                json.dumps({"annotations": [{"behaviors": [0]}]}), encoding="utf-8"
             )
             (labels / "unmatched_label.json").write_text(
                 json.dumps({"annotations": []}), encoding="utf-8"
@@ -249,7 +249,7 @@ class ChimpACTAdapterTests(unittest.TestCase):
                                 "bbox_id": 7,
                                 "bbox_id_ori": "track-a",
                                 "bbox": [10, 20, 30, 40],
-                                "behaviors": [2],
+                                "behaviors": [1],
                             },
                         ],
                     }

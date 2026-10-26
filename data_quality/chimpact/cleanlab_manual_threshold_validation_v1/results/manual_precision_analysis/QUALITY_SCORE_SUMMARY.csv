@@ -1,0 +1,5 @@
+﻿human_decision,case_count,minimum_score,median_score,mean_score,maximum_score,interpretation
+FLAG_CORRECT,2,0.0001226663589477539,0.0178183913230896,0.0178183913230896,0.035514116287231445,EXPLORATORY descriptive score distribution; not a threshold or hypothesis test
+FLAG_INCORRECT,27,4.254822272287129e-8,0.0037363641895353794,0.05522798576578699,0.3073263168334961,EXPLORATORY descriptive score distribution; not a threshold or hypothesis test
+AMBIGUOUS,1,0.12542831897735596,0.12542831897735596,0.12542831897735596,0.12542831897735596,EXPLORATORY descriptive score distribution; not a threshold or hypothesis test
+INSUFFICIENT_VISUAL_EVIDENCE,0,,,,,EXPLORATORY descriptive score distribution; not a threshold or hypothesis test

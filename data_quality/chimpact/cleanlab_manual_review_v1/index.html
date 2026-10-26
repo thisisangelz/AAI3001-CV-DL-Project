@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; media-src 'self' file: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ChimpACT · Local annotation review</title>
+<style>
+:root{color-scheme:light;--paper:#f4f6f4;--panel:#fff;--ink:#1c302b;--muted:#52675e;--line:#d7e0da;--green:#155d45;--tint:#e7f2eb;--warn:#8c430e;--error:#a02121;font-family:system-ui,Segoe UI,sans-serif;font-size:15px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button,a,input,select,textarea{outline-offset:3px}button{border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);padding:.65rem .85rem}button:hover{background:var(--tint)}button:disabled{opacity:.5;cursor:default}.primary,button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.primary:hover,button[aria-pressed=true]:hover{background:#0e4935}.muted,small{color:var(--muted)}.small{font-size:.85rem}.error{color:var(--error)!important}.warning{color:var(--warn)}.row{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.stack{display:grid;gap:.6rem}h1,h2,h3,p{margin:0}h1{font-size:1.4rem}h2{font-size:1.15rem}h3{font-size:1rem}header{background:var(--panel);padding:1.1rem 1.5rem;border-bottom:1px solid var(--line)}header .row+.row{margin-top:.6rem}.badge{border-radius:5px;padding:.25rem .5rem;background:var(--tint);font-size:.85rem}#saveStatus{font-weight:600}#recovery{min-height:1.2em}.layout{display:grid;grid-template-columns:285px minmax(0,1fr);max-width:1680px;margin:auto;align-items:start}aside{padding:1.1rem;position:sticky;top:0;max-height:100vh;overflow-y:auto}main{padding:1.2rem;min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;margin-bottom:1rem}label{display:grid;gap:.3rem}input,textarea,select{width:100%;padding:.55rem;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}textarea{resize:vertical;min-height:75px}input[type=checkbox]{width:auto}.check{display:flex;align-items:center;gap:.5rem}#caseList{display:grid;gap:.4rem;margin-top:.8rem}.case-button{text-align:left;display:grid;gap:.25rem;width:100%;font-size:.83rem}.case-button[aria-current=true]{border:2px solid var(--green);padding:calc(.65rem - 1px) calc(.85rem - 1px);background:var(--tint)}.case-button strong{font-size:.9rem}.case-button .state{color:var(--muted)}progress{width:100%;accent-color:var(--green);height:12px}#decisionCounts{font-size:.78rem;display:grid;grid-template-columns:1fr auto;gap:.35rem;margin-top:.75rem}#question{font-size:1.15rem;line-height:1.5;font-weight:600;margin:.75rem 0}.labels{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.75rem}.labels>div{background:var(--paper);padding:.65rem;border-radius:6px}.labels strong{display:block;margin-top:.3rem}#videoFilename,#trackId,#sampleId{overflow-wrap:anywhere}#sourceDetails{line-height:1.7;margin-top:.65rem}video{display:block;width:100%;max-height:66vh;background:#111;border-radius:7px}.media-tools{margin-top:.6rem}.media-tools select{width:auto}#anchorButton{display:block;padding:0;overflow:hidden;max-width:470px;margin-top:.6rem;width:100%;background:#111}#anchor{width:100%;height:auto;display:block}figure{margin:0}figcaption{font-size:.84rem;line-height:1.5;margin-top:.5rem}.definitions{margin-top:.75rem;line-height:1.5}.definitions p{margin:.5rem 0}details summary{cursor:pointer}#decisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.8rem 0}#decisions button{text-align:left;min-height:60px;font-size:.87rem;font-weight:600}kbd{font:inherit;border:1px solid currentColor;border-radius:3px;padding:0 .3rem;margin-right:.35rem}#formState{min-height:1.3rem}.nav{margin-top:.8rem}footer{font-size:.83rem;line-height:1.6}.toolbar{margin-top:.8rem}dialog{border:1px solid var(--line);border-radius:12px;padding:1.3rem;max-width:580px;width:calc(100% - 2rem);color:var(--ink)}dialog::backdrop{background:#11211bd9}dialog p{margin:.7rem 0;line-height:1.5}dialog .row{margin-top:1rem}#lightbox{max-width:96vw;width:auto;max-height:96vh;padding:.7rem}#largeAnchor{display:block;max-width:90vw;max-height:82vh;width:auto;height:auto}#message{min-height:1.4rem;margin-top:.5rem}#empty{padding:2rem;text-align:center}a{color:var(--green)}.hidden,[hidden]{display:none!important}
+@media(max-width:1000px){.layout{grid-template-columns:230px minmax(0,1fr)}#decisions{grid-template-columns:repeat(2,minmax(0,1fr))}header,main{padding:1rem}}
+@media(max-width:700px){.layout{display:block}aside{position:static;max-height:300px;border-bottom:1px solid var(--line)}#caseList{grid-template-columns:repeat(2,minmax(0,1fr))}.labels{grid-template-columns:1fr}h1{font-size:1.2rem}#decisions{grid-template-columns:1fr 1fr}#decisions button{font-size:.78rem}video{max-height:none}}
+</style>
+<script src="review_data.js"></script>
+</head>
+<body>
+<header>
+ <div class="row spread"><div><h1>ChimpACT · Annotation review</h1><p class="muted small">Existing 75-case batch · offline · reviewer observations only</p></div><div class="row"><span id="reviewerDisplay"></span><button id="settings">Settings / reviewer</button></div></div>
+ <div class="row spread"><span id="progressText"></span><span id="saveStatus" role="status" aria-live="polite">Local autosave ready</span></div>
+ <progress id="progress" value="0" max="75" aria-label="Completed reviews"></progress>
+ <div id="recovery" class="small muted" role="status"></div>
+</header>
+<div class="layout">
+<aside aria-label="Case navigator">
+ <h2>Cases</h2>
+ <div class="stack" style="margin-top:.7rem">
+  <label>Status<select id="statusFilter"><option value="all">All</option><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="POLICY_UNCERTAIN">Policy uncertain</option><option value="VISUALLY_UNCLEAR">Visually unclear</option></select></label>
+  <label>Candidate class<select id="candidateFilter"><option value="">All candidates</option></select></label>
+  <label>Given class<select id="givenFilter"><option value="">All given classes</option></select></label>
+ </div>
+ <p id="filterCount" class="small muted" style="margin-top:.7rem"></p>
+ <div id="caseList"></div>
+ <details style="margin-top:1rem"><summary>Decision totals</summary><div id="decisionCounts"></div></details>
+</aside>
+<main>
+ <div id="empty" class="panel" hidden>No cases match these filters. Change a filter to continue; no saved decisions were removed.</div>
+ <div id="caseContent">
+ <section class="panel" aria-labelledby="caseHeading">
+  <div class="row spread"><h2 id="caseHeading"></h2><span id="caseNumber" class="badge"></span></div>
+  <div class="labels"><div><span class="small muted">Given native labels · at anchor</span><strong id="givenLabels"></strong></div><div><span class="small muted">Assess candidate</span><strong id="candidate"></strong></div></div>
+  <p id="question"></p>
+  <div id="sourceDetails" class="small"><div id="videoFilename"></div><div id="timestamp"></div><div id="trackId"></div><div id="coverage"></div><details><summary>Stable sample identifier</summary><span id="sampleId"></span></details></div>
+  <details class="definitions"><summary>ChimpACT definitions · relevant native behaviours</summary><div id="definitions"></div><p class="small muted">Definitions are not automatic co-label rules. Do not add overlapping labels by implication. Use POLICY_UNCERTAIN when co-coding policy is unresolved.</p><a href="ETHOGRAM_REVIEW_GUIDE.md" target="_blank" rel="noopener">Local ethogram guide</a></details>
+ </section>
+ <section class="panel" aria-label="Annotated review media">
+  <video id="video" controls muted playsinline preload="metadata" aria-label="Annotated target chimp review clip"></video>
+  <div class="row media-tools"><button id="replay">Replay</button><button id="back2">−2 seconds</button><button id="forward2">+2 seconds</button><label class="row">Speed<select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label><span id="mediaStatus" class="small muted" role="status"></span></div>
+  <p class="small muted" style="margin:.6rem 0">Watch the chimp marked TARGET. Boxes appear only on verified annotation frames; there is no inferred track between boxes. The anchor is held for 0.75 seconds; printed source time is not playback time.</p>
+  <figure><button id="anchorButton" aria-label="Enlarge full anchor frame"><img id="anchor" alt="Full anchor frame with verified target chimp bounding box"></button><figcaption>Exact annotation anchor · click to enlarge. Judge the anchor in its surrounding context, not every frame as one continuous label.</figcaption></figure>
+ </section>
+ <section class="panel" aria-labelledby="decisionHeading">
+  <div class="row spread"><h2 id="decisionHeading">Your decision</h2><label class="check"><input id="autoNext" type="checkbox">Auto-next after decision</label></div>
+  <div id="decisions" role="group" aria-label="Reviewer decision"></div>
+  <div class="stack"><label>Short reason <span class="small muted">Required for a completed review. A decision without a reason is saved as a draft.</span><textarea id="reason" rows="2" placeholder="What visible evidence or policy supports your decision?"></textarea></label><label>Notes / precise proposed label change<textarea id="notes" rows="3" placeholder="For CHANGE_LABEL, specify the exact removal/addition. For BOTH_VALID, name the independently supported acts."></textarea></label></div>
+  <p id="formState" class="small muted" aria-live="polite"></p>
+  <div class="row nav"><button id="previous">← Previous</button><button id="saveNext" class="primary">Save &amp; Next</button><button id="next">Next →</button><button id="nextUnresolved">Next unresolved</button></div>
+  <p class="small muted" style="margin-top:.7rem">Shortcuts: 1–7 decisions · ←/→ navigation · Space play/pause. Shortcuts are disabled while typing and inside dialogs.</p>
+ </section>
+ </div>
+ <section class="panel" aria-labelledby="backupHeading">
+  <h2 id="backupHeading">Export &amp; backup</h2>
+  <div class="row toolbar"><button id="exportCsv" class="primary">Export CSV</button><button id="exportJson">Export JSON</button><button id="backupJson">Download backup JSON</button><button id="restore">Restore backup JSON</button><input id="restoreInput" type="file" accept=".json,application/json" hidden></div>
+  <div class="row toolbar"><button id="chooseFile">Choose autosave file</button><button id="stopFile" hidden>Stop file autosave</button><span id="fileStatus" class="small muted" role="status"></span></div>
+  <p id="message" class="small" role="status" aria-live="polite"></p>
+  <footer>Progress is saved only in this browser/profile and location, not shared with teammates. Export CSV to share results; export JSON for an exact-text backup. Each reviewer should use a separate profile. Clearing site data, private browsing, changing computers, moving the folder, or switching file/localhost origins can lose access to local progress. Back up before switching. No source CSV or annotations are rewritten. <a href="README.md" target="_blank" rel="noopener">Workflow &amp; safety notes</a></footer>
+ </section>
+</main>
+</div>
+<dialog id="identityDialog" aria-labelledby="identityHeading"><h2 id="identityHeading">Reviewer name</h2><p>Use your name or agreed reviewer ID. Each reviewer needs a separate browser profile and their own exported CSV. Changing this name does not relabel authors of existing decisions.</p><label>Your name<input id="nameInput" maxlength="120" autocomplete="name"></label><p id="identityError" class="small error"></p><div class="row"><button id="saveIdentity" class="primary">Save reviewer</button><button id="cancelIdentity">Cancel</button></div></dialog>
+<dialog id="restoreDialog" aria-labelledby="restoreHeading"><h2 id="restoreHeading">Confirm backup restore</h2><p id="restoreSummary"></p><label id="conflictLabel" class="check" hidden><input id="replaceConflicts" type="checkbox">I explicitly approve replacing these conflicting local records with this backup.</label><div class="row"><button id="applyRestore" class="primary">Restore records</button><button id="cancelRestore">Cancel</button></div></dialog>
+<dialog id="lightbox" aria-label="Enlarged annotation anchor"><div class="row spread"><span>Exact target anchor · full frame</span><button id="closeLightbox">Close ✕</button></div><img id="largeAnchor" alt="Enlarged full anchor frame and verified target bounding box"></dialog>
+<noscript>This offline dashboard needs JavaScript enabled. No external scripts or network APIs are used.</noscript>
+<script>
+(() => {
+'use strict';
+const data = window.REVIEW_DATA;
+if (!data || !Array.isArray(data.cases) || data.cases.length !== 75) { document.body.textContent = 'Review metadata missing or invalid. Keep review_data.js beside index.html.'; return; }
+const $ = id => document.getElementById(id);
+const CASES = data.cases, byId = new Map(CASES.map(c => [c.review_id,c]));
+const KEY = data.package_id;
+const DECISIONS = ['ORIGINAL_CORRECT','ADD_CANDIDATE','REMOVE_GIVEN_LABEL','CHANGE_LABEL','BOTH_VALID','POLICY_UNCERTAIN','VISUALLY_UNCLEAR'];
+const USER_FIELDS = ['reviewer_name','reviewer_decision','reviewer_reason','reviewer_notes','reviewed_timestamp','last_modified_timestamp'];
+const META_FIELDS = ['review_id','sample_id','video_filename','anchor_frame','timestamp_seconds','chimp_track_id','given_labels','candidate_class','review_question','bbox_temporal_coverage','review_clip','anchor_image'];
+const now = () => new Date().toISOString();
+let state = {reviewer_name:'',last_case:CASES[0].review_id,auto_next:false,records:{}};
+let current = state.last_case, visible = CASES, saveOK = false, loadBlocked = false;
+let fileHandle = null, fileTimer = null, fileQueue = Promise.resolve(), pendingRestore = null, autoTimer = null;
+function blank(c) { const r={}; for(const k of META_FIELDS)r[k]=c[k]; for(const k of USER_FIELDS)r[k]=''; return r; }
+function record(c) { return state.records[c.review_id] || blank(c); }
+function touched(r) { return USER_FIELDS.some(k => !!r[k]); }
+function complete(r) { return !!(r.reviewer_decision && r.reviewer_name.trim() && r.reviewer_reason.trim()); }
+function records() { return CASES.map(c => ({...record(c)})); }
+function envelope() { return {package_id:data.package_id,schema_version:data.schema_version,master_sha256:data.master_sha256,exported_timestamp:now(),reviewer_name:state.reviewer_name,last_case:current,auto_next:state.auto_next,records:records()}; }
+function say(text,error=false) { $('message').textContent=text; $('message').classList.toggle('error',error); }
+function validatePayload(p) {
+ if(!p || p.package_id!==data.package_id || p.schema_version!==data.schema_version || p.master_sha256!==data.master_sha256)throw Error('Incompatible package/version or source-master fingerprint. Nothing restored.');
+ const list=Array.isArray(p.records)?p.records:Object.values(p.records||{});
+ if(list.length>CASES.length)throw Error('Too many backup records.');
+ const seen=new Set(), clean=[];
+ for(const r of list){
+  if(!r || !byId.has(r.review_id) || seen.has(r.review_id))throw Error('Unknown or duplicate review ID. Nothing restored.');
+  seen.add(r.review_id); const c=byId.get(r.review_id);
+  for(const k of META_FIELDS)if(JSON.stringify(r[k])!==JSON.stringify(c[k]))throw Error('Source metadata mismatch for '+r.review_id+' ('+k+'). Nothing restored.');
+  const out=blank(c);
+  for(const k of USER_FIELDS){if(typeof r[k]!=='string' || r[k].length>200000)throw Error('Invalid reviewer field for '+r.review_id); out[k]=r[k];}
+  if(out.reviewer_decision && !DECISIONS.includes(out.reviewer_decision))throw Error('Unknown decision for '+r.review_id);
+  for(const k of ['reviewed_timestamp','last_modified_timestamp'])if(out[k] && !/^\d{4}-\d\d-\d\dT.*Z$/.test(out[k]))throw Error('Invalid timestamp for '+r.review_id);
+  clean.push(out);
+ }
+ if(typeof p.reviewer_name!=='string' || p.reviewer_name.length>120)throw Error('Invalid reviewer name.');
+ return {rows:clean,reviewer_name:p.reviewer_name,last_case:byId.has(p.last_case)?p.last_case:CASES[0].review_id,auto_next:p.auto_next===true};
+}
+function snapshot() { return {package_id:data.package_id,schema_version:data.schema_version,master_sha256:data.master_sha256,reviewer_name:state.reviewer_name,last_case:current,auto_next:state.auto_next,records:state.records}; }
+function persist(queueFile=true) {
+ if(loadBlocked){saveOK=false;$('saveStatus').textContent='Autosave blocked — incompatible saved data';$('saveStatus').classList.add('error');return false;}
+ try {localStorage.setItem(KEY,JSON.stringify(snapshot()));saveOK=true;$('saveStatus').textContent='Saved locally ✓';$('saveStatus').classList.remove('error');if(queueFile)scheduleFile();return true;}
+ catch(e){saveOK=false;$('saveStatus').textContent='Local save FAILED — export a backup';$('saveStatus').classList.add('error');say('Browser storage is unavailable or full. Keep this page open and export JSON. '+e.message,true);return false;}
+}
+function load(){
+ try {
+  const raw=localStorage.getItem(KEY);
+  if(raw){const p=validatePayload(JSON.parse(raw));state={reviewer_name:p.reviewer_name,last_case:p.last_case,auto_next:p.auto_next,records:{}};for(const r of p.rows)if(touched(r))state.records[r.review_id]=r;current=state.last_case;$('recovery').textContent='Recovered '+p.rows.filter(complete).length+' saved reviews · '+p.rows.filter(r=>touched(r)&&!complete(r)).length+' drafts.';}
+  else {for(const c of CASES)if(c.reviewer_decision||c.reviewer_reason||c.reviewer_notes){const r=blank(c);for(const k of USER_FIELDS)r[k]=c[k]||'';state.records[c.review_id]=r;}$('recovery').textContent='No previous browser progress. Back up regularly.';}
+ }catch(e){loadBlocked=true;$('recovery').textContent='Existing browser data could not be safely loaded. It has NOT been overwritten. Use a separate profile or resolve the incompatible backup.';$('recovery').classList.add('error');say(e.message,true);}
+}
+function filters(){return {status:$('statusFilter').value,candidate:$('candidateFilter').value,given:$('givenFilter').value};}
+function matches(c){const f=filters(),r=record(c);return (!f.candidate||c.candidate_class===f.candidate)&&(!f.given||c.given_labels.includes(f.given))&&(f.status==='all'||f.status==='reviewed'&&complete(r)||f.status==='unreviewed'&&!complete(r)||r.reviewer_decision===f.status);}
+function updateSummary(){
+ const all=records(),n=all.filter(complete).length;
+ $('progressText').textContent=n+' / '+CASES.length+' reviewed — '+Math.round(n/CASES.length*100)+'% · '+(CASES.length-n)+' unresolved';$('progress').value=n;
+ $('reviewerDisplay').textContent='Reviewer: '+(state.reviewer_name||'not set');
+ $('decisionCounts').replaceChildren();
+ for(const d of DECISIONS){const t=document.createElement('span'),v=document.createElement('span');t.textContent=d;v.textContent=all.filter(r=>r.reviewer_decision===d).length;$('decisionCounts').append(t,v);}
+ visible=CASES.filter(matches);$('filterCount').textContent=visible.length+' of '+CASES.length+' cases shown';
+ $('caseList').replaceChildren();
+ for(const c of visible){const r=record(c),b=document.createElement('button');b.className='case-button';b.dataset.reviewId=c.review_id;b.setAttribute('aria-current',String(c.review_id===current));const h=document.createElement('strong'),l=document.createElement('span'),s=document.createElement('span');h.textContent=(complete(r)?'✓ ':'○ ')+c.review_id;l.textContent=(c.given_labels.join(' + ')||'No given labels')+' → '+c.candidate_class;s.className='state';s.textContent=r.reviewer_decision?(complete(r)?'Reviewed · ':'Draft · ')+r.reviewer_decision:'Unreviewed';b.append(h,l,s);b.onclick=()=>openCase(c.review_id);$('caseList').append(b);}
+}
+function renderFields(){
+ const r=record(byId.get(current));$('reason').value=r.reviewer_reason;$('notes').value=r.reviewer_notes;
+ for(const b of $('decisions').children)b.setAttribute('aria-pressed',String(b.dataset.decision===r.reviewer_decision));
+ $('formState').textContent=complete(r)?'Completed · '+r.reviewer_name+' · '+r.last_modified_timestamp:r.reviewer_decision?'Draft saved; add a short reason and reviewer name to complete this case.':'No decision yet. Text entries are saved as drafts.';
+}
+function renderCase(){
+ $('empty').hidden=true;$('caseContent').hidden=false;
+ const c=byId.get(current);$('caseHeading').textContent=c.review_id;$('caseNumber').textContent='Case '+(CASES.indexOf(c)+1)+' / '+CASES.length;
+ $('givenLabels').textContent=c.given_labels.join(' + ')||'No labelled action';$('candidate').textContent=c.candidate_class;$('question').textContent=c.review_question;
+ $('videoFilename').textContent='Source video: '+c.video_filename;$('timestamp').textContent='Source timestamp: '+Number(c.timestamp_seconds).toFixed(3)+' s · native frame '+c.anchor_frame+' (0-based)';$('trackId').textContent='Annotated target identity: '+c.chimp_track_id;$('coverage').textContent='Box coverage: '+c.bbox_temporal_coverage;$('sampleId').textContent=c.sample_id;
+ $('definitions').replaceChildren();
+ for(const name of new Set([...c.given_labels,c.candidate_class])){const def=data.definitions[name];if(!def)continue;const box=document.createElement('div'),title=document.createElement('h3'),text=document.createElement('p'),inc=document.createElement('p'),exc=document.createElement('p'),a=document.createElement('a');title.textContent=name;text.textContent=def.official_definition;inc.textContent='Inclusion: '+def.explicit_inclusion_rules;exc.textContent='Exclusion / scope: '+def.explicit_exclusion_rules;a.textContent='Official ethogram · Appendix A.1';a.href=def.source_url;a.target='_blank';a.rel='noopener';box.append(title,text,inc,exc,a);$('definitions').append(box);}
+ const v=$('video');v.pause();v.src=c.review_clip;v.muted=true;v.playbackRate=Number($('speed').value);v.load();$('mediaStatus').textContent='Loading current clip metadata…';$('anchor').src=c.anchor_image;$('largeAnchor').removeAttribute('src');
+ renderFields();$('autoNext').checked=state.auto_next;updateSummary();
+}
+function openCase(id){if(!byId.has(id))return;clearTimeout(autoTimer);current=id;state.last_case=id;$('empty').hidden=true;$('caseContent').hidden=false;renderCase();persist(false);}
+function navigate(step){const list=visible;if(!list.length)return;let i=list.findIndex(c=>c.review_id===current);if(i<0)i=step>0?-1:list.length;const target=list[i+step];if(target)openCase(target.review_id);else say(step>0?'End of the filtered list.':'Start of the filtered list.');}
+function nextUnresolved(){const candidates=visible.filter(c=>c.review_id!==current&&!complete(record(c))),i=CASES.findIndex(c=>c.review_id===current);const target=candidates.find(c=>CASES.indexOf(c)>i)||candidates[0];if(target)openCase(target.review_id);else say('No other unresolved cases in the current filters.');}
+function edit(field,value){
+ const c=byId.get(current),r={...record(c)};
+ if(!state.reviewer_name.trim() && field==='reviewer_decision'){showIdentity();return false;}
+ r[field]=value;r.reviewer_name=state.reviewer_name;r.last_modified_timestamp=now();if(field==='reviewer_decision'&&!r.reviewed_timestamp)r.reviewed_timestamp=r.last_modified_timestamp;state.records[current]=r;
+ const success=persist();updateSummary();
+ for(const b of $('decisions').children)b.setAttribute('aria-pressed',String(b.dataset.decision===r.reviewer_decision));
+ $('formState').textContent=complete(r)?'Completed · '+r.reviewer_name+' · '+r.last_modified_timestamp:'Draft saved; a decision, reviewer name and short reason are required to complete.';
+ if(field==='reviewer_decision'&&state.auto_next&&success){const id=current;clearTimeout(autoTimer);autoTimer=setTimeout(()=>{if(current===id)nextUnresolved();},300);}
+ return success;
+}
+function showIdentity(){clearTimeout(autoTimer);$('nameInput').value=state.reviewer_name;$('identityError').textContent='';$('identityDialog').showModal();$('nameInput').focus();}
+function saveIdentity(){const name=$('nameInput').value.trim();if(!name){$('identityError').textContent='Enter a reviewer name to adjudicate cases.';return;}state.reviewer_name=name;persist();updateSummary();$('identityDialog').close();}
+function csvText(){
+ const fields=[...META_FIELDS,...USER_FIELDS];
+ const quote=v=>{let s=Array.isArray(v)?JSON.stringify(v):String(v??'');if(/^[\s]*[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+ return '\uFEFF'+[fields.map(quote).join(','),...records().map(r=>fields.map(k=>quote(r[k])).join(','))].join('\r\n')+'\r\n';
+}
+function jsonText(){return JSON.stringify(envelope(),null,2)+'\n';}
+function filename(ext){return 'ChimpACT_Cleanlab_Review_'+(state.reviewer_name||'unnamed').replace(/[^a-zA-Z0-9_.-]+/g,'_')+'.'+ext;}
+function download(text,type,name){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);say('Downloaded '+name+'. Exports include all 75 cases; unfinished rows remain drafts/blanks.');}
+function scheduleFile(){if(!fileHandle)return;clearTimeout(fileTimer);fileTimer=setTimeout(writeFile,400);}
+function writeFile(){
+ if(!fileHandle)return;const handle=fileHandle,text=handle.name.toLowerCase().endsWith('.csv')?csvText():jsonText();
+ fileQueue=fileQueue.then(async()=>{try{const w=await handle.createWritable();try{await w.write(text);await w.close();}catch(e){try{await w.abort();}catch{}throw e;}if(fileHandle===handle)$('fileStatus').textContent='File autosave active · last saved '+new Date().toLocaleTimeString();}catch(e){if(fileHandle===handle){fileHandle=null;$('stopFile').hidden=true;$('fileStatus').textContent='File save failed; local browser save remains available. '+e.message;$('fileStatus').classList.add('error');}}});
+}
+async function chooseFile(){
+ if(!window.showSaveFilePicker){say('Direct file autosave is not supported here. Use local autosave and Export JSON / CSV.');return;}
+ try{const handle=await window.showSaveFilePicker({suggestedName:filename('json'),types:[{description:'Review JSON backup',accept:{'application/json':['.json']}},{description:'Review CSV results',accept:{'text/csv':['.csv']}}]});
+ const existing=await handle.getFile();if(existing.size&&!confirm('This file already contains data. Replace its contents with the CURRENT browser review state? Restore an existing JSON backup first if it contains work you need.'))return;
+ fileHandle=handle;$('stopFile').hidden=false;$('fileStatus').classList.remove('error');$('fileStatus').textContent='File autosave active · first write pending';scheduleFile();}
+ catch(e){if(e.name!=='AbortError')say('File permission unavailable. Local autosave and export still work. '+e.message,true);}
+}
+async function prepareRestore(file){
+ try{if(file.size>10000000)throw Error('Backup exceeds the 10 MB safety limit.');const p=validatePayload(JSON.parse(await file.text()));const rows=p.rows.filter(touched),conflicts=rows.filter(r=>touched(record(byId.get(r.review_id)))&&JSON.stringify(record(byId.get(r.review_id)))!==JSON.stringify(r));pendingRestore={...p,rows,conflicts};$('restoreSummary').textContent='Restore '+rows.length+' saved records ('+rows.filter(complete).length+' completed) from this compatible 75-case package. '+conflicts.length+' conflicting local records require explicit approval. Blank backup rows will NOT erase local work.';$('conflictLabel').hidden=!conflicts.length;$('replaceConflicts').checked=false;$('restoreDialog').showModal();}
+ catch(e){say('Restore rejected: '+e.message,true);}
+ finally{$('restoreInput').value='';}
+}
+function applyRestore(){if(!pendingRestore)return;if(pendingRestore.conflicts.length&&!$('replaceConflicts').checked){say('Approve conflicting record replacement explicitly, or cancel.',true);return;}if(loadBlocked){say('Restore blocked to protect incompatible existing browser data. Use a separate browser profile.',true);return;}
+ const p=pendingRestore;for(const r of p.rows)state.records[r.review_id]=r;state.reviewer_name=p.reviewer_name||state.reviewer_name;state.auto_next=p.auto_next;current=p.last_case;state.last_case=current;persist();$('restoreDialog').close();pendingRestore=null;$('statusFilter').value='all';$('candidateFilter').value='';$('givenFilter').value='';renderCase();say('Restored '+p.rows.length+' records. '+(saveOK?'Saved locally ✓':'Browser save failed: export JSON now.'));}
+function applyFilters(){clearTimeout(autoTimer);updateSummary();if(!visible.length){$('caseContent').hidden=true;$('empty').hidden=false;$('video').pause();$('video').removeAttribute('src');$('video').load();return;}if(!visible.some(c=>c.review_id===current))openCase(visible[0].review_id);else{$('empty').hidden=true;$('caseContent').hidden=false;if(!$('video').getAttribute('src'))renderCase();}}
+for(const [i,d] of DECISIONS.entries()){const b=document.createElement('button');b.dataset.decision=d;b.setAttribute('aria-pressed','false');const k=document.createElement('kbd');k.textContent=i+1;b.append(k,document.createTextNode(d.replaceAll('_',' ')));b.onclick=()=>edit('reviewer_decision',d);$('decisions').append(b);}
+for(const [id,values] of [['candidateFilter',CASES.map(c=>c.candidate_class)],['givenFilter',CASES.flatMap(c=>c.given_labels)]])for(const name of [...new Set(values)].sort()){const o=document.createElement('option');o.value=name;o.textContent=name;$(id).append(o);}
+$('reason').addEventListener('input',()=>edit('reviewer_reason',$('reason').value));$('notes').addEventListener('input',()=>edit('reviewer_notes',$('notes').value));
+$('settings').onclick=showIdentity;$('saveIdentity').onclick=saveIdentity;$('nameInput').addEventListener('input',()=>{state.reviewer_name=$('nameInput').value.trim();persist();updateSummary();});$('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveIdentity();});$('cancelIdentity').onclick=()=>$('identityDialog').close();
+$('autoNext').onchange=()=>{state.auto_next=$('autoNext').checked;clearTimeout(autoTimer);persist();};
+$('previous').onclick=()=>navigate(-1);$('next').onclick=()=>navigate(1);$('nextUnresolved').onclick=nextUnresolved;$('saveNext').onclick=()=>{const r=record(byId.get(current));if(!complete(r)){say('A decision, reviewer name and short reason are required for Save & Next. Drafts are already saved.',true);return;}if(persist())navigate(1);};
+for(const id of ['statusFilter','candidateFilter','givenFilter'])$(id).onchange=applyFilters;
+$('exportCsv').onclick=()=>download(csvText(),'text/csv;charset=utf-8',filename('csv'));$('exportJson').onclick=()=>download(jsonText(),'application/json',filename('json'));$('backupJson').onclick=()=>download(jsonText(),'application/json',filename('backup.json'));
+$('chooseFile').onclick=chooseFile;$('stopFile').onclick=()=>{clearTimeout(fileTimer);fileHandle=null;$('stopFile').hidden=true;$('fileStatus').textContent='File autosave stopped; local browser autosave is still on. An in-progress write may finish.';};
+$('restore').onclick=()=>$('restoreInput').click();$('restoreInput').onchange=()=>{const f=$('restoreInput').files[0];if(f)prepareRestore(f);};$('applyRestore').onclick=applyRestore;$('cancelRestore').onclick=()=>{pendingRestore=null;$('restoreDialog').close();};
+const play=()=>$('video').play().catch(e=>say('Playback unavailable: '+e.message,true));$('replay').onclick=()=>{$('video').currentTime=0;play();};$('back2').onclick=()=>{$('video').currentTime=Math.max(0,$('video').currentTime-2);};$('forward2').onclick=()=>{const v=$('video');if(Number.isFinite(v.duration))v.currentTime=Math.min(v.duration,v.currentTime+2);};$('speed').onchange=()=>{$('video').playbackRate=Number($('speed').value);};
+$('video').onloadedmetadata=()=>{$('mediaStatus').textContent='Clip '+$('video').duration.toFixed(2)+' s · source clock printed in video';$('video').playbackRate=Number($('speed').value);};$('video').onerror=()=>{$('mediaStatus').textContent='Video could not open. Keep cases/ beside index.html; try the localhost fallback in README.';$('mediaStatus').classList.add('error');};$('video').onloadstart=()=>$('mediaStatus').classList.remove('error');$('anchor').onerror=()=>say('Anchor image missing. Keep cases/ and their original paths intact.',true);
+$('anchorButton').onclick=()=>{$('largeAnchor').src=byId.get(current).anchor_image;$('lightbox').showModal();};$('closeLightbox').onclick=()=>$('lightbox').close();$('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox')){const r=$('lightbox').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('lightbox').close();}});
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable=true]')||e.ctrlKey||e.metaKey||e.altKey||e.repeat||$('caseContent').hidden)return;if(/^[1-7]$/.test(e.key)){e.preventDefault();edit('reviewer_decision',DECISIONS[Number(e.key)-1]);}else if(e.key==='ArrowRight'){e.preventDefault();navigate(1);}else if(e.key==='ArrowLeft'){e.preventDefault();navigate(-1);}else if(e.code==='Space'){e.preventDefault();$('video').paused?play():$('video').pause();}});
+window.addEventListener('storage',e=>{if(e.key===KEY){loadBlocked=true;clearTimeout(autoTimer);clearTimeout(fileTimer);fileHandle=null;$('stopFile').hidden=true;$('fileStatus').textContent='File autosave stopped after another-tab change.';$('saveStatus').textContent='Another tab changed this review — reload before editing';$('saveStatus').classList.add('error');say('This tab will not overwrite the other tab. Export JSON if you need to preserve its in-memory state. Use one tab per browser profile.',true);}});
+load();renderCase();if(!loadBlocked)persist(false);$('fileStatus').textContent=window.showSaveFilePicker?'Optional: choose a JSON/CSV file for an additional local backup.':'Direct file autosave unavailable in this browser. Local autosave + downloads work.';
+if(!state.reviewer_name&&!loadBlocked)showIdentity();
+})();
+</script>
+</body>
+</html>
