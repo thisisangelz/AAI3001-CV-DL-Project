@@ -36,3 +36,12 @@ notebooks/work/privi_per_chimp_classifier_artifacts/privi_original_with_epoch.pt
 notebooks/work/privi_whole_video_baseline_artifacts/privi_original_with_epoch.pth
 notebooks/work/shared_privi/privi_original_with_epoch.pth
 /data/external_videos
+
+# ChimpBehave dataset
+chimpbehave/
+chimpbehave*.zip
+chimpbehave*.tar
+chimpbehave*.tar.xz
+
+# Temporary audit files, features and models
+/audit_work/
