@@ -41,3 +41,6 @@ notebooks/work/shared_privi/privi_original_with_epoch.pth
 # Large outputs of privi_baseline_attentive_head_v2.ipynb (CSV/JSON summaries are committed)
 notebooks/work/privi_baseline_attentive_head_v2_artifacts/runs*/
 notebooks/work/privi_baseline_attentive_head_v2_artifacts/*.npy
+
+# Per-run probability files of privi_classifier_comparison_phase_a.ipynb (CSV/JSON/PNG summaries are committed)
+notebooks/work/privi_classifier_comparison_phase_a_artifacts/runs/

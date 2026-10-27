@@ -1,0 +1,967 @@
+class_index,action_id,action,support,prevalence,average_precision,included_in_macro,group,well_supported,head,seed,split
+0,1,moving,38,0.052924791086350974,0.4728806122777365,True,Locomotion,True,linear,42,val
+1,2,climbing,70,0.09749303621169916,0.5134607066461478,True,Locomotion,True,linear,42,val
+2,3,resting,201,0.2799442896935933,0.40014151714271806,True,Locomotion,True,linear,42,val
+3,4,sleeping,4,0.005571030640668524,0.02242547001268951,True,Locomotion,True,linear,42,val
+4,5,solitary object playing,81,0.11281337047353761,0.34444948333892916,True,Object Interaction,True,linear,42,val
+5,6,eating,52,0.07242339832869081,0.14042016727686563,True,Object Interaction,True,linear,42,val
+6,7,manipulating object,12,0.016713091922005572,0.07154208170105442,True,Object Interaction,True,linear,42,val
+7,8,grooming,58,0.0807799442896936,0.1431941884695443,True,Social Interaction,True,linear,42,val
+8,9,being groomed,61,0.08495821727019498,0.17185588694835413,True,Social Interaction,True,linear,42,val
+9,10,aggressing,36,0.05013927576601671,0.1182820717908914,True,Social Interaction,False,linear,42,val
+10,11,embracing,6,0.008356545961002786,0.4412581699346405,True,Social Interaction,True,linear,42,val
+11,12,begging,40,0.055710306406685235,0.050353410744483004,True,Social Interaction,False,linear,42,val
+12,13,being begged from,42,0.0584958217270195,0.039210784344735794,True,Social Interaction,False,linear,42,val
+13,14,taking object,7,0.009749303621169917,0.015285532416833919,True,Social Interaction,False,linear,42,val
+14,15,losing object,7,0.009749303621169917,0.00941776321370298,True,Social Interaction,False,linear,42,val
+15,16,carrying,5,0.006963788300835654,0.43774436090225566,True,Social Interaction,True,linear,42,val
+16,17,being carried,5,0.006963788300835654,0.26878787878787874,True,Social Interaction,True,linear,42,val
+17,18,nursing,20,0.027855153203342618,0.7871434363611319,True,Social Interaction,True,linear,42,val
+18,19,being nursed,10,0.013927576601671309,0.6301665545783193,True,Social Interaction,True,linear,42,val
+19,20,playing,49,0.06824512534818941,0.5086407233445482,True,Social Interaction,True,linear,42,val
+20,21,touching,86,0.11977715877437325,0.4602495909051795,True,Social Interaction,True,linear,42,val
+21,22,erection,0,0.0,,False,Others,False,linear,42,val
+22,23,displaying,36,0.05013927576601671,0.36627694711164754,True,Others,False,linear,42,val
+0,1,moving,64,0.09182209469153516,0.658477465902756,True,Locomotion,True,linear,42,test
+1,2,climbing,14,0.020086083213773313,0.12965399403547706,True,Locomotion,True,linear,42,test
+2,3,resting,247,0.35437589670014347,0.5938220877912677,True,Locomotion,True,linear,42,test
+3,4,sleeping,9,0.01291248206599713,0.44844512785689256,True,Locomotion,True,linear,42,test
+4,5,solitary object playing,121,0.17360114777618366,0.3164986841639421,True,Object Interaction,True,linear,42,test
+5,6,eating,42,0.06025824964131994,0.30955383966927746,True,Object Interaction,True,linear,42,test
+6,7,manipulating object,16,0.02295552367288379,0.07920708091740024,True,Object Interaction,True,linear,42,test
+7,8,grooming,42,0.06025824964131994,0.12105137280202104,True,Social Interaction,True,linear,42,test
+8,9,being groomed,39,0.05595408895265423,0.15292691386085974,True,Social Interaction,True,linear,42,test
+9,10,aggressing,1,0.0014347202295552368,0.004484304932735426,True,Social Interaction,False,linear,42,test
+10,11,embracing,16,0.02295552367288379,0.5487391813661595,True,Social Interaction,True,linear,42,test
+11,12,begging,5,0.007173601147776184,0.00987405233553436,True,Social Interaction,False,linear,42,test
+12,13,being begged from,5,0.007173601147776184,0.011537456861384108,True,Social Interaction,False,linear,42,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,linear,42,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,linear,42,test
+15,16,carrying,10,0.014347202295552367,0.13575032306790843,True,Social Interaction,True,linear,42,test
+16,17,being carried,5,0.007173601147776184,0.291468253968254,True,Social Interaction,True,linear,42,test
+17,18,nursing,10,0.014347202295552367,0.8885290148448043,True,Social Interaction,True,linear,42,test
+18,19,being nursed,10,0.014347202295552367,0.3412449743239217,True,Social Interaction,True,linear,42,test
+19,20,playing,41,0.058823529411764705,0.47540090566660276,True,Social Interaction,True,linear,42,test
+20,21,touching,126,0.18077474892395984,0.24987597564492375,True,Social Interaction,True,linear,42,test
+21,22,erection,1,0.0014347202295552368,0.003968253968253968,True,Others,False,linear,42,test
+22,23,displaying,53,0.07604017216642754,0.1044216441339366,True,Others,False,linear,42,test
+0,1,moving,38,0.052924791086350974,0.5838403401626413,True,Locomotion,True,linear,43,val
+1,2,climbing,70,0.09749303621169916,0.5241267485300382,True,Locomotion,True,linear,43,val
+2,3,resting,201,0.2799442896935933,0.4576188885502037,True,Locomotion,True,linear,43,val
+3,4,sleeping,4,0.005571030640668524,0.028112110529763642,True,Locomotion,True,linear,43,val
+4,5,solitary object playing,81,0.11281337047353761,0.3930481814744895,True,Object Interaction,True,linear,43,val
+5,6,eating,52,0.07242339832869081,0.38596032546737186,True,Object Interaction,True,linear,43,val
+6,7,manipulating object,12,0.016713091922005572,0.028454960597423626,True,Object Interaction,True,linear,43,val
+7,8,grooming,58,0.0807799442896936,0.18510603040672893,True,Social Interaction,True,linear,43,val
+8,9,being groomed,61,0.08495821727019498,0.18957226417687773,True,Social Interaction,True,linear,43,val
+9,10,aggressing,36,0.05013927576601671,0.18724999913256418,True,Social Interaction,False,linear,43,val
+10,11,embracing,6,0.008356545961002786,0.7762237762237761,True,Social Interaction,True,linear,43,val
+11,12,begging,40,0.055710306406685235,0.05179454589676125,True,Social Interaction,False,linear,43,val
+12,13,being begged from,42,0.0584958217270195,0.034443431595918735,True,Social Interaction,False,linear,43,val
+13,14,taking object,7,0.009749303621169917,0.015507974178844511,True,Social Interaction,False,linear,43,val
+14,15,losing object,7,0.009749303621169917,0.0068162369572400214,True,Social Interaction,False,linear,43,val
+15,16,carrying,5,0.006963788300835654,0.44113496932515345,True,Social Interaction,True,linear,43,val
+16,17,being carried,5,0.006963788300835654,0.31203007518796994,True,Social Interaction,True,linear,43,val
+17,18,nursing,20,0.027855153203342618,0.15579734021496358,True,Social Interaction,True,linear,43,val
+18,19,being nursed,10,0.013927576601671309,0.08436257422255757,True,Social Interaction,True,linear,43,val
+19,20,playing,49,0.06824512534818941,0.7389092006806685,True,Social Interaction,True,linear,43,val
+20,21,touching,86,0.11977715877437325,0.2901358960571012,True,Social Interaction,True,linear,43,val
+21,22,erection,0,0.0,,False,Others,False,linear,43,val
+22,23,displaying,36,0.05013927576601671,0.19971302567189506,True,Others,False,linear,43,val
+0,1,moving,64,0.09182209469153516,0.5886633632318217,True,Locomotion,True,linear,43,test
+1,2,climbing,14,0.020086083213773313,0.2632715592918636,True,Locomotion,True,linear,43,test
+2,3,resting,247,0.35437589670014347,0.6070780844188894,True,Locomotion,True,linear,43,test
+3,4,sleeping,9,0.01291248206599713,0.7251322751322751,True,Locomotion,True,linear,43,test
+4,5,solitary object playing,121,0.17360114777618366,0.4261686203392789,True,Object Interaction,True,linear,43,test
+5,6,eating,42,0.06025824964131994,0.4385732207145268,True,Object Interaction,True,linear,43,test
+6,7,manipulating object,16,0.02295552367288379,0.03218891440551949,True,Object Interaction,True,linear,43,test
+7,8,grooming,42,0.06025824964131994,0.12213877399735679,True,Social Interaction,True,linear,43,test
+8,9,being groomed,39,0.05595408895265423,0.11355467648696838,True,Social Interaction,True,linear,43,test
+9,10,aggressing,1,0.0014347202295552368,0.00847457627118644,True,Social Interaction,False,linear,43,test
+10,11,embracing,16,0.02295552367288379,0.5169491793065304,True,Social Interaction,True,linear,43,test
+11,12,begging,5,0.007173601147776184,0.010604755574374534,True,Social Interaction,False,linear,43,test
+12,13,being begged from,5,0.007173601147776184,0.005551467299878293,True,Social Interaction,False,linear,43,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,linear,43,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,linear,43,test
+15,16,carrying,10,0.014347202295552367,0.3577626388640881,True,Social Interaction,True,linear,43,test
+16,17,being carried,5,0.007173601147776184,0.34162217137045514,True,Social Interaction,True,linear,43,test
+17,18,nursing,10,0.014347202295552367,0.05669068688356208,True,Social Interaction,True,linear,43,test
+18,19,being nursed,10,0.014347202295552367,0.04576112297674996,True,Social Interaction,True,linear,43,test
+19,20,playing,41,0.058823529411764705,0.5042754831577612,True,Social Interaction,True,linear,43,test
+20,21,touching,126,0.18077474892395984,0.20920284533490563,True,Social Interaction,True,linear,43,test
+21,22,erection,1,0.0014347202295552368,0.002688172043010753,True,Others,False,linear,43,test
+22,23,displaying,53,0.07604017216642754,0.10494492241473978,True,Others,False,linear,43,test
+0,1,moving,38,0.052924791086350974,0.5699245567329805,True,Locomotion,True,linear,44,val
+1,2,climbing,70,0.09749303621169916,0.545867702737539,True,Locomotion,True,linear,44,val
+2,3,resting,201,0.2799442896935933,0.4474411998016438,True,Locomotion,True,linear,44,val
+3,4,sleeping,4,0.005571030640668524,0.02671970521464829,True,Locomotion,True,linear,44,val
+4,5,solitary object playing,81,0.11281337047353761,0.40758702283550313,True,Object Interaction,True,linear,44,val
+5,6,eating,52,0.07242339832869081,0.35245348705344537,True,Object Interaction,True,linear,44,val
+6,7,manipulating object,12,0.016713091922005572,0.027435661591427928,True,Object Interaction,True,linear,44,val
+7,8,grooming,58,0.0807799442896936,0.19020877233278352,True,Social Interaction,True,linear,44,val
+8,9,being groomed,61,0.08495821727019498,0.2119385188469868,True,Social Interaction,True,linear,44,val
+9,10,aggressing,36,0.05013927576601671,0.1603771146475213,True,Social Interaction,False,linear,44,val
+10,11,embracing,6,0.008356545961002786,0.7722222222222221,True,Social Interaction,True,linear,44,val
+11,12,begging,40,0.055710306406685235,0.06435371588294735,True,Social Interaction,False,linear,44,val
+12,13,being begged from,42,0.0584958217270195,0.03542963213527875,True,Social Interaction,False,linear,44,val
+13,14,taking object,7,0.009749303621169917,0.01297480543536927,True,Social Interaction,False,linear,44,val
+14,15,losing object,7,0.009749303621169917,0.0073874907151246835,True,Social Interaction,False,linear,44,val
+15,16,carrying,5,0.006963788300835654,0.4953263403263403,True,Social Interaction,True,linear,44,val
+16,17,being carried,5,0.006963788300835654,0.30897009966777406,True,Social Interaction,True,linear,44,val
+17,18,nursing,20,0.027855153203342618,0.1579514509654616,True,Social Interaction,True,linear,44,val
+18,19,being nursed,10,0.013927576601671309,0.09163948303639764,True,Social Interaction,True,linear,44,val
+19,20,playing,49,0.06824512534818941,0.7507679411657266,True,Social Interaction,True,linear,44,val
+20,21,touching,86,0.11977715877437325,0.27124730981747763,True,Social Interaction,True,linear,44,val
+21,22,erection,0,0.0,,False,Others,False,linear,44,val
+22,23,displaying,36,0.05013927576601671,0.22891081154479628,True,Others,False,linear,44,val
+0,1,moving,64,0.09182209469153516,0.5680146508276109,True,Locomotion,True,linear,44,test
+1,2,climbing,14,0.020086083213773313,0.3302751822484209,True,Locomotion,True,linear,44,test
+2,3,resting,247,0.35437589670014347,0.6152804326302582,True,Locomotion,True,linear,44,test
+3,4,sleeping,9,0.01291248206599713,0.7870992875330329,True,Locomotion,True,linear,44,test
+4,5,solitary object playing,121,0.17360114777618366,0.4365856925710863,True,Object Interaction,True,linear,44,test
+5,6,eating,42,0.06025824964131994,0.44093676065863385,True,Object Interaction,True,linear,44,test
+6,7,manipulating object,16,0.02295552367288379,0.03327520435101896,True,Object Interaction,True,linear,44,test
+7,8,grooming,42,0.06025824964131994,0.1119852612973556,True,Social Interaction,True,linear,44,test
+8,9,being groomed,39,0.05595408895265423,0.11641051256322923,True,Social Interaction,True,linear,44,test
+9,10,aggressing,1,0.0014347202295552368,0.007874015748031496,True,Social Interaction,False,linear,44,test
+10,11,embracing,16,0.02295552367288379,0.5500027950133514,True,Social Interaction,True,linear,44,test
+11,12,begging,5,0.007173601147776184,0.009856822538158607,True,Social Interaction,False,linear,44,test
+12,13,being begged from,5,0.007173601147776184,0.006150109708339296,True,Social Interaction,False,linear,44,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,linear,44,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,linear,44,test
+15,16,carrying,10,0.014347202295552367,0.32085331335331335,True,Social Interaction,True,linear,44,test
+16,17,being carried,5,0.007173601147776184,0.24457109797667076,True,Social Interaction,True,linear,44,test
+17,18,nursing,10,0.014347202295552367,0.056889994170059494,True,Social Interaction,True,linear,44,test
+18,19,being nursed,10,0.014347202295552367,0.05245394108276215,True,Social Interaction,True,linear,44,test
+19,20,playing,41,0.058823529411764705,0.4836306557497359,True,Social Interaction,True,linear,44,test
+20,21,touching,126,0.18077474892395984,0.20440719474182162,True,Social Interaction,True,linear,44,test
+21,22,erection,1,0.0014347202295552368,0.0017513134851138354,True,Others,False,linear,44,test
+22,23,displaying,53,0.07604017216642754,0.12981361797389018,True,Others,False,linear,44,test
+0,1,moving,38,0.052924791086350974,0.43086717870302826,True,Locomotion,True,attentive,42,val
+1,2,climbing,70,0.09749303621169916,0.570832759608841,True,Locomotion,True,attentive,42,val
+2,3,resting,201,0.2799442896935933,0.5042070640799383,True,Locomotion,True,attentive,42,val
+3,4,sleeping,4,0.005571030640668524,0.02097272341256748,True,Locomotion,True,attentive,42,val
+4,5,solitary object playing,81,0.11281337047353761,0.3236583121282868,True,Object Interaction,True,attentive,42,val
+5,6,eating,52,0.07242339832869081,0.5433478625728878,True,Object Interaction,True,attentive,42,val
+6,7,manipulating object,12,0.016713091922005572,0.03222732728919422,True,Object Interaction,True,attentive,42,val
+7,8,grooming,58,0.0807799442896936,0.18045820689136177,True,Social Interaction,True,attentive,42,val
+8,9,being groomed,61,0.08495821727019498,0.2331717271386318,True,Social Interaction,True,attentive,42,val
+9,10,aggressing,36,0.05013927576601671,0.3216671424180147,True,Social Interaction,False,attentive,42,val
+10,11,embracing,6,0.008356545961002786,0.20066193300041615,True,Social Interaction,True,attentive,42,val
+11,12,begging,40,0.055710306406685235,0.4527288907477472,True,Social Interaction,False,attentive,42,val
+12,13,being begged from,42,0.0584958217270195,0.05877794966689051,True,Social Interaction,False,attentive,42,val
+13,14,taking object,7,0.009749303621169917,0.01183930206608949,True,Social Interaction,False,attentive,42,val
+14,15,losing object,7,0.009749303621169917,0.007538739720340737,True,Social Interaction,False,attentive,42,val
+15,16,carrying,5,0.006963788300835654,0.1091512035174007,True,Social Interaction,True,attentive,42,val
+16,17,being carried,5,0.006963788300835654,0.23164977661545166,True,Social Interaction,True,attentive,42,val
+17,18,nursing,20,0.027855153203342618,0.09148896053718543,True,Social Interaction,True,attentive,42,val
+18,19,being nursed,10,0.013927576601671309,0.2516002192487761,True,Social Interaction,True,attentive,42,val
+19,20,playing,49,0.06824512534818941,0.6149109133127945,True,Social Interaction,True,attentive,42,val
+20,21,touching,86,0.11977715877437325,0.36545513040868866,True,Social Interaction,True,attentive,42,val
+21,22,erection,0,0.0,,False,Others,False,attentive,42,val
+22,23,displaying,36,0.05013927576601671,0.06533512298406775,True,Others,False,attentive,42,val
+0,1,moving,64,0.09182209469153516,0.6134815323524351,True,Locomotion,True,attentive,42,test
+1,2,climbing,14,0.020086083213773313,0.09596791726901567,True,Locomotion,True,attentive,42,test
+2,3,resting,247,0.35437589670014347,0.6318625109599941,True,Locomotion,True,attentive,42,test
+3,4,sleeping,9,0.01291248206599713,0.4946174196174196,True,Locomotion,True,attentive,42,test
+4,5,solitary object playing,121,0.17360114777618366,0.24652760706422128,True,Object Interaction,True,attentive,42,test
+5,6,eating,42,0.06025824964131994,0.3619806108281114,True,Object Interaction,True,attentive,42,test
+6,7,manipulating object,16,0.02295552367288379,0.03459412034320285,True,Object Interaction,True,attentive,42,test
+7,8,grooming,42,0.06025824964131994,0.1897955641701638,True,Social Interaction,True,attentive,42,test
+8,9,being groomed,39,0.05595408895265423,0.2807026422974367,True,Social Interaction,True,attentive,42,test
+9,10,aggressing,1,0.0014347202295552368,0.005076142131979695,True,Social Interaction,False,attentive,42,test
+10,11,embracing,16,0.02295552367288379,0.3341013643643172,True,Social Interaction,True,attentive,42,test
+11,12,begging,5,0.007173601147776184,0.07378032036613273,True,Social Interaction,False,attentive,42,test
+12,13,being begged from,5,0.007173601147776184,0.010621383081921336,True,Social Interaction,False,attentive,42,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,attentive,42,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,attentive,42,test
+15,16,carrying,10,0.014347202295552367,0.3121999320182926,True,Social Interaction,True,attentive,42,test
+16,17,being carried,5,0.007173601147776184,0.1330031600740983,True,Social Interaction,True,attentive,42,test
+17,18,nursing,10,0.014347202295552367,0.04187942032382172,True,Social Interaction,True,attentive,42,test
+18,19,being nursed,10,0.014347202295552367,0.2799023707601215,True,Social Interaction,True,attentive,42,test
+19,20,playing,41,0.058823529411764705,0.4531671323966543,True,Social Interaction,True,attentive,42,test
+20,21,touching,126,0.18077474892395984,0.21240017244917084,True,Social Interaction,True,attentive,42,test
+21,22,erection,1,0.0014347202295552368,0.003663003663003663,True,Others,False,attentive,42,test
+22,23,displaying,53,0.07604017216642754,0.11620721225499209,True,Others,False,attentive,42,test
+0,1,moving,38,0.052924791086350974,0.5369692694956691,True,Locomotion,True,attentive,43,val
+1,2,climbing,70,0.09749303621169916,0.6618788810987187,True,Locomotion,True,attentive,43,val
+2,3,resting,201,0.2799442896935933,0.4379360167007437,True,Locomotion,True,attentive,43,val
+3,4,sleeping,4,0.005571030640668524,0.01874873160832065,True,Locomotion,True,attentive,43,val
+4,5,solitary object playing,81,0.11281337047353761,0.28701981096983487,True,Object Interaction,True,attentive,43,val
+5,6,eating,52,0.07242339832869081,0.5128081947873316,True,Object Interaction,True,attentive,43,val
+6,7,manipulating object,12,0.016713091922005572,0.14477423810955595,True,Object Interaction,True,attentive,43,val
+7,8,grooming,58,0.0807799442896936,0.3728811497659535,True,Social Interaction,True,attentive,43,val
+8,9,being groomed,61,0.08495821727019498,0.1486967857259434,True,Social Interaction,True,attentive,43,val
+9,10,aggressing,36,0.05013927576601671,0.13268598618233035,True,Social Interaction,False,attentive,43,val
+10,11,embracing,6,0.008356545961002786,0.8833333333333333,True,Social Interaction,True,attentive,43,val
+11,12,begging,40,0.055710306406685235,0.27559311663004266,True,Social Interaction,False,attentive,43,val
+12,13,being begged from,42,0.0584958217270195,0.060713915956345704,True,Social Interaction,False,attentive,43,val
+13,14,taking object,7,0.009749303621169917,0.013583923610193206,True,Social Interaction,False,attentive,43,val
+14,15,losing object,7,0.009749303621169917,0.007289074704252515,True,Social Interaction,False,attentive,43,val
+15,16,carrying,5,0.006963788300835654,0.40143325666581486,True,Social Interaction,True,attentive,43,val
+16,17,being carried,5,0.006963788300835654,0.14113827349121466,True,Social Interaction,True,attentive,43,val
+17,18,nursing,20,0.027855153203342618,0.38213195891505397,True,Social Interaction,True,attentive,43,val
+18,19,being nursed,10,0.013927576601671309,0.80821663976325,True,Social Interaction,True,attentive,43,val
+19,20,playing,49,0.06824512534818941,0.5076343607987268,True,Social Interaction,True,attentive,43,val
+20,21,touching,86,0.11977715877437325,0.21441374744783825,True,Social Interaction,True,attentive,43,val
+21,22,erection,0,0.0,,False,Others,False,attentive,43,val
+22,23,displaying,36,0.05013927576601671,0.23202140083959774,True,Others,False,attentive,43,val
+0,1,moving,64,0.09182209469153516,0.565996119219706,True,Locomotion,True,attentive,43,test
+1,2,climbing,14,0.020086083213773313,0.32055096350384343,True,Locomotion,True,attentive,43,test
+2,3,resting,247,0.35437589670014347,0.6664934114254759,True,Locomotion,True,attentive,43,test
+3,4,sleeping,9,0.01291248206599713,0.6947456227939248,True,Locomotion,True,attentive,43,test
+4,5,solitary object playing,121,0.17360114777618366,0.34550689209205143,True,Object Interaction,True,attentive,43,test
+5,6,eating,42,0.06025824964131994,0.4499244609062085,True,Object Interaction,True,attentive,43,test
+6,7,manipulating object,16,0.02295552367288379,0.04778026804142376,True,Object Interaction,True,attentive,43,test
+7,8,grooming,42,0.06025824964131994,0.21539290127767755,True,Social Interaction,True,attentive,43,test
+8,9,being groomed,39,0.05595408895265423,0.17251642602924125,True,Social Interaction,True,attentive,43,test
+9,10,aggressing,1,0.0014347202295552368,0.003048780487804878,True,Social Interaction,False,attentive,43,test
+10,11,embracing,16,0.02295552367288379,0.5566083447817115,True,Social Interaction,True,attentive,43,test
+11,12,begging,5,0.007173601147776184,0.09089878496942987,True,Social Interaction,False,attentive,43,test
+12,13,being begged from,5,0.007173601147776184,0.008468960502652735,True,Social Interaction,False,attentive,43,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,attentive,43,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,attentive,43,test
+15,16,carrying,10,0.014347202295552367,0.40304179243695376,True,Social Interaction,True,attentive,43,test
+16,17,being carried,5,0.007173601147776184,0.05993432390516318,True,Social Interaction,True,attentive,43,test
+17,18,nursing,10,0.014347202295552367,0.12838814626124306,True,Social Interaction,True,attentive,43,test
+18,19,being nursed,10,0.014347202295552367,0.22758942698502335,True,Social Interaction,True,attentive,43,test
+19,20,playing,41,0.058823529411764705,0.31070989633246654,True,Social Interaction,True,attentive,43,test
+20,21,touching,126,0.18077474892395984,0.1595266403621859,True,Social Interaction,True,attentive,43,test
+21,22,erection,1,0.0014347202295552368,0.012658227848101266,True,Others,False,attentive,43,test
+22,23,displaying,53,0.07604017216642754,0.22075570743060488,True,Others,False,attentive,43,test
+0,1,moving,38,0.052924791086350974,0.5113844447339868,True,Locomotion,True,attentive,44,val
+1,2,climbing,70,0.09749303621169916,0.5937550961052995,True,Locomotion,True,attentive,44,val
+2,3,resting,201,0.2799442896935933,0.48492245893190966,True,Locomotion,True,attentive,44,val
+3,4,sleeping,4,0.005571030640668524,0.2620836571991876,True,Locomotion,True,attentive,44,val
+4,5,solitary object playing,81,0.11281337047353761,0.41112156403916544,True,Object Interaction,True,attentive,44,val
+5,6,eating,52,0.07242339832869081,0.43219389539456476,True,Object Interaction,True,attentive,44,val
+6,7,manipulating object,12,0.016713091922005572,0.19101488045975737,True,Object Interaction,True,attentive,44,val
+7,8,grooming,58,0.0807799442896936,0.23411328991099217,True,Social Interaction,True,attentive,44,val
+8,9,being groomed,61,0.08495821727019498,0.1245689854691704,True,Social Interaction,True,attentive,44,val
+9,10,aggressing,36,0.05013927576601671,0.09150175690140877,True,Social Interaction,False,attentive,44,val
+10,11,embracing,6,0.008356545961002786,0.5513888888888888,True,Social Interaction,True,attentive,44,val
+11,12,begging,40,0.055710306406685235,0.0617847773872467,True,Social Interaction,False,attentive,44,val
+12,13,being begged from,42,0.0584958217270195,0.09148160367126833,True,Social Interaction,False,attentive,44,val
+13,14,taking object,7,0.009749303621169917,0.03461733920526797,True,Social Interaction,False,attentive,44,val
+14,15,losing object,7,0.009749303621169917,0.008294099384719082,True,Social Interaction,False,attentive,44,val
+15,16,carrying,5,0.006963788300835654,0.20416142996788159,True,Social Interaction,True,attentive,44,val
+16,17,being carried,5,0.006963788300835654,0.3426677190213102,True,Social Interaction,True,attentive,44,val
+17,18,nursing,20,0.027855153203342618,0.30846763805445593,True,Social Interaction,True,attentive,44,val
+18,19,being nursed,10,0.013927576601671309,0.7314502164502164,True,Social Interaction,True,attentive,44,val
+19,20,playing,49,0.06824512534818941,0.49736931693970254,True,Social Interaction,True,attentive,44,val
+20,21,touching,86,0.11977715877437325,0.3973951689183855,True,Social Interaction,True,attentive,44,val
+21,22,erection,0,0.0,,False,Others,False,attentive,44,val
+22,23,displaying,36,0.05013927576601671,0.13226604141792944,True,Others,False,attentive,44,val
+0,1,moving,64,0.09182209469153516,0.4968954130194602,True,Locomotion,True,attentive,44,test
+1,2,climbing,14,0.020086083213773313,0.17868685622665353,True,Locomotion,True,attentive,44,test
+2,3,resting,247,0.35437589670014347,0.61733638254014,True,Locomotion,True,attentive,44,test
+3,4,sleeping,9,0.01291248206599713,0.41124975242622297,True,Locomotion,True,attentive,44,test
+4,5,solitary object playing,121,0.17360114777618366,0.3421491890038537,True,Object Interaction,True,attentive,44,test
+5,6,eating,42,0.06025824964131994,0.233851172980034,True,Object Interaction,True,attentive,44,test
+6,7,manipulating object,16,0.02295552367288379,0.11993117170713818,True,Object Interaction,True,attentive,44,test
+7,8,grooming,42,0.06025824964131994,0.1421341608376059,True,Social Interaction,True,attentive,44,test
+8,9,being groomed,39,0.05595408895265423,0.15417158387945154,True,Social Interaction,True,attentive,44,test
+9,10,aggressing,1,0.0014347202295552368,0.00425531914893617,True,Social Interaction,False,attentive,44,test
+10,11,embracing,16,0.02295552367288379,0.2540742726193055,True,Social Interaction,True,attentive,44,test
+11,12,begging,5,0.007173601147776184,0.0268528077975566,True,Social Interaction,False,attentive,44,test
+12,13,being begged from,5,0.007173601147776184,0.027797130709991506,True,Social Interaction,False,attentive,44,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,attentive,44,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,attentive,44,test
+15,16,carrying,10,0.014347202295552367,0.2847864238161532,True,Social Interaction,True,attentive,44,test
+16,17,being carried,5,0.007173601147776184,0.10344342037890425,True,Social Interaction,True,attentive,44,test
+17,18,nursing,10,0.014347202295552367,0.04153631992961886,True,Social Interaction,True,attentive,44,test
+18,19,being nursed,10,0.014347202295552367,0.11549335947198336,True,Social Interaction,True,attentive,44,test
+19,20,playing,41,0.058823529411764705,0.32287194915775713,True,Social Interaction,True,attentive,44,test
+20,21,touching,126,0.18077474892395984,0.2103947775944512,True,Social Interaction,True,attentive,44,test
+21,22,erection,1,0.0014347202295552368,0.0036900369003690036,True,Others,False,attentive,44,test
+22,23,displaying,53,0.07604017216642754,0.1855853973255366,True,Others,False,attentive,44,test
+0,1,moving,38,0.052924791086350974,0.4985741560458685,True,Locomotion,True,mlp,42,val
+1,2,climbing,70,0.09749303621169916,0.5999366531922966,True,Locomotion,True,mlp,42,val
+2,3,resting,201,0.2799442896935933,0.5190691962853151,True,Locomotion,True,mlp,42,val
+3,4,sleeping,4,0.005571030640668524,0.01918774322112127,True,Locomotion,True,mlp,42,val
+4,5,solitary object playing,81,0.11281337047353761,0.5132779129078703,True,Object Interaction,True,mlp,42,val
+5,6,eating,52,0.07242339832869081,0.33654123258291757,True,Object Interaction,True,mlp,42,val
+6,7,manipulating object,12,0.016713091922005572,0.03405448092184249,True,Object Interaction,True,mlp,42,val
+7,8,grooming,58,0.0807799442896936,0.2231130041410938,True,Social Interaction,True,mlp,42,val
+8,9,being groomed,61,0.08495821727019498,0.29275083309796707,True,Social Interaction,True,mlp,42,val
+9,10,aggressing,36,0.05013927576601671,0.1961423980658314,True,Social Interaction,False,mlp,42,val
+10,11,embracing,6,0.008356545961002786,0.8388888888888888,True,Social Interaction,True,mlp,42,val
+11,12,begging,40,0.055710306406685235,0.06523551478658995,True,Social Interaction,False,mlp,42,val
+12,13,being begged from,42,0.0584958217270195,0.036112667887002244,True,Social Interaction,False,mlp,42,val
+13,14,taking object,7,0.009749303621169917,0.02441614909392198,True,Social Interaction,False,mlp,42,val
+14,15,losing object,7,0.009749303621169917,0.007845984675503612,True,Social Interaction,False,mlp,42,val
+15,16,carrying,5,0.006963788300835654,0.2608915239350022,True,Social Interaction,True,mlp,42,val
+16,17,being carried,5,0.006963788300835654,0.4494444444444445,True,Social Interaction,True,mlp,42,val
+17,18,nursing,20,0.027855153203342618,0.3082587017596041,True,Social Interaction,True,mlp,42,val
+18,19,being nursed,10,0.013927576601671309,0.13176013903922507,True,Social Interaction,True,mlp,42,val
+19,20,playing,49,0.06824512534818941,0.666112446416229,True,Social Interaction,True,mlp,42,val
+20,21,touching,86,0.11977715877437325,0.3770778249901772,True,Social Interaction,True,mlp,42,val
+21,22,erection,0,0.0,,False,Others,False,mlp,42,val
+22,23,displaying,36,0.05013927576601671,0.2529852668911452,True,Others,False,mlp,42,val
+0,1,moving,64,0.09182209469153516,0.5740031048700724,True,Locomotion,True,mlp,42,test
+1,2,climbing,14,0.020086083213773313,0.36055262191022297,True,Locomotion,True,mlp,42,test
+2,3,resting,247,0.35437589670014347,0.6974906084550161,True,Locomotion,True,mlp,42,test
+3,4,sleeping,9,0.01291248206599713,0.8321428571428573,True,Locomotion,True,mlp,42,test
+4,5,solitary object playing,121,0.17360114777618366,0.5239441303608324,True,Object Interaction,True,mlp,42,test
+5,6,eating,42,0.06025824964131994,0.44962779217301846,True,Object Interaction,True,mlp,42,test
+6,7,manipulating object,16,0.02295552367288379,0.04810625869488349,True,Object Interaction,True,mlp,42,test
+7,8,grooming,42,0.06025824964131994,0.10248777453010169,True,Social Interaction,True,mlp,42,test
+8,9,being groomed,39,0.05595408895265423,0.111360450619364,True,Social Interaction,True,mlp,42,test
+9,10,aggressing,1,0.0014347202295552368,0.0035587188612099642,True,Social Interaction,False,mlp,42,test
+10,11,embracing,16,0.02295552367288379,0.44531207114185983,True,Social Interaction,True,mlp,42,test
+11,12,begging,5,0.007173601147776184,0.017920507655086397,True,Social Interaction,False,mlp,42,test
+12,13,being begged from,5,0.007173601147776184,0.014163437985106244,True,Social Interaction,False,mlp,42,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,mlp,42,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,mlp,42,test
+15,16,carrying,10,0.014347202295552367,0.41769783616431383,True,Social Interaction,True,mlp,42,test
+16,17,being carried,5,0.007173601147776184,0.2458689458689459,True,Social Interaction,True,mlp,42,test
+17,18,nursing,10,0.014347202295552367,0.2803513853737818,True,Social Interaction,True,mlp,42,test
+18,19,being nursed,10,0.014347202295552367,0.049817455363481755,True,Social Interaction,True,mlp,42,test
+19,20,playing,41,0.058823529411764705,0.6185746814767005,True,Social Interaction,True,mlp,42,test
+20,21,touching,126,0.18077474892395984,0.18957171921116672,True,Social Interaction,True,mlp,42,test
+21,22,erection,1,0.0014347202295552368,0.001447178002894356,True,Others,False,mlp,42,test
+22,23,displaying,53,0.07604017216642754,0.09451039640099035,True,Others,False,mlp,42,test
+0,1,moving,38,0.052924791086350974,0.5088607402427868,True,Locomotion,True,mlp,43,val
+1,2,climbing,70,0.09749303621169916,0.5758999635950489,True,Locomotion,True,mlp,43,val
+2,3,resting,201,0.2799442896935933,0.514197281082717,True,Locomotion,True,mlp,43,val
+3,4,sleeping,4,0.005571030640668524,0.026694139194139196,True,Locomotion,True,mlp,43,val
+4,5,solitary object playing,81,0.11281337047353761,0.45826277125376147,True,Object Interaction,True,mlp,43,val
+5,6,eating,52,0.07242339832869081,0.2680559998987803,True,Object Interaction,True,mlp,43,val
+6,7,manipulating object,12,0.016713091922005572,0.029373798446544426,True,Object Interaction,True,mlp,43,val
+7,8,grooming,58,0.0807799442896936,0.20266981257359207,True,Social Interaction,True,mlp,43,val
+8,9,being groomed,61,0.08495821727019498,0.2667325014710808,True,Social Interaction,True,mlp,43,val
+9,10,aggressing,36,0.05013927576601671,0.15545219981411157,True,Social Interaction,False,mlp,43,val
+10,11,embracing,6,0.008356545961002786,0.6248538011695907,True,Social Interaction,True,mlp,43,val
+11,12,begging,40,0.055710306406685235,0.08259941625166299,True,Social Interaction,False,mlp,43,val
+12,13,being begged from,42,0.0584958217270195,0.035352717878749405,True,Social Interaction,False,mlp,43,val
+13,14,taking object,7,0.009749303621169917,0.0527654618146398,True,Social Interaction,False,mlp,43,val
+14,15,losing object,7,0.009749303621169917,0.011086427856466238,True,Social Interaction,False,mlp,43,val
+15,16,carrying,5,0.006963788300835654,0.1478714056297912,True,Social Interaction,True,mlp,43,val
+16,17,being carried,5,0.006963788300835654,0.48055555555555557,True,Social Interaction,True,mlp,43,val
+17,18,nursing,20,0.027855153203342618,0.2462670096361212,True,Social Interaction,True,mlp,43,val
+18,19,being nursed,10,0.013927576601671309,0.07871272455110057,True,Social Interaction,True,mlp,43,val
+19,20,playing,49,0.06824512534818941,0.7247619784156641,True,Social Interaction,True,mlp,43,val
+20,21,touching,86,0.11977715877437325,0.38003267015350245,True,Social Interaction,True,mlp,43,val
+21,22,erection,0,0.0,,False,Others,False,mlp,43,val
+22,23,displaying,36,0.05013927576601671,0.24065329904753835,True,Others,False,mlp,43,val
+0,1,moving,64,0.09182209469153516,0.5688432353066023,True,Locomotion,True,mlp,43,test
+1,2,climbing,14,0.020086083213773313,0.3920486243801121,True,Locomotion,True,mlp,43,test
+2,3,resting,247,0.35437589670014347,0.6696694883028895,True,Locomotion,True,mlp,43,test
+3,4,sleeping,9,0.01291248206599713,0.863795518207283,True,Locomotion,True,mlp,43,test
+4,5,solitary object playing,121,0.17360114777618366,0.48299041280307914,True,Object Interaction,True,mlp,43,test
+5,6,eating,42,0.06025824964131994,0.41676686789998546,True,Object Interaction,True,mlp,43,test
+6,7,manipulating object,16,0.02295552367288379,0.0732405411748987,True,Object Interaction,True,mlp,43,test
+7,8,grooming,42,0.06025824964131994,0.09304812354782796,True,Social Interaction,True,mlp,43,test
+8,9,being groomed,39,0.05595408895265423,0.11561383813799282,True,Social Interaction,True,mlp,43,test
+9,10,aggressing,1,0.0014347202295552368,0.009259259259259259,True,Social Interaction,False,mlp,43,test
+10,11,embracing,16,0.02295552367288379,0.5882864769265254,True,Social Interaction,True,mlp,43,test
+11,12,begging,5,0.007173601147776184,0.05771854883942376,True,Social Interaction,False,mlp,43,test
+12,13,being begged from,5,0.007173601147776184,0.01637897200389911,True,Social Interaction,False,mlp,43,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,mlp,43,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,mlp,43,test
+15,16,carrying,10,0.014347202295552367,0.4293553906478355,True,Social Interaction,True,mlp,43,test
+16,17,being carried,5,0.007173601147776184,0.2425,True,Social Interaction,True,mlp,43,test
+17,18,nursing,10,0.014347202295552367,0.131101474893195,True,Social Interaction,True,mlp,43,test
+18,19,being nursed,10,0.014347202295552367,0.04713563846322942,True,Social Interaction,True,mlp,43,test
+19,20,playing,41,0.058823529411764705,0.6320083253865663,True,Social Interaction,True,mlp,43,test
+20,21,touching,126,0.18077474892395984,0.21751341033515592,True,Social Interaction,True,mlp,43,test
+21,22,erection,1,0.0014347202295552368,0.0017761989342806395,True,Others,False,mlp,43,test
+22,23,displaying,53,0.07604017216642754,0.08482177618056823,True,Others,False,mlp,43,test
+0,1,moving,38,0.052924791086350974,0.5676012577361406,True,Locomotion,True,mlp,44,val
+1,2,climbing,70,0.09749303621169916,0.5838979984907229,True,Locomotion,True,mlp,44,val
+2,3,resting,201,0.2799442896935933,0.4619815421868723,True,Locomotion,True,mlp,44,val
+3,4,sleeping,4,0.005571030640668524,0.024502724018762093,True,Locomotion,True,mlp,44,val
+4,5,solitary object playing,81,0.11281337047353761,0.4302742077568148,True,Object Interaction,True,mlp,44,val
+5,6,eating,52,0.07242339832869081,0.273285646541076,True,Object Interaction,True,mlp,44,val
+6,7,manipulating object,12,0.016713091922005572,0.03272133676731373,True,Object Interaction,True,mlp,44,val
+7,8,grooming,58,0.0807799442896936,0.20447082300020303,True,Social Interaction,True,mlp,44,val
+8,9,being groomed,61,0.08495821727019498,0.21416264763566029,True,Social Interaction,True,mlp,44,val
+9,10,aggressing,36,0.05013927576601671,0.36161703183901983,True,Social Interaction,False,mlp,44,val
+10,11,embracing,6,0.008356545961002786,0.6701631701631702,True,Social Interaction,True,mlp,44,val
+11,12,begging,40,0.055710306406685235,0.1681642782007875,True,Social Interaction,False,mlp,44,val
+12,13,being begged from,42,0.0584958217270195,0.03382793830927414,True,Social Interaction,False,mlp,44,val
+13,14,taking object,7,0.009749303621169917,0.022092666563124717,True,Social Interaction,False,mlp,44,val
+14,15,losing object,7,0.009749303621169917,0.007599768605894717,True,Social Interaction,False,mlp,44,val
+15,16,carrying,5,0.006963788300835654,0.49234939759036145,True,Social Interaction,True,mlp,44,val
+16,17,being carried,5,0.006963788300835654,0.44153846153846155,True,Social Interaction,True,mlp,44,val
+17,18,nursing,20,0.027855153203342618,0.5258879538599864,True,Social Interaction,True,mlp,44,val
+18,19,being nursed,10,0.013927576601671309,0.09308794792839624,True,Social Interaction,True,mlp,44,val
+19,20,playing,49,0.06824512534818941,0.5833796428194289,True,Social Interaction,True,mlp,44,val
+20,21,touching,86,0.11977715877437325,0.38964946993518645,True,Social Interaction,True,mlp,44,val
+21,22,erection,0,0.0,,False,Others,False,mlp,44,val
+22,23,displaying,36,0.05013927576601671,0.2100756428107961,True,Others,False,mlp,44,val
+0,1,moving,64,0.09182209469153516,0.5532376384077914,True,Locomotion,True,mlp,44,test
+1,2,climbing,14,0.020086083213773313,0.31141225704075076,True,Locomotion,True,mlp,44,test
+2,3,resting,247,0.35437589670014347,0.6485490490384678,True,Locomotion,True,mlp,44,test
+3,4,sleeping,9,0.01291248206599713,0.8968253968253967,True,Locomotion,True,mlp,44,test
+4,5,solitary object playing,121,0.17360114777618366,0.5344761398501294,True,Object Interaction,True,mlp,44,test
+5,6,eating,42,0.06025824964131994,0.412750362836102,True,Object Interaction,True,mlp,44,test
+6,7,manipulating object,16,0.02295552367288379,0.04324107608564204,True,Object Interaction,True,mlp,44,test
+7,8,grooming,42,0.06025824964131994,0.10138479581696624,True,Social Interaction,True,mlp,44,test
+8,9,being groomed,39,0.05595408895265423,0.10892833367474417,True,Social Interaction,True,mlp,44,test
+9,10,aggressing,1,0.0014347202295552368,0.010101010101010102,True,Social Interaction,False,mlp,44,test
+10,11,embracing,16,0.02295552367288379,0.5059898817481538,True,Social Interaction,True,mlp,44,test
+11,12,begging,5,0.007173601147776184,0.02184777527190442,True,Social Interaction,False,mlp,44,test
+12,13,being begged from,5,0.007173601147776184,0.014026890002776963,True,Social Interaction,False,mlp,44,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,mlp,44,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,mlp,44,test
+15,16,carrying,10,0.014347202295552367,0.3960311125441723,True,Social Interaction,True,mlp,44,test
+16,17,being carried,5,0.007173601147776184,0.22838078683330398,True,Social Interaction,True,mlp,44,test
+17,18,nursing,10,0.014347202295552367,0.41205389038206375,True,Social Interaction,True,mlp,44,test
+18,19,being nursed,10,0.014347202295552367,0.09781425708051408,True,Social Interaction,True,mlp,44,test
+19,20,playing,41,0.058823529411764705,0.6129975680525449,True,Social Interaction,True,mlp,44,test
+20,21,touching,126,0.18077474892395984,0.20588020798756873,True,Social Interaction,True,mlp,44,test
+21,22,erection,1,0.0014347202295552368,0.0016,True,Others,False,mlp,44,test
+22,23,displaying,53,0.07604017216642754,0.1058006948478101,True,Others,False,mlp,44,test
+0,1,moving,38,0.052924791086350974,0.5409869579081031,True,Locomotion,True,logistic_regression,42,val
+1,2,climbing,70,0.09749303621169916,0.5624745884167459,True,Locomotion,True,logistic_regression,42,val
+2,3,resting,201,0.2799442896935933,0.5082284137722888,True,Locomotion,True,logistic_regression,42,val
+3,4,sleeping,4,0.005571030640668524,0.0262105735697285,True,Locomotion,True,logistic_regression,42,val
+4,5,solitary object playing,81,0.11281337047353761,0.3736860849517026,True,Object Interaction,True,logistic_regression,42,val
+5,6,eating,52,0.07242339832869081,0.2547047083990379,True,Object Interaction,True,logistic_regression,42,val
+6,7,manipulating object,12,0.016713091922005572,0.018074227095518296,True,Object Interaction,True,logistic_regression,42,val
+7,8,grooming,58,0.0807799442896936,0.31099867101711015,True,Social Interaction,True,logistic_regression,42,val
+8,9,being groomed,61,0.08495821727019498,0.16998207362418322,True,Social Interaction,True,logistic_regression,42,val
+9,10,aggressing,36,0.05013927576601671,0.1648933775745382,True,Social Interaction,False,logistic_regression,42,val
+10,11,embracing,6,0.008356545961002786,0.6519161841742487,True,Social Interaction,True,logistic_regression,42,val
+11,12,begging,40,0.055710306406685235,0.055710306406685235,True,Social Interaction,False,logistic_regression,42,val
+12,13,being begged from,42,0.0584958217270195,0.03976556471976339,True,Social Interaction,False,logistic_regression,42,val
+13,14,taking object,7,0.009749303621169917,0.025636248125182833,True,Social Interaction,False,logistic_regression,42,val
+14,15,losing object,7,0.009749303621169917,0.01253812931128761,True,Social Interaction,False,logistic_regression,42,val
+15,16,carrying,5,0.006963788300835654,0.24338634790970942,True,Social Interaction,True,logistic_regression,42,val
+16,17,being carried,5,0.006963788300835654,0.5796491228070175,True,Social Interaction,True,logistic_regression,42,val
+17,18,nursing,20,0.027855153203342618,0.6687055844664541,True,Social Interaction,True,logistic_regression,42,val
+18,19,being nursed,10,0.013927576601671309,0.31704747788913373,True,Social Interaction,True,logistic_regression,42,val
+19,20,playing,49,0.06824512534818941,0.7318600259707206,True,Social Interaction,True,logistic_regression,42,val
+20,21,touching,86,0.11977715877437325,0.3755779415404668,True,Social Interaction,True,logistic_regression,42,val
+21,22,erection,0,0.0,,False,Others,False,logistic_regression,42,val
+22,23,displaying,36,0.05013927576601671,0.12536072874007445,True,Others,False,logistic_regression,42,val
+0,1,moving,64,0.09182209469153516,0.5611453989213757,True,Locomotion,True,logistic_regression,42,test
+1,2,climbing,14,0.020086083213773313,0.46763526091503244,True,Locomotion,True,logistic_regression,42,test
+2,3,resting,247,0.35437589670014347,0.6579316905728327,True,Locomotion,True,logistic_regression,42,test
+3,4,sleeping,9,0.01291248206599713,0.808029689608637,True,Locomotion,True,logistic_regression,42,test
+4,5,solitary object playing,121,0.17360114777618366,0.29934710554010896,True,Object Interaction,True,logistic_regression,42,test
+5,6,eating,42,0.06025824964131994,0.37801028735002723,True,Object Interaction,True,logistic_regression,42,test
+6,7,manipulating object,16,0.02295552367288379,0.03019564605120669,True,Object Interaction,True,logistic_regression,42,test
+7,8,grooming,42,0.06025824964131994,0.09938326036239349,True,Social Interaction,True,logistic_regression,42,test
+8,9,being groomed,39,0.05595408895265423,0.10053062371155949,True,Social Interaction,True,logistic_regression,42,test
+9,10,aggressing,1,0.0014347202295552368,0.009523809523809525,True,Social Interaction,False,logistic_regression,42,test
+10,11,embracing,16,0.02295552367288379,0.5071745725742409,True,Social Interaction,True,logistic_regression,42,test
+11,12,begging,5,0.007173601147776184,0.007173601147776184,True,Social Interaction,False,logistic_regression,42,test
+12,13,being begged from,5,0.007173601147776184,0.007388806131134731,True,Social Interaction,False,logistic_regression,42,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,logistic_regression,42,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,logistic_regression,42,test
+15,16,carrying,10,0.014347202295552367,0.5057955861042223,True,Social Interaction,True,logistic_regression,42,test
+16,17,being carried,5,0.007173601147776184,0.3734126984126984,True,Social Interaction,True,logistic_regression,42,test
+17,18,nursing,10,0.014347202295552367,0.1713439039408867,True,Social Interaction,True,logistic_regression,42,test
+18,19,being nursed,10,0.014347202295552367,0.08071489080546446,True,Social Interaction,True,logistic_regression,42,test
+19,20,playing,41,0.058823529411764705,0.4031922563603094,True,Social Interaction,True,logistic_regression,42,test
+20,21,touching,126,0.18077474892395984,0.21594475482804038,True,Social Interaction,True,logistic_regression,42,test
+21,22,erection,1,0.0014347202295552368,0.0014347202295552368,True,Others,False,logistic_regression,42,test
+22,23,displaying,53,0.07604017216642754,0.05939411180265878,True,Others,False,logistic_regression,42,test
+0,1,moving,38,0.052924791086350974,0.5409869579081031,True,Locomotion,True,logistic_regression,43,val
+1,2,climbing,70,0.09749303621169916,0.5624745884167459,True,Locomotion,True,logistic_regression,43,val
+2,3,resting,201,0.2799442896935933,0.5082284137722888,True,Locomotion,True,logistic_regression,43,val
+3,4,sleeping,4,0.005571030640668524,0.0262105735697285,True,Locomotion,True,logistic_regression,43,val
+4,5,solitary object playing,81,0.11281337047353761,0.3736860849517026,True,Object Interaction,True,logistic_regression,43,val
+5,6,eating,52,0.07242339832869081,0.2547047083990379,True,Object Interaction,True,logistic_regression,43,val
+6,7,manipulating object,12,0.016713091922005572,0.018074227095518296,True,Object Interaction,True,logistic_regression,43,val
+7,8,grooming,58,0.0807799442896936,0.31099867101711015,True,Social Interaction,True,logistic_regression,43,val
+8,9,being groomed,61,0.08495821727019498,0.16998207362418322,True,Social Interaction,True,logistic_regression,43,val
+9,10,aggressing,36,0.05013927576601671,0.1648933775745382,True,Social Interaction,False,logistic_regression,43,val
+10,11,embracing,6,0.008356545961002786,0.6519161841742487,True,Social Interaction,True,logistic_regression,43,val
+11,12,begging,40,0.055710306406685235,0.055710306406685235,True,Social Interaction,False,logistic_regression,43,val
+12,13,being begged from,42,0.0584958217270195,0.03976556471976339,True,Social Interaction,False,logistic_regression,43,val
+13,14,taking object,7,0.009749303621169917,0.025636248125182833,True,Social Interaction,False,logistic_regression,43,val
+14,15,losing object,7,0.009749303621169917,0.01253812931128761,True,Social Interaction,False,logistic_regression,43,val
+15,16,carrying,5,0.006963788300835654,0.24338634790970942,True,Social Interaction,True,logistic_regression,43,val
+16,17,being carried,5,0.006963788300835654,0.5796491228070175,True,Social Interaction,True,logistic_regression,43,val
+17,18,nursing,20,0.027855153203342618,0.6687055844664541,True,Social Interaction,True,logistic_regression,43,val
+18,19,being nursed,10,0.013927576601671309,0.31704747788913373,True,Social Interaction,True,logistic_regression,43,val
+19,20,playing,49,0.06824512534818941,0.7318600259707206,True,Social Interaction,True,logistic_regression,43,val
+20,21,touching,86,0.11977715877437325,0.3755779415404668,True,Social Interaction,True,logistic_regression,43,val
+21,22,erection,0,0.0,,False,Others,False,logistic_regression,43,val
+22,23,displaying,36,0.05013927576601671,0.12536072874007445,True,Others,False,logistic_regression,43,val
+0,1,moving,64,0.09182209469153516,0.5611453989213757,True,Locomotion,True,logistic_regression,43,test
+1,2,climbing,14,0.020086083213773313,0.46763526091503244,True,Locomotion,True,logistic_regression,43,test
+2,3,resting,247,0.35437589670014347,0.6579316905728327,True,Locomotion,True,logistic_regression,43,test
+3,4,sleeping,9,0.01291248206599713,0.808029689608637,True,Locomotion,True,logistic_regression,43,test
+4,5,solitary object playing,121,0.17360114777618366,0.29934710554010896,True,Object Interaction,True,logistic_regression,43,test
+5,6,eating,42,0.06025824964131994,0.37801028735002723,True,Object Interaction,True,logistic_regression,43,test
+6,7,manipulating object,16,0.02295552367288379,0.03019564605120669,True,Object Interaction,True,logistic_regression,43,test
+7,8,grooming,42,0.06025824964131994,0.09938326036239349,True,Social Interaction,True,logistic_regression,43,test
+8,9,being groomed,39,0.05595408895265423,0.10053062371155949,True,Social Interaction,True,logistic_regression,43,test
+9,10,aggressing,1,0.0014347202295552368,0.009523809523809525,True,Social Interaction,False,logistic_regression,43,test
+10,11,embracing,16,0.02295552367288379,0.5071745725742409,True,Social Interaction,True,logistic_regression,43,test
+11,12,begging,5,0.007173601147776184,0.007173601147776184,True,Social Interaction,False,logistic_regression,43,test
+12,13,being begged from,5,0.007173601147776184,0.007388806131134731,True,Social Interaction,False,logistic_regression,43,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,logistic_regression,43,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,logistic_regression,43,test
+15,16,carrying,10,0.014347202295552367,0.5057955861042223,True,Social Interaction,True,logistic_regression,43,test
+16,17,being carried,5,0.007173601147776184,0.3734126984126984,True,Social Interaction,True,logistic_regression,43,test
+17,18,nursing,10,0.014347202295552367,0.1713439039408867,True,Social Interaction,True,logistic_regression,43,test
+18,19,being nursed,10,0.014347202295552367,0.08071489080546446,True,Social Interaction,True,logistic_regression,43,test
+19,20,playing,41,0.058823529411764705,0.4031922563603094,True,Social Interaction,True,logistic_regression,43,test
+20,21,touching,126,0.18077474892395984,0.21594475482804038,True,Social Interaction,True,logistic_regression,43,test
+21,22,erection,1,0.0014347202295552368,0.0014347202295552368,True,Others,False,logistic_regression,43,test
+22,23,displaying,53,0.07604017216642754,0.05939411180265878,True,Others,False,logistic_regression,43,test
+0,1,moving,38,0.052924791086350974,0.5409869579081031,True,Locomotion,True,logistic_regression,44,val
+1,2,climbing,70,0.09749303621169916,0.5624745884167459,True,Locomotion,True,logistic_regression,44,val
+2,3,resting,201,0.2799442896935933,0.5082284137722888,True,Locomotion,True,logistic_regression,44,val
+3,4,sleeping,4,0.005571030640668524,0.0262105735697285,True,Locomotion,True,logistic_regression,44,val
+4,5,solitary object playing,81,0.11281337047353761,0.3736860849517026,True,Object Interaction,True,logistic_regression,44,val
+5,6,eating,52,0.07242339832869081,0.2547047083990379,True,Object Interaction,True,logistic_regression,44,val
+6,7,manipulating object,12,0.016713091922005572,0.018074227095518296,True,Object Interaction,True,logistic_regression,44,val
+7,8,grooming,58,0.0807799442896936,0.31099867101711015,True,Social Interaction,True,logistic_regression,44,val
+8,9,being groomed,61,0.08495821727019498,0.16998207362418322,True,Social Interaction,True,logistic_regression,44,val
+9,10,aggressing,36,0.05013927576601671,0.1648933775745382,True,Social Interaction,False,logistic_regression,44,val
+10,11,embracing,6,0.008356545961002786,0.6519161841742487,True,Social Interaction,True,logistic_regression,44,val
+11,12,begging,40,0.055710306406685235,0.055710306406685235,True,Social Interaction,False,logistic_regression,44,val
+12,13,being begged from,42,0.0584958217270195,0.03976556471976339,True,Social Interaction,False,logistic_regression,44,val
+13,14,taking object,7,0.009749303621169917,0.025636248125182833,True,Social Interaction,False,logistic_regression,44,val
+14,15,losing object,7,0.009749303621169917,0.01253812931128761,True,Social Interaction,False,logistic_regression,44,val
+15,16,carrying,5,0.006963788300835654,0.24338634790970942,True,Social Interaction,True,logistic_regression,44,val
+16,17,being carried,5,0.006963788300835654,0.5796491228070175,True,Social Interaction,True,logistic_regression,44,val
+17,18,nursing,20,0.027855153203342618,0.6687055844664541,True,Social Interaction,True,logistic_regression,44,val
+18,19,being nursed,10,0.013927576601671309,0.31704747788913373,True,Social Interaction,True,logistic_regression,44,val
+19,20,playing,49,0.06824512534818941,0.7318600259707206,True,Social Interaction,True,logistic_regression,44,val
+20,21,touching,86,0.11977715877437325,0.3755779415404668,True,Social Interaction,True,logistic_regression,44,val
+21,22,erection,0,0.0,,False,Others,False,logistic_regression,44,val
+22,23,displaying,36,0.05013927576601671,0.12536072874007445,True,Others,False,logistic_regression,44,val
+0,1,moving,64,0.09182209469153516,0.5611453989213757,True,Locomotion,True,logistic_regression,44,test
+1,2,climbing,14,0.020086083213773313,0.46763526091503244,True,Locomotion,True,logistic_regression,44,test
+2,3,resting,247,0.35437589670014347,0.6579316905728327,True,Locomotion,True,logistic_regression,44,test
+3,4,sleeping,9,0.01291248206599713,0.808029689608637,True,Locomotion,True,logistic_regression,44,test
+4,5,solitary object playing,121,0.17360114777618366,0.29934710554010896,True,Object Interaction,True,logistic_regression,44,test
+5,6,eating,42,0.06025824964131994,0.37801028735002723,True,Object Interaction,True,logistic_regression,44,test
+6,7,manipulating object,16,0.02295552367288379,0.03019564605120669,True,Object Interaction,True,logistic_regression,44,test
+7,8,grooming,42,0.06025824964131994,0.09938326036239349,True,Social Interaction,True,logistic_regression,44,test
+8,9,being groomed,39,0.05595408895265423,0.10053062371155949,True,Social Interaction,True,logistic_regression,44,test
+9,10,aggressing,1,0.0014347202295552368,0.009523809523809525,True,Social Interaction,False,logistic_regression,44,test
+10,11,embracing,16,0.02295552367288379,0.5071745725742409,True,Social Interaction,True,logistic_regression,44,test
+11,12,begging,5,0.007173601147776184,0.007173601147776184,True,Social Interaction,False,logistic_regression,44,test
+12,13,being begged from,5,0.007173601147776184,0.007388806131134731,True,Social Interaction,False,logistic_regression,44,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,logistic_regression,44,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,logistic_regression,44,test
+15,16,carrying,10,0.014347202295552367,0.5057955861042223,True,Social Interaction,True,logistic_regression,44,test
+16,17,being carried,5,0.007173601147776184,0.3734126984126984,True,Social Interaction,True,logistic_regression,44,test
+17,18,nursing,10,0.014347202295552367,0.1713439039408867,True,Social Interaction,True,logistic_regression,44,test
+18,19,being nursed,10,0.014347202295552367,0.08071489080546446,True,Social Interaction,True,logistic_regression,44,test
+19,20,playing,41,0.058823529411764705,0.4031922563603094,True,Social Interaction,True,logistic_regression,44,test
+20,21,touching,126,0.18077474892395984,0.21594475482804038,True,Social Interaction,True,logistic_regression,44,test
+21,22,erection,1,0.0014347202295552368,0.0014347202295552368,True,Others,False,logistic_regression,44,test
+22,23,displaying,53,0.07604017216642754,0.05939411180265878,True,Others,False,logistic_regression,44,test
+0,1,moving,38,0.052924791086350974,0.47854321617583184,True,Locomotion,True,lightgbm,42,val
+1,2,climbing,70,0.09749303621169916,0.5097052282040814,True,Locomotion,True,lightgbm,42,val
+2,3,resting,201,0.2799442896935933,0.4568763983384124,True,Locomotion,True,lightgbm,42,val
+3,4,sleeping,4,0.005571030640668524,0.03830232786489018,True,Locomotion,True,lightgbm,42,val
+4,5,solitary object playing,81,0.11281337047353761,0.4555012688316507,True,Object Interaction,True,lightgbm,42,val
+5,6,eating,52,0.07242339832869081,0.3828241432089428,True,Object Interaction,True,lightgbm,42,val
+6,7,manipulating object,12,0.016713091922005572,0.014677343081019506,True,Object Interaction,True,lightgbm,42,val
+7,8,grooming,58,0.0807799442896936,0.22429677445369559,True,Social Interaction,True,lightgbm,42,val
+8,9,being groomed,61,0.08495821727019498,0.20003574652601547,True,Social Interaction,True,lightgbm,42,val
+9,10,aggressing,36,0.05013927576601671,0.05013927576601671,True,Social Interaction,False,lightgbm,42,val
+10,11,embracing,6,0.008356545961002786,0.6409610983981693,True,Social Interaction,True,lightgbm,42,val
+11,12,begging,40,0.055710306406685235,0.055710306406685235,True,Social Interaction,False,lightgbm,42,val
+12,13,being begged from,42,0.0584958217270195,0.04115998243329249,True,Social Interaction,False,lightgbm,42,val
+13,14,taking object,7,0.009749303621169917,0.009749303621169917,True,Social Interaction,False,lightgbm,42,val
+14,15,losing object,7,0.009749303621169917,0.006465452696120686,True,Social Interaction,False,lightgbm,42,val
+15,16,carrying,5,0.006963788300835654,0.18416326745837147,True,Social Interaction,True,lightgbm,42,val
+16,17,being carried,5,0.006963788300835654,0.3722941176470589,True,Social Interaction,True,lightgbm,42,val
+17,18,nursing,20,0.027855153203342618,0.18688162728147328,True,Social Interaction,True,lightgbm,42,val
+18,19,being nursed,10,0.013927576601671309,0.2583607439161522,True,Social Interaction,True,lightgbm,42,val
+19,20,playing,49,0.06824512534818941,0.599802724316946,True,Social Interaction,True,lightgbm,42,val
+20,21,touching,86,0.11977715877437325,0.15704554268701096,True,Social Interaction,True,lightgbm,42,val
+21,22,erection,0,0.0,,False,Others,False,lightgbm,42,val
+22,23,displaying,36,0.05013927576601671,0.0405942120633464,True,Others,False,lightgbm,42,val
+0,1,moving,64,0.09182209469153516,0.5861991563423553,True,Locomotion,True,lightgbm,42,test
+1,2,climbing,14,0.020086083213773313,0.1381696676556578,True,Locomotion,True,lightgbm,42,test
+2,3,resting,247,0.35437589670014347,0.6301341067992068,True,Locomotion,True,lightgbm,42,test
+3,4,sleeping,9,0.01291248206599713,0.8188219732337381,True,Locomotion,True,lightgbm,42,test
+4,5,solitary object playing,121,0.17360114777618366,0.4537698949093028,True,Object Interaction,True,lightgbm,42,test
+5,6,eating,42,0.06025824964131994,0.47623510008032166,True,Object Interaction,True,lightgbm,42,test
+6,7,manipulating object,16,0.02295552367288379,0.06433859570289062,True,Object Interaction,True,lightgbm,42,test
+7,8,grooming,42,0.06025824964131994,0.08053234636194118,True,Social Interaction,True,lightgbm,42,test
+8,9,being groomed,39,0.05595408895265423,0.09989864458335891,True,Social Interaction,True,lightgbm,42,test
+9,10,aggressing,1,0.0014347202295552368,0.0014347202295552368,True,Social Interaction,False,lightgbm,42,test
+10,11,embracing,16,0.02295552367288379,0.4787578454803656,True,Social Interaction,True,lightgbm,42,test
+11,12,begging,5,0.007173601147776184,0.007173601147776184,True,Social Interaction,False,lightgbm,42,test
+12,13,being begged from,5,0.007173601147776184,0.004897806742449138,True,Social Interaction,False,lightgbm,42,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,lightgbm,42,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,lightgbm,42,test
+15,16,carrying,10,0.014347202295552367,0.1219254768744066,True,Social Interaction,True,lightgbm,42,test
+16,17,being carried,5,0.007173601147776184,0.18099859792659154,True,Social Interaction,True,lightgbm,42,test
+17,18,nursing,10,0.014347202295552367,0.2689829560715943,True,Social Interaction,True,lightgbm,42,test
+18,19,being nursed,10,0.014347202295552367,0.047593295761995405,True,Social Interaction,True,lightgbm,42,test
+19,20,playing,41,0.058823529411764705,0.5199290160487213,True,Social Interaction,True,lightgbm,42,test
+20,21,touching,126,0.18077474892395984,0.19450968351319617,True,Social Interaction,True,lightgbm,42,test
+21,22,erection,1,0.0014347202295552368,0.0014347202295552368,True,Others,False,lightgbm,42,test
+22,23,displaying,53,0.07604017216642754,0.05958393264242204,True,Others,False,lightgbm,42,test
+0,1,moving,38,0.052924791086350974,0.5261442676239207,True,Locomotion,True,lightgbm,43,val
+1,2,climbing,70,0.09749303621169916,0.545436090918179,True,Locomotion,True,lightgbm,43,val
+2,3,resting,201,0.2799442896935933,0.45539701206034056,True,Locomotion,True,lightgbm,43,val
+3,4,sleeping,4,0.005571030640668524,0.03581854229830599,True,Locomotion,True,lightgbm,43,val
+4,5,solitary object playing,81,0.11281337047353761,0.4664744002351796,True,Object Interaction,True,lightgbm,43,val
+5,6,eating,52,0.07242339832869081,0.39025425787618157,True,Object Interaction,True,lightgbm,43,val
+6,7,manipulating object,12,0.016713091922005572,0.01907527986832165,True,Object Interaction,True,lightgbm,43,val
+7,8,grooming,58,0.0807799442896936,0.28276013377413556,True,Social Interaction,True,lightgbm,43,val
+8,9,being groomed,61,0.08495821727019498,0.19161267883684976,True,Social Interaction,True,lightgbm,43,val
+9,10,aggressing,36,0.05013927576601671,0.050001406825919366,True,Social Interaction,False,lightgbm,43,val
+10,11,embracing,6,0.008356545961002786,0.51125116713352,True,Social Interaction,True,lightgbm,43,val
+11,12,begging,40,0.055710306406685235,0.055710306406685235,True,Social Interaction,False,lightgbm,43,val
+12,13,being begged from,42,0.0584958217270195,0.12275026382461228,True,Social Interaction,False,lightgbm,43,val
+13,14,taking object,7,0.009749303621169917,0.009551259521646838,True,Social Interaction,False,lightgbm,43,val
+14,15,losing object,7,0.009749303621169917,0.006868578118049248,True,Social Interaction,False,lightgbm,43,val
+15,16,carrying,5,0.006963788300835654,0.033411175038668625,True,Social Interaction,True,lightgbm,43,val
+16,17,being carried,5,0.006963788300835654,0.29493506493506494,True,Social Interaction,True,lightgbm,43,val
+17,18,nursing,20,0.027855153203342618,0.2689105721976137,True,Social Interaction,True,lightgbm,43,val
+18,19,being nursed,10,0.013927576601671309,0.07084868466193718,True,Social Interaction,True,lightgbm,43,val
+19,20,playing,49,0.06824512534818941,0.5829921856347667,True,Social Interaction,True,lightgbm,43,val
+20,21,touching,86,0.11977715877437325,0.27795815755972075,True,Social Interaction,True,lightgbm,43,val
+21,22,erection,0,0.0,,False,Others,False,lightgbm,43,val
+22,23,displaying,36,0.05013927576601671,0.03293263810750652,True,Others,False,lightgbm,43,val
+0,1,moving,64,0.09182209469153516,0.6068797858407191,True,Locomotion,True,lightgbm,43,test
+1,2,climbing,14,0.020086083213773313,0.17629558592564337,True,Locomotion,True,lightgbm,43,test
+2,3,resting,247,0.35437589670014347,0.6230173196309062,True,Locomotion,True,lightgbm,43,test
+3,4,sleeping,9,0.01291248206599713,0.7812433862433863,True,Locomotion,True,lightgbm,43,test
+4,5,solitary object playing,121,0.17360114777618366,0.4908848840664493,True,Object Interaction,True,lightgbm,43,test
+5,6,eating,42,0.06025824964131994,0.5553718773136063,True,Object Interaction,True,lightgbm,43,test
+6,7,manipulating object,16,0.02295552367288379,0.042951799437840256,True,Object Interaction,True,lightgbm,43,test
+7,8,grooming,42,0.06025824964131994,0.08694502024278535,True,Social Interaction,True,lightgbm,43,test
+8,9,being groomed,39,0.05595408895265423,0.09702457869534117,True,Social Interaction,True,lightgbm,43,test
+9,10,aggressing,1,0.0014347202295552368,0.0014347202295552368,True,Social Interaction,False,lightgbm,43,test
+10,11,embracing,16,0.02295552367288379,0.37645850799178615,True,Social Interaction,True,lightgbm,43,test
+11,12,begging,5,0.007173601147776184,0.007173601147776184,True,Social Interaction,False,lightgbm,43,test
+12,13,being begged from,5,0.007173601147776184,0.013976044603059857,True,Social Interaction,False,lightgbm,43,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,lightgbm,43,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,lightgbm,43,test
+15,16,carrying,10,0.014347202295552367,0.18058815476462534,True,Social Interaction,True,lightgbm,43,test
+16,17,being carried,5,0.007173601147776184,0.37483476132190946,True,Social Interaction,True,lightgbm,43,test
+17,18,nursing,10,0.014347202295552367,0.6149460422989834,True,Social Interaction,True,lightgbm,43,test
+18,19,being nursed,10,0.014347202295552367,0.028414748882784824,True,Social Interaction,True,lightgbm,43,test
+19,20,playing,41,0.058823529411764705,0.561818955755114,True,Social Interaction,True,lightgbm,43,test
+20,21,touching,126,0.18077474892395984,0.197873589541635,True,Social Interaction,True,lightgbm,43,test
+21,22,erection,1,0.0014347202295552368,0.0014347202295552368,True,Others,False,lightgbm,43,test
+22,23,displaying,53,0.07604017216642754,0.1185379319720936,True,Others,False,lightgbm,43,test
+0,1,moving,38,0.052924791086350974,0.509765058400307,True,Locomotion,True,lightgbm,44,val
+1,2,climbing,70,0.09749303621169916,0.487102147977896,True,Locomotion,True,lightgbm,44,val
+2,3,resting,201,0.2799442896935933,0.461469471865257,True,Locomotion,True,lightgbm,44,val
+3,4,sleeping,4,0.005571030640668524,0.026247614360004327,True,Locomotion,True,lightgbm,44,val
+4,5,solitary object playing,81,0.11281337047353761,0.44897983180712864,True,Object Interaction,True,lightgbm,44,val
+5,6,eating,52,0.07242339832869081,0.35739860500907344,True,Object Interaction,True,lightgbm,44,val
+6,7,manipulating object,12,0.016713091922005572,0.016072706852965794,True,Object Interaction,True,lightgbm,44,val
+7,8,grooming,58,0.0807799442896936,0.25507625841611864,True,Social Interaction,True,lightgbm,44,val
+8,9,being groomed,61,0.08495821727019498,0.1874338692183653,True,Social Interaction,True,lightgbm,44,val
+9,10,aggressing,36,0.05013927576601671,0.07761812171213074,True,Social Interaction,False,lightgbm,44,val
+10,11,embracing,6,0.008356545961002786,0.5708576447706882,True,Social Interaction,True,lightgbm,44,val
+11,12,begging,40,0.055710306406685235,0.055710306406685235,True,Social Interaction,False,lightgbm,44,val
+12,13,being begged from,42,0.0584958217270195,0.20867446241330523,True,Social Interaction,False,lightgbm,44,val
+13,14,taking object,7,0.009749303621169917,0.009496785348136846,True,Social Interaction,False,lightgbm,44,val
+14,15,losing object,7,0.009749303621169917,0.008997585529666976,True,Social Interaction,False,lightgbm,44,val
+15,16,carrying,5,0.006963788300835654,0.05890595894100772,True,Social Interaction,True,lightgbm,44,val
+16,17,being carried,5,0.006963788300835654,0.1697379804721295,True,Social Interaction,True,lightgbm,44,val
+17,18,nursing,20,0.027855153203342618,0.05197137783662907,True,Social Interaction,True,lightgbm,44,val
+18,19,being nursed,10,0.013927576601671309,0.35667592404434506,True,Social Interaction,True,lightgbm,44,val
+19,20,playing,49,0.06824512534818941,0.5737060298667244,True,Social Interaction,True,lightgbm,44,val
+20,21,touching,86,0.11977715877437325,0.21983657392599032,True,Social Interaction,True,lightgbm,44,val
+21,22,erection,0,0.0,,False,Others,False,lightgbm,44,val
+22,23,displaying,36,0.05013927576601671,0.05013927576601671,True,Others,False,lightgbm,44,val
+0,1,moving,64,0.09182209469153516,0.596267301572307,True,Locomotion,True,lightgbm,44,test
+1,2,climbing,14,0.020086083213773313,0.20368875758805605,True,Locomotion,True,lightgbm,44,test
+2,3,resting,247,0.35437589670014347,0.626297258765411,True,Locomotion,True,lightgbm,44,test
+3,4,sleeping,9,0.01291248206599713,0.781368363437329,True,Locomotion,True,lightgbm,44,test
+4,5,solitary object playing,121,0.17360114777618366,0.4718429827732856,True,Object Interaction,True,lightgbm,44,test
+5,6,eating,42,0.06025824964131994,0.5993207573045877,True,Object Interaction,True,lightgbm,44,test
+6,7,manipulating object,16,0.02295552367288379,0.03847047035137415,True,Object Interaction,True,lightgbm,44,test
+7,8,grooming,42,0.06025824964131994,0.08699281176314605,True,Social Interaction,True,lightgbm,44,test
+8,9,being groomed,39,0.05595408895265423,0.09742991048215059,True,Social Interaction,True,lightgbm,44,test
+9,10,aggressing,1,0.0014347202295552368,0.001851851851851852,True,Social Interaction,False,lightgbm,44,test
+10,11,embracing,16,0.02295552367288379,0.36000142168243293,True,Social Interaction,True,lightgbm,44,test
+11,12,begging,5,0.007173601147776184,0.007173601147776184,True,Social Interaction,False,lightgbm,44,test
+12,13,being begged from,5,0.007173601147776184,0.02376813326956799,True,Social Interaction,False,lightgbm,44,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,lightgbm,44,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,lightgbm,44,test
+15,16,carrying,10,0.014347202295552367,0.21195860174308448,True,Social Interaction,True,lightgbm,44,test
+16,17,being carried,5,0.007173601147776184,0.0937606590547767,True,Social Interaction,True,lightgbm,44,test
+17,18,nursing,10,0.014347202295552367,0.23824203695414592,True,Social Interaction,True,lightgbm,44,test
+18,19,being nursed,10,0.014347202295552367,0.11641520350835036,True,Social Interaction,True,lightgbm,44,test
+19,20,playing,41,0.058823529411764705,0.5945482795935667,True,Social Interaction,True,lightgbm,44,test
+20,21,touching,126,0.18077474892395984,0.17296151633273132,True,Social Interaction,True,lightgbm,44,test
+21,22,erection,1,0.0014347202295552368,0.0014347202295552368,True,Others,False,lightgbm,44,test
+22,23,displaying,53,0.07604017216642754,0.07604017216642754,True,Others,False,lightgbm,44,test
+0,1,moving,38,0.052924791086350974,0.428090408414632,True,Locomotion,True,knn,42,val
+1,2,climbing,70,0.09749303621169916,0.5317489776435775,True,Locomotion,True,knn,42,val
+2,3,resting,201,0.2799442896935933,0.5127666151404829,True,Locomotion,True,knn,42,val
+3,4,sleeping,4,0.005571030640668524,0.03204846080163877,True,Locomotion,True,knn,42,val
+4,5,solitary object playing,81,0.11281337047353761,0.3917725678406393,True,Object Interaction,True,knn,42,val
+5,6,eating,52,0.07242339832869081,0.3937969520840309,True,Object Interaction,True,knn,42,val
+6,7,manipulating object,12,0.016713091922005572,0.02096780648672878,True,Object Interaction,True,knn,42,val
+7,8,grooming,58,0.0807799442896936,0.08981525531070039,True,Social Interaction,True,knn,42,val
+8,9,being groomed,61,0.08495821727019498,0.2058442676563555,True,Social Interaction,True,knn,42,val
+9,10,aggressing,36,0.05013927576601671,0.05013927576601671,True,Social Interaction,False,knn,42,val
+10,11,embracing,6,0.008356545961002786,0.19059699113606038,True,Social Interaction,True,knn,42,val
+11,12,begging,40,0.055710306406685235,0.055710306406685235,True,Social Interaction,False,knn,42,val
+12,13,being begged from,42,0.0584958217270195,0.0584958217270195,True,Social Interaction,False,knn,42,val
+13,14,taking object,7,0.009749303621169917,0.009749303621169917,True,Social Interaction,False,knn,42,val
+14,15,losing object,7,0.009749303621169917,0.009749303621169917,True,Social Interaction,False,knn,42,val
+15,16,carrying,5,0.006963788300835654,0.1399116044814472,True,Social Interaction,True,knn,42,val
+16,17,being carried,5,0.006963788300835654,0.3828314777327936,True,Social Interaction,True,knn,42,val
+17,18,nursing,20,0.027855153203342618,0.9900000000000002,True,Social Interaction,True,knn,42,val
+18,19,being nursed,10,0.013927576601671309,0.2940262653760839,True,Social Interaction,True,knn,42,val
+19,20,playing,49,0.06824512534818941,0.3014475551449398,True,Social Interaction,True,knn,42,val
+20,21,touching,86,0.11977715877437325,0.44536757059220056,True,Social Interaction,True,knn,42,val
+21,22,erection,0,0.0,,False,Others,False,knn,42,val
+22,23,displaying,36,0.05013927576601671,0.16469491611054504,True,Others,False,knn,42,val
+0,1,moving,64,0.09182209469153516,0.5268311025410918,True,Locomotion,True,knn,42,test
+1,2,climbing,14,0.020086083213773313,0.1938042318935713,True,Locomotion,True,knn,42,test
+2,3,resting,247,0.35437589670014347,0.6894462048602743,True,Locomotion,True,knn,42,test
+3,4,sleeping,9,0.01291248206599713,0.6221119036908511,True,Locomotion,True,knn,42,test
+4,5,solitary object playing,121,0.17360114777618366,0.3768751038688594,True,Object Interaction,True,knn,42,test
+5,6,eating,42,0.06025824964131994,0.38250388428254284,True,Object Interaction,True,knn,42,test
+6,7,manipulating object,16,0.02295552367288379,0.06324168152492098,True,Object Interaction,True,knn,42,test
+7,8,grooming,42,0.06025824964131994,0.06481911366920809,True,Social Interaction,True,knn,42,test
+8,9,being groomed,39,0.05595408895265423,0.16399136438446998,True,Social Interaction,True,knn,42,test
+9,10,aggressing,1,0.0014347202295552368,0.0014347202295552368,True,Social Interaction,False,knn,42,test
+10,11,embracing,16,0.02295552367288379,0.11994547286662098,True,Social Interaction,True,knn,42,test
+11,12,begging,5,0.007173601147776184,0.007173601147776184,True,Social Interaction,False,knn,42,test
+12,13,being begged from,5,0.007173601147776184,0.007173601147776184,True,Social Interaction,False,knn,42,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,knn,42,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,knn,42,test
+15,16,carrying,10,0.014347202295552367,0.29815954889817586,True,Social Interaction,True,knn,42,test
+16,17,being carried,5,0.007173601147776184,0.10595412058228891,True,Social Interaction,True,knn,42,test
+17,18,nursing,10,0.014347202295552367,0.5568730189957811,True,Social Interaction,True,knn,42,test
+18,19,being nursed,10,0.014347202295552367,0.30073024293276013,True,Social Interaction,True,knn,42,test
+19,20,playing,41,0.058823529411764705,0.22091966012828068,True,Social Interaction,True,knn,42,test
+20,21,touching,126,0.18077474892395984,0.33969191725962894,True,Social Interaction,True,knn,42,test
+21,22,erection,1,0.0014347202295552368,0.0014347202295552368,True,Others,False,knn,42,test
+22,23,displaying,53,0.07604017216642754,0.07604017216642754,True,Others,False,knn,42,test
+0,1,moving,38,0.052924791086350974,0.428090408414632,True,Locomotion,True,knn,43,val
+1,2,climbing,70,0.09749303621169916,0.5317489776435775,True,Locomotion,True,knn,43,val
+2,3,resting,201,0.2799442896935933,0.5127666151404829,True,Locomotion,True,knn,43,val
+3,4,sleeping,4,0.005571030640668524,0.03204846080163877,True,Locomotion,True,knn,43,val
+4,5,solitary object playing,81,0.11281337047353761,0.3917725678406393,True,Object Interaction,True,knn,43,val
+5,6,eating,52,0.07242339832869081,0.3937969520840309,True,Object Interaction,True,knn,43,val
+6,7,manipulating object,12,0.016713091922005572,0.02096780648672878,True,Object Interaction,True,knn,43,val
+7,8,grooming,58,0.0807799442896936,0.08981525531070039,True,Social Interaction,True,knn,43,val
+8,9,being groomed,61,0.08495821727019498,0.2058442676563555,True,Social Interaction,True,knn,43,val
+9,10,aggressing,36,0.05013927576601671,0.05013927576601671,True,Social Interaction,False,knn,43,val
+10,11,embracing,6,0.008356545961002786,0.19059699113606038,True,Social Interaction,True,knn,43,val
+11,12,begging,40,0.055710306406685235,0.055710306406685235,True,Social Interaction,False,knn,43,val
+12,13,being begged from,42,0.0584958217270195,0.0584958217270195,True,Social Interaction,False,knn,43,val
+13,14,taking object,7,0.009749303621169917,0.009749303621169917,True,Social Interaction,False,knn,43,val
+14,15,losing object,7,0.009749303621169917,0.009749303621169917,True,Social Interaction,False,knn,43,val
+15,16,carrying,5,0.006963788300835654,0.1399116044814472,True,Social Interaction,True,knn,43,val
+16,17,being carried,5,0.006963788300835654,0.3828314777327936,True,Social Interaction,True,knn,43,val
+17,18,nursing,20,0.027855153203342618,0.9900000000000002,True,Social Interaction,True,knn,43,val
+18,19,being nursed,10,0.013927576601671309,0.2940262653760839,True,Social Interaction,True,knn,43,val
+19,20,playing,49,0.06824512534818941,0.3014475551449398,True,Social Interaction,True,knn,43,val
+20,21,touching,86,0.11977715877437325,0.44536757059220056,True,Social Interaction,True,knn,43,val
+21,22,erection,0,0.0,,False,Others,False,knn,43,val
+22,23,displaying,36,0.05013927576601671,0.16469491611054504,True,Others,False,knn,43,val
+0,1,moving,64,0.09182209469153516,0.5268311025410918,True,Locomotion,True,knn,43,test
+1,2,climbing,14,0.020086083213773313,0.1938042318935713,True,Locomotion,True,knn,43,test
+2,3,resting,247,0.35437589670014347,0.6894462048602743,True,Locomotion,True,knn,43,test
+3,4,sleeping,9,0.01291248206599713,0.6221119036908511,True,Locomotion,True,knn,43,test
+4,5,solitary object playing,121,0.17360114777618366,0.3768751038688594,True,Object Interaction,True,knn,43,test
+5,6,eating,42,0.06025824964131994,0.38250388428254284,True,Object Interaction,True,knn,43,test
+6,7,manipulating object,16,0.02295552367288379,0.06324168152492098,True,Object Interaction,True,knn,43,test
+7,8,grooming,42,0.06025824964131994,0.06481911366920809,True,Social Interaction,True,knn,43,test
+8,9,being groomed,39,0.05595408895265423,0.16399136438446998,True,Social Interaction,True,knn,43,test
+9,10,aggressing,1,0.0014347202295552368,0.0014347202295552368,True,Social Interaction,False,knn,43,test
+10,11,embracing,16,0.02295552367288379,0.11994547286662098,True,Social Interaction,True,knn,43,test
+11,12,begging,5,0.007173601147776184,0.007173601147776184,True,Social Interaction,False,knn,43,test
+12,13,being begged from,5,0.007173601147776184,0.007173601147776184,True,Social Interaction,False,knn,43,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,knn,43,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,knn,43,test
+15,16,carrying,10,0.014347202295552367,0.29815954889817586,True,Social Interaction,True,knn,43,test
+16,17,being carried,5,0.007173601147776184,0.10595412058228891,True,Social Interaction,True,knn,43,test
+17,18,nursing,10,0.014347202295552367,0.5568730189957811,True,Social Interaction,True,knn,43,test
+18,19,being nursed,10,0.014347202295552367,0.30073024293276013,True,Social Interaction,True,knn,43,test
+19,20,playing,41,0.058823529411764705,0.22091966012828068,True,Social Interaction,True,knn,43,test
+20,21,touching,126,0.18077474892395984,0.33969191725962894,True,Social Interaction,True,knn,43,test
+21,22,erection,1,0.0014347202295552368,0.0014347202295552368,True,Others,False,knn,43,test
+22,23,displaying,53,0.07604017216642754,0.07604017216642754,True,Others,False,knn,43,test
+0,1,moving,38,0.052924791086350974,0.428090408414632,True,Locomotion,True,knn,44,val
+1,2,climbing,70,0.09749303621169916,0.5317489776435775,True,Locomotion,True,knn,44,val
+2,3,resting,201,0.2799442896935933,0.5127666151404829,True,Locomotion,True,knn,44,val
+3,4,sleeping,4,0.005571030640668524,0.03204846080163877,True,Locomotion,True,knn,44,val
+4,5,solitary object playing,81,0.11281337047353761,0.3917725678406393,True,Object Interaction,True,knn,44,val
+5,6,eating,52,0.07242339832869081,0.3937969520840309,True,Object Interaction,True,knn,44,val
+6,7,manipulating object,12,0.016713091922005572,0.02096780648672878,True,Object Interaction,True,knn,44,val
+7,8,grooming,58,0.0807799442896936,0.08981525531070039,True,Social Interaction,True,knn,44,val
+8,9,being groomed,61,0.08495821727019498,0.2058442676563555,True,Social Interaction,True,knn,44,val
+9,10,aggressing,36,0.05013927576601671,0.05013927576601671,True,Social Interaction,False,knn,44,val
+10,11,embracing,6,0.008356545961002786,0.19059699113606038,True,Social Interaction,True,knn,44,val
+11,12,begging,40,0.055710306406685235,0.055710306406685235,True,Social Interaction,False,knn,44,val
+12,13,being begged from,42,0.0584958217270195,0.0584958217270195,True,Social Interaction,False,knn,44,val
+13,14,taking object,7,0.009749303621169917,0.009749303621169917,True,Social Interaction,False,knn,44,val
+14,15,losing object,7,0.009749303621169917,0.009749303621169917,True,Social Interaction,False,knn,44,val
+15,16,carrying,5,0.006963788300835654,0.1399116044814472,True,Social Interaction,True,knn,44,val
+16,17,being carried,5,0.006963788300835654,0.3828314777327936,True,Social Interaction,True,knn,44,val
+17,18,nursing,20,0.027855153203342618,0.9900000000000002,True,Social Interaction,True,knn,44,val
+18,19,being nursed,10,0.013927576601671309,0.2940262653760839,True,Social Interaction,True,knn,44,val
+19,20,playing,49,0.06824512534818941,0.3014475551449398,True,Social Interaction,True,knn,44,val
+20,21,touching,86,0.11977715877437325,0.44536757059220056,True,Social Interaction,True,knn,44,val
+21,22,erection,0,0.0,,False,Others,False,knn,44,val
+22,23,displaying,36,0.05013927576601671,0.16469491611054504,True,Others,False,knn,44,val
+0,1,moving,64,0.09182209469153516,0.5268311025410918,True,Locomotion,True,knn,44,test
+1,2,climbing,14,0.020086083213773313,0.1938042318935713,True,Locomotion,True,knn,44,test
+2,3,resting,247,0.35437589670014347,0.6894462048602743,True,Locomotion,True,knn,44,test
+3,4,sleeping,9,0.01291248206599713,0.6221119036908511,True,Locomotion,True,knn,44,test
+4,5,solitary object playing,121,0.17360114777618366,0.3768751038688594,True,Object Interaction,True,knn,44,test
+5,6,eating,42,0.06025824964131994,0.38250388428254284,True,Object Interaction,True,knn,44,test
+6,7,manipulating object,16,0.02295552367288379,0.06324168152492098,True,Object Interaction,True,knn,44,test
+7,8,grooming,42,0.06025824964131994,0.06481911366920809,True,Social Interaction,True,knn,44,test
+8,9,being groomed,39,0.05595408895265423,0.16399136438446998,True,Social Interaction,True,knn,44,test
+9,10,aggressing,1,0.0014347202295552368,0.0014347202295552368,True,Social Interaction,False,knn,44,test
+10,11,embracing,16,0.02295552367288379,0.11994547286662098,True,Social Interaction,True,knn,44,test
+11,12,begging,5,0.007173601147776184,0.007173601147776184,True,Social Interaction,False,knn,44,test
+12,13,being begged from,5,0.007173601147776184,0.007173601147776184,True,Social Interaction,False,knn,44,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,knn,44,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,knn,44,test
+15,16,carrying,10,0.014347202295552367,0.29815954889817586,True,Social Interaction,True,knn,44,test
+16,17,being carried,5,0.007173601147776184,0.10595412058228891,True,Social Interaction,True,knn,44,test
+17,18,nursing,10,0.014347202295552367,0.5568730189957811,True,Social Interaction,True,knn,44,test
+18,19,being nursed,10,0.014347202295552367,0.30073024293276013,True,Social Interaction,True,knn,44,test
+19,20,playing,41,0.058823529411764705,0.22091966012828068,True,Social Interaction,True,knn,44,test
+20,21,touching,126,0.18077474892395984,0.33969191725962894,True,Social Interaction,True,knn,44,test
+21,22,erection,1,0.0014347202295552368,0.0014347202295552368,True,Others,False,knn,44,test
+22,23,displaying,53,0.07604017216642754,0.07604017216642754,True,Others,False,knn,44,test
+0,1,moving,38,0.052924791086350974,0.5053633565176564,True,Locomotion,True,ensemble_linear_attentive,42,val
+1,2,climbing,70,0.09749303621169916,0.6133676600037956,True,Locomotion,True,ensemble_linear_attentive,42,val
+2,3,resting,201,0.2799442896935933,0.49585214886656914,True,Locomotion,True,ensemble_linear_attentive,42,val
+3,4,sleeping,4,0.005571030640668524,0.026393707416674808,True,Locomotion,True,ensemble_linear_attentive,42,val
+4,5,solitary object playing,81,0.11281337047353761,0.35034778558217095,True,Object Interaction,True,ensemble_linear_attentive,42,val
+5,6,eating,52,0.07242339832869081,0.31567044323467575,True,Object Interaction,True,ensemble_linear_attentive,42,val
+6,7,manipulating object,12,0.016713091922005572,0.039983410649955586,True,Object Interaction,True,ensemble_linear_attentive,42,val
+7,8,grooming,58,0.0807799442896936,0.1794548881855783,True,Social Interaction,True,ensemble_linear_attentive,42,val
+8,9,being groomed,61,0.08495821727019498,0.1794419058851131,True,Social Interaction,True,ensemble_linear_attentive,42,val
+9,10,aggressing,36,0.05013927576601671,0.14944437602342017,True,Social Interaction,False,ensemble_linear_attentive,42,val
+10,11,embracing,6,0.008356545961002786,0.2589961510459291,True,Social Interaction,True,ensemble_linear_attentive,42,val
+11,12,begging,40,0.055710306406685235,0.05204806525062366,True,Social Interaction,False,ensemble_linear_attentive,42,val
+12,13,being begged from,42,0.0584958217270195,0.037818116123192184,True,Social Interaction,False,ensemble_linear_attentive,42,val
+13,14,taking object,7,0.009749303621169917,0.014578064499141858,True,Social Interaction,False,ensemble_linear_attentive,42,val
+14,15,losing object,7,0.009749303621169917,0.009142089969203075,True,Social Interaction,False,ensemble_linear_attentive,42,val
+15,16,carrying,5,0.006963788300835654,0.39837535014005604,True,Social Interaction,True,ensemble_linear_attentive,42,val
+16,17,being carried,5,0.006963788300835654,0.39828282828282824,True,Social Interaction,True,ensemble_linear_attentive,42,val
+17,18,nursing,20,0.027855153203342618,0.2682984719307058,True,Social Interaction,True,ensemble_linear_attentive,42,val
+18,19,being nursed,10,0.013927576601671309,0.6312324929971987,True,Social Interaction,True,ensemble_linear_attentive,42,val
+19,20,playing,49,0.06824512534818941,0.6195103531755721,True,Social Interaction,True,ensemble_linear_attentive,42,val
+20,21,touching,86,0.11977715877437325,0.4963701508493924,True,Social Interaction,True,ensemble_linear_attentive,42,val
+21,22,erection,0,0.0,,False,Others,False,ensemble_linear_attentive,42,val
+22,23,displaying,36,0.05013927576601671,0.25993819605865237,True,Others,False,ensemble_linear_attentive,42,val
+0,1,moving,64,0.09182209469153516,0.6674884770244381,True,Locomotion,True,ensemble_linear_attentive,42,test
+1,2,climbing,14,0.020086083213773313,0.12239579444655935,True,Locomotion,True,ensemble_linear_attentive,42,test
+2,3,resting,247,0.35437589670014347,0.662128740838674,True,Locomotion,True,ensemble_linear_attentive,42,test
+3,4,sleeping,9,0.01291248206599713,0.5993817485196795,True,Locomotion,True,ensemble_linear_attentive,42,test
+4,5,solitary object playing,121,0.17360114777618366,0.2875785283215353,True,Object Interaction,True,ensemble_linear_attentive,42,test
+5,6,eating,42,0.06025824964131994,0.48542362310718207,True,Object Interaction,True,ensemble_linear_attentive,42,test
+6,7,manipulating object,16,0.02295552367288379,0.04099980303495435,True,Object Interaction,True,ensemble_linear_attentive,42,test
+7,8,grooming,42,0.06025824964131994,0.1698811211556369,True,Social Interaction,True,ensemble_linear_attentive,42,test
+8,9,being groomed,39,0.05595408895265423,0.2072891374011563,True,Social Interaction,True,ensemble_linear_attentive,42,test
+9,10,aggressing,1,0.0014347202295552368,0.004310344827586207,True,Social Interaction,False,ensemble_linear_attentive,42,test
+10,11,embracing,16,0.02295552367288379,0.5580652051958812,True,Social Interaction,True,ensemble_linear_attentive,42,test
+11,12,begging,5,0.007173601147776184,0.009939301814239247,True,Social Interaction,False,ensemble_linear_attentive,42,test
+12,13,being begged from,5,0.007173601147776184,0.009460762791125699,True,Social Interaction,False,ensemble_linear_attentive,42,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,ensemble_linear_attentive,42,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,ensemble_linear_attentive,42,test
+15,16,carrying,10,0.014347202295552367,0.276459317566567,True,Social Interaction,True,ensemble_linear_attentive,42,test
+16,17,being carried,5,0.007173601147776184,0.28185754985754985,True,Social Interaction,True,ensemble_linear_attentive,42,test
+17,18,nursing,10,0.014347202295552367,0.1564044162322026,True,Social Interaction,True,ensemble_linear_attentive,42,test
+18,19,being nursed,10,0.014347202295552367,0.19744605838984444,True,Social Interaction,True,ensemble_linear_attentive,42,test
+19,20,playing,41,0.058823529411764705,0.5374068631642901,True,Social Interaction,True,ensemble_linear_attentive,42,test
+20,21,touching,126,0.18077474892395984,0.24044524587287106,True,Social Interaction,True,ensemble_linear_attentive,42,test
+21,22,erection,1,0.0014347202295552368,0.003937007874015748,True,Others,False,ensemble_linear_attentive,42,test
+22,23,displaying,53,0.07604017216642754,0.10173702027725284,True,Others,False,ensemble_linear_attentive,42,test
+0,1,moving,38,0.052924791086350974,0.5746972565019459,True,Locomotion,True,ensemble_linear_attentive,43,val
+1,2,climbing,70,0.09749303621169916,0.6412312387414768,True,Locomotion,True,ensemble_linear_attentive,43,val
+2,3,resting,201,0.2799442896935933,0.44990145056677266,True,Locomotion,True,ensemble_linear_attentive,43,val
+3,4,sleeping,4,0.005571030640668524,0.027283803778561072,True,Locomotion,True,ensemble_linear_attentive,43,val
+4,5,solitary object playing,81,0.11281337047353761,0.3495980251932274,True,Object Interaction,True,ensemble_linear_attentive,43,val
+5,6,eating,52,0.07242339832869081,0.47163483371132753,True,Object Interaction,True,ensemble_linear_attentive,43,val
+6,7,manipulating object,12,0.016713091922005572,0.056933399424869406,True,Object Interaction,True,ensemble_linear_attentive,43,val
+7,8,grooming,58,0.0807799442896936,0.27696340669261743,True,Social Interaction,True,ensemble_linear_attentive,43,val
+8,9,being groomed,61,0.08495821727019498,0.17594826917252113,True,Social Interaction,True,ensemble_linear_attentive,43,val
+9,10,aggressing,36,0.05013927576601671,0.1818463206499234,True,Social Interaction,False,ensemble_linear_attentive,43,val
+10,11,embracing,6,0.008356545961002786,0.9047619047619047,True,Social Interaction,True,ensemble_linear_attentive,43,val
+11,12,begging,40,0.055710306406685235,0.05407524018611732,True,Social Interaction,False,ensemble_linear_attentive,43,val
+12,13,being begged from,42,0.0584958217270195,0.04846614585672822,True,Social Interaction,False,ensemble_linear_attentive,43,val
+13,14,taking object,7,0.009749303621169917,0.015232699312276719,True,Social Interaction,False,ensemble_linear_attentive,43,val
+14,15,losing object,7,0.009749303621169917,0.006815380869083488,True,Social Interaction,False,ensemble_linear_attentive,43,val
+15,16,carrying,5,0.006963788300835654,0.5619777658239198,True,Social Interaction,True,ensemble_linear_attentive,43,val
+16,17,being carried,5,0.006963788300835654,0.340838231535906,True,Social Interaction,True,ensemble_linear_attentive,43,val
+17,18,nursing,20,0.027855153203342618,0.44916841047720757,True,Social Interaction,True,ensemble_linear_attentive,43,val
+18,19,being nursed,10,0.013927576601671309,0.6130479411695382,True,Social Interaction,True,ensemble_linear_attentive,43,val
+19,20,playing,49,0.06824512534818941,0.6396248578310515,True,Social Interaction,True,ensemble_linear_attentive,43,val
+20,21,touching,86,0.11977715877437325,0.3085851208259859,True,Social Interaction,True,ensemble_linear_attentive,43,val
+21,22,erection,0,0.0,,False,Others,False,ensemble_linear_attentive,43,val
+22,23,displaying,36,0.05013927576601671,0.21283302535430598,True,Others,False,ensemble_linear_attentive,43,val
+0,1,moving,64,0.09182209469153516,0.6293387711226374,True,Locomotion,True,ensemble_linear_attentive,43,test
+1,2,climbing,14,0.020086083213773313,0.4630947065789039,True,Locomotion,True,ensemble_linear_attentive,43,test
+2,3,resting,247,0.35437589670014347,0.6531429363484018,True,Locomotion,True,ensemble_linear_attentive,43,test
+3,4,sleeping,9,0.01291248206599713,0.7364576210119191,True,Locomotion,True,ensemble_linear_attentive,43,test
+4,5,solitary object playing,121,0.17360114777618366,0.4267631050117448,True,Object Interaction,True,ensemble_linear_attentive,43,test
+5,6,eating,42,0.06025824964131994,0.49686853096170475,True,Object Interaction,True,ensemble_linear_attentive,43,test
+6,7,manipulating object,16,0.02295552367288379,0.04021332254776175,True,Object Interaction,True,ensemble_linear_attentive,43,test
+7,8,grooming,42,0.06025824964131994,0.17862512138723002,True,Social Interaction,True,ensemble_linear_attentive,43,test
+8,9,being groomed,39,0.05595408895265423,0.12707480459001808,True,Social Interaction,True,ensemble_linear_attentive,43,test
+9,10,aggressing,1,0.0014347202295552368,0.008333333333333333,True,Social Interaction,False,ensemble_linear_attentive,43,test
+10,11,embracing,16,0.02295552367288379,0.6734838256935922,True,Social Interaction,True,ensemble_linear_attentive,43,test
+11,12,begging,5,0.007173601147776184,0.011491842681099602,True,Social Interaction,False,ensemble_linear_attentive,43,test
+12,13,being begged from,5,0.007173601147776184,0.005947223532214928,True,Social Interaction,False,ensemble_linear_attentive,43,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,ensemble_linear_attentive,43,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,ensemble_linear_attentive,43,test
+15,16,carrying,10,0.014347202295552367,0.5098317910160016,True,Social Interaction,True,ensemble_linear_attentive,43,test
+16,17,being carried,5,0.007173601147776184,0.14588915432393695,True,Social Interaction,True,ensemble_linear_attentive,43,test
+17,18,nursing,10,0.014347202295552367,0.11159221723983662,True,Social Interaction,True,ensemble_linear_attentive,43,test
+18,19,being nursed,10,0.014347202295552367,0.23528786214811281,True,Social Interaction,True,ensemble_linear_attentive,43,test
+19,20,playing,41,0.058823529411764705,0.4224126488290379,True,Social Interaction,True,ensemble_linear_attentive,43,test
+20,21,touching,126,0.18077474892395984,0.17578906221666296,True,Social Interaction,True,ensemble_linear_attentive,43,test
+21,22,erection,1,0.0014347202295552368,0.002680965147453083,True,Others,False,ensemble_linear_attentive,43,test
+22,23,displaying,53,0.07604017216642754,0.1037972229495959,True,Others,False,ensemble_linear_attentive,43,test
+0,1,moving,38,0.052924791086350974,0.5757179748817621,True,Locomotion,True,ensemble_linear_attentive,44,val
+1,2,climbing,70,0.09749303621169916,0.6261993248313854,True,Locomotion,True,ensemble_linear_attentive,44,val
+2,3,resting,201,0.2799442896935933,0.47506937014095396,True,Locomotion,True,ensemble_linear_attentive,44,val
+3,4,sleeping,4,0.005571030640668524,0.023696308387243233,True,Locomotion,True,ensemble_linear_attentive,44,val
+4,5,solitary object playing,81,0.11281337047353761,0.41458936772820226,True,Object Interaction,True,ensemble_linear_attentive,44,val
+5,6,eating,52,0.07242339832869081,0.42615283714055435,True,Object Interaction,True,ensemble_linear_attentive,44,val
+6,7,manipulating object,12,0.016713091922005572,0.07224097454297092,True,Object Interaction,True,ensemble_linear_attentive,44,val
+7,8,grooming,58,0.0807799442896936,0.22318299809866413,True,Social Interaction,True,ensemble_linear_attentive,44,val
+8,9,being groomed,61,0.08495821727019498,0.15207427532364748,True,Social Interaction,True,ensemble_linear_attentive,44,val
+9,10,aggressing,36,0.05013927576601671,0.14449729110230616,True,Social Interaction,False,ensemble_linear_attentive,44,val
+10,11,embracing,6,0.008356545961002786,0.976190476190476,True,Social Interaction,True,ensemble_linear_attentive,44,val
+11,12,begging,40,0.055710306406685235,0.06432631236469671,True,Social Interaction,False,ensemble_linear_attentive,44,val
+12,13,being begged from,42,0.0584958217270195,0.07335401517305126,True,Social Interaction,False,ensemble_linear_attentive,44,val
+13,14,taking object,7,0.009749303621169917,0.012609185253438944,True,Social Interaction,False,ensemble_linear_attentive,44,val
+14,15,losing object,7,0.009749303621169917,0.007375440728030269,True,Social Interaction,False,ensemble_linear_attentive,44,val
+15,16,carrying,5,0.006963788300835654,0.4664935064935065,True,Social Interaction,True,ensemble_linear_attentive,44,val
+16,17,being carried,5,0.006963788300835654,0.6699999999999999,True,Social Interaction,True,ensemble_linear_attentive,44,val
+17,18,nursing,20,0.027855153203342618,0.27921886234913923,True,Social Interaction,True,ensemble_linear_attentive,44,val
+18,19,being nursed,10,0.013927576601671309,0.38958585858585854,True,Social Interaction,True,ensemble_linear_attentive,44,val
+19,20,playing,49,0.06824512534818941,0.6987530967010747,True,Social Interaction,True,ensemble_linear_attentive,44,val
+20,21,touching,86,0.11977715877437325,0.4063038333833985,True,Social Interaction,True,ensemble_linear_attentive,44,val
+21,22,erection,0,0.0,,False,Others,False,ensemble_linear_attentive,44,val
+22,23,displaying,36,0.05013927576601671,0.1906741848236112,True,Others,False,ensemble_linear_attentive,44,val
+0,1,moving,64,0.09182209469153516,0.593554968468669,True,Locomotion,True,ensemble_linear_attentive,44,test
+1,2,climbing,14,0.020086083213773313,0.3216874800820169,True,Locomotion,True,ensemble_linear_attentive,44,test
+2,3,resting,247,0.35437589670014347,0.6342329071946008,True,Locomotion,True,ensemble_linear_attentive,44,test
+3,4,sleeping,9,0.01291248206599713,0.679281308239494,True,Locomotion,True,ensemble_linear_attentive,44,test
+4,5,solitary object playing,121,0.17360114777618366,0.450448871211795,True,Object Interaction,True,ensemble_linear_attentive,44,test
+5,6,eating,42,0.06025824964131994,0.3293043697554061,True,Object Interaction,True,ensemble_linear_attentive,44,test
+6,7,manipulating object,16,0.02295552367288379,0.05715790364766836,True,Object Interaction,True,ensemble_linear_attentive,44,test
+7,8,grooming,42,0.06025824964131994,0.11760004133093177,True,Social Interaction,True,ensemble_linear_attentive,44,test
+8,9,being groomed,39,0.05595408895265423,0.13864371980067103,True,Social Interaction,True,ensemble_linear_attentive,44,test
+9,10,aggressing,1,0.0014347202295552368,0.007575757575757576,True,Social Interaction,False,ensemble_linear_attentive,44,test
+10,11,embracing,16,0.02295552367288379,0.4073219461597267,True,Social Interaction,True,ensemble_linear_attentive,44,test
+11,12,begging,5,0.007173601147776184,0.009829032096233176,True,Social Interaction,False,ensemble_linear_attentive,44,test
+12,13,being begged from,5,0.007173601147776184,0.02515112277971973,True,Social Interaction,False,ensemble_linear_attentive,44,test
+13,14,taking object,0,0.0,,False,Social Interaction,False,ensemble_linear_attentive,44,test
+14,15,losing object,0,0.0,,False,Social Interaction,False,ensemble_linear_attentive,44,test
+15,16,carrying,10,0.014347202295552367,0.37720795094550985,True,Social Interaction,True,ensemble_linear_attentive,44,test
+16,17,being carried,5,0.007173601147776184,0.16830891330891332,True,Social Interaction,True,ensemble_linear_attentive,44,test
+17,18,nursing,10,0.014347202295552367,0.0489003510109677,True,Social Interaction,True,ensemble_linear_attentive,44,test
+18,19,being nursed,10,0.014347202295552367,0.09842350741625155,True,Social Interaction,True,ensemble_linear_attentive,44,test
+19,20,playing,41,0.058823529411764705,0.43160157646175795,True,Social Interaction,True,ensemble_linear_attentive,44,test
+20,21,touching,126,0.18077474892395984,0.20604633446673706,True,Social Interaction,True,ensemble_linear_attentive,44,test
+21,22,erection,1,0.0014347202295552368,0.0017513134851138354,True,Others,False,ensemble_linear_attentive,44,test
+22,23,displaying,53,0.07604017216642754,0.1217852133848448,True,Others,False,ensemble_linear_attentive,44,test
