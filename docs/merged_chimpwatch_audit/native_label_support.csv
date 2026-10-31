@@ -1,0 +1,93 @@
+dataset,split,native_label,eligible,records
+chimpact,test,being groomed,1,831
+chimpact,test,being nursed,1,340
+chimpact,test,embracing,1,731
+chimpact,test,grooming,1,1033
+chimpact,test,moving,1,64
+chimpact,test,nursing,1,327
+chimpact,test,playing,1,20
+chimpact,test,resting,1,2045
+chimpact,test,sleeping,1,494
+chimpact,test,solitary object playing,1,535
+chimpact,test,touching,1,73
+chimpact,train,aggressing,1,40
+chimpact,train,begging,1,45
+chimpact,train,being begged from,1,48
+chimpact,train,being carried,1,229
+chimpact,train,being groomed,0,22
+chimpact,train,being groomed,1,2163
+chimpact,train,being nursed,1,399
+chimpact,train,carrying,1,405
+chimpact,train,climbing,1,1213
+chimpact,train,displaying,1,93
+chimpact,train,eating,1,2895
+chimpact,train,embracing,1,2410
+chimpact,train,erection,1,1
+chimpact,train,grooming,1,2301
+chimpact,train,losing object,1,14
+chimpact,train,manipulating object,1,659
+chimpact,train,moving,1,3083
+chimpact,train,nursing,1,600
+chimpact,train,playing,1,3898
+chimpact,train,resting,0,53
+chimpact,train,resting,1,16328
+chimpact,train,sleeping,1,4184
+chimpact,train,solitary object playing,0,22
+chimpact,train,solitary object playing,1,8140
+chimpact,train,taking object,1,14
+chimpact,train,touching,1,4759
+chimpact,validation,being groomed,1,170
+chimpact,validation,being nursed,1,69
+chimpact,validation,eating,1,300
+chimpact,validation,embracing,1,1098
+chimpact,validation,grooming,1,170
+chimpact,validation,manipulating object,1,5
+chimpact,validation,moving,1,268
+chimpact,validation,nursing,1,69
+chimpact,validation,resting,1,1155
+chimpact,validation,sleeping,1,48
+chimpact,validation,solitary object playing,1,410
+chimpact,validation,touching,1,16
+chimpbehave,test,climbing_down,1,44
+chimpbehave,test,climbing_up,1,91
+chimpbehave,test,hanging,0,1007
+chimpbehave,test,sitting,1,18077
+chimpbehave,test,standing,1,1118
+chimpbehave,test,walking,1,2632
+chimpbehave,train,climbing_down,1,522
+chimpbehave,train,climbing_up,1,833
+chimpbehave,train,hanging,0,640
+chimpbehave,train,running,1,481
+chimpbehave,train,sitting,1,114398
+chimpbehave,train,standing,1,17085
+chimpbehave,train,walking,1,15611
+chimpbehave,validation,climbing_down,1,141
+chimpbehave,validation,climbing_up,1,311
+chimpbehave,validation,hanging,0,568
+chimpbehave,validation,running,1,127
+chimpbehave,validation,sitting,1,13448
+chimpbehave,validation,standing,1,3164
+chimpbehave,validation,walking,1,3074
+panaf500_chimp,test,climbing_down,1,132
+panaf500_chimp,test,climbing_up,1,56
+panaf500_chimp,test,hanging,0,640
+panaf500_chimp,test,sitting,1,5376
+panaf500_chimp,test,sitting_on_back,0,44
+panaf500_chimp,test,standing,1,3158
+panaf500_chimp,test,walking,1,4099
+panaf500_chimp,train,camera_interaction,0,878
+panaf500_chimp,train,climbing_down,1,1165
+panaf500_chimp,train,climbing_up,1,3423
+panaf500_chimp,train,hanging,0,6747
+panaf500_chimp,train,running,1,1186
+panaf500_chimp,train,sitting,1,40852
+panaf500_chimp,train,sitting_on_back,0,2004
+panaf500_chimp,train,standing,1,20851
+panaf500_chimp,train,walking,1,34968
+panaf500_chimp,validation,climbing_down,1,27
+panaf500_chimp,validation,climbing_up,1,326
+panaf500_chimp,validation,hanging,0,1159
+panaf500_chimp,validation,running,1,592
+panaf500_chimp,validation,sitting,1,3552
+panaf500_chimp,validation,standing,1,3240
+panaf500_chimp,validation,walking,1,6154

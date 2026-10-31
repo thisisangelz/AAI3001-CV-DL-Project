@@ -1,0 +1,208 @@
+dataset,split,label,positive,negative,unknown,positive_all,positive_source_groups,positive_videos
+chimpact,test,aggressing,0,5991,0,0,0,0
+chimpact,test,begging,0,5991,0,0,0,0
+chimpact,test,being begged from,0,5991,0,0,0,0
+chimpact,test,being carried,0,5991,0,0,0,0
+chimpact,test,being groomed,831,5160,0,831,2,7
+chimpact,test,being nursed,340,5651,0,340,2,4
+chimpact,test,carrying,0,5991,0,0,0,0
+chimpact,test,climbing,0,5991,0,0,0,0
+chimpact,test,displaying,0,5991,0,0,0,0
+chimpact,test,eating,0,5991,0,0,0,0
+chimpact,test,embracing,731,5260,0,731,2,4
+chimpact,test,erection,0,5991,0,0,0,0
+chimpact,test,grooming,1033,4958,0,1033,2,7
+chimpact,test,losing object,0,5991,0,0,0,0
+chimpact,test,manipulating object,0,5991,0,0,0,0
+chimpact,test,moving,64,5927,0,64,1,5
+chimpact,test,nursing,327,5664,0,327,2,4
+chimpact,test,playing,20,5971,0,20,1,1
+chimpact,test,resting,2045,3946,0,2045,1,7
+chimpact,test,sleeping,494,5497,0,494,1,4
+chimpact,test,solitary object playing,535,5456,0,535,1,4
+chimpact,test,taking object,0,5991,0,0,0,0
+chimpact,test,touching,73,5918,0,73,2,2
+chimpact,train,aggressing,40,46727,0,40,2,3
+chimpact,train,begging,45,46722,0,45,1,2
+chimpact,train,being begged from,48,46719,0,48,1,3
+chimpact,train,being carried,229,46538,0,229,5,11
+chimpact,train,being groomed,2163,44604,0,2185,7,21
+chimpact,train,being nursed,399,46368,0,399,2,4
+chimpact,train,carrying,405,46362,0,405,6,14
+chimpact,train,climbing,1213,45554,0,1213,14,55
+chimpact,train,displaying,93,46674,0,93,3,3
+chimpact,train,eating,2895,43872,0,2895,10,36
+chimpact,train,embracing,2410,44357,0,2410,9,23
+chimpact,train,erection,1,46766,0,1,1,1
+chimpact,train,grooming,2301,44466,0,2301,7,23
+chimpact,train,losing object,14,46753,0,14,2,2
+chimpact,train,manipulating object,659,46108,0,659,12,18
+chimpact,train,moving,3083,43684,0,3083,17,81
+chimpact,train,nursing,600,46167,0,600,3,6
+chimpact,train,playing,3898,42869,0,3898,10,38
+chimpact,train,resting,16328,30439,0,16381,18,120
+chimpact,train,sleeping,4184,42583,0,4184,6,34
+chimpact,train,solitary object playing,8140,38627,0,8162,18,96
+chimpact,train,taking object,14,46753,0,14,2,2
+chimpact,train,touching,4759,42008,0,4759,18,57
+chimpact,validation,aggressing,0,3465,0,0,0,0
+chimpact,validation,begging,0,3465,0,0,0,0
+chimpact,validation,being begged from,0,3465,0,0,0,0
+chimpact,validation,being carried,0,3465,0,0,0,0
+chimpact,validation,being groomed,170,3295,0,170,1,2
+chimpact,validation,being nursed,69,3396,0,69,1,2
+chimpact,validation,carrying,0,3465,0,0,0,0
+chimpact,validation,climbing,0,3465,0,0,0,0
+chimpact,validation,displaying,0,3465,0,0,0,0
+chimpact,validation,eating,300,3165,0,300,1,3
+chimpact,validation,embracing,1098,2367,0,1098,2,7
+chimpact,validation,erection,0,3465,0,0,0,0
+chimpact,validation,grooming,170,3295,0,170,1,2
+chimpact,validation,losing object,0,3465,0,0,0,0
+chimpact,validation,manipulating object,5,3460,0,5,1,1
+chimpact,validation,moving,268,3197,0,268,2,6
+chimpact,validation,nursing,69,3396,0,69,1,2
+chimpact,validation,playing,0,3465,0,0,0,0
+chimpact,validation,resting,1155,2310,0,1155,2,6
+chimpact,validation,sleeping,48,3417,0,48,1,1
+chimpact,validation,solitary object playing,410,3055,0,410,2,6
+chimpact,validation,taking object,0,3465,0,0,0,0
+chimpact,validation,touching,16,3449,0,16,1,1
+chimpbehave,test,aggressing,0,0,21962,0,0,0
+chimpbehave,test,begging,0,0,21962,0,0,0
+chimpbehave,test,being begged from,0,0,21962,0,0,0
+chimpbehave,test,being carried,0,0,21962,0,0,0
+chimpbehave,test,being groomed,0,0,21962,0,0,0
+chimpbehave,test,being nursed,0,0,21962,0,0,0
+chimpbehave,test,carrying,0,0,21962,0,0,0
+chimpbehave,test,climbing,135,0,21827,135,3,7
+chimpbehave,test,displaying,0,0,21962,0,0,0
+chimpbehave,test,eating,0,0,21962,0,0,0
+chimpbehave,test,embracing,0,0,21962,0,0,0
+chimpbehave,test,erection,0,0,21962,0,0,0
+chimpbehave,test,grooming,0,0,21962,0,0,0
+chimpbehave,test,losing object,0,0,21962,0,0,0
+chimpbehave,test,manipulating object,0,0,21962,0,0,0
+chimpbehave,test,moving,2632,0,19330,2632,5,49
+chimpbehave,test,nursing,0,0,21962,0,0,0
+chimpbehave,test,playing,0,0,21962,0,0,0
+chimpbehave,test,resting,19195,0,2767,19195,5,74
+chimpbehave,test,sleeping,0,0,21962,0,0,0
+chimpbehave,test,solitary object playing,0,0,21962,0,0,0
+chimpbehave,test,taking object,0,0,21962,0,0,0
+chimpbehave,test,touching,0,0,21962,0,0,0
+chimpbehave,train,aggressing,0,0,148930,0,0,0
+chimpbehave,train,begging,0,0,148930,0,0,0
+chimpbehave,train,being begged from,0,0,148930,0,0,0
+chimpbehave,train,being carried,0,0,148930,0,0,0
+chimpbehave,train,being groomed,0,0,148930,0,0,0
+chimpbehave,train,being nursed,0,0,148930,0,0,0
+chimpbehave,train,carrying,0,0,148930,0,0,0
+chimpbehave,train,climbing,1355,0,147575,1355,14,32
+chimpbehave,train,displaying,0,0,148930,0,0,0
+chimpbehave,train,eating,0,0,148930,0,0,0
+chimpbehave,train,embracing,0,0,148930,0,0,0
+chimpbehave,train,erection,0,0,148930,0,0,0
+chimpbehave,train,grooming,0,0,148930,0,0,0
+chimpbehave,train,losing object,0,0,148930,0,0,0
+chimpbehave,train,manipulating object,0,0,148930,0,0,0
+chimpbehave,train,moving,16092,0,132838,16092,38,244
+chimpbehave,train,nursing,0,0,148930,0,0,0
+chimpbehave,train,playing,0,0,148930,0,0,0
+chimpbehave,train,resting,131483,0,17447,131483,39,466
+chimpbehave,train,sleeping,0,0,148930,0,0,0
+chimpbehave,train,solitary object playing,0,0,148930,0,0,0
+chimpbehave,train,taking object,0,0,148930,0,0,0
+chimpbehave,train,touching,0,0,148930,0,0,0
+chimpbehave,validation,aggressing,0,0,20265,0,0,0
+chimpbehave,validation,begging,0,0,20265,0,0,0
+chimpbehave,validation,being begged from,0,0,20265,0,0,0
+chimpbehave,validation,being carried,0,0,20265,0,0,0
+chimpbehave,validation,being groomed,0,0,20265,0,0,0
+chimpbehave,validation,being nursed,0,0,20265,0,0,0
+chimpbehave,validation,carrying,0,0,20265,0,0,0
+chimpbehave,validation,climbing,452,0,19813,452,3,9
+chimpbehave,validation,displaying,0,0,20265,0,0,0
+chimpbehave,validation,eating,0,0,20265,0,0,0
+chimpbehave,validation,embracing,0,0,20265,0,0,0
+chimpbehave,validation,erection,0,0,20265,0,0,0
+chimpbehave,validation,grooming,0,0,20265,0,0,0
+chimpbehave,validation,losing object,0,0,20265,0,0,0
+chimpbehave,validation,manipulating object,0,0,20265,0,0,0
+chimpbehave,validation,moving,3201,0,17064,3201,5,47
+chimpbehave,validation,nursing,0,0,20265,0,0,0
+chimpbehave,validation,playing,0,0,20265,0,0,0
+chimpbehave,validation,resting,16612,0,3653,16612,5,69
+chimpbehave,validation,sleeping,0,0,20265,0,0,0
+chimpbehave,validation,solitary object playing,0,0,20265,0,0,0
+chimpbehave,validation,taking object,0,0,20265,0,0,0
+chimpbehave,validation,touching,0,0,20265,0,0,0
+panaf500_chimp,test,aggressing,0,0,12821,0,0,0
+panaf500_chimp,test,begging,0,0,12821,0,0,0
+panaf500_chimp,test,being begged from,0,0,12821,0,0,0
+panaf500_chimp,test,being carried,0,0,12821,0,0,0
+panaf500_chimp,test,being groomed,0,0,12821,0,0,0
+panaf500_chimp,test,being nursed,0,0,12821,0,0,0
+panaf500_chimp,test,carrying,0,0,12821,0,0,0
+panaf500_chimp,test,climbing,188,0,12633,188,3,3
+panaf500_chimp,test,displaying,0,0,12821,0,0,0
+panaf500_chimp,test,eating,0,0,12821,0,0,0
+panaf500_chimp,test,embracing,0,0,12821,0,0,0
+panaf500_chimp,test,erection,0,0,12821,0,0,0
+panaf500_chimp,test,grooming,0,0,12821,0,0,0
+panaf500_chimp,test,losing object,0,0,12821,0,0,0
+panaf500_chimp,test,manipulating object,0,0,12821,0,0,0
+panaf500_chimp,test,moving,4099,0,8722,4099,24,24
+panaf500_chimp,test,nursing,0,0,12821,0,0,0
+panaf500_chimp,test,playing,0,0,12821,0,0,0
+panaf500_chimp,test,resting,8534,0,4287,8534,27,27
+panaf500_chimp,test,sleeping,0,0,12821,0,0,0
+panaf500_chimp,test,solitary object playing,0,0,12821,0,0,0
+panaf500_chimp,test,taking object,0,0,12821,0,0,0
+panaf500_chimp,test,touching,0,0,12821,0,0,0
+panaf500_chimp,train,aggressing,0,0,102445,0,0,0
+panaf500_chimp,train,begging,0,0,102445,0,0,0
+panaf500_chimp,train,being begged from,0,0,102445,0,0,0
+panaf500_chimp,train,being carried,0,0,102445,0,0,0
+panaf500_chimp,train,being groomed,0,0,102445,0,0,0
+panaf500_chimp,train,being nursed,0,0,102445,0,0,0
+panaf500_chimp,train,carrying,0,0,102445,0,0,0
+panaf500_chimp,train,climbing,4588,0,97857,4588,51,51
+panaf500_chimp,train,displaying,0,0,102445,0,0,0
+panaf500_chimp,train,eating,0,0,102445,0,0,0
+panaf500_chimp,train,embracing,0,0,102445,0,0,0
+panaf500_chimp,train,erection,0,0,102445,0,0,0
+panaf500_chimp,train,grooming,0,0,102445,0,0,0
+panaf500_chimp,train,losing object,0,0,102445,0,0,0
+panaf500_chimp,train,manipulating object,0,0,102445,0,0,0
+panaf500_chimp,train,moving,36154,0,66291,36154,183,183
+panaf500_chimp,train,nursing,0,0,102445,0,0,0
+panaf500_chimp,train,playing,0,0,102445,0,0,0
+panaf500_chimp,train,resting,61703,0,40742,61703,193,193
+panaf500_chimp,train,sleeping,0,0,102445,0,0,0
+panaf500_chimp,train,solitary object playing,0,0,102445,0,0,0
+panaf500_chimp,train,taking object,0,0,102445,0,0,0
+panaf500_chimp,train,touching,0,0,102445,0,0,0
+panaf500_chimp,validation,aggressing,0,0,13891,0,0,0
+panaf500_chimp,validation,begging,0,0,13891,0,0,0
+panaf500_chimp,validation,being begged from,0,0,13891,0,0,0
+panaf500_chimp,validation,being carried,0,0,13891,0,0,0
+panaf500_chimp,validation,being groomed,0,0,13891,0,0,0
+panaf500_chimp,validation,being nursed,0,0,13891,0,0,0
+panaf500_chimp,validation,carrying,0,0,13891,0,0,0
+panaf500_chimp,validation,climbing,353,0,13538,353,7,7
+panaf500_chimp,validation,displaying,0,0,13891,0,0,0
+panaf500_chimp,validation,eating,0,0,13891,0,0,0
+panaf500_chimp,validation,embracing,0,0,13891,0,0,0
+panaf500_chimp,validation,erection,0,0,13891,0,0,0
+panaf500_chimp,validation,grooming,0,0,13891,0,0,0
+panaf500_chimp,validation,losing object,0,0,13891,0,0,0
+panaf500_chimp,validation,manipulating object,0,0,13891,0,0,0
+panaf500_chimp,validation,moving,6746,0,7145,6746,25,25
+panaf500_chimp,validation,nursing,0,0,13891,0,0,0
+panaf500_chimp,validation,playing,0,0,13891,0,0,0
+panaf500_chimp,validation,resting,6792,0,7099,6792,22,22
+panaf500_chimp,validation,sleeping,0,0,13891,0,0,0
+panaf500_chimp,validation,solitary object playing,0,0,13891,0,0,0
+panaf500_chimp,validation,taking object,0,0,13891,0,0,0
+panaf500_chimp,validation,touching,0,0,13891,0,0,0

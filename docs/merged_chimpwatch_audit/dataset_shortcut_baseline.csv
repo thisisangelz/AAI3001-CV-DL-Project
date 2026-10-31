@@ -1,0 +1,7 @@
+split,label,dataset_only_masked_average_precision,chimpact_positive,chimpact_negative,other_positive,other_negative
+validation,moving,0.9937461780195816,268,3197,9947,0
+validation,climbing,1.0,0,3465,805,0
+validation,resting,0.9959567389541265,1155,2310,23404,0
+test,moving,0.99561196534391,64,5927,6731,0
+test,climbing,1.0,0,5991,323,0
+test,resting,0.9919624138059902,2045,3946,27729,0
