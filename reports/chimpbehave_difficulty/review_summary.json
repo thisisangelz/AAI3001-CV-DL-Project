@@ -1,0 +1,160 @@
+{
+  "dataset": "ChimpBehave only",
+  "review_file_sha256": "b5db08380a2e8d9493d8c652daaaa5ad7c681ca01bb6f9c975ffb8d243b88d41",
+  "reviewed_clips": 20,
+  "distinct_segments": 20,
+  "primary_warning_decisions": {
+    "acceptable": 16,
+    "real_problem": 4
+  },
+  "warning_summary": [
+    {
+      "primary_warning": "annotation_crosses_image_boundary",
+      "reviewed": 5,
+      "acceptable": 5,
+      "real_problem": 0,
+      "unclear": 0
+    },
+    {
+      "primary_warning": "conflicting_label_boundary_interval",
+      "reviewed": 5,
+      "acceptable": 3,
+      "real_problem": 2,
+      "unclear": 0
+    },
+    {
+      "primary_warning": "relatively_little_visual_motion_for_dynamic_label",
+      "reviewed": 5,
+      "acceptable": 3,
+      "real_problem": 2,
+      "unclear": 0
+    },
+    {
+      "primary_warning": "relatively_low_sharpness_for_label",
+      "reviewed": 5,
+      "acceptable": 5,
+      "real_problem": 0,
+      "unclear": 0
+    }
+  ],
+  "problem_types_and_review_numbers": {
+    "object_occlusion": [
+      6,
+      7,
+      8,
+      12,
+      16,
+      18
+    ],
+    "action_transition": [
+      7,
+      19
+    ],
+    "label_concern": [
+      7,
+      8,
+      14,
+      19,
+      20
+    ],
+    "temporal_context_mismatch": [
+      7,
+      8,
+      20
+    ],
+    "possible_target_cut_off": [
+      10
+    ],
+    "possible_unrepresented_action": [
+      19
+    ]
+  },
+  "clips_with_recorded_concerns": 10,
+  "acceptable_primary_warning_with_additional_concern": [
+    6,
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "obstruction_responses": {
+    "no": 13,
+    "yes": 7
+  },
+  "obstruction_response_not_recorded": [],
+  "assessment_basis_not_recorded": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    12,
+    18
+  ],
+  "focused_assessments": [
+    {
+      "review_number": 7,
+      "visibility_assessment": "substantial",
+      "short_clip_action_evidence": "insufficient_for_climbing_up",
+      "assessment_basis": "short_clip_compared_with_longer_context",
+      "observed_problem": "The upper body is hidden throughout the short clip. The reviewer previously observed a sitting-to-standing transition from the lower body, but confirms that evidence of climbing upwards is visible only in the longer context, not in the short clip."
+    },
+    {
+      "review_number": 8,
+      "visibility_assessment": "mild",
+      "short_clip_action_evidence": "standing_visible_walking_not_visible",
+      "assessment_basis": "short_clip_compared_with_longer_context",
+      "observed_problem": "The chimp is standing in the short clip and walks later in the longer context video. A structure obscures approximately one third of the body, but most of the chimp remains visible."
+    },
+    {
+      "review_number": 16,
+      "visibility_assessment": "substantial",
+      "short_clip_action_evidence": "walking_motion_visible",
+      "assessment_basis": "short_clip",
+      "observed_problem": "The front half of the chimp is hidden by the enclosure structure. In the short clip, the reviewer can still see legs moving and the body moving across the scene."
+    },
+    {
+      "review_number": 19,
+      "visibility_assessment": "none",
+      "short_clip_action_evidence": "sitting_to_horizontal_jump_visible",
+      "assessment_basis": "short_clip",
+      "observed_problem": "In the short clip, the clearly visible chimp moves from a sitting position and jumps horizontally onto an elevated structure. This focused description clarifies the earlier description of climbing upwards."
+    },
+    {
+      "review_number": 20,
+      "visibility_assessment": "none",
+      "short_clip_action_evidence": "no_upward_movement_visible",
+      "assessment_basis": "short_clip_compared_with_longer_context",
+      "observed_problem": "The chimp is unobstructed in the short clip. It makes only a small movement from a low standing position, with no visible upward movement. Clear upward movement is visible in the longer context video."
+    }
+  ],
+  "fold_1_counts": {
+    "train": 14,
+    "test": 6
+  },
+  "interpretation": [
+    "Warning decisions assess the primary screening reason.",
+    "An acceptable primary warning does not clear other concerns.",
+    "The visual_difficulty field records visibility severity in focused assessments; label-specific action evidence is recorded separately.",
+    "Substantial occlusion can coexist with visible action evidence.",
+    "Clear visibility can coexist with insufficient evidence for the supplied action label.",
+    "Blank fields mean not recorded, not no problem.",
+    "Human observations do not establish model failure or success.",
+    "This deliberately selected pilot cannot estimate dataset-wide difficulty or missed-problem rates.",
+    "No unflagged control clips have been reviewed in this pilot."
+  ],
+  "proposed_rules_for_further_validation": [
+    "Do not automatically exclude clips solely because they fall in the lowest-sharpness tail.",
+    "Do not automatically exclude clips solely because their annotation boxes cross the image boundary.",
+    "Use low-motion and conflicting-boundary flags as review prompts.",
+    "Assess occlusion extent and remaining action cues separately.",
+    "Judge action evidence in the actual short clip before using longer context.",
+    "Keep label concerns separate from visibility problems."
+  ],
+  "automatic_exclusions_applied": false,
+  "labels_changed": false,
+  "cleanlab_used": false
+}

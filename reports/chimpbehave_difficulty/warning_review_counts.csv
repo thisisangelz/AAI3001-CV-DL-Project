@@ -1,0 +1,5 @@
+﻿primary_warning,reviewed,acceptable,real_problem,unclear
+annotation_crosses_image_boundary,5,5,0,0
+conflicting_label_boundary_interval,5,3,2,0
+relatively_little_visual_motion_for_dynamic_label,5,3,2,0
+relatively_low_sharpness_for_label,5,5,0,0

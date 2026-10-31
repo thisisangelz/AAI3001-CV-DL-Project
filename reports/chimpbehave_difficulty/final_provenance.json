@@ -1,0 +1,49 @@
+{
+  "aggregation_version": "chimpbehave_difficulty_final_v1",
+  "inputs": {
+    "pilot": {
+      "path": "C:\\Users\\ganwe\\Documents\\GitHub\\AAI3001-CV-DL-Project\\audit_work\\chimpbehave_difficulty\\difficulty_review_with_splits.csv",
+      "sha256": "b5db08380a2e8d9493d8c652daaaa5ad7c681ca01bb6f9c975ffb8d243b88d41"
+    },
+    "validation": {
+      "path": "C:\\Users\\ganwe\\Documents\\GitHub\\AAI3001-CV-DL-Project\\audit_work\\chimpbehave_difficulty\\validation_round1\\review_20.csv",
+      "sha256": "3d20055e32df6eb493abafa2781e5692821d8f146967ef89fde667c4ad5b0bc5"
+    },
+    "validation_selection": {
+      "path": "C:\\Users\\ganwe\\Documents\\GitHub\\AAI3001-CV-DL-Project\\audit_work\\chimpbehave_difficulty\\validation_round1\\selection_record.json",
+      "sha256": "28feaa7183e6feca9b8aa504596c1c0fc80bdd00d5fde939a6b90af2d07fd8e4"
+    },
+    "pilot_selection": {
+      "path": "C:\\Users\\ganwe\\Documents\\GitHub\\AAI3001-CV-DL-Project\\audit_work\\chimpbehave_difficulty\\difficulty_review_selection.json",
+      "sha256": "e7ba201be1045c2e62a362b1930763ad39a7d4a68f3504c557b0c0021f61b681"
+    },
+    "scan": {
+      "path": "C:\\Users\\ganwe\\Documents\\GitHub\\AAI3001-CV-DL-Project\\audit_work\\chimpbehave_difficulty\\scan_summary.json",
+      "sha256": "a60840c8576f1e6f053ff5279263f519f68dbf2880d1b8a12346fb255a09f9d7"
+    },
+    "measurements": {
+      "path": "C:\\Users\\ganwe\\Documents\\GitHub\\AAI3001-CV-DL-Project\\audit_work\\chimpbehave_difficulty\\all_clip_measurements.csv",
+      "sha256": "cc67dde6b77ee4b61027564736823bc467b07dc982bb64518a27432ce5eb54b8"
+    }
+  },
+  "outputs_sha256": {
+    "final_review_table.csv": "4961ac55e2a3b8740c365a3d2e18a999ba52f8e4bc5c7db483985ebe3abe262e",
+    "final_reviewed_concerns.csv": "e8750ddc832104b17311fadfe46d8288fbf32aa8fd5726a6db13e040f8f17bab",
+    "final_analysis.json": "315eea0886e24fe915b19ea3ddf35d026727ff216078a58c8edc9ca121fd5791",
+    "final_findings.md": "0674d8443af9c2cfdca141da3091c59413900afc7cba3c65d4e5fb4b2ce69aef"
+  },
+  "row_counts": {
+    "final_review_table.csv": 40,
+    "final_reviewed_concerns.csv": 19
+  },
+  "transformations": [
+    "Pilot IDs P01-P20; validation IDs V01-V20.",
+    "Validation group joined on review_number, verified against clip_name.",
+    "Narratives, notes and official folds copied from source CSVs.",
+    "Blank structured pilot fields represented as not_recorded, not inferred as none.",
+    "Concern subset: nonempty semicolon-separated problem_types; action_transition alone is a characteristic.",
+    "Counts generated from source fields; recommendations advisory, no source changes."
+  ],
+  "source_files_modified": false,
+  "audit_scope": "ChimpBehave only, no Cleanlab, no merged dataset access."
+}

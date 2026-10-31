@@ -1,0 +1,319 @@
+{
+  "scope": "ChimpBehave difficulty screening only; original labels and official folds preserved.",
+  "review_cap": 40,
+  "reviews_completed": 40,
+  "additional_review_sets_planned": 0,
+  "distinct_clips": 40,
+  "distinct_segments": 40,
+  "distinct_source_recordings": 40,
+  "rows_with_recorded_characteristics": 19,
+  "pilot_primary_warning_decisions": {
+    "acceptable": 16,
+    "real_problem": 4
+  },
+  "pilot_primary_warning_decisions_by_reason": {
+    "relatively_low_sharpness_for_label": {
+      "acceptable": 5
+    },
+    "annotation_crosses_image_boundary": {
+      "acceptable": 5
+    },
+    "conflicting_label_boundary_interval": {
+      "acceptable": 3,
+      "real_problem": 2
+    },
+    "relatively_little_visual_motion_for_dynamic_label": {
+      "acceptable": 3,
+      "real_problem": 2
+    }
+  },
+  "validation_group_comparison": {
+    "flagged": {
+      "clips": 10,
+      "visibility": {
+        "none": 5,
+        "mild": 4,
+        "substantial": 1
+      },
+      "action_evidence": {
+        "unclear": 1,
+        "present": 9
+      },
+      "existing_label_counts": {
+        "walking": 5,
+        "sitting": 3,
+        "climbing_down": 1,
+        "standing": 1
+      },
+      "characteristic_review_ids": [
+        "V02",
+        "V06",
+        "V12",
+        "V16",
+        "V18",
+        "V19"
+      ]
+    },
+    "unflagged": {
+      "clips": 10,
+      "visibility": {
+        "none": 8,
+        "mild": 1,
+        "substantial": 1
+      },
+      "action_evidence": {
+        "present": 10
+      },
+      "existing_label_counts": {
+        "sitting": 7,
+        "walking": 1,
+        "climbing_up": 1,
+        "standing": 1
+      },
+      "characteristic_review_ids": [
+        "V03",
+        "V10",
+        "V14"
+      ]
+    }
+  },
+  "characteristic_counts_overlap": {
+    "object_occlusion": 11,
+    "action_transition": 3,
+    "label_concern": 6,
+    "temporal_context_mismatch": 4,
+    "possible_target_cut_off": 1,
+    "possible_unrepresented_action": 1,
+    "partial_occlusion_unspecified": 1,
+    "target_cut_off": 1,
+    "camera_shake": 1
+  },
+  "label_concern_review_ids": [
+    "P07",
+    "P08",
+    "P14",
+    "P19",
+    "P20",
+    "V02"
+  ],
+  "substantial_visibility_review_ids": [
+    "P07",
+    "P16",
+    "V12",
+    "V14"
+  ],
+  "missing_structured_pilot_fields": {
+    "pilot_review_basis_not_recorded": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P10",
+      "P12",
+      "P18"
+    ],
+    "pilot_separate_visibility_severity_not_recorded": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P17",
+      "P18"
+    ],
+    "pilot_focused_action_evidence_not_recorded": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P17",
+      "P18"
+    ]
+  },
+  "reviewed_fold_membership_counts": {
+    "fold_1": {
+      "train": 33,
+      "test": 7
+    },
+    "fold_2": {
+      "train": 32,
+      "test": 8
+    },
+    "fold_3": {
+      "test": 4,
+      "train": 36
+    },
+    "fold_4": {
+      "train": 33,
+      "test": 7
+    },
+    "fold_5": {
+      "train": 28,
+      "test": 12
+    }
+  },
+  "validation_split": "Not supplied in original official fold files; not created by this audit.",
+  "scan_record": {
+    "dataset": "ChimpBehave only",
+    "archive": "C:\\Users\\ganwe\\Downloads\\chimpbehave.zip",
+    "archive_sha256": "d2066ec29b4fc8598fac26242e4a507d4928242b832f1275d64eedccf04f73f6",
+    "script_sha256": "b3f6b604a6981f02af89c08e3e2e68fd97f1b6d08fa7ed6d9bc8ed7c4e52683c",
+    "versions": {
+      "av": "19.0.2",
+      "numpy": "2.5.2",
+      "pandas": "3.0.6",
+      "opencv-python": "5.0.0.93"
+    },
+    "settings": {
+      "expected_clip_frames": 20,
+      "expected_width": 224,
+      "expected_height": 224,
+      "quality_sample_frames": [
+        0,
+        5,
+        10,
+        15,
+        19
+      ],
+      "blur_low_quantile_within_label": 0.05,
+      "motion_low_quantile_within_dynamic_label": 0.05,
+      "dark_pixel_threshold": 10,
+      "bright_pixel_threshold": 245,
+      "extreme_pixel_fraction": 0.8,
+      "small_target_side_pixels": 48,
+      "preview_count": 20
+    },
+    "clips_scanned": 9187,
+    "technical_issue_clips": 0,
+    "manual_review_candidates": 888,
+    "preview_clips": 20,
+    "technical_reason_counts": {},
+    "review_reason_counts": {
+      "relatively_low_sharpness_for_label": 463,
+      "conflicting_label_boundary_interval": 207,
+      "annotation_crosses_image_boundary": 223,
+      "relatively_little_visual_motion_for_dynamic_label": 53
+    },
+    "blur_cutoffs_by_label": {
+      "climbing_down": 267.0316931184755,
+      "climbing_up": 306.01119601254857,
+      "hanging": 577.960598660429,
+      "running": 271.817254002836,
+      "sitting": 159.22661714176493,
+      "standing": 155.53455359058944,
+      "walking": 133.92183713476047
+    },
+    "motion_cutoffs_by_label": {
+      "climbing_down": 0.02341838236898184,
+      "climbing_up": 0.049624349921941764,
+      "running": 0.04962969571352005,
+      "walking": 0.028771939873695373
+    },
+    "identical_repeated_label_rows": 2,
+    "model_predictions_used": false,
+    "source_files_modified": false,
+    "automatic_dataset_exclusions_applied": false,
+    "limitations": [
+      "Visual quality is measured on five sampled frames per clip.",
+      "Blur and motion cutoffs are heuristic screening rules.",
+      "Low visual motion does not establish an incorrect action label.",
+      "A box crossing an edge does not prove the chimp is truncated.",
+      "Occlusion, overlapping chimps and tracking correctness are not established by this scan.",
+      "Proxy priority counts warning types; it is not a confidence or a measured probability of classification failure.",
+      "This scan does not determine whether a model actually classifies a clip correctly."
+    ]
+  },
+  "selection": {
+    "pilot": {
+      "purpose": "Pilot to assess the usefulness of difficulty warnings",
+      "input_measurements_sha256": "cc67dde6b77ee4b61027564736823bc467b07dc982bb64518a27432ce5eb54b8",
+      "script_sha256": "cc296147a43d0b78545dd43128de5357a4e4a85d2a909d9db5ba8dd3e1d07336",
+      "clips_selected": 20,
+      "distinct_segments": 20,
+      "distinct_source_recordings": 20,
+      "primary_reason_counts": {
+        "relatively_low_sharpness_for_label": 5,
+        "annotation_crosses_image_boundary": 5,
+        "conflicting_label_boundary_interval": 5,
+        "relatively_little_visual_motion_for_dynamic_label": 5
+      },
+      "existing_label_counts": {
+        "sitting": 3,
+        "walking": 3,
+        "standing": 3,
+        "climbing_down": 3,
+        "running": 3,
+        "hanging": 2,
+        "climbing_up": 3
+      },
+      "selected_clip_names": [
+        "Fahamu7_2106_2198_sitting_clip_40_59.mp4",
+        "Colebe7_7999_8269_walking_clip_240_259.mp4",
+        "Benga2_1442_1829_standing_clip_0_19.mp4",
+        "Jacky8_2760_2863_climbing_down_clip_40_59.mp4",
+        "Kume4_351_390_running_clip_0_19.mp4",
+        "Colebe8_12978_13236_hanging_clip_200_219.mp4",
+        "Colebe5_5095_5142_climbing_up_clip_0_19.mp4",
+        "Garissa5_335_375_walking_clip_20_39.mp4",
+        "Colebe1_1450_1695_sitting_clip_140_159.mp4",
+        "Colebe4_241_325_running_clip_20_39.mp4",
+        "Benga4_5488_5542_standing_clip_0_19.mp4",
+        "Garissa2_1566_1595_climbing_up_clip_0_19.mp4",
+        "Garissa4_162_188_climbing_down_clip_0_19.mp4",
+        "Garissa3_4710_4769_hanging_clip_20_39.mp4",
+        "Benga3_3373_4078_sitting_clip_0_19.mp4",
+        "Jacky5_5922_6038_walking_clip_80_99.mp4",
+        "Kume2_4_246_standing_clip_140_159.mp4",
+        "Colebe9_2896_2970_climbing_down_clip_40_59.mp4",
+        "Colebe10_5470_5498_running_clip_0_19.mp4",
+        "Fahamu6_12207_12271_climbing_up_clip_0_19.mp4"
+      ],
+      "method": "Five clips per primary reason, rotating between reasons. Use distinct segments and prefer less-represented sources and labels before measurement order and filename.",
+      "limitations": [
+        "Selection is deliberately varied, not random.",
+        "Results cannot estimate dataset-wide difficulty prevalence.",
+        "One clip may have additional warnings beyond its primary reason.",
+        "No model or Cleanlab results were used."
+      ]
+    },
+    "validation_seed": 42,
+    "validation_method": "Deterministic hash ordering: choose 10 flagged sources, then 10 unused unflagged sources; choose one clip per source and mix presentation order.",
+    "validation_groups_revealed_after_review_complete": true,
+    "previously_reviewed_sources_in_validation": 0
+  },
+  "cleanlab_used": false,
+  "model_predictions_used": false,
+  "model_classification_failures_established": false,
+  "source_files_modified": false,
+  "automatic_exclusions_applied": false,
+  "limitations": [
+    "Structured records of user observations; this aggregation does not independently watch or re-annotate videos.",
+    "Heuristic screening, not calibrated confidence or model failure prediction.",
+    "Deliberate source-diverse quota samples; no dataset-wide prevalence, precision, recall or classifier accuracy estimates.",
+    "Flagged and unflagged validation groups have different action mixtures.",
+    "No running or hanging examples in the validation set.",
+    "Pilot missing structured fields remain not_recorded, not inferred as no concern.",
+    "Context action does not establish that action occurs in the short model input.",
+    "Source fold membership is recorded; no new split or validation split is created.",
+    "No comprehensive occlusion, overlapping-chimp, target tracking or leakage guarantee."
+  ]
+}
