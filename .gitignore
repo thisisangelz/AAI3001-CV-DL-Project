@@ -40,3 +40,14 @@ notebooks/work/shared_privi/privi_original_with_epoch.pth
 /notebooks/work/chimp_rfdetr_tuning_artifacts/
 notebooks/chimp_rfdetr_tuning_archive.ipynb
 /merged_chimpwatch_seed42_v1
+
+# Downloaded datasets and archives
+/data/chimpbehave/
+/data/PanAf500_chimp/
+/data/*.zip
+
+# Generated boundary-inspection outputs
+/artifacts/chimpbehave_boundary_check/
+
+# Jupyter checkpoint copies
+.ipynb_checkpoints/

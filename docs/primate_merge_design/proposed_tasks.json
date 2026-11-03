@@ -1,0 +1,109 @@
+{
+  "status": "design_proposal_not_generated_training_targets",
+  "design_version": 2,
+  "native_sources_immutable": true,
+  "common_motion": {
+    "task": "single_label_primary_motion_state",
+    "classes": ["horizontal_movement", "climbing", "stationary"],
+    "positive_mapping": {
+      "chimpact": {
+        "moving": "horizontal_movement",
+        "climbing": "climbing",
+        "resting": "stationary",
+        "sleeping": "stationary"
+      },
+      "chimpbehave": {
+        "walking": "horizontal_movement",
+        "running": "horizontal_movement",
+        "climbing_up": "climbing",
+        "climbing_down": "climbing",
+        "sitting": "stationary",
+        "standing": "stationary"
+      },
+      "panaf500_chimp": {
+        "walking": "horizontal_movement",
+        "running": "horizontal_movement",
+        "climbing_up": "climbing",
+        "climbing_down": "climbing",
+        "sitting": "stationary",
+        "standing": "stationary"
+      }
+    },
+    "target_rule": "Use only when mapped positive labels identify exactly one common class; otherwise mask this task only",
+    "loss": "categorical cross_entropy on a valid common class",
+    "inferred_fine_labels_for_chimpact": false,
+    "unmapped_labels_preserved": true,
+    "starting_temporal_view_to_validate": {
+      "duration_seconds": 0.8,
+      "sample_count": 16,
+      "timing": "decoded presentation timestamps",
+      "target_alignment": "centred on the original labelled frame; confirmed by user 2026-11-03",
+      "boundary_policy": "Require supported footage on both sides; mask this behavior window if unavailable rather than silently shifting the target position",
+      "initial_crop_policy": "Padded union of the target appearance-track boxes over the supported window",
+      "status": "starting configuration; not an established optimum",
+      "short_context": "Preserve native annotations and record window exclusion reasons; repeated-frame padding is a separate later experiment"
+    }
+  },
+  "native_behaviors": {
+    "initial_head_layout": "Shared behavior encoder with separate ChimpACT, ChimpBehave and PanAf native heads, plus the common motion head; model implementation is outside the merge build",
+    "chimpact": {
+      "classes": 23,
+      "type": "multi_label",
+      "label_scope": "observed annotated keyframe",
+      "initial_training_class_count": 16,
+      "initial_training_labels": ["moving", "climbing", "resting", "sleeping", "solitary object playing", "eating", "manipulating object", "grooming", "being groomed", "embracing", "carrying", "being carried", "nursing", "being nursed", "playing", "touching"],
+      "initial_excluded_output_labels": ["aggressing", "begging", "being begged from", "taking object", "losing object", "erection", "displaying"],
+      "class_selection_policy": "Confirmed by user 2026-11-03: preserve all 23 native labels in the master index; train an initial 16-class native head; no replacement motion label is inferred when a rare output is excluded",
+      "unlisted_policy": "Declare native benchmark policy explicitly; empty behavior arrays are not assigned all-negative targets"
+    },
+    "chimpbehave": {
+      "classes": 7,
+      "type": "single_label",
+      "label_scope": "focal target segment",
+      "fine_head_allowed_labels": ["sitting", "standing", "walking", "running", "climbing_up", "climbing_down", "hanging"]
+    },
+    "panaf500_chimp": {
+      "classes": 9,
+      "type": "single_label",
+      "label_scope": "frame detection",
+      "fine_head_allowed_labels": ["sitting", "standing", "walking", "running", "climbing_up", "climbing_down", "hanging", "sitting_on_back", "camera_interaction"]
+    },
+    "cross_source_unannotated_classes": "unknown, not false",
+    "loss_weighting": "normalize valid sample/task/source losses and combine explicit weights"
+  },
+  "source_roles": {
+    "chimpact": {
+      "detection": "candidate full-scene annotated frames; validate completeness/alignment",
+      "tracking": "sparse observed GT, UUID tracklets plus separate trusted/unknown identity semantics",
+      "behavior": "native multilabel and supported common motion"
+    },
+    "chimpbehave": {
+      "detection": "exclude full frames by default; focal labels are incomplete for all-chimp detection",
+      "tracking": "focal/track-conditioned auxiliary only unless full-scene labels are added",
+      "behavior": "native fine task and supported common motion"
+    },
+    "panaf500_chimp": {
+      "detection": "candidate full-scene annotated frames and explicit empty frames; validate completeness/alignment",
+      "tracking": "dense video-local IDs; recording-event relationships unresolved",
+      "behavior": "native fine task and supported common motion"
+    }
+  },
+  "eligibility": ["detection", "tracking_full_scene", "tracking_focal", "common_motion", "native_behavior", "fine_behavior", "pose"],
+  "single_global_training_eligible_flag": false,
+  "annotation_revision_policy": {
+    "status": "proposed input mechanism for the new notebook; not yet implemented",
+    "base_sources": "Retain immutable source releases and fingerprints",
+    "corrections": "Apply approved versioned annotation overlays to effective records; retain original values and correction provenance",
+    "ordinary_rebuild": "Recompute affected QA, targets, crop/window definitions and exports with the same fixed split manifest",
+    "split_changes": "Annotation-only edits do not trigger repartitioning; new recordings or changed leakage-group relationships require explicit protocol review",
+    "vocabulary_changes": "Update versioned task/mapping/model configuration for new meanings or categories; adapter code changes only where the input format or interpretation requires them"
+  },
+  "split_policy": {
+    "chimpact": "protect provided parent-recording-safe train/validation/test",
+    "chimpbehave": "solve deterministic parent-recording partition with declared class coverage; keep official CV separately",
+    "panaf500_chimp": "protect native partitions provisionally; resolve event/near-duplicate relationships before certification",
+    "split_before_windows": true,
+    "test_inference_during_build_or_tuning": false,
+    "checkpoint_provenance_check_required": true
+  }
+}

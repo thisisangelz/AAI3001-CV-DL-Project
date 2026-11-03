@@ -1,0 +1,34 @@
+{
+  "status": "logical_schema_proposal_not_a_built_database",
+  "version": 2,
+  "tables": {
+    "sources": ["source_id", "release_id", "root_alias", "vocabularies", "annotation_policy", "reference_metadata", "input_fingerprints"],
+    "videos": ["video_uid", "source_id", "native_video_id", "relative_media_path", "sha256", "width", "height", "fps_num", "fps_den", "time_base", "frame_count", "timing_verification", "parent_recording_id", "grouping_basis", "site_id_nullable", "camera_id_nullable", "capture_time_nullable", "native_partition"],
+    "frames": ["frame_uid", "video_uid", "frame_index_zero_based", "native_frame_key", "pts_nullable", "timestamp_seconds_nullable", "timestamp_provenance", "annotation_scope", "observation_status", "explicit_empty", "source_annotation_ref", "qa_status"],
+    "tracklets": ["track_uid", "video_uid", "native_track_id", "source_uuid_nullable", "identity_uid_nullable", "identity_status", "continuity_status", "source_track_confidence_nullable"],
+    "identities": ["identity_uid", "source_id", "native_identity_label", "scope", "provenance", "trust_status"],
+    "instances": ["instance_uid", "frame_uid", "track_uid_nullable", "identity_uid_nullable", "species", "raw_bbox", "raw_bbox_format", "canonical_xyxy_pixels", "clipping_fraction", "native_labels", "native_label_support", "keypoints_nullable", "visibility_source_code_nullable", "source_record_key", "qa_flags"],
+    "task_targets": ["instance_or_window_uid", "task_version", "target", "known_mask_or_allowed_class_set", "eligibility", "reason", "derivation_provenance"],
+    "windows": ["window_uid", "video_uid", "target_track_uid", "center_frame_uid", "requested_time_interval", "actual_sampled_pts", "padding_mask", "observed_box_support", "crop_tube_policy", "context_view_policy", "protocol_uid"],
+    "protocols": ["protocol_uid", "version", "purpose", "task_definition", "unit", "heldout_scope", "fixed_input_fingerprints", "checkpoint_constraints", "certification_status"],
+    "split_assignments": ["protocol_uid", "source_group_or_component_uid", "split", "basis", "protected_status"],
+    "reviews": ["record_uid", "review_type", "state", "reason", "raw_value", "canonical_transform", "review_provenance"],
+    "annotation_revisions": ["revision_uid", "base_release_fingerprint", "target_source_record_or_stable_new_instance_uid", "operation", "expected_previous_value", "corrected_value", "label_scope_or_identity_provenance", "reason", "editor", "review_status", "revision_timestamp", "overlay_version"]
+  },
+  "invariants": [
+    "Native files and raw fields remain unchanged",
+    "Approved corrections create versioned effective annotations while preserving base values; stale or conflicting overlays fail validation",
+    "Annotation revisions preserve existing split assignments unless a separately reviewed protocol change is explicitly required",
+    "Every derived target and crop identifies its derivation and source version",
+    "Numeric identity and appearance tracklet are distinct concepts",
+    "IDs are scoped/namespaced; PanAf and ChimpBehave local target zero is not a global animal ID",
+    "No explicit empty claim is inferred solely from missing object rows or a stale source box count",
+    "Missing/unobserved frames and interpolated boxes remain distinguishable from observed human GT",
+    "A behavior-ineligible animal may remain detection/tracking eligible",
+    "Full-scene training/evaluation requires adequate full-scene annotation scope",
+    "Task-specific ambiguity masks only the affected target rather than silently dropping unrelated labels/geometry",
+    "No window or related recording component crosses its selected protocol boundary",
+    "Every loader/cache selects an explicit task and split protocol version",
+    "Unresolved event grouping or pixel-alignment gates are recorded, not labeled fully certified"
+  ]
+}

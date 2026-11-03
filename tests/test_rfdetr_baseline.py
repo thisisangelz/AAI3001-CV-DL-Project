@@ -131,8 +131,9 @@ class BaselineTests(unittest.TestCase):
         for cell in nb["cells"]:
             self.assertTrue("".join(cell["source"]).strip())
             if cell["cell_type"] == "code":
-                self.assertEqual(cell["outputs"], [])
-                self.assertIsNone(cell["execution_count"])
+                # This is now a user-executed notebook: preserve its saved results.
+                self.assertIsInstance(cell["outputs"], list)
+                self.assertTrue(cell["execution_count"] is None or isinstance(cell["execution_count"], int))
                 tree = ast.parse("".join(cell["source"]))
                 for node in tree.body:
                     if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant):
