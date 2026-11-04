@@ -1,0 +1,322 @@
+{
+  "notebook_code_sha256": "fef343f2e12a384b6ab198bacb6e80c4de4b67cabc2865c50c598f8825adefcf",
+  "build_record_code_sha256": "fef343f2e12a384b6ab198bacb6e80c4de4b67cabc2865c50c598f8825adefcf",
+  "all_code_cells_compile": true,
+  "hardcoded_notebook_path_exists": false,
+  "split_replay_video_mismatches": [],
+  "target_examples": [
+    {
+      "source": "chimpact",
+      "native_label": "moving",
+      "targets": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positive": [
+        "moving"
+      ],
+      "status": "native",
+      "known": 23,
+      "negative": 22
+    },
+    {
+      "source": "chimpbehave",
+      "native_label": "walking",
+      "targets": [
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "positive": [
+        "moving"
+      ],
+      "status": "mapped",
+      "known": 1,
+      "negative": 0
+    },
+    {
+      "source": "panaf500_chimp",
+      "native_label": "sitting",
+      "targets": [
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "positive": [
+        "resting"
+      ],
+      "status": "mapped",
+      "known": 1,
+      "negative": 0
+    },
+    {
+      "source": "chimpbehave",
+      "native_label": "hanging",
+      "targets": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "positive": [],
+      "status": "needs_mapping_review",
+      "known": 0,
+      "negative": 0
+    }
+  ],
+  "eligible_train_rows": {
+    "chimpact": 46767,
+    "chimpbehave": 148930,
+    "panaf500_chimp": 102445
+  },
+  "known_train_label_entries": {
+    "chimpact": 1075641,
+    "chimpbehave": 148930,
+    "panaf500_chimp": 102445
+  },
+  "chimpact_train_row_fraction": 0.15686149552897613,
+  "chimpact_known_label_fraction": 0.8105712365186253,
+  "fixed_crop_endpoint_geometry": {
+    "chimpbehave": {
+      "eligible_centers_with_endpoint_annotation": 191157,
+      "endpoint_under_half_box_inside_crop": 4883,
+      "endpoint_zero_box_overlap": 299
+    },
+    "panaf500_chimp": {
+      "eligible_centers_with_endpoint_annotation": 129100,
+      "endpoint_under_half_box_inside_crop": 5335,
+      "endpoint_zero_box_overlap": 222
+    }
+  },
+  "fixed_crop_examples": [
+    {
+      "sample_id": "chimpbehave:Benga1_7753_8538:frame:772",
+      "center_frame": 772,
+      "endpoint_frame": 779,
+      "fixed_crop": [
+        497,
+        97,
+        1109,
+        753
+      ],
+      "endpoint_target_bbox": [
+        1182.8194580078125,
+        222.3860321044922,
+        1501.3548583984375,
+        719.70263671875
+      ],
+      "retained_box_fraction": 0.0
+    },
+    {
+      "sample_id": "chimpbehave:Benga1_7753_8538:frame:773",
+      "center_frame": 773,
+      "endpoint_frame": 780,
+      "fixed_crop": [
+        779,
+        114,
+        1167,
+        724
+      ],
+      "endpoint_target_bbox": [
+        1191.9971923828125,
+        252.83106994628906,
+        1489.6082763671875,
+        737.7266845703125
+      ],
+      "retained_box_fraction": 0.0
+    },
+    {
+      "sample_id": "chimpbehave:Benga1_7753_8538:frame:776",
+      "center_frame": 776,
+      "endpoint_frame": 768,
+      "fixed_crop": [
+        1026,
+        127,
+        1407,
+        770
+      ],
+      "endpoint_target_bbox": [
+        551.8412475585938,
+        198.101806640625,
+        990.7413940429688,
+        784.5213012695312
+      ],
+      "retained_box_fraction": 0.0
+    },
+    {
+      "sample_id": "chimpbehave:Benga1_7753_8538:frame:777",
+      "center_frame": 777,
+      "endpoint_frame": 769,
+      "fixed_crop": [
+        1063,
+        119,
+        1498,
+        698
+      ],
+      "endpoint_target_bbox": [
+        578.03564453125,
+        149.77499389648438,
+        1047.2825927734375,
+        783.7460327148438
+      ],
+      "retained_box_fraction": 0.0
+    },
+    {
+      "sample_id": "chimpbehave:Benga1_7753_8538:frame:779",
+      "center_frame": 779,
+      "endpoint_frame": 770,
+      "fixed_crop": [
+        1182,
+        222,
+        1502,
+        720
+      ],
+      "endpoint_target_bbox": [
+        649.2525024414062,
+        121.72891998291016,
+        1085.8662109375,
+        773.8218994140625
+      ],
+      "retained_box_fraction": 0.0
+    },
+    {
+      "sample_id": "chimpbehave:Benga1_7753_8538:frame:780",
+      "center_frame": 780,
+      "endpoint_frame": 770,
+      "fixed_crop": [
+        1191,
+        252,
+        1490,
+        738
+      ],
+      "endpoint_target_bbox": [
+        649.2525024414062,
+        121.72891998291016,
+        1085.8662109375,
+        773.8218994140625
+      ],
+      "retained_box_fraction": 0.0
+    },
+    {
+      "sample_id": "chimpbehave:Benga1_7753_8538:frame:781",
+      "center_frame": 781,
+      "endpoint_frame": 770,
+      "fixed_crop": [
+        1184,
+        247,
+        1515,
+        758
+      ],
+      "endpoint_target_bbox": [
+        649.2525024414062,
+        121.72891998291016,
+        1085.8662109375,
+        773.8218994140625
+      ],
+      "retained_box_fraction": 0.0
+    },
+    {
+      "sample_id": "chimpbehave:Benga1_7753_8538:frame:782",
+      "center_frame": 782,
+      "endpoint_frame": 770,
+      "fixed_crop": [
+        1151,
+        260,
+        1526,
+        790
+      ],
+      "endpoint_target_bbox": [
+        649.2525024414062,
+        121.72891998291016,
+        1085.8662109375,
+        773.8218994140625
+      ],
+      "retained_box_fraction": 0.0
+    }
+  ],
+  "split_checks_from_replay": {
+    "source_groups_crossing_splits": 0,
+    "identical_video_files_crossing_splits": 0,
+    "samples_without_video": 0
+  }
+}

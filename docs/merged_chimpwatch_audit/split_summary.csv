@@ -1,0 +1,10 @@
+dataset,split,videos,source_groups,video_frames,shorter_than_20_frames,annotation_records,eligible_records,all_unknown_records
+chimpact,test,11,2,11000,0,5991,5991,
+chimpact,train,139,19,138408,0,46868,46767,4
+chimpact,validation,13,2,12572,0,3465,3465,
+chimpbehave,test,142,5,22969,23,22969,21962,1007
+chimpbehave,train,752,40,149570,93,149570,148930,640
+chimpbehave,validation,127,5,20833,10,20833,20265,568
+panaf500_chimp,test,36,36,12957,0,13505,12821,684
+panaf500_chimp,train,287,287,103286,0,112074,102445,9629
+panaf500_chimp,validation,36,36,12960,0,15050,13891,1159

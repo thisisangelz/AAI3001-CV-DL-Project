@@ -1,0 +1,76 @@
+{
+  "merged_summary": [
+    {
+      "dataset": "chimpact",
+      "annotation_rows": 56324,
+      "missing_box": 0,
+      "missing_id": 0,
+      "missing_native_action": 4,
+      "collision_flag_rows": 97
+    },
+    {
+      "dataset": "chimpbehave",
+      "annotation_rows": 193372,
+      "missing_box": 0,
+      "missing_id": 0,
+      "missing_native_action": 0,
+      "collision_flag_rows": 0
+    },
+    {
+      "dataset": "panaf500_chimp",
+      "annotation_rows": 140629,
+      "missing_box": 0,
+      "missing_id": 0,
+      "missing_native_action": 0,
+      "collision_flag_rows": 0
+    }
+  ],
+  "chimpact_numeric_video_ids_with_multiple_original_track_uuids": 78,
+  "chimpact_numeric_frame_collisions": 38,
+  "chimpact_numeric_collision_rows": 97,
+  "chimpact_original_uuid_frame_collisions": 0,
+  "example_distinct_tracks_collapsed_to_numeric_23": [
+    {
+      "image_id": 1670,
+      "bbox_id": 23,
+      "bbox_id_ori": "3cee07d9-f5ac-4cc2-ae8c-4dabf50c9400",
+      "bbox": [
+        852.3904,
+        196.46424000000002,
+        38.547199999999975,
+        60.72264000000001
+      ],
+      "behaviors": [
+        2
+      ]
+    },
+    {
+      "image_id": 1670,
+      "bbox_id": 23,
+      "bbox_id_ori": "8c1a4895-95cf-40bf-9730-6a6bc489c2ba",
+      "bbox": [
+        799.8515199999999,
+        312.19272,
+        39.380480000000034,
+        58.627440000000036
+      ],
+      "behaviors": [
+        2
+      ]
+    },
+    {
+      "image_id": 1670,
+      "bbox_id": 23,
+      "bbox_id_ori": "3f7e6575-c3d6-485a-b02d-03f483625cd0",
+      "bbox": [
+        791.0464000000001,
+        421.21367999999995,
+        32.755199999999945,
+        62.07048000000009
+      ],
+      "behaviors": [
+        2
+      ]
+    }
+  ]
+}
