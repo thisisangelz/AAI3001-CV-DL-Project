@@ -141,3 +141,8 @@ dataset_harmonisation/chimpact_panaf500_overlap.csv
 /data_quality/chimpact/full_oof_v1/features/
 /data_quality/chimpact/cleanlab_manual_threshold_validation_v1/media/
 /PRE_CLEANLAB_FEASIBILITY_REPORT.md
+
+# Local visual-difficulty audits and consolidated export
+/data_quality/ChimpACT_visual_difficulty_audit/
+/data_quality/PanAf500_visual_difficulty_audit/
+!/data_quality/visually_challenging_videos.csv
