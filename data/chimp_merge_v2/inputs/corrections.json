@@ -1,4 +1,45 @@
 {
-  "patches": [],
-  "schema_version": 1
+  "schema_version": 1,
+  "patches": [
+    {
+      "patch_id": "cb-colebe6-2498-4130-f122-extra-1",
+      "video_uid": "chimpbehave/Colebe6_2498_4130",
+      "operation": "add_instance",
+      "status": "approved",
+      "author": "Wei Yang",
+      "reason": "Frame 122 review confirmed a distinct unboxed chimp and accepted this box for its visible body.",
+      "base_annotation_sha256": "31869710a99b6dd9ae1d9c7d90d1e9fd38c6cba0b4f662aa00f285c5924472c1",
+      "frame_index": 122,
+      "instance_key": "extra-1",
+      "bbox_xyxy": [1476.5823974609375, 509.54730224609375, 1776.9083251953125, 903.95947265625],
+      "native_labels": [],
+      "track_local_id": null
+    },
+    {
+      "patch_id": "cb-colebe6-2498-4130-f122-extra-2",
+      "video_uid": "chimpbehave/Colebe6_2498_4130",
+      "operation": "add_instance",
+      "status": "approved",
+      "author": "Wei Yang",
+      "reason": "Frame 122 review confirmed a distinct unboxed chimp and accepted this box for its visible body.",
+      "base_annotation_sha256": "31869710a99b6dd9ae1d9c7d90d1e9fd38c6cba0b4f662aa00f285c5924472c1",
+      "frame_index": 122,
+      "instance_key": "extra-2",
+      "bbox_xyxy": [851.4046630859375, 591.194580078125, 1149.76806640625, 1079.768798828125],
+      "native_labels": [],
+      "track_local_id": null
+    },
+    {
+      "patch_id": "cb-colebe6-2498-4130-f122-coverage",
+      "video_uid": "chimpbehave/Colebe6_2498_4130",
+      "operation": "set_frame_coverage",
+      "status": "approved",
+      "author": "Wei Yang",
+      "reason": "Reviewed the full image at frame 122. The focal chimp and both extra visible chimps are boxed.",
+      "base_annotation_sha256": "31869710a99b6dd9ae1d9c7d90d1e9fd38c6cba0b4f662aa00f285c5924472c1",
+      "frame_index": 122,
+      "expected_scope": "focal_only",
+      "scope": "full_scene_reviewed"
+    }
+  ]
 }

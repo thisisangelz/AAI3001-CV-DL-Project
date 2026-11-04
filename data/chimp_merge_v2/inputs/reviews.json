@@ -1,5 +1,10 @@
 {
-  "frames": {},
+  "frames": {
+    "chimpbehave/Colebe6_2498_4130/f0000122": {
+      "alignment_approved": true,
+      "full_scene_approved": true
+    }
+  },
   "note": "Set approvals only after reviewing decoded media. ChimpBehave additionally needs reviewed full-scene frame coverage before detector/MOT admission.",
   "schema_version": 1,
   "sources": {
