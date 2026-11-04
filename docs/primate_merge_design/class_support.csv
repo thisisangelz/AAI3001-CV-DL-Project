@@ -1,0 +1,106 @@
+dataset,native_split,task,class,positive_boxes,positive_parent_recordings
+chimpact,test,broad,climbing,256,3
+chimpact,test,broad,horizontal_movement,818,4
+chimpact,test,broad,stationary,2826,4
+chimpact,test,native,being carried,34,2
+chimpact,test,native,being groomed,100,1
+chimpact,test,native,carrying,142,2
+chimpact,test,native,climbing,256,3
+chimpact,test,native,displaying,4,1
+chimpact,test,native,eating,771,3
+chimpact,test,native,embracing,660,2
+chimpact,test,native,grooming,100,1
+chimpact,test,native,manipulating object,83,2
+chimpact,test,native,moving,818,4
+chimpact,test,native,playing,1268,2
+chimpact,test,native,resting,2526,4
+chimpact,test,native,sleeping,300,1
+chimpact,test,native,solitary object playing,1053,4
+chimpact,test,native,touching,393,3
+chimpact,train,broad,climbing,881,10
+chimpact,train,broad,horizontal_movement,2395,14
+chimpact,train,broad,stationary,20829,15
+chimpact,train,native,aggressing,40,2
+chimpact,train,native,begging,45,1
+chimpact,train,native,being begged from,48,1
+chimpact,train,native,being carried,195,3
+chimpact,train,native,being groomed,2916,8
+chimpact,train,native,being nursed,540,3
+chimpact,train,native,carrying,263,4
+chimpact,train,native,climbing,881,10
+chimpact,train,native,displaying,89,2
+chimpact,train,native,eating,2124,7
+chimpact,train,native,embracing,3263,9
+chimpact,train,native,erection,1,1
+chimpact,train,native,grooming,3234,8
+chimpact,train,native,losing object,14,2
+chimpact,train,native,manipulating object,521,9
+chimpact,train,native,moving,2396,14
+chimpact,train,native,nursing,627,4
+chimpact,train,native,playing,2011,8
+chimpact,train,native,resting,16405,14
+chimpact,train,native,sleeping,4426,7
+chimpact,train,native,solitary object playing,7499,15
+chimpact,train,native,taking object,14,2
+chimpact,train,native,touching,3355,15
+chimpact,validation,broad,climbing,76,1
+chimpact,validation,broad,horizontal_movement,201,2
+chimpact,validation,broad,stationary,650,3
+chimpact,validation,native,being groomed,170,1
+chimpact,validation,native,being nursed,268,2
+chimpact,validation,native,climbing,76,1
+chimpact,validation,native,eating,300,1
+chimpact,validation,native,embracing,316,2
+chimpact,validation,native,grooming,170,1
+chimpact,validation,native,manipulating object,60,2
+chimpact,validation,native,moving,201,2
+chimpact,validation,native,nursing,369,2
+chimpact,validation,native,playing,639,1
+chimpact,validation,native,resting,650,3
+chimpact,validation,native,solitary object playing,555,3
+chimpact,validation,native,touching,1100,3
+chimpbehave,unassigned,broad,climbing,1942,20
+chimpbehave,unassigned,broad,horizontal_movement,21925,48
+chimpbehave,unassigned,broad,stationary,167290,49
+chimpbehave,unassigned,native,climbing_down,707,15
+chimpbehave,unassigned,native,climbing_up,1235,16
+chimpbehave,unassigned,native,hanging,2215,10
+chimpbehave,unassigned,native,running,608,7
+chimpbehave,unassigned,native,sitting,145923,48
+chimpbehave,unassigned,native,standing,21367,36
+chimpbehave,unassigned,native,walking,21317,48
+panaf500_chimp,test,broad,climbing,449,4
+panaf500_chimp,test,broad,horizontal_movement,4424,23
+panaf500_chimp,test,broad,stationary,7818,25
+panaf500_chimp,test,native,camera_interaction,48,1
+panaf500_chimp,test,native,climbing_down,145,1
+panaf500_chimp,test,native,climbing_up,304,3
+panaf500_chimp,test,native,hanging,1042,5
+panaf500_chimp,test,native,running,300,2
+panaf500_chimp,test,native,sitting,4278,11
+panaf500_chimp,test,native,standing,3540,17
+panaf500_chimp,test,native,walking,4124,22
+panaf500_chimp,train,broad,climbing,4495,55
+panaf500_chimp,train,broad,horizontal_movement,37557,193
+panaf500_chimp,train,broad,stationary,60609,200
+panaf500_chimp,train,native,camera_interaction,680,3
+panaf500_chimp,train,native,climbing_down,1097,18
+panaf500_chimp,train,native,climbing_up,3398,44
+panaf500_chimp,train,native,hanging,7034,34
+panaf500_chimp,train,native,running,1444,16
+panaf500_chimp,train,native,sitting,39430,109
+panaf500_chimp,train,native,sitting_on_back,1729,17
+panaf500_chimp,train,native,standing,21179,123
+panaf500_chimp,train,native,walking,36113,188
+panaf500_chimp,validation,broad,climbing,185,2
+panaf500_chimp,validation,broad,horizontal_movement,5018,16
+panaf500_chimp,validation,broad,stationary,8602,17
+panaf500_chimp,validation,native,camera_interaction,150,1
+panaf500_chimp,validation,native,climbing_down,82,1
+panaf500_chimp,validation,native,climbing_up,103,2
+panaf500_chimp,validation,native,hanging,470,2
+panaf500_chimp,validation,native,running,34,1
+panaf500_chimp,validation,native,sitting,6072,12
+panaf500_chimp,validation,native,sitting_on_back,319,1
+panaf500_chimp,validation,native,standing,2530,12
+panaf500_chimp,validation,native,walking,4984,16

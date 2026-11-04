@@ -1,0 +1,415 @@
+{
+  "dimension_disagreements": [
+    {
+      "video_id": "Azibo_ObsChimp_2017_06_14_c_clip_16000_17000",
+      "image_id": 462,
+      "frame_index": 0,
+      "source_width": [
+        720
+      ],
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 0,
+      "actual_annotations": 0
+    }
+  ],
+  "declared_box_count_disagreements": [
+    {
+      "video_id": "Azibo_ObsChimp_2016_10_27_c_clip_7000_8000",
+      "image_id": 3183,
+      "frame_index": 450,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 0,
+      "actual_annotations": 1
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4010,
+      "frame_index": 0,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4011,
+      "frame_index": 10,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4012,
+      "frame_index": 20,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4013,
+      "frame_index": 30,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4014,
+      "frame_index": 40,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4015,
+      "frame_index": 50,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4016,
+      "frame_index": 60,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4017,
+      "frame_index": 70,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4018,
+      "frame_index": 80,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4019,
+      "frame_index": 90,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4020,
+      "frame_index": 100,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4021,
+      "frame_index": 110,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4022,
+      "frame_index": 120,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4023,
+      "frame_index": 130,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4024,
+      "frame_index": 140,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4025,
+      "frame_index": 150,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4026,
+      "frame_index": 160,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4027,
+      "frame_index": 170,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4028,
+      "frame_index": 180,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4029,
+      "frame_index": 190,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4030,
+      "frame_index": 200,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4031,
+      "frame_index": 210,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4032,
+      "frame_index": 220,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4033,
+      "frame_index": 230,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4034,
+      "frame_index": 240,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4035,
+      "frame_index": 250,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4037,
+      "frame_index": 270,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4038,
+      "frame_index": 280,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4039,
+      "frame_index": 290,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4040,
+      "frame_index": 300,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4041,
+      "frame_index": 310,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4042,
+      "frame_index": 320,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4043,
+      "frame_index": 330,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4044,
+      "frame_index": 340,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    },
+    {
+      "video_id": "Azibo_ObsChimp_2017_09_13_b_clip_22000_23000",
+      "image_id": 4045,
+      "frame_index": 350,
+      "source_width": 720,
+      "source_height": 576,
+      "video_width": 720,
+      "video_height": 576,
+      "box_cnt": 5,
+      "actual_annotations": 6
+    }
+  ]
+}

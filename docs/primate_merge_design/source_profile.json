@@ -1,0 +1,245 @@
+{
+  "scope": "Extracted native files only; old merged files/notebook are not read",
+  "media_metadata_scope": "MP4 sample tables and headers; no decoded pixel verification",
+  "counts": {
+    "chimpact": {
+      "videos": 163,
+      "declared_video_frames": 161980,
+      "explicit_annotation_frames": 16052,
+      "frames_with_multiple_boxes": 15086,
+      "box_records": 56324,
+      "coarse_unknown_boxes": 27391,
+      "coarse_conflicting_boxes": 1,
+      "out_of_bounds_boxes": 0,
+      "unusable_clipped_boxes": 0,
+      "boxes_without_native_behavior": 4,
+      "explicit_empty_frames": 24,
+      "declared_box_count_disagreement": 36,
+      "singleton_list_dimension_fields": 1
+    },
+    "chimpbehave": {
+      "duplicate_identical_label_rows": 2,
+      "videos": 1021,
+      "declared_video_frames": 193372,
+      "explicit_annotation_frames": 193372,
+      "frames_with_multiple_boxes": 0,
+      "box_records": 193372,
+      "coarse_unknown_boxes": 2215,
+      "coarse_conflicting_boxes": 0,
+      "out_of_bounds_boxes": 1693,
+      "unusable_clipped_boxes": 0
+    },
+    "panaf500_chimp": {
+      "videos": 359,
+      "declared_video_frames": 129203,
+      "explicit_annotation_frames": 129203,
+      "frames_with_multiple_boxes": 25440,
+      "box_records": 140629,
+      "coarse_unknown_boxes": 11472,
+      "coarse_conflicting_boxes": 0,
+      "out_of_bounds_boxes": 225,
+      "unusable_clipped_boxes": 0,
+      "explicit_empty_frames": 25481
+    }
+  },
+  "parent_recordings": {
+    "chimpact": 23,
+    "chimpbehave": 50,
+    "panaf500_chimp": 359
+  },
+  "native_parent_groups_crossing_splits": [],
+  "video_frame_rates": [
+    {
+      "dataset": "chimpact",
+      "fps_num": 25,
+      "fps_den": 1,
+      "videos": 128
+    },
+    {
+      "dataset": "chimpact",
+      "fps_num": 50,
+      "fps_den": 1,
+      "videos": 35
+    },
+    {
+      "dataset": "chimpbehave",
+      "fps_num": 25,
+      "fps_den": 1,
+      "videos": 1021
+    },
+    {
+      "dataset": "panaf500_chimp",
+      "fps_num": 24,
+      "fps_den": 1,
+      "videos": 359
+    }
+  ],
+  "videos_shorter_than_seconds": {
+    "chimpact": {
+      "0.8": 0,
+      "1.0": 0,
+      "2.5": 0
+    },
+    "chimpbehave": {
+      "0.8": 126,
+      "1.0": 189,
+      "2.5": 502
+    },
+    "panaf500_chimp": {
+      "0.8": 0,
+      "1.0": 0,
+      "2.5": 0
+    }
+  },
+  "original_track_frame_collision_keys": 0,
+  "numeric_identity_frame_collision_keys": 38,
+  "numeric_id_video_pairs_with_multiple_tracks": 78,
+  "original_tracks_with_multiple_numeric_ids": 0,
+  "native_tracks_by_dataset": {
+    "chimpact": 840,
+    "chimpbehave": 1021,
+    "panaf500_chimp": 622
+  },
+  "exact_duplicate_video_components": [],
+  "cb_candidate_parent_interval_overlaps": 218,
+  "quality_examples": [
+    {
+      "dataset": "chimpbehave",
+      "video_id": "Benga1_5482_5493",
+      "frame_index": 0,
+      "raw_xyxy": [
+        -23.633220672607422,
+        9.900237083435059,
+        294.5753479003906,
+        213.1941680908203
+      ]
+    },
+    {
+      "dataset": "chimpbehave",
+      "video_id": "Benga1_5482_5493",
+      "frame_index": 1,
+      "raw_xyxy": [
+        -19.15003204345703,
+        10.165833473205566,
+        293.95965576171875,
+        211.81295776367188
+      ]
+    },
+    {
+      "dataset": "chimpbehave",
+      "video_id": "Benga1_5482_5493",
+      "frame_index": 2,
+      "raw_xyxy": [
+        -21.328353881835938,
+        7.012185573577881,
+        294.2918395996094,
+        211.12831115722656
+      ]
+    },
+    {
+      "dataset": "chimpbehave",
+      "video_id": "Benga1_5482_5493",
+      "frame_index": 3,
+      "raw_xyxy": [
+        -12.941221237182617,
+        6.312392711639404,
+        292.4122314453125,
+        210.87432861328125
+      ]
+    },
+    {
+      "dataset": "chimpbehave",
+      "video_id": "Benga1_5482_5493",
+      "frame_index": 4,
+      "raw_xyxy": [
+        -29.25481414794922,
+        9.581235885620117,
+        288.5668029785156,
+        206.6262969970703
+      ]
+    },
+    {
+      "dataset": "chimpbehave",
+      "video_id": "Benga1_5482_5493",
+      "frame_index": 5,
+      "raw_xyxy": [
+        -15.477124214172363,
+        14.993611335754395,
+        304.8595275878906,
+        202.86074829101562
+      ]
+    },
+    {
+      "dataset": "chimpbehave",
+      "video_id": "Benga1_5482_5493",
+      "frame_index": 6,
+      "raw_xyxy": [
+        -14.521368026733398,
+        10.45668888092041,
+        304.2945556640625,
+        199.58055114746094
+      ]
+    },
+    {
+      "dataset": "chimpbehave",
+      "video_id": "Benga1_5482_5493",
+      "frame_index": 7,
+      "raw_xyxy": [
+        -11.468794465065002,
+        7.797893118113279,
+        279.8534469604492,
+        197.0637969970703
+      ]
+    },
+    {
+      "dataset": "chimpbehave",
+      "video_id": "Benga1_5482_5493",
+      "frame_index": 8,
+      "raw_xyxy": [
+        -8.416220903396606,
+        5.1390973553061485,
+        255.41233825683594,
+        194.5470428466797
+      ]
+    },
+    {
+      "dataset": "chimpbehave",
+      "video_id": "Benga1_5482_5493",
+      "frame_index": 9,
+      "raw_xyxy": [
+        -5.3636473417282104,
+        2.4803015924990177,
+        230.97122955322266,
+        192.03028869628906
+      ]
+    },
+    {
+      "dataset": "chimpbehave",
+      "video_id": "Benga1_5482_5493",
+      "frame_index": 10,
+      "raw_xyxy": [
+        -2.3110737800598145,
+        -0.1784941703081131,
+        206.53012084960938,
+        189.51353454589844
+      ]
+    },
+    {
+      "dataset": "chimpbehave",
+      "video_id": "Benga1_5482_5493",
+      "frame_index": 11,
+      "raw_xyxy": [
+        -2.542527198791504,
+        -14.20860767364502,
+        159.2969207763672,
+        194.95486450195312
+      ]
+    }
+  ],
+  "missing_chimpbehave_reference_files": [
+    "official_metadata",
+    "acquisition_validation.json",
+    "source_file_fingerprints.csv"
+  ],
+  "reference_zip_available": true
+}

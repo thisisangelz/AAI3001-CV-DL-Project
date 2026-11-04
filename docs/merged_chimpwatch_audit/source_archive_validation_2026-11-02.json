@@ -1,0 +1,77 @@
+{
+  "review_date": "2026-11-02",
+  "read_only_inputs": true,
+  "merger_notebook_code_matches_build": true,
+  "archives": [
+    {
+      "archive": "chimpbehave.zip",
+      "bytes": 19060529823,
+      "zip_members": 11306,
+      "label_csv_rows": 1023,
+      "unique_labelled_segments": 1021,
+      "identical_duplicate_label_rows": 2,
+      "original_video_members": 1021,
+      "bbox_json_members_used": 1021,
+      "supplied_miniclips": 9187,
+      "source_recordings": 50,
+      "annotation_records": 193372,
+      "native_behavior_distribution": {
+        "sitting": 145923,
+        "walking": 21317,
+        "standing": 21367,
+        "running": 608,
+        "climbing_down": 707,
+        "hanging": 2215,
+        "climbing_up": 1235
+      },
+      "sha256": "d2066ec29b4fc8598fac26242e4a507d4928242b832f1275d64eedccf04f73f6",
+      "matches_merger_required_sha256": true,
+      "matches_previous_archive_sha256": true,
+      "errors": {},
+      "error_examples": {},
+      "passes_merger_input_contract": true,
+      "elapsed_seconds": 31.3
+    },
+    {
+      "archive": "PanAf500_chimp-20261102T041224Z-1-001.zip",
+      "bytes": 1078973534,
+      "zip_members": 722,
+      "filter_manifest": {
+        "original_videos": 500,
+        "retained_videos": 359,
+        "excluded_gorilla_only_videos": 141,
+        "retained_chimp_instances": 140629
+      },
+      "annotation_files": 359,
+      "video_members": 359,
+      "species_instances": {
+        "chimpanzee": 140629
+      },
+      "original_split_video_counts": {
+        "test": 33,
+        "train": 301,
+        "validation": 25
+      },
+      "video_local_tracks": 622,
+      "videos_verified_against_previous_sha256": 359,
+      "annotation_records": 140629,
+      "native_behavior_distribution": {
+        "walking": 45221,
+        "standing": 27249,
+        "sitting": 49780,
+        "climbing_up": 3805,
+        "hanging": 8546,
+        "running": 1778,
+        "climbing_down": 1324,
+        "camera_interaction": 878,
+        "sitting_on_back": 2048
+      },
+      "sha256": "26e9fd712fd67fa3d19063038b8ee587c5b15c1213567f0dcfc417d3c53502ee",
+      "matches_previous_archive_sha256": false,
+      "errors": {},
+      "error_examples": {},
+      "passes_merger_input_contract": true,
+      "elapsed_seconds": 10.91
+    }
+  ]
+}

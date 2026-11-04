@@ -1,0 +1,20 @@
+{
+  "frames": {},
+  "note": "Set approvals only after reviewing decoded media. ChimpBehave additionally needs reviewed full-scene frame coverage before detector/MOT admission.",
+  "schema_version": 1,
+  "sources": {
+    "chimpact": {
+      "alignment_approved": false,
+      "full_scene_approved": false
+    },
+    "chimpbehave": {
+      "alignment_approved": false,
+      "full_scene_approved": false
+    },
+    "panaf500_chimp": {
+      "alignment_approved": false,
+      "full_scene_approved": false
+    }
+  },
+  "videos": {}
+}

@@ -1,0 +1,260 @@
+{
+  "source_totals": [
+    {
+      "dataset": "chimpact",
+      "annotation_rows": 56324,
+      "frames_with_exported_boxes": 16028,
+      "behavior_eligible_rows": 56223,
+      "out_of_bounds_rows": 0
+    },
+    {
+      "dataset": "chimpbehave",
+      "annotation_rows": 193372,
+      "frames_with_exported_boxes": 193372,
+      "behavior_eligible_rows": 191157,
+      "out_of_bounds_rows": 1693
+    },
+    {
+      "dataset": "panaf500_chimp",
+      "annotation_rows": 140629,
+      "frames_with_exported_boxes": 103722,
+      "behavior_eligible_rows": 129157,
+      "out_of_bounds_rows": 225
+    }
+  ],
+  "split_totals": [
+    {
+      "dataset": "chimpact",
+      "split": "test",
+      "annotation_rows": 5991,
+      "frames_with_exported_boxes": 1100,
+      "behavior_eligible_rows": 5991
+    },
+    {
+      "dataset": "chimpact",
+      "split": "train",
+      "annotation_rows": 46868,
+      "frames_with_exported_boxes": 13714,
+      "behavior_eligible_rows": 46767
+    },
+    {
+      "dataset": "chimpact",
+      "split": "validation",
+      "annotation_rows": 3465,
+      "frames_with_exported_boxes": 1214,
+      "behavior_eligible_rows": 3465
+    },
+    {
+      "dataset": "chimpbehave",
+      "split": "test",
+      "annotation_rows": 22969,
+      "frames_with_exported_boxes": 22969,
+      "behavior_eligible_rows": 21962
+    },
+    {
+      "dataset": "chimpbehave",
+      "split": "train",
+      "annotation_rows": 149570,
+      "frames_with_exported_boxes": 149570,
+      "behavior_eligible_rows": 148930
+    },
+    {
+      "dataset": "chimpbehave",
+      "split": "validation",
+      "annotation_rows": 20833,
+      "frames_with_exported_boxes": 20833,
+      "behavior_eligible_rows": 20265
+    },
+    {
+      "dataset": "panaf500_chimp",
+      "split": "test",
+      "annotation_rows": 13505,
+      "frames_with_exported_boxes": 10434,
+      "behavior_eligible_rows": 12821
+    },
+    {
+      "dataset": "panaf500_chimp",
+      "split": "train",
+      "annotation_rows": 112074,
+      "frames_with_exported_boxes": 83120,
+      "behavior_eligible_rows": 102445
+    },
+    {
+      "dataset": "panaf500_chimp",
+      "split": "validation",
+      "annotation_rows": 15050,
+      "frames_with_exported_boxes": 10168,
+      "behavior_eligible_rows": 13891
+    }
+  ],
+  "video_totals": [
+    {
+      "dataset": "chimpact",
+      "videos": 163,
+      "source_groups": 23,
+      "video_frames": 161980
+    },
+    {
+      "dataset": "chimpbehave",
+      "videos": 1021,
+      "source_groups": 50,
+      "video_frames": 193372
+    },
+    {
+      "dataset": "panaf500_chimp",
+      "videos": 359,
+      "source_groups": 359,
+      "video_frames": 129203
+    }
+  ],
+  "fps": [
+    {
+      "dataset": "chimpact",
+      "fps_num": 25,
+      "fps_den": 1,
+      "videos": 128
+    },
+    {
+      "dataset": "chimpact",
+      "fps_num": 50,
+      "fps_den": 1,
+      "videos": 35
+    },
+    {
+      "dataset": "chimpbehave",
+      "fps_num": 25,
+      "fps_den": 1,
+      "videos": 1021
+    },
+    {
+      "dataset": "panaf500_chimp",
+      "fps_num": 24,
+      "fps_den": 1,
+      "videos": 359
+    }
+  ],
+  "saved_paths_existing": {
+    "panaf500_chimp": 0,
+    "chimpbehave": 0,
+    "chimpact": 0
+  },
+  "local_chimpact_videos_present": 163,
+  "original_chimpact_to_merged": [
+    {
+      "original_split": "test",
+      "merged_split": "train",
+      "videos": 25
+    },
+    {
+      "original_split": "train",
+      "merged_split": "test",
+      "videos": 11
+    },
+    {
+      "original_split": "train",
+      "merged_split": "train",
+      "videos": 105
+    },
+    {
+      "original_split": "train",
+      "merged_split": "validation",
+      "videos": 4
+    },
+    {
+      "original_split": "val",
+      "merged_split": "train",
+      "videos": 9
+    },
+    {
+      "original_split": "val",
+      "merged_split": "validation",
+      "videos": 9
+    }
+  ],
+  "original_val_reassigned_to_train": [
+    "Azibo_ObsChimp_2016_10_27_c_clip_0_1000",
+    "Azibo_ObsChimp_2016_10_27_c_clip_6000_7000",
+    "Azibo_ObsChimp_2016_10_27_c_clip_7000_8000",
+    "Azibo_ObsChimp_2016_10_27_c_clip_8000_9000",
+    "Azibo_ObsChimp_2016_10_27_c_clip_9000_10000",
+    "Azibo_ObsNatascha_2018_06_29_a_clip_14000_15000",
+    "Azibo_ObsNatascha_2018_06_29_a_clip_15000_16000",
+    "Azibo_ObsNatascha_2018_06_29_a_clip_16000_17000",
+    "Azibo_ObsNatascha_2018_06_29_a_clip_17000_17712"
+  ],
+  "baseline_manifest_check": {
+    "train": {
+      "baseline_frames": 11911,
+      "baseline_boxes": 44863,
+      "verified_empty_frames": 13,
+      "frames_with_some_exported_box": 11898,
+      "baseline_frames_reassigned_to_merged_train": 10411,
+      "baseline_boxes_in_merged_train_videos": 36871
+    },
+    "val": {
+      "baseline_frames": 1671,
+      "baseline_boxes": 3691,
+      "verified_empty_frames": 6,
+      "frames_with_some_exported_box": 1665,
+      "baseline_frames_reassigned_to_merged_train": 851,
+      "baseline_boxes_in_merged_train_videos": 2227
+    }
+  },
+  "behavior_ineligibility": [
+    {
+      "dataset": "chimpact",
+      "mapping_status": "native",
+      "duplicate_track_frame": 1,
+      "rows": 97
+    },
+    {
+      "dataset": "chimpact",
+      "mapping_status": "no_behavior_annotation",
+      "duplicate_track_frame": 0,
+      "rows": 4
+    },
+    {
+      "dataset": "chimpbehave",
+      "mapping_status": "needs_mapping_review",
+      "duplicate_track_frame": 0,
+      "rows": 2215
+    },
+    {
+      "dataset": "panaf500_chimp",
+      "mapping_status": "needs_mapping_review",
+      "duplicate_track_frame": 0,
+      "rows": 11472
+    }
+  ],
+  "training_box_geometry_not_physical_occlusion": {
+    "chimpact": {
+      "frames_with_exported_boxes": 13714,
+      "frames_with_2plus_exported_boxes": 12936,
+      "frames_with_4plus_exported_boxes": 5803,
+      "frames_with_box_pair_iou_gt_0_1": 8700,
+      "frames_with_box_pair_iou_gt_0_3": 3859
+    },
+    "chimpbehave": {
+      "frames_with_exported_boxes": 149570,
+      "frames_with_2plus_exported_boxes": 0,
+      "frames_with_4plus_exported_boxes": 0,
+      "frames_with_box_pair_iou_gt_0_1": 0,
+      "frames_with_box_pair_iou_gt_0_3": 0
+    },
+    "panaf500_chimp": {
+      "frames_with_exported_boxes": 83120,
+      "frames_with_2plus_exported_boxes": 20067,
+      "frames_with_4plus_exported_boxes": 1678,
+      "frames_with_box_pair_iou_gt_0_1": 6586,
+      "frames_with_box_pair_iou_gt_0_3": 628
+    }
+  },
+  "scope": "Metadata/annotation audit on 2026-11-01; no training, source export, held-out inference, or external-video decoding.",
+  "notes": [
+    "Counts of rows are animal annotations, not independent images or recordings.",
+    "Box-pair IoU is a geometric screening proxy, not proof of physical occlusion.",
+    "These are the supplied merge's training assignments; they are not approved assignments for comparison with the existing RF-DETR baseline.",
+    "Missing frame rows do not prove that an external video frame is empty.",
+    "Media paths were checked as recorded, plus the known local ChimpACT directory. External footage was not located in the supplied folder or known project data roots; availability elsewhere was not exhaustively searched."
+  ]
+}

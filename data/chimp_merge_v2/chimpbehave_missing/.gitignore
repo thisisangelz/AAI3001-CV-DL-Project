@@ -1,0 +1,11 @@
+# Keep audit code/docs/tests; generated inference, proposals and previews stay local.
+cache/
+runs/
+reviews/
+library_cache/
+_work/
+_test_work/
+__pycache__/
+CURRENT_FULL.json
+CURRENT_PARTIAL.json
+execution_log.txt
