@@ -1,0 +1,36 @@
+{
+  "links": [
+    {
+      "link_kind": "conservative_shared_background_block",
+      "reason": "User reviewed the background comparison and approved a conservative shared split block for AUTO-022 and AUTO-031. Exact viewpoint IDs remain separate.",
+      "review_status": "user_approved",
+      "reviewer": "User confirmation in the Codex conversation",
+      "videos": [
+        "panaf500_chimp/E8rQi9o7zh",
+        "panaf500_chimp/VdgV0NEBAH"
+      ]
+    },
+    {
+      "link_kind": "conservative_shared_background_block",
+      "reason": "User reviewed the background comparison and approved a conservative shared split block for AUTO-001 and SET-11. Exact viewpoint IDs remain separate.",
+      "review_status": "user_approved",
+      "reviewer": "User confirmation in the Codex conversation",
+      "videos": [
+        "panaf500_chimp/BPuWo9PAPf",
+        "panaf500_chimp/1xX9WMMJKg"
+      ]
+    },
+    {
+      "link_kind": "conservative_shared_background_block",
+      "reason": "User reviewed the background comparison and approved a conservative shared split block for AUTO-001 and AUTO-004. Exact viewpoint IDs remain separate.",
+      "review_status": "user_approved",
+      "reviewer": "User confirmation in the Codex conversation",
+      "videos": [
+        "panaf500_chimp/BPuWo9PAPf",
+        "panaf500_chimp/BHL5LulM09"
+      ]
+    }
+  ],
+  "panaf_event_screening_complete": false,
+  "schema_version": 1
+}
