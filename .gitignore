@@ -40,6 +40,7 @@ notebooks/work/privi_classifier_artifacts/privi_original_with_epoch.pth
 data/PanAf500/
 data/PanAf500_chimp/
 data/chimpbehave/
+data/chimp_merge_v2/
 
 # Keep empty data folders
 !data/raw/yt/.gitkeep
@@ -146,3 +147,10 @@ dataset_harmonisation/chimpact_panaf500_overlap.csv
 /data_quality/ChimpACT_visual_difficulty_audit/
 /data_quality/PanAf500_visual_difficulty_audit/
 !/data_quality/visually_challenging_videos.csv
+
+#Panaf500 camera angle grouping and consolidated export
+/data_quality/PanAf500_camera_angle_pilot/
+/data_quality/PanAf500_cross_split_visual_screening/
+
+#Label Studio
+data_quality/ChimpBehave_label_studio/
