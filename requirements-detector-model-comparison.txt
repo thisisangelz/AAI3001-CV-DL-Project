@@ -1,0 +1,46 @@
+# For notebooks/detector_model_comparison.ipynb (the seven-model v3 comparison).
+# Python 3.12; Windows/Linux x86-64; NVIDIA GPU with a compatible driver.
+# Direct dependencies pinned to the working cvdl environment. This is not a
+# complete transitive lockfile or a replacement for the shared training data.
+#
+# Install in a fresh environment, from the project root:
+#   python -m pip install --upgrade pip
+#   python -m pip install -r requirements-detector-model-comparison.txt
+# Select this environment as the notebook's kernel in VS Code/Jupyter.
+# Optional named kernel registration:
+#   python -m ipykernel install --user --name chimp-comparison --display-name "Chimp comparison"
+#
+# Match detector_benchmark.PINNED exactly; +cu118 avoids selecting CPU wheels.
+# Official PyTorch index: https://pytorch.org/get-started/previous-versions/#v251
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.5.1+cu118
+torchvision==0.20.1+cu118
+
+# Model libraries. This notebook uses its own PyTorch training loop, rather
+# than RF-DETR's high-level trainer, so its optional train extra is unnecessary.
+ultralytics==8.4.63
+rfdetr==1.11.2
+transformers==5.18.0
+supervision==0.31.1
+pytorch-lightning==2.6.6
+torchmetrics[detection]==1.8.2
+
+# Metrics, arrays and shared helper imports.
+pycocotools==2.0.11
+numpy==2.3.2
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+einops==0.8.2
+
+# Image/video decoding, plotting and configuration.
+opencv-python==4.11.0.86
+Pillow==13.0.0
+av==18.1.0
+matplotlib==3.11.2
+tqdm==4.68.3
+PyYAML==6.0.3
+
+# Notebook display and kernel (VS Code can provide the notebook interface).
+ipython==9.17.1
+ipykernel==7.3.0
