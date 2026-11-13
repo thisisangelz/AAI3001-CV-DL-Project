@@ -1,0 +1,1544 @@
+{
+  "date": "2026-11-11",
+  "ranking_basis": "Project-specific decision value; not predicted gain or an empirical optimal order",
+  "decision_register_sha256": "74189a536f488d5388c73ab4d06d6f2a04d136f19e7273dc359eee778492e5fb",
+  "experiment_families": [
+    {
+      "rank": 1,
+      "title": "Balance recordings within each source",
+      "goal": "Generalization / overfitting",
+      "first_candidate": "Change sampler balance from source to source_recording; retain source mixture and draw budget.",
+      "rationale": "Directly reduces the dominance of long recordings; already implemented; valuable against the large ChimpACT fit gap.",
+      "readiness": "Existing config option",
+      "register_ids": [
+        "S02",
+        "S08"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Mild photometric augmentation",
+      "goal": "Generalization / overfitting",
+      "first_candidate": "Add brightness/contrast variation, probability 0.3, bounded to about +/-15%; preserve native geometry, flip and normalization.",
+      "rationale": "Tests appearance robustness with a modest transform. This strength is a proposed starting point, not an established optimum.",
+      "readiness": "Adapter needed: preserve backend/pixel path",
+      "register_ids": [
+        "P07",
+        "P08"
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Higher-resolution 640 training",
+      "goal": "Small animals / visual detail",
+      "first_candidate": "Train at 640 instead of 512 using the same draw/update budget and otherwise the same recipe.",
+      "rationale": "Direct detail hypothesis; the historical 640 checkpoint is not a controlled substitute. 640 has 1.5625x as many image pixels; runtime is not implied by that ratio.",
+      "readiness": "Existing config option; memory probe",
+      "register_ids": [
+        "P03"
+      ]
+    },
+    {
+      "rank": 4,
+      "title": "Moderately stronger weight decay",
+      "goal": "Generalization / overfitting",
+      "first_candidate": "Change weight_decay from 1e-4 to 5e-4; preserve the existing parameter exclusions.",
+      "rationale": "A simple, interpretable regularization test. A lower training score alone is not success.",
+      "readiness": "Recipe override",
+      "register_ids": [
+        "T09"
+      ]
+    },
+    {
+      "rank": 5,
+      "title": "Remove the native random-crop branch",
+      "goal": "Small animals / visual detail",
+      "first_candidate": "Set scale_jitter=False; preserve horizontal flips, input size and other settings.",
+      "rationale": "Tests whether clipping/removing animals in native crops hurts the task. Native decoding extent is derived from this setting, so report this as a pipeline treatment; lock draft policy too for a geometry-only claim.",
+      "readiness": "Recipe override; verify resolved transforms",
+      "register_ids": [
+        "P04",
+        "P06"
+      ]
+    },
+    {
+      "rank": 6,
+      "title": "Freeze a small encoder prefix",
+      "goal": "Generalization / overfitting",
+      "first_candidate": "Freeze input embeddings and blocks 0-1 before optimizer construction; keep later blocks and detection components trainable.",
+      "rationale": "Tests constrained adaptation against the fit gap. Existing short trials measured speed only and did not establish accuracy benefit.",
+      "readiness": "Training adapter needed",
+      "register_ids": [
+        "M12",
+        "B01"
+      ]
+    },
+    {
+      "rank": 7,
+      "title": "Small-animal-only safe crops",
+      "goal": "Small animals / visual detail",
+      "first_candidate": "From the matched crop control, target only boxes with reference-512 projected short side below 64; retain the 0.20 attempt gate and geometry.",
+      "rationale": "Separates small-object targeting from overlap targeting after the mixed policy produced opposite source trends.",
+      "readiness": "Crop adapter plus matched control",
+      "register_ids": [
+        "C03",
+        "C09",
+        "C10"
+      ]
+    },
+    {
+      "rank": 8,
+      "title": "Overlap-group-only safe crops",
+      "goal": "Overlapping animals / localization",
+      "first_candidate": "From the matched crop control, target connected overlap groups only; retain all group members and the 0.20 attempt gate.",
+      "rationale": "Tests crowd separation directly. Baseline ChimpACT small-and-overlap recall is weak; targeting is still a geometric proxy, not verified occlusion.",
+      "readiness": "Crop adapter plus matched control",
+      "register_ids": [
+        "C03",
+        "C04",
+        "C08"
+      ]
+    },
+    {
+      "rank": 9,
+      "title": "Source-balanced coverage without replacement",
+      "goal": "Generalization / overfitting",
+      "first_candidate": "Use source-specific shuffled queues, retaining 50:50 expected source exposure and 15,264 draws; reset a queue only after that source pool is exhausted.",
+      "rationale": "Avoids within-queue repeats while retaining the complete pool. Requires new sequence/recovery auditing; there is no claim that fewer repeats always help.",
+      "readiness": "Sampler and recovery adapter",
+      "register_ids": [
+        "S03",
+        "S10"
+      ]
+    },
+    {
+      "rank": 10,
+      "title": "Small stochastic-depth regularization",
+      "goal": "Generalization / overfitting",
+      "first_candidate": "Compare drop_path=0.05 with 0.0; retain architecture and pretrained weights.",
+      "rationale": "A focused regularization test after checking learning curves; it can also cause underfitting.",
+      "readiness": "Model/train-config plumbing needed",
+      "register_ids": [
+        "M14"
+      ]
+    },
+    {
+      "rank": 11,
+      "title": "Align LR decay and stopping",
+      "goal": "Optimization / general quality",
+      "first_candidate": "At the existing 954 updates/epoch, compare StepLR step_size=10 versus 15, keeping patience, eligibility, max budget and gamma unchanged.",
+      "rationale": "A narrow initial test lets decay occur before some possible plateau stops. More general update-based schedules are follow-ups, not extra changes in this first run.",
+      "readiness": "Recipe override",
+      "register_ids": [
+        "S04",
+        "T10",
+        "T16",
+        "T17"
+      ]
+    },
+    {
+      "rank": 12,
+      "title": "Retain more context in targeted crops",
+      "goal": "Generalization / overfitting",
+      "first_candidate": "From the crop-control family, compare margin range 0.30-0.50 with 0.15-0.35, changing no other crop factor.",
+      "rationale": "Tests whether lost scene/body context contributes to ChimpACT regressions. Larger margins can lower crop success and magnification; audit both.",
+      "readiness": "Crop adapter plus matched control",
+      "register_ids": [
+        "C06",
+        "C07"
+      ]
+    },
+    {
+      "rank": 13,
+      "title": "Difficulty-aware training mixture",
+      "goal": "Overlapping animals / localization",
+      "first_candidate": "Replace 20% of draws within each source with GT-defined difficult examples; preserve source probabilities and sample ordinary examples in the other 80%.",
+      "rationale": "Raises exposure to small/overlap cases without changing crop geometry. 20% is a proposed screen, not a measured optimum.",
+      "readiness": "Sampler adapter; predeclare difficulty",
+      "register_ids": [
+        "S07",
+        "C05"
+      ]
+    },
+    {
+      "rank": 14,
+      "title": "Tiled inference on the existing checkpoint",
+      "goal": "Small animals / visual detail",
+      "first_candidate": "Compare full-frame prediction with 2x2 overlapping tiles plus the original full frame; declare tile overlap and cross-tile fusion before scoring.",
+      "rationale": "Can test a detail hypothesis without retraining, but may lose context, duplicate objects and cost many detector calls. This is inference enhancement, not a learned-weight improvement.",
+      "readiness": "Inference/fusion adapter; no training",
+      "register_ids": [
+        "E17"
+      ]
+    },
+    {
+      "rank": 15,
+      "title": "Full-detail JPEG decode for all training draws",
+      "goal": "Small animals / visual detail",
+      "first_candidate": "Disable native draft decoding throughout training; preserve the JPEG bytes and all downstream transforms.",
+      "rationale": "Separates source-detail handling from targeted framing. Benefit is conditional on the original JPEG actually being draft-reduced.",
+      "readiness": "Dataset adapter needed",
+      "register_ids": [
+        "P11",
+        "C11"
+      ]
+    },
+    {
+      "rank": 16,
+      "title": "Lower encoder learning rate",
+      "goal": "Generalization / overfitting",
+      "first_candidate": "Compare encoder base LR 5e-6 versus 1e-5 with layer/component decay unchanged.",
+      "rationale": "Tests less backbone adaptation. Ranked below sampling/appearance regularization because current early-block rates are already very small.",
+      "readiness": "Recipe override",
+      "register_ids": [
+        "T07"
+      ]
+    },
+    {
+      "rank": 17,
+      "title": "Less aggressive layer-wise LR decay",
+      "goal": "Optimization / general quality",
+      "first_candidate": "Compare lr_vit_layer_decay=0.9 versus 0.8 with base/component LRs unchanged.",
+      "rationale": "Tests under-adaptation of early features; raising early-layer updates can worsen generalization, especially on ChimpACT.",
+      "readiness": "Recipe override",
+      "register_ids": [
+        "T08"
+      ]
+    },
+    {
+      "rank": 18,
+      "title": "Adjust localization-loss balance",
+      "goal": "Overlapping animals / localization",
+      "first_candidate": "Compare GIoU coefficient 3 versus 2, keeping L1=5, class=1 and matching costs unchanged.",
+      "rationale": "Useful if AP75/localization remains weaker than AP50. Coefficient 3 is a proposed bounded test; it may not improve missed-animal recall.",
+      "readiness": "Criterion/default plumbing needed",
+      "register_ids": [
+        "T02"
+      ]
+    },
+    {
+      "rank": 19,
+      "title": "Change source mixture",
+      "goal": "Generalization / overfitting",
+      "first_candidate": "If both sources are equally important, compare ChimpACT:PanAf 60:40 with 50:50; declare the actual deployment objective first.",
+      "rationale": "Can protect a source that regresses, but intentionally trades source exposure; sampling alone cannot repair label inconsistency.",
+      "readiness": "Sampler adapter needed",
+      "register_ids": [
+        "S01"
+      ]
+    },
+    {
+      "rank": 20,
+      "title": "Correct verified training-label issues",
+      "goal": "Data quality / false positives",
+      "first_candidate": "Create a versioned training-only correction release for independently verified omissions/box extents; retain the common frozen validation benchmark and report its limitations.",
+      "rationale": "Potentially high value when a material error rate is established. Conditional rank reflects review/release work, not a belief that known wrong labels should be ignored.",
+      "readiness": "Review and versioned release required",
+      "register_ids": [
+        "D04",
+        "D05",
+        "D11",
+        "C15"
+      ]
+    },
+    {
+      "rank": 21,
+      "title": "Reviewed negative-frame quota",
+      "goal": "Data quality / false positives",
+      "first_candidate": "After reviewing negatives, test a predeclared per-source empty/positive quota at the same draw budget.",
+      "rationale": "Tests false-alarm learning while protecting positive exposure. Repeatedly oversampling 14 ChimpACT native-empty frames would be a poor first implementation.",
+      "readiness": "Review and sampler adapter required",
+      "register_ids": [
+        "D08",
+        "S08"
+      ]
+    },
+    {
+      "rank": 22,
+      "title": "Temporal-diversity selection",
+      "goal": "Generalization / overfitting",
+      "first_candidate": "Version a training pool using a wider PanAf gap or motion/diversity selection, preserving validation and the update budget.",
+      "rationale": "Tests redundant backgrounds/views, but removes data and changes coverage; not a free augmentation.",
+      "readiness": "New training snapshot/export needed",
+      "register_ids": [
+        "D06"
+      ]
+    },
+    {
+      "rank": 23,
+      "title": "Multi-scale model inputs",
+      "goal": "Small animals / visual detail",
+      "first_candidate": "Compare a declared compatible input-resolution range with fixed 512; report its actual sampled resolutions and compute.",
+      "rationale": "Tests scale robustness; final-input multi-scale and native crop jitter are different switches.",
+      "readiness": "Recipe override; hardware probe",
+      "register_ids": [
+        "P09"
+      ]
+    },
+    {
+      "rank": 24,
+      "title": "Aspect-preserving resize and padding",
+      "goal": "Small animals / visual detail",
+      "first_candidate": "Implement a consistent aspect-preserving training/inference path with verified original-coordinate restoration.",
+      "rationale": "Tests distortion at the cost of padding and altered pretrained attention geometry; high implementation/verification burden.",
+      "readiness": "Data/inference adapter needed",
+      "register_ids": [
+        "P03",
+        "P13"
+      ]
+    },
+    {
+      "rank": 25,
+      "title": "Higher encoder learning rate",
+      "goal": "Optimization / general quality",
+      "first_candidate": "Compare encoder base LR 3e-5 versus 1e-5 with layer/component decay unchanged.",
+      "rationale": "A bounded under-adaptation test; current fit evidence does not justify assuming stronger adaptation fixes overfitting.",
+      "readiness": "Recipe override",
+      "register_ids": [
+        "T07"
+      ]
+    },
+    {
+      "rank": 26,
+      "title": "Main learning-rate adjustment",
+      "goal": "Optimization / general quality",
+      "first_candidate": "Compare main LR 5e-5 versus 1e-4 while leaving encoder LR/decay unchanged; inspect actual parameter groups.",
+      "rationale": "Tests head/decoder optimization. It changes convergence, and any apparent gain must respect the declared stopping/budget rule.",
+      "readiness": "Recipe override",
+      "register_ids": [
+        "T07"
+      ]
+    },
+    {
+      "rank": 27,
+      "title": "Targeted-crop attempt frequency",
+      "goal": "Small animals / visual detail",
+      "first_candidate": "Only after selecting a useful targeting policy, compare probability 0.30 versus 0.20 with all geometry held fixed.",
+      "rationale": "Lower priority than separating small/overlap targeting: more attempts do not fix no-candidate or unsafe geometry cases.",
+      "readiness": "Crop policy option; matched control",
+      "register_ids": [
+        "C02",
+        "C12"
+      ]
+    },
+    {
+      "rank": 28,
+      "title": "Crop safety/geometry family",
+      "goal": "Overlapping animals / localization",
+      "first_candidate": "Test one of overlap threshold, attempt budget, size limits or box-safe native-crop replacement at a time; preserve valid pixel/label correspondence.",
+      "rationale": "Can improve eligible exposure but easily changes context, object count and magnification together. Do not loosen correctness checks just to increase success rate.",
+      "readiness": "Crop/native-transform adapter",
+      "register_ids": [
+        "P05",
+        "P06",
+        "C04",
+        "C05",
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ]
+    },
+    {
+      "rank": 29,
+      "title": "Warmup or gradient-clipping sensitivity",
+      "goal": "Optimization / general quality",
+      "first_candidate": "If gradients/early loss show instability, test 500-update LR warmup; assess clip-norm changes separately after measuring clipping frequency.",
+      "rationale": "A conditional optimization family; stable training is not evidence that either switch needs changing.",
+      "readiness": "Scheduler/diagnostic adapter; one factor per run",
+      "register_ids": [
+        "T11",
+        "T13"
+      ]
+    },
+    {
+      "rank": 30,
+      "title": "Larger released detector",
+      "goal": "Optimization / general quality",
+      "first_candidate": "Compare RF-DETR Medium with Small under the declared update/data budget and compatible released initialization.",
+      "rationale": "Tests capacity and cost, not a novel adaptation mechanism. Larger capacity can increase overfitting and may need a distinct fair tuning budget.",
+      "readiness": "Model adapter and hardware probe",
+      "register_ids": [
+        "M01"
+      ]
+    },
+    {
+      "rank": 31,
+      "title": "Finer projector feature scale",
+      "goal": "Small animals / visual detail",
+      "first_candidate": "Prototype a compatible P3/finer feature path while preserving the rest of the model as far as weight interfaces allow.",
+      "rationale": "Direct spatial-resolution hypothesis but considerable engineering and pretrained-compatibility risk; later than input-detail tests.",
+      "readiness": "Architecture work required",
+      "register_ids": [
+        "M05"
+      ]
+    },
+    {
+      "rank": 32,
+      "title": "EMA sensitivity",
+      "goal": "Optimization / general quality",
+      "first_candidate": "Compare EMA decay 0.997 versus 0.993, retaining tau, interval, training budget and EMA selection rule.",
+      "rationale": "Can change averaging/selection behavior; small improvements need seed repeats and one common inference adapter.",
+      "readiness": "Recipe override",
+      "register_ids": [
+        "T14"
+      ]
+    },
+    {
+      "rank": 33,
+      "title": "LoRA or progressive unfreezing",
+      "goal": "Generalization / overfitting",
+      "first_candidate": "Choose one adaptation strategy and compare with full fine-tuning; specify rank/targets or unfreezing schedule in advance.",
+      "rationale": "Could constrain adaptation, but needs a new training contract and follow-up tuning. Do not combine with crop or sampler changes initially.",
+      "readiness": "Training/model adapter required",
+      "register_ids": [
+        "M12"
+      ]
+    },
+    {
+      "rank": 34,
+      "title": "Explicit task-head initialization",
+      "goal": "Optimization / general quality",
+      "first_candidate": "Compare a documented fresh class-head initialization with the native pretrained-row truncation/repetition; retain class mapping and backbone weights.",
+      "rationale": "A clean initialization question; it may reduce useful priors or slow convergence rather than improve AP.",
+      "readiness": "Weight-loading adapter required",
+      "register_ids": [
+        "M15"
+      ]
+    },
+    {
+      "rank": 35,
+      "title": "Optimizer alternative",
+      "goal": "Optimization / general quality",
+      "first_candidate": "Only after the AdamW controls are understood, compare another optimizer using its own predeclared fair LR-tuning budget.",
+      "rationale": "A single badly tuned SGD/AdamW comparison would be uninformative; less task-specific than data/detail interventions.",
+      "readiness": "Recipe option plus fair tuning",
+      "register_ids": [
+        "T06"
+      ]
+    },
+    {
+      "rank": 36,
+      "title": "Classification/matching/auxiliary supervision family",
+      "goal": "Overlapping animals / localization",
+      "first_candidate": "Test one compatible classification-loss, matcher-cost, auxiliary-loss or Group-DETR group-count change at a time.",
+      "rationale": "These alter how detections receive supervision; broad searches are expensive and coupled, so follow measured localization/ranking failures.",
+      "readiness": "Criterion/model adapter required",
+      "register_ids": [
+        "T01",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "rank": 37,
+      "title": "Decoder and head capacity family",
+      "goal": "Overlapping animals / localization",
+      "first_candidate": "Choose one supported decoder-depth, query-count, cross-attention-point, reference-refinement, head-depth or feature-tap change.",
+      "rationale": "Potential crowd/localization work, but more queries alone have little rationale with 300 existing slots. Check checkpoint shapes and controlled latency.",
+      "readiness": "Architecture work required",
+      "register_ids": [
+        "M04",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ]
+    },
+    {
+      "rank": 38,
+      "title": "Backbone, patch or attention-window redesign",
+      "goal": "Optimization / general quality",
+      "first_candidate": "Choose one compatible backbone/patch/window variant with explicit weight transfer and parameter/compute accounting.",
+      "rationale": "Largest pretrained-interface and attribution burden among single-frame options; not a first-batch ablation.",
+      "readiness": "Substantial architecture work",
+      "register_ids": [
+        "M02",
+        "M03"
+      ]
+    },
+    {
+      "rank": 39,
+      "title": "Additional reviewed data or auxiliary task",
+      "goal": "Data quality / false positives",
+      "first_candidate": "Choose either a fully reviewed extra source or a separately labelled class/mask/pose task; each is a different experiment.",
+      "rationale": "Can provide new information but requires supervision and a new protocol. Focal-only boxes cannot simply be admitted as complete scenes.",
+      "readiness": "New labels/data and model work",
+      "register_ids": [
+        "D03",
+        "D10",
+        "M13"
+      ]
+    },
+    {
+      "rank": 40,
+      "title": "Temporal detection or downstream temporal fusion",
+      "goal": "Overlapping animals / localization",
+      "first_candidate": "Choose a temporal detector or explicitly separate tracker/fusion stage, then score detection and temporal consistency separately.",
+      "rationale": "May help video continuity, but cannot recover invisible detail by assumption and expands the original single-frame scope.",
+      "readiness": "Major pipeline change",
+      "register_ids": [
+        "M16"
+      ]
+    },
+    {
+      "rank": 41,
+      "title": "Image encoding or normalization study",
+      "goal": "Small animals / visual detail",
+      "first_candidate": "First verify a real pixel limitation; compare lossless encoding or alternative normalization individually, with consistent train/inference preprocessing.",
+      "rationale": "Low priority given quality-95 sources and pretrained normalization; avoid disrupting a useful input convention without evidence.",
+      "readiness": "New export or normalization adapter",
+      "register_ids": [
+        "P02",
+        "P10"
+      ]
+    }
+  ],
+  "supporting_work": [
+    {
+      "id": "Q1",
+      "title": "Refresh fixed-checkpoint evidence",
+      "action": "Use the existing broad/matched fit cohorts and full-GT object slicing; repeat the same cohort protocol for finalists. This is a diagnostic, not a new trainable model.",
+      "register_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09"
+      ]
+    },
+    {
+      "id": "Q2",
+      "title": "Recording-stratified annotation review",
+      "action": "Review suspected missing animals and inconsistent extents, plus random recording-stratified examples. Review work can proceed while unchanged-data candidates train; publish corrections as a separate experiment.",
+      "register_ids": [
+        "D04",
+        "D05",
+        "D11",
+        "D15",
+        "C15",
+        "E12",
+        "R04"
+      ]
+    },
+    {
+      "id": "Q3",
+      "title": "Preprocessing parity diagnostic",
+      "action": "Compare native validation and standalone prediction on identical checkpoint/images before attributing small metric drift to learning.",
+      "register_ids": [
+        "P12",
+        "E09"
+      ]
+    },
+    {
+      "id": "Q4",
+      "title": "Matched crop-control infrastructure",
+      "action": "Build a no-targeted-crop control using the same per-draw native RNG wrapper; preserve baseline draft behavior and force full decode only when the corresponding targeted treatment requires it. The existing policy rejects probability zero, so this requires a supported adapter. Ranks 7,8,12,27,28 depend on this control. A crop-detail mechanism claim needs an additional full-decode control.",
+      "register_ids": [
+        "C01",
+        "C10",
+        "C11",
+        "C13",
+        "C14",
+        "C16"
+      ]
+    },
+    {
+      "id": "Q5",
+      "title": "Repeated seeds and recording-level uncertainty",
+      "action": "Retain seed 42 for screening; repeat promising baseline/candidate pairs with seeds 43 and 44. Report all repeats, including regressions. Evaluate recording-level uncertainty, noting ChimpACT has only three validation components.",
+      "register_ids": [
+        "S06",
+        "E15"
+      ]
+    },
+    {
+      "id": "Q6",
+      "title": "Matched source-only controls for the contribution claim",
+      "action": "Train a fresh v3 ChimpACT-only control if claiming that adding PanAf helps; a PanAf-only control is informative too. Use the same initialization, declared updates and common validation protocol. The existing historical 640 model is not that control.",
+      "register_ids": [
+        "D02",
+        "D14"
+      ]
+    },
+    {
+      "id": "Q7",
+      "title": "Threshold and cache-floor sensitivity",
+      "action": "Using saved scores, choose a validation operating point against a predeclared recall/FP objective; retain confidence 0.5 as the common comparison too. Investigate lower cache floor or caps only with a demonstrated need, preserving geometry validity and matching definitions.",
+      "register_ids": [
+        "E02",
+        "E03",
+        "E05",
+        "E10",
+        "R02"
+      ]
+    },
+    {
+      "id": "Q8",
+      "title": "Physical batch, accumulation and loader throughput",
+      "action": "Benchmark physical batches/workers while retaining effective batch, consumed draws, recovery semantics and validation coverage. An effective-batch learning study is separate. Any new worker policy must preserve auditable sampling.",
+      "register_ids": [
+        "S05",
+        "S09",
+        "T12",
+        "T19"
+      ]
+    },
+    {
+      "id": "Q9",
+      "title": "Precision, compiled/exported inference and memory",
+      "action": "Benchmark explicit precision, fusion, gradient checkpointing, compile/graphs or exports separately; measure accuracy with the same artifact and record runtime. Fixed seeds do not establish bit identity across GPUs.",
+      "register_ids": [
+        "T18",
+        "T20",
+        "T21",
+        "E01"
+      ]
+    },
+    {
+      "id": "Q10",
+      "title": "Paired complete-stage timing",
+      "action": "Use representative warmups, opposite-order repeats and comparable power/thermal conditions. Include validation and preprocessing when claiming whole-run savings. The existing freeze benchmark is timing-only and its calibration is not an accuracy trial.",
+      "register_ids": [
+        "E13",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "R09"
+      ]
+    }
+  ],
+  "decision_map": {
+    "D01": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "D02": {
+      "ranks": [],
+      "support": [
+        "Q6"
+      ],
+      "disposition": "supporting work"
+    },
+    "D03": {
+      "ranks": [
+        39
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "D04": {
+      "ranks": [
+        20
+      ],
+      "support": [
+        "Q2"
+      ],
+      "disposition": "candidate experiment"
+    },
+    "D05": {
+      "ranks": [
+        20
+      ],
+      "support": [
+        "Q2"
+      ],
+      "disposition": "candidate experiment"
+    },
+    "D06": {
+      "ranks": [
+        22
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "D07": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "D08": {
+      "ranks": [
+        21
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "D09": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "D10": {
+      "ranks": [
+        39
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "D11": {
+      "ranks": [
+        20
+      ],
+      "support": [
+        "Q2"
+      ],
+      "disposition": "candidate experiment"
+    },
+    "D12": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "D13": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "D14": {
+      "ranks": [],
+      "support": [
+        "Q6"
+      ],
+      "disposition": "supporting work"
+    },
+    "D15": {
+      "ranks": [],
+      "support": [
+        "Q2"
+      ],
+      "disposition": "supporting work"
+    },
+    "P01": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "P02": {
+      "ranks": [
+        41
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "P03": {
+      "ranks": [
+        3,
+        24
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "P04": {
+      "ranks": [
+        5
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "P05": {
+      "ranks": [
+        28
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "P06": {
+      "ranks": [
+        5,
+        28
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "P07": {
+      "ranks": [
+        2
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "P08": {
+      "ranks": [
+        2
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "P09": {
+      "ranks": [
+        23
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "P10": {
+      "ranks": [
+        41
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "P11": {
+      "ranks": [
+        15
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "P12": {
+      "ranks": [],
+      "support": [
+        "Q3"
+      ],
+      "disposition": "supporting work"
+    },
+    "P13": {
+      "ranks": [
+        24
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "S01": {
+      "ranks": [
+        19
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "S02": {
+      "ranks": [
+        1
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "S03": {
+      "ranks": [
+        9
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "S04": {
+      "ranks": [
+        11
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "S05": {
+      "ranks": [],
+      "support": [
+        "Q8"
+      ],
+      "disposition": "supporting work"
+    },
+    "S06": {
+      "ranks": [],
+      "support": [
+        "Q5"
+      ],
+      "disposition": "supporting work"
+    },
+    "S07": {
+      "ranks": [
+        13
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "S08": {
+      "ranks": [
+        1,
+        21
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "S09": {
+      "ranks": [],
+      "support": [
+        "Q8"
+      ],
+      "disposition": "supporting work"
+    },
+    "S10": {
+      "ranks": [
+        9
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M01": {
+      "ranks": [
+        30
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M02": {
+      "ranks": [
+        38
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M03": {
+      "ranks": [
+        38
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M04": {
+      "ranks": [
+        37
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M05": {
+      "ranks": [
+        31
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M06": {
+      "ranks": [
+        37
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M07": {
+      "ranks": [
+        37
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M08": {
+      "ranks": [
+        37
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M09": {
+      "ranks": [
+        37
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M10": {
+      "ranks": [
+        37
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M11": {
+      "ranks": [
+        37
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M12": {
+      "ranks": [
+        6,
+        33
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M13": {
+      "ranks": [
+        39
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M14": {
+      "ranks": [
+        10
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M15": {
+      "ranks": [
+        34
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "M16": {
+      "ranks": [
+        40
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T01": {
+      "ranks": [
+        36
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T02": {
+      "ranks": [
+        18
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T03": {
+      "ranks": [
+        36
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T04": {
+      "ranks": [
+        36
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T05": {
+      "ranks": [
+        36
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T06": {
+      "ranks": [
+        35
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T07": {
+      "ranks": [
+        16,
+        25,
+        26
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T08": {
+      "ranks": [
+        17
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T09": {
+      "ranks": [
+        4
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T10": {
+      "ranks": [
+        11
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T11": {
+      "ranks": [
+        29
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T12": {
+      "ranks": [],
+      "support": [
+        "Q8"
+      ],
+      "disposition": "supporting work"
+    },
+    "T13": {
+      "ranks": [
+        29
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T14": {
+      "ranks": [
+        32
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T15": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "T16": {
+      "ranks": [
+        11
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T17": {
+      "ranks": [
+        11
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "T18": {
+      "ranks": [],
+      "support": [
+        "Q9"
+      ],
+      "disposition": "supporting work"
+    },
+    "T19": {
+      "ranks": [],
+      "support": [
+        "Q8"
+      ],
+      "disposition": "supporting work"
+    },
+    "T20": {
+      "ranks": [],
+      "support": [
+        "Q9"
+      ],
+      "disposition": "supporting work"
+    },
+    "T21": {
+      "ranks": [],
+      "support": [
+        "Q9"
+      ],
+      "disposition": "supporting work"
+    },
+    "T22": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "E01": {
+      "ranks": [],
+      "support": [
+        "Q9"
+      ],
+      "disposition": "supporting work"
+    },
+    "E02": {
+      "ranks": [],
+      "support": [
+        "Q7"
+      ],
+      "disposition": "supporting work"
+    },
+    "E03": {
+      "ranks": [],
+      "support": [
+        "Q7"
+      ],
+      "disposition": "supporting work"
+    },
+    "E04": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "E05": {
+      "ranks": [],
+      "support": [
+        "Q7"
+      ],
+      "disposition": "supporting work"
+    },
+    "E06": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "E07": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "E08": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "E09": {
+      "ranks": [],
+      "support": [
+        "Q3"
+      ],
+      "disposition": "supporting work"
+    },
+    "E10": {
+      "ranks": [],
+      "support": [
+        "Q7"
+      ],
+      "disposition": "supporting work"
+    },
+    "E11": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "E12": {
+      "ranks": [],
+      "support": [
+        "Q2"
+      ],
+      "disposition": "supporting work"
+    },
+    "E13": {
+      "ranks": [],
+      "support": [
+        "Q10"
+      ],
+      "disposition": "supporting work"
+    },
+    "E14": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "E15": {
+      "ranks": [],
+      "support": [
+        "Q5"
+      ],
+      "disposition": "supporting work"
+    },
+    "E16": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "E17": {
+      "ranks": [
+        14
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "F01": {
+      "ranks": [],
+      "support": [
+        "Q1"
+      ],
+      "disposition": "supporting work"
+    },
+    "F02": {
+      "ranks": [],
+      "support": [
+        "Q1"
+      ],
+      "disposition": "supporting work"
+    },
+    "F03": {
+      "ranks": [],
+      "support": [
+        "Q1"
+      ],
+      "disposition": "supporting work"
+    },
+    "F04": {
+      "ranks": [],
+      "support": [
+        "Q1"
+      ],
+      "disposition": "supporting work"
+    },
+    "F05": {
+      "ranks": [],
+      "support": [
+        "Q1"
+      ],
+      "disposition": "supporting work"
+    },
+    "F06": {
+      "ranks": [],
+      "support": [
+        "Q1"
+      ],
+      "disposition": "supporting work"
+    },
+    "F07": {
+      "ranks": [],
+      "support": [
+        "Q1"
+      ],
+      "disposition": "supporting work"
+    },
+    "F08": {
+      "ranks": [],
+      "support": [
+        "Q1"
+      ],
+      "disposition": "supporting work"
+    },
+    "F09": {
+      "ranks": [],
+      "support": [
+        "Q1"
+      ],
+      "disposition": "supporting work"
+    },
+    "B01": {
+      "ranks": [
+        6
+      ],
+      "support": [
+        "Q10"
+      ],
+      "disposition": "candidate experiment"
+    },
+    "B02": {
+      "ranks": [],
+      "support": [
+        "Q10"
+      ],
+      "disposition": "supporting work"
+    },
+    "B03": {
+      "ranks": [],
+      "support": [
+        "Q10"
+      ],
+      "disposition": "supporting work"
+    },
+    "B04": {
+      "ranks": [],
+      "support": [
+        "Q10"
+      ],
+      "disposition": "supporting work"
+    },
+    "B05": {
+      "ranks": [],
+      "support": [
+        "Q10"
+      ],
+      "disposition": "supporting work"
+    },
+    "B06": {
+      "ranks": [],
+      "support": [
+        "Q10"
+      ],
+      "disposition": "supporting work"
+    },
+    "C01": {
+      "ranks": [],
+      "support": [
+        "Q4"
+      ],
+      "disposition": "supporting work"
+    },
+    "C02": {
+      "ranks": [
+        27
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "C03": {
+      "ranks": [
+        7,
+        8
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "C04": {
+      "ranks": [
+        8,
+        28
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "C05": {
+      "ranks": [
+        13,
+        28
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "C06": {
+      "ranks": [
+        12
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "C07": {
+      "ranks": [
+        12,
+        28
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "C08": {
+      "ranks": [
+        8,
+        28
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "C09": {
+      "ranks": [
+        7,
+        28
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "C10": {
+      "ranks": [
+        7,
+        28
+      ],
+      "support": [
+        "Q4"
+      ],
+      "disposition": "candidate experiment"
+    },
+    "C11": {
+      "ranks": [
+        15
+      ],
+      "support": [
+        "Q4"
+      ],
+      "disposition": "candidate experiment"
+    },
+    "C12": {
+      "ranks": [
+        27
+      ],
+      "support": [],
+      "disposition": "candidate experiment"
+    },
+    "C13": {
+      "ranks": [],
+      "support": [
+        "Q4"
+      ],
+      "disposition": "supporting work"
+    },
+    "C14": {
+      "ranks": [],
+      "support": [
+        "Q4"
+      ],
+      "disposition": "supporting work"
+    },
+    "C15": {
+      "ranks": [
+        20
+      ],
+      "support": [
+        "Q2"
+      ],
+      "disposition": "candidate experiment"
+    },
+    "C16": {
+      "ranks": [],
+      "support": [
+        "Q4"
+      ],
+      "disposition": "supporting work"
+    },
+    "R01": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "R02": {
+      "ranks": [],
+      "support": [
+        "Q7"
+      ],
+      "disposition": "supporting work"
+    },
+    "R03": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "R04": {
+      "ranks": [],
+      "support": [
+        "Q2"
+      ],
+      "disposition": "supporting work"
+    },
+    "R05": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "R06": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "R07": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "R08": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    },
+    "R09": {
+      "ranks": [],
+      "support": [
+        "Q10"
+      ],
+      "disposition": "supporting work"
+    },
+    "R10": {
+      "ranks": [],
+      "support": [],
+      "disposition": "preserve common protocol"
+    }
+  }
+}

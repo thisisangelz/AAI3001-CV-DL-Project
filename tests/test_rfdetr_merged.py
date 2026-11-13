@@ -176,6 +176,89 @@ class MergedDetectorTests(unittest.TestCase):
         self.assertEqual(a,training.epoch_sample_indices(weights,128,42,3))
         self.assertNotEqual(a,training.epoch_sample_indices(weights,128,42,4))
 
+    def test_reduced_budget_preserves_full_pool_and_configures_512(self):
+        rows, identity = self.selected()
+        before = rows.copy(deep=True)
+        directory, config = training.configure(self.root, "fast512", self.build, rows, identity,
+            self.pretrained, self.reference, resolution=512, draw_fraction=.75, baseline_epoch_draws=20336,
+            recipe_overrides={"epochs":30,"batch_size":4,"grad_accum_steps":4,"eval_batch_size":8},
+            stopping_overrides={"max_epochs":30,"first_eligible_epoch":6,"patience":5})
+        self.assertEqual(config['resolution'],512)
+        self.assertEqual(config['sampler']['epoch_draws'],15264)
+        self.assertEqual(config['sampler']['epoch_draws']//16,954)
+        self.assertEqual(config['sampler']['training_pool_frames'],len(rows.query("split == 'train'")))
+        pd.testing.assert_frame_equal(rows,before)
+        self.assertEqual(data.load_manifest(directory/'frame_manifest.csv').sample_id.tolist(),rows.sample_id.tolist())
+        progress = training.make_run(directory/'models/rfdetr_small',config).progress
+        for epoch in range(1,11):
+            progress.observe(epoch,.3)
+            if epoch<=5:self.assertEqual(progress.bad_checks,0)
+            if epoch<10:self.assertFalse(progress.finished)
+        self.assertEqual(progress.reason,'early_stopping')
+
+    def test_invalid_reduced_draw_budgets_are_rejected(self):
+        recipe={'batch_size':4,'grad_accum_steps':4}
+        for baseline,fraction in [(20335,.75),(20336,0),(20336,1.1),(20336,float('nan'))]:
+            with self.assertRaises(ValueError):training.reduced_draws(baseline,fraction,recipe)
+
+    def test_coverage_audits_consumed_order_and_recovers_committed_counts(self):
+        rows,directory,config = self.configured()
+        run=training.make_run(directory/'models/rfdetr_small',config)
+        callback=training.sampling_coverage_callback(rows,run,config)
+        trainer=SimpleNamespace(current_epoch=0)
+        weights=training.sampler_weights(rows)
+        sequence=training.epoch_sample_indices(weights,config['sampler']['epoch_draws'],config['seed'],0)
+        callback.on_train_start(trainer,None)
+        callback.on_train_epoch_start(trainer,None)
+        for start in range(0,len(sequence),2):
+            batch=(None,[{'image_id':torch.tensor(i+1)} for i in sequence[start:start+2]])
+            callback.on_train_batch_end(trainer,None,None,batch,start//2)
+        callback.on_train_epoch_end(trainer,None)
+        with self.assertRaisesRegex(ValueError,'uncommitted'):callback.write_sidecars()
+        run.record(1,.2,{})
+        callback.write_sidecars()
+        saved=callback.state_dict()
+        self.assertEqual(sum(saved['counts']),len(sequence))
+        ledger=pd.read_csv(directory/'sampling/coverage_by_epoch.csv')
+        self.assertEqual(ledger.draws.sum(),len(sequence))
+        self.assertEqual(ledger.pool_frames.sum(),len(weights))
+        self.assertEqual(json.loads((directory/'sampling/epoch_0001.json').read_text())['train_indices'],sequence)
+        trainer.current_epoch=1
+        callback.on_train_epoch_start(trainer,None)
+        callback.on_train_batch_end(trainer,None,None,(None,[{'image_id':torch.tensor(1)}]),0)
+        self.assertEqual(callback.state_dict(),saved)  # Partial epochs are absent from recovery state.
+        restored=training.sampling_coverage_callback(rows,run,config)
+        restored.load_state_dict(saved);restored.on_train_start(trainer,None)
+        restored.on_train_epoch_start(trainer,None)
+        self.assertEqual(restored.expected,training.epoch_sample_indices(weights,len(sequence),config['seed'],1))
+        self.assertTrue(np.array_equal(restored.counts,np.bincount(sequence,minlength=len(weights))))
+        with self.assertRaisesRegex(ValueError,'Consumed training'):restored.on_train_epoch_end(trainer,None)
+
+    def test_frozen_reuse_keeps_pixels_boxes_and_splits(self):
+        rows,source,config=self.configured()
+        data.export_data(rows,source,config['dataset'])
+        source_bytes=(source/'frame_manifest.csv').read_bytes()
+        build,reused,identity,old_config=data.load_frozen_dataset(self.root,source)
+        self.assertEqual(old_config['dataset'],config['dataset'])
+        target,new_config=training.configure(self.root,'reuse512',build,reused,identity,
+            self.pretrained,self.reference,resolution=512)
+        data.reuse_frozen_export(reused,target,new_config['dataset'],source)
+        training.verify_snapshot(reused,target,new_config)
+        self.assertEqual((source/'frame_manifest.csv').read_bytes(),source_bytes)
+        self.assertEqual(reused.image_path.tolist(),rows.image_path.tolist())
+        self.assertFalse((target/'data/images').exists())
+        coco=json.loads((target/'data/coco/valid/_annotations.coco.json').read_text())
+        self.assertEqual(len(coco['images']),int(rows.split.eq('val').sum()))
+
+    def test_manifest_float_round_trip_retains_frozen_identity(self):
+        rows,_=self.selected()
+        rows.loc[0,'timestamp_seconds']=1/60
+        path=self.run_dir/'round_trip.csv'
+        data.save_manifest(rows,path)
+        restored=data.load_manifest(path)
+        self.assertEqual(restored.loc[0,'timestamp_seconds'],rows.loc[0,'timestamp_seconds'])
+        self.assertEqual(rf.digest(restored.to_dict('records')),rf.digest(rows.to_dict('records')))
+
     def test_recording_balance_uses_conservative_components(self):
         rows=pd.DataFrame({'source_id':['panaf500_chimp']*3+['chimpact'], 'split':['train']*4,
             'sample_id':['a','b','c','d'],'recording_group':['view1','view2','view3','parent'],
@@ -288,8 +371,15 @@ class MergedDetectorTests(unittest.TestCase):
             self.assertIs(settings[name],False)
         self.assertIn("from video_pipeline.viewer import dataset_from_manifest, load_detector_cache, compare_video",source)
         self.assertIn("hold_max=0",source)
-        self.assertEqual(settings['EXPERIMENT_NAME'],'merged640_v3_v1')
+        self.assertEqual(settings['EXPERIMENT_NAME'],'merged512_v3_draw75_v1')
         self.assertEqual(settings['VIEW_EXPERIMENT'],settings['EXPERIMENT_NAME'])
+        self.assertEqual(settings['RESOLUTION'],512)
+        self.assertEqual(settings['TRAIN_BATCH_SIZE']*settings['GRAD_ACCUM_STEPS'],16)
+        self.assertEqual(settings['VALIDATION_BATCH_SIZE'],8)
+        self.assertEqual(settings['TRAIN_DRAW_FRACTION'],.75)
+        self.assertEqual(settings['EARLY_STOP_AFTER_EPOCH'],5)
+        self.assertIn('reuse_frozen_export',source)
+        self.assertIn('coverage_by_epoch.csv',source)
         self.assertIn('ChimpACT-only 640 (historical)',source)
         self.assertTrue(all(not c.get('outputs') for c in notebook['cells'] if c['cell_type']=='code'))
 

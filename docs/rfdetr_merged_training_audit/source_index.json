@@ -1,0 +1,4934 @@
+{
+  "audit_date": "2026-11-11",
+  "timezone": "Asia/Singapore",
+  "notebook": "notebooks/chimp_rfdetr_merged_training.ipynb",
+  "sha256": "4f5a081de133784347d4cd12aeecb5b6789209d70cb909c177666965b7f1882f",
+  "cell_count": 62,
+  "code_cell_count": 35,
+  "cells": [
+    {
+      "number": 1,
+      "id": "2f8b6070a750",
+      "type": "markdown",
+      "snapshot_source_line": 10,
+      "source_lines": 6,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 2,
+      "id": "d4249414f78a",
+      "type": "markdown",
+      "snapshot_source_line": 21,
+      "source_lines": 6,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 3,
+      "id": "71aaa63a",
+      "type": "code",
+      "snapshot_source_line": 32,
+      "source_lines": 5,
+      "imports": [
+        {
+          "line": 1,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 2,
+          "text": "import json"
+        },
+        {
+          "line": 3,
+          "text": "import sys"
+        },
+        {
+          "line": 4,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 5,
+          "text": "from IPython.display import Image, display"
+        }
+      ],
+      "calls": []
+    },
+    {
+      "number": 4,
+      "id": "567365dd398f",
+      "type": "code",
+      "snapshot_source_line": 42,
+      "source_lines": 14,
+      "imports": [
+        {
+          "line": 8,
+          "text": "from video_pipeline import rfdetr_baseline as rf"
+        },
+        {
+          "line": 9,
+          "text": "from video_pipeline import rfdetr_merged_data as merged_data"
+        },
+        {
+          "line": 10,
+          "text": "from video_pipeline import rfdetr_merged as merged_rf"
+        },
+        {
+          "line": 11,
+          "text": "import importlib"
+        }
+      ],
+      "calls": [
+        {
+          "line": 1,
+          "function": "Path.cwd().resolve"
+        },
+        {
+          "line": 2,
+          "function": "next"
+        },
+        {
+          "line": 13,
+          "function": "importlib.reload"
+        },
+        {
+          "line": 14,
+          "function": "importlib.reload"
+        },
+        {
+          "line": 5,
+          "function": "FileNotFoundError"
+        },
+        {
+          "line": 6,
+          "function": "str"
+        },
+        {
+          "line": 7,
+          "function": "sys.path.insert"
+        },
+        {
+          "line": 1,
+          "function": "Path.cwd"
+        },
+        {
+          "line": 7,
+          "function": "str"
+        },
+        {
+          "line": 3,
+          "function": "(p / 'notebooks/video_pipeline/rfdetr_merged.py').is_file"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "id": "84967e7e",
+      "type": "code",
+      "snapshot_source_line": 61,
+      "source_lines": 13,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 6,
+      "id": "fa02de864046",
+      "type": "code",
+      "snapshot_source_line": 79,
+      "source_lines": 8,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 7,
+      "id": "97f85b10",
+      "type": "code",
+      "snapshot_source_line": 92,
+      "source_lines": 10,
+      "imports": [],
+      "calls": [
+        {
+          "line": 5,
+          "function": "merged_rf.artifact_dir"
+        },
+        {
+          "line": 6,
+          "function": "merged_rf.artifact_dir"
+        },
+        {
+          "line": 9,
+          "function": "merged_rf.configure_environment"
+        },
+        {
+          "line": 10,
+          "function": "print"
+        },
+        {
+          "line": 8,
+          "function": "ValueError"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "id": "16f6ba8ddefa",
+      "type": "markdown",
+      "snapshot_source_line": 107,
+      "source_lines": 6,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 9,
+      "id": "7e44d8162270",
+      "type": "code",
+      "snapshot_source_line": 118,
+      "source_lines": 27,
+      "imports": [],
+      "calls": [
+        {
+          "line": 1,
+          "function": "merged_data.load_frozen_dataset"
+        },
+        {
+          "line": 3,
+          "function": "int"
+        },
+        {
+          "line": 10,
+          "function": "merged_rf.configure"
+        },
+        {
+          "line": 20,
+          "function": "frames.loc[frames.split.eq('val')].reset_index"
+        },
+        {
+          "line": 21,
+          "function": "print"
+        },
+        {
+          "line": 22,
+          "function": "print"
+        },
+        {
+          "line": 23,
+          "function": "print"
+        },
+        {
+          "line": 24,
+          "function": "display"
+        },
+        {
+          "line": 25,
+          "function": "print"
+        },
+        {
+          "line": 26,
+          "function": "print"
+        },
+        {
+          "line": 27,
+          "function": "display"
+        },
+        {
+          "line": 6,
+          "function": "rf.file_hash"
+        },
+        {
+          "line": 7,
+          "function": "rf.file_hash"
+        },
+        {
+          "line": 24,
+          "function": "merged_data.frame_counts"
+        },
+        {
+          "line": 25,
+          "function": "int"
+        },
+        {
+          "line": 27,
+          "function": "pd.DataFrame"
+        },
+        {
+          "line": 25,
+          "function": "frames.split.isin(['test', 'holdout']).sum"
+        },
+        {
+          "line": 20,
+          "function": "frames.split.eq"
+        },
+        {
+          "line": 25,
+          "function": "frames.split.isin"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "id": "859d14d78cbd",
+      "type": "markdown",
+      "snapshot_source_line": 150,
+      "source_lines": 12,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 11,
+      "id": "72feceb08fd4",
+      "type": "code",
+      "snapshot_source_line": 167,
+      "source_lines": 16,
+      "imports": [],
+      "calls": [
+        {
+          "line": 1,
+          "function": "frames.loc[frames.split.eq('train')].reset_index"
+        },
+        {
+          "line": 2,
+          "function": "merged_rf.sampler_weights"
+        },
+        {
+          "line": 3,
+          "function": "display"
+        },
+        {
+          "line": 7,
+          "function": "display"
+        },
+        {
+          "line": 3,
+          "function": "train_frames[['source_id']].assign(draw_probability=weights).groupby('source_id').agg"
+        },
+        {
+          "line": 7,
+          "function": "pd.DataFrame"
+        },
+        {
+          "line": 1,
+          "function": "frames.split.eq"
+        },
+        {
+          "line": 3,
+          "function": "train_frames[['source_id']].assign(draw_probability=weights).groupby"
+        },
+        {
+          "line": 3,
+          "function": "train_frames[['source_id']].assign"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "id": "56b74c558966",
+      "type": "markdown",
+      "snapshot_source_line": 188,
+      "source_lines": 4,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 13,
+      "id": "e8bfac7405e2",
+      "type": "code",
+      "snapshot_source_line": 197,
+      "source_lines": 6,
+      "imports": [],
+      "calls": [
+        {
+          "line": 2,
+          "function": "merged_data.preflight"
+        },
+        {
+          "line": 6,
+          "function": "print"
+        },
+        {
+          "line": 4,
+          "function": "display"
+        },
+        {
+          "line": 4,
+          "function": "Image"
+        },
+        {
+          "line": 4,
+          "function": "str"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "id": "3f58a9110e5c",
+      "type": "markdown",
+      "snapshot_source_line": 208,
+      "source_lines": 4,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 15,
+      "id": "09d6fe3db386",
+      "type": "code",
+      "snapshot_source_line": 217,
+      "source_lines": 6,
+      "imports": [],
+      "calls": [
+        {
+          "line": 6,
+          "function": "print"
+        },
+        {
+          "line": 2,
+          "function": "merged_data.reuse_frozen_export"
+        },
+        {
+          "line": 3,
+          "function": "print"
+        },
+        {
+          "line": 5,
+          "function": "print"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "id": "417eac1fcda0",
+      "type": "markdown",
+      "snapshot_source_line": 228,
+      "source_lines": 4,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 17,
+      "id": "571add5f9cd5",
+      "type": "code",
+      "snapshot_source_line": 237,
+      "source_lines": 6,
+      "imports": [],
+      "calls": [
+        {
+          "line": 2,
+          "function": "merged_rf.smoke_check"
+        },
+        {
+          "line": 4,
+          "function": "print"
+        },
+        {
+          "line": 6,
+          "function": "print"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "id": "743a452879da",
+      "type": "markdown",
+      "snapshot_source_line": 248,
+      "source_lines": 6,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 19,
+      "id": "14e582cb8bdd",
+      "type": "code",
+      "snapshot_source_line": 259,
+      "source_lines": 9,
+      "imports": [],
+      "calls": [
+        {
+          "line": 1,
+          "function": "merged_rf.make_run"
+        },
+        {
+          "line": 6,
+          "function": "display"
+        },
+        {
+          "line": 3,
+          "function": "merged_rf.train"
+        },
+        {
+          "line": 5,
+          "function": "print"
+        },
+        {
+          "line": 6,
+          "function": "pd.DataFrame"
+        },
+        {
+          "line": 7,
+          "function": "merged_run.best.is_file"
+        },
+        {
+          "line": 7,
+          "function": "str"
+        },
+        {
+          "line": 8,
+          "function": "merged_run.latest.is_file"
+        },
+        {
+          "line": 8,
+          "function": "str"
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "id": "afc025be1caa",
+      "type": "markdown",
+      "snapshot_source_line": 273,
+      "source_lines": 4,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 21,
+      "id": "f69543f0d0b5",
+      "type": "code",
+      "snapshot_source_line": 282,
+      "source_lines": 12,
+      "imports": [],
+      "calls": [
+        {
+          "line": 1,
+          "function": "merged_rf.show_training"
+        },
+        {
+          "line": 8,
+          "function": "coverage_path.is_file"
+        },
+        {
+          "line": 6,
+          "function": "display"
+        },
+        {
+          "line": 9,
+          "function": "pd.read_csv"
+        },
+        {
+          "line": 10,
+          "function": "display"
+        },
+        {
+          "line": 12,
+          "function": "print"
+        },
+        {
+          "line": 6,
+          "function": "history[columns].tail"
+        },
+        {
+          "line": 10,
+          "function": "coverage.tail"
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "id": "aca2560ffba5",
+      "type": "markdown",
+      "snapshot_source_line": 299,
+      "source_lines": 8,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 23,
+      "id": "ca0db277777f",
+      "type": "code",
+      "snapshot_source_line": 312,
+      "source_lines": 10,
+      "imports": [],
+      "calls": [
+        {
+          "line": 2,
+          "function": "merged_rf.evaluate"
+        },
+        {
+          "line": 6,
+          "function": "display"
+        },
+        {
+          "line": 9,
+          "function": "display"
+        },
+        {
+          "line": 9,
+          "function": "validation_metrics.reindex(columns=columns).style.format"
+        },
+        {
+          "line": 9,
+          "function": "validation_metrics.reindex"
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "id": "215317428b20",
+      "type": "markdown",
+      "snapshot_source_line": 327,
+      "source_lines": 4,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 25,
+      "id": "b46f36843a9b",
+      "type": "code",
+      "snapshot_source_line": 336,
+      "source_lines": 19,
+      "imports": [],
+      "calls": [
+        {
+          "line": 2,
+          "function": "sorted"
+        },
+        {
+          "line": 15,
+          "function": "print"
+        },
+        {
+          "line": 17,
+          "function": "errors_path.is_file"
+        },
+        {
+          "line": 18,
+          "function": "pd.read_csv"
+        },
+        {
+          "line": 19,
+          "function": "display"
+        },
+        {
+          "line": 2,
+          "function": "VAL_FRAMES.source_id.unique"
+        },
+        {
+          "line": 3,
+          "function": "VAL_FRAMES.loc[VAL_FRAMES.source_id.eq(source)].reset_index"
+        },
+        {
+          "line": 4,
+          "function": "set"
+        },
+        {
+          "line": 8,
+          "function": "rf.confidence_report"
+        },
+        {
+          "line": 10,
+          "function": "curves.to_csv"
+        },
+        {
+          "line": 19,
+          "function": "review_queue.loc[review_queue.model.eq(MERGED_MODEL_KEY)].head"
+        },
+        {
+          "line": 12,
+          "function": "rf.failure_gallery"
+        },
+        {
+          "line": 6,
+          "function": "predictions.items"
+        },
+        {
+          "line": 8,
+          "function": "labels.get"
+        },
+        {
+          "line": 3,
+          "function": "VAL_FRAMES.source_id.eq"
+        },
+        {
+          "line": 8,
+          "function": "source_predictions.items"
+        },
+        {
+          "line": 19,
+          "function": "review_queue.model.eq"
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "id": "420f66e0b7e9",
+      "type": "markdown",
+      "snapshot_source_line": 360,
+      "source_lines": 6,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 27,
+      "id": "44e9e472c89e",
+      "type": "code",
+      "snapshot_source_line": 371,
+      "source_lines": 58,
+      "imports": [
+        {
+          "line": 1,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 2,
+          "text": "import hashlib"
+        },
+        {
+          "line": 3,
+          "text": "import json"
+        },
+        {
+          "line": 4,
+          "text": "import sys"
+        },
+        {
+          "line": 5,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 6,
+          "text": "from IPython.display import display"
+        },
+        {
+          "line": 14,
+          "text": "from video_pipeline.viewer import dataset_from_manifest, load_detector_cache, compare_video"
+        }
+      ],
+      "calls": [
+        {
+          "line": 8,
+          "function": "next"
+        },
+        {
+          "line": 22,
+          "function": "json.loads"
+        },
+        {
+          "line": 25,
+          "function": "print"
+        },
+        {
+          "line": 26,
+          "function": "display"
+        },
+        {
+          "line": 28,
+          "function": "json.loads"
+        },
+        {
+          "line": 31,
+          "function": "pd.read_csv"
+        },
+        {
+          "line": 32,
+          "function": "viewer_frames.loc[viewer_frames.split.eq('val')].reset_index"
+        },
+        {
+          "line": 33,
+          "function": "dataset_from_manifest"
+        },
+        {
+          "line": 55,
+          "function": "print"
+        },
+        {
+          "line": 56,
+          "function": "viewer_frames.groupby(['source_id', 'video_id']).agg(labelled_frames=('sample_id', 'size'), first_frame=('centre_frame', 'min')).reset_index"
+        },
+        {
+          "line": 58,
+          "function": "display"
+        },
+        {
+          "line": 11,
+          "function": "FileNotFoundError"
+        },
+        {
+          "line": 12,
+          "function": "str"
+        },
+        {
+          "line": 13,
+          "function": "sys.path.insert"
+        },
+        {
+          "line": 22,
+          "function": "(viewer_run_dir / 'run_config.json').read_text"
+        },
+        {
+          "line": 23,
+          "function": "viewer_config['dataset_identity'].get"
+        },
+        {
+          "line": 24,
+          "function": "ValueError"
+        },
+        {
+          "line": 26,
+          "function": "pd.read_csv"
+        },
+        {
+          "line": 28,
+          "function": "(viewer_run_dir / 'manifest_integrity.json').read_text"
+        },
+        {
+          "line": 29,
+          "function": "saved_file_hash"
+        },
+        {
+          "line": 30,
+          "function": "ValueError"
+        },
+        {
+          "line": 41,
+          "function": "cache_path.is_file"
+        },
+        {
+          "line": 58,
+          "function": "video_choices.head"
+        },
+        {
+          "line": 13,
+          "function": "str"
+        },
+        {
+          "line": 19,
+          "function": "Path(path).open"
+        },
+        {
+          "line": 20,
+          "function": "hashlib.file_digest(stream, 'sha256').hexdigest"
+        },
+        {
+          "line": 52,
+          "function": "print"
+        },
+        {
+          "line": 53,
+          "function": "load_detector_cache"
+        },
+        {
+          "line": 55,
+          "function": "list"
+        },
+        {
+          "line": 56,
+          "function": "viewer_frames.groupby(['source_id', 'video_id']).agg"
+        },
+        {
+          "line": 9,
+          "function": "(p / 'notebooks/video_pipeline/viewer.py').is_file"
+        },
+        {
+          "line": 32,
+          "function": "viewer_frames.split.eq"
+        },
+        {
+          "line": 42,
+          "function": "json.loads"
+        },
+        {
+          "line": 46,
+          "function": "ValueError"
+        },
+        {
+          "line": 48,
+          "function": "Path"
+        },
+        {
+          "line": 49,
+          "function": "weights_path.is_file"
+        },
+        {
+          "line": 50,
+          "function": "print"
+        },
+        {
+          "line": 8,
+          "function": "Path.cwd().resolve"
+        },
+        {
+          "line": 19,
+          "function": "Path"
+        },
+        {
+          "line": 20,
+          "function": "hashlib.file_digest"
+        },
+        {
+          "line": 42,
+          "function": "cache_path.read_text"
+        },
+        {
+          "line": 44,
+          "function": "viewer_frames.sample_id.tolist"
+        },
+        {
+          "line": 45,
+          "function": "metadata['provenance'].get"
+        },
+        {
+          "line": 49,
+          "function": "saved_file_hash"
+        },
+        {
+          "line": 56,
+          "function": "viewer_frames.groupby"
+        },
+        {
+          "line": 8,
+          "function": "Path.cwd"
+        },
+        {
+          "line": 8,
+          "function": "Path.cwd().resolve"
+        },
+        {
+          "line": 8,
+          "function": "Path.cwd"
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "id": "a81fd0f6ef33",
+      "type": "code",
+      "snapshot_source_line": 434,
+      "source_lines": 28,
+      "imports": [],
+      "calls": [
+        {
+          "line": 16,
+          "function": "int"
+        },
+        {
+          "line": 21,
+          "function": "compare_video"
+        },
+        {
+          "line": 27,
+          "function": "merged_viewer.seek"
+        },
+        {
+          "line": 28,
+          "function": "display"
+        },
+        {
+          "line": 9,
+          "function": "viewer_frames.source_id.eq"
+        },
+        {
+          "line": 11,
+          "function": "ValueError"
+        },
+        {
+          "line": 13,
+          "function": "pool.video_id.eq"
+        },
+        {
+          "line": 15,
+          "function": "ValueError"
+        },
+        {
+          "line": 17,
+          "function": "set"
+        },
+        {
+          "line": 18,
+          "function": "ValueError"
+        },
+        {
+          "line": 19,
+          "function": "globals"
+        },
+        {
+          "line": 20,
+          "function": "merged_viewer.close"
+        },
+        {
+          "line": 23,
+          "function": "next"
+        },
+        {
+          "line": 23,
+          "function": "iter"
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "id": "c233bbf5",
+      "type": "code",
+      "snapshot_source_line": 467,
+      "source_lines": 102,
+      "imports": [
+        {
+          "line": 2,
+          "text": "from dataclasses import replace as _replace_source"
+        },
+        {
+          "line": 3,
+          "text": "import html as _viewer_html"
+        },
+        {
+          "line": 4,
+          "text": "from video_pipeline.viewer import VideoComparisonViewer as _BaseReviewViewer"
+        }
+      ],
+      "calls": [
+        {
+          "line": 20,
+          "function": "int"
+        },
+        {
+          "line": 36,
+          "function": "dict"
+        },
+        {
+          "line": 84,
+          "function": "_ThreePanelReviewViewer"
+        },
+        {
+          "line": 96,
+          "function": "merged_viewer.seek"
+        },
+        {
+          "line": 97,
+          "function": "display"
+        },
+        {
+          "line": 102,
+          "function": "display"
+        },
+        {
+          "line": 12,
+          "function": "ValueError"
+        },
+        {
+          "line": 13,
+          "function": "viewer_frames.source_id.eq"
+        },
+        {
+          "line": 15,
+          "function": "ValueError"
+        },
+        {
+          "line": 17,
+          "function": "pool.video_id.eq"
+        },
+        {
+          "line": 19,
+          "function": "ValueError"
+        },
+        {
+          "line": 21,
+          "function": "set"
+        },
+        {
+          "line": 22,
+          "function": "ValueError"
+        },
+        {
+          "line": 30,
+          "function": "_replace_source"
+        },
+        {
+          "line": 36,
+          "function": "zip"
+        },
+        {
+          "line": 82,
+          "function": "globals"
+        },
+        {
+          "line": 83,
+          "function": "merged_viewer.close"
+        },
+        {
+          "line": 97,
+          "function": "merged_viewer.W.HTML"
+        },
+        {
+          "line": 43,
+          "function": "super()._settings"
+        },
+        {
+          "line": 44,
+          "function": "settings.update"
+        },
+        {
+          "line": 61,
+          "function": "super().refresh"
+        },
+        {
+          "line": 75,
+          "function": "super()._export_metadata"
+        },
+        {
+          "line": 77,
+          "function": "metadata.update"
+        },
+        {
+          "line": 50,
+          "function": "self.diagnostics"
+        },
+        {
+          "line": 55,
+          "function": "self._render_panel"
+        },
+        {
+          "line": 58,
+          "function": "self.np.hstack"
+        },
+        {
+          "line": 66,
+          "function": "self.diagnostics"
+        },
+        {
+          "line": 69,
+          "function": "summaries.append"
+        },
+        {
+          "line": 70,
+          "function": "' &nbsp; / &nbsp; '.join"
+        },
+        {
+          "line": 86,
+          "function": "list"
+        },
+        {
+          "line": 32,
+          "function": "tuple"
+        },
+        {
+          "line": 43,
+          "function": "super"
+        },
+        {
+          "line": 61,
+          "function": "super"
+        },
+        {
+          "line": 68,
+          "function": "result.get"
+        },
+        {
+          "line": 75,
+          "function": "super"
+        },
+        {
+          "line": 77,
+          "function": "list"
+        },
+        {
+          "line": 33,
+          "function": "_cached.frames.items"
+        },
+        {
+          "line": 69,
+          "function": "_viewer_html.escape"
+        },
+        {
+          "line": 69,
+          "function": "_viewer_html.escape"
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "id": "e369d7aed0ec",
+      "type": "markdown",
+      "snapshot_source_line": 574,
+      "source_lines": 8,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 31,
+      "id": "596c91e63af1",
+      "type": "code",
+      "snapshot_source_line": 587,
+      "source_lines": 6,
+      "imports": [],
+      "calls": [
+        {
+          "line": 4,
+          "function": "display"
+        },
+        {
+          "line": 5,
+          "function": "print"
+        },
+        {
+          "line": 6,
+          "function": "print"
+        },
+        {
+          "line": 2,
+          "function": "ledger_path.is_file"
+        },
+        {
+          "line": 3,
+          "function": "pd.DataFrame(columns=['hypothesis', 'change', 'primary_metric', 'protected_metric', 'result', 'decision']).to_csv"
+        },
+        {
+          "line": 4,
+          "function": "pd.read_csv"
+        },
+        {
+          "line": 3,
+          "function": "pd.DataFrame"
+        }
+      ]
+    },
+    {
+      "number": 32,
+      "id": "fit-gap-intro",
+      "type": "markdown",
+      "snapshot_source_line": 598,
+      "source_lines": 9,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 33,
+      "id": "ac4941a8",
+      "type": "code",
+      "snapshot_source_line": 612,
+      "source_lines": 5,
+      "imports": [
+        {
+          "line": 1,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 2,
+          "text": "import importlib"
+        },
+        {
+          "line": 3,
+          "text": "import sys"
+        },
+        {
+          "line": 4,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 5,
+          "text": "from IPython.display import Image, display"
+        }
+      ],
+      "calls": []
+    },
+    {
+      "number": 34,
+      "id": "fit-gap-prepare",
+      "type": "code",
+      "snapshot_source_line": 622,
+      "source_lines": 26,
+      "imports": [
+        {
+          "line": 7,
+          "text": "from video_pipeline import rfdetr_fit_diagnostic as fit_diag"
+        }
+      ],
+      "calls": [
+        {
+          "line": 1,
+          "function": "next"
+        },
+        {
+          "line": 8,
+          "function": "importlib.reload"
+        },
+        {
+          "line": 17,
+          "function": "fit_diag.prepare"
+        },
+        {
+          "line": 20,
+          "function": "display"
+        },
+        {
+          "line": 21,
+          "function": "print"
+        },
+        {
+          "line": 22,
+          "function": "print"
+        },
+        {
+          "line": 23,
+          "function": "print"
+        },
+        {
+          "line": 25,
+          "function": "print"
+        },
+        {
+          "line": 26,
+          "function": "print"
+        },
+        {
+          "line": 4,
+          "function": "FileNotFoundError"
+        },
+        {
+          "line": 5,
+          "function": "str"
+        },
+        {
+          "line": 6,
+          "function": "sys.path.insert"
+        },
+        {
+          "line": 6,
+          "function": "str"
+        },
+        {
+          "line": 2,
+          "function": "(p / 'notebooks/video_pipeline/rfdetr_fit_diagnostic.py').is_file"
+        },
+        {
+          "line": 1,
+          "function": "Path.cwd().resolve"
+        },
+        {
+          "line": 1,
+          "function": "Path.cwd"
+        },
+        {
+          "line": 1,
+          "function": "Path.cwd().resolve"
+        },
+        {
+          "line": 1,
+          "function": "Path.cwd"
+        }
+      ]
+    },
+    {
+      "number": 35,
+      "id": "fit-gap-run-help",
+      "type": "markdown",
+      "snapshot_source_line": 653,
+      "source_lines": 5,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 36,
+      "id": "fit-gap-infer",
+      "type": "code",
+      "snapshot_source_line": 663,
+      "source_lines": 3,
+      "imports": [],
+      "calls": [
+        {
+          "line": 2,
+          "function": "fit_diag.infer"
+        }
+      ]
+    },
+    {
+      "number": 37,
+      "id": "fit-gap-read-help",
+      "type": "markdown",
+      "snapshot_source_line": 671,
+      "source_lines": 5,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 38,
+      "id": "fit-gap-metrics",
+      "type": "code",
+      "snapshot_source_line": 681,
+      "source_lines": 17,
+      "imports": [],
+      "calls": [
+        {
+          "line": 3,
+          "function": "print"
+        },
+        {
+          "line": 5,
+          "function": "fit_diag.report"
+        },
+        {
+          "line": 14,
+          "function": "print"
+        },
+        {
+          "line": 15,
+          "function": "display"
+        },
+        {
+          "line": 17,
+          "function": "print"
+        },
+        {
+          "line": 11,
+          "function": "print"
+        },
+        {
+          "line": 12,
+          "function": "display"
+        },
+        {
+          "line": 15,
+          "function": "FIT_REPORT['tables']['gaps'].loc[lambda x: x.cohort.eq('matched')].style.format"
+        },
+        {
+          "line": 12,
+          "function": "FIT_METRICS.loc[FIT_METRICS.cohort.eq(fit_cohort), FIT_METRIC_COLUMNS].style.format"
+        },
+        {
+          "line": 11,
+          "function": "fit_cohort.upper"
+        },
+        {
+          "line": 15,
+          "function": "x.cohort.eq"
+        },
+        {
+          "line": 12,
+          "function": "FIT_METRICS.cohort.eq"
+        }
+      ]
+    },
+    {
+      "number": 39,
+      "id": "fit-gap-slices",
+      "type": "code",
+      "snapshot_source_line": 703,
+      "source_lines": 14,
+      "imports": [],
+      "calls": [
+        {
+          "line": 3,
+          "function": "sorted"
+        },
+        {
+          "line": 7,
+          "function": "print"
+        },
+        {
+          "line": 8,
+          "function": "display"
+        },
+        {
+          "line": 9,
+          "function": "print"
+        },
+        {
+          "line": 10,
+          "function": "display"
+        },
+        {
+          "line": 12,
+          "function": "print"
+        },
+        {
+          "line": 13,
+          "function": "display"
+        },
+        {
+          "line": 3,
+          "function": "FIT_PLAN.selected.source_id.unique"
+        },
+        {
+          "line": 4,
+          "function": "print"
+        },
+        {
+          "line": 6,
+          "function": "display"
+        },
+        {
+          "line": 8,
+          "function": "FIT_REPORT['tables']['object_size_distribution'].loc[lambda x: x.cohort.eq('matched')].round"
+        },
+        {
+          "line": 6,
+          "function": "fit_slice.pivot(index=['dimension', 'bin'], columns='split', values=['GT', 'recall50', 'recall75']).round"
+        },
+        {
+          "line": 10,
+          "function": "FIT_REPORT['tables']['recording_metrics'].loc[lambda x: x.split.eq('val')].sort_values('AP50_95').head"
+        },
+        {
+          "line": 13,
+          "function": "FIT_REPORT['tables']['frame_errors'].groupby(['source_id', 'split'], sort=True).head"
+        },
+        {
+          "line": 5,
+          "function": "FIT_SLICES.cohort.eq"
+        },
+        {
+          "line": 5,
+          "function": "FIT_SLICES.source_id.eq"
+        },
+        {
+          "line": 6,
+          "function": "fit_slice.pivot"
+        },
+        {
+          "line": 10,
+          "function": "FIT_REPORT['tables']['recording_metrics'].loc[lambda x: x.split.eq('val')].sort_values"
+        },
+        {
+          "line": 13,
+          "function": "FIT_REPORT['tables']['frame_errors'].groupby"
+        },
+        {
+          "line": 8,
+          "function": "x.cohort.eq"
+        },
+        {
+          "line": 10,
+          "function": "x.split.eq"
+        }
+      ]
+    },
+    {
+      "number": 40,
+      "id": "fit-gap-figures",
+      "type": "code",
+      "snapshot_source_line": 722,
+      "source_lines": 3,
+      "imports": [],
+      "calls": [
+        {
+          "line": 3,
+          "function": "display"
+        },
+        {
+          "line": 3,
+          "function": "Image"
+        },
+        {
+          "line": 3,
+          "function": "str"
+        }
+      ]
+    },
+    {
+      "number": 41,
+      "id": "fit-gap-next-decision",
+      "type": "markdown",
+      "snapshot_source_line": 730,
+      "source_lines": 9,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 42,
+      "id": "freeze-speed-intro",
+      "type": "markdown",
+      "snapshot_source_line": 744,
+      "source_lines": 11,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 43,
+      "id": "freeze-speed-prepare",
+      "type": "code",
+      "snapshot_source_line": 760,
+      "source_lines": 33,
+      "imports": [
+        {
+          "line": 1,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 2,
+          "text": "import importlib"
+        },
+        {
+          "line": 3,
+          "text": "import sys"
+        },
+        {
+          "line": 4,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 5,
+          "text": "from IPython.display import Image, display"
+        },
+        {
+          "line": 14,
+          "text": "from video_pipeline import rfdetr_freeze_benchmark as freeze_bench"
+        }
+      ],
+      "calls": [
+        {
+          "line": 7,
+          "function": "next"
+        },
+        {
+          "line": 13,
+          "function": "print"
+        },
+        {
+          "line": 15,
+          "function": "importlib.reload"
+        },
+        {
+          "line": 24,
+          "function": "freeze_bench.prepare"
+        },
+        {
+          "line": 28,
+          "function": "display"
+        },
+        {
+          "line": 29,
+          "function": "display"
+        },
+        {
+          "line": 30,
+          "function": "print"
+        },
+        {
+          "line": 31,
+          "function": "print"
+        },
+        {
+          "line": 32,
+          "function": "print"
+        },
+        {
+          "line": 33,
+          "function": "print"
+        },
+        {
+          "line": 10,
+          "function": "FileNotFoundError"
+        },
+        {
+          "line": 11,
+          "function": "str"
+        },
+        {
+          "line": 12,
+          "function": "sys.path.insert"
+        },
+        {
+          "line": 28,
+          "function": "pd.DataFrame"
+        },
+        {
+          "line": 30,
+          "function": "round"
+        },
+        {
+          "line": 31,
+          "function": "round"
+        },
+        {
+          "line": 12,
+          "function": "str"
+        },
+        {
+          "line": 8,
+          "function": "(p / 'notebooks/video_pipeline/rfdetr_freeze_benchmark.py').is_file"
+        },
+        {
+          "line": 7,
+          "function": "Path.cwd().resolve"
+        },
+        {
+          "line": 7,
+          "function": "Path.cwd"
+        },
+        {
+          "line": 7,
+          "function": "Path.cwd().resolve"
+        },
+        {
+          "line": 7,
+          "function": "Path.cwd"
+        }
+      ]
+    },
+    {
+      "number": 44,
+      "id": "freeze-speed-run-help",
+      "type": "markdown",
+      "snapshot_source_line": 798,
+      "source_lines": 5,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 45,
+      "id": "freeze-speed-run",
+      "type": "code",
+      "snapshot_source_line": 808,
+      "source_lines": 4,
+      "imports": [],
+      "calls": [
+        {
+          "line": 3,
+          "function": "freeze_bench.run"
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "id": "freeze-speed-results",
+      "type": "code",
+      "snapshot_source_line": 817,
+      "source_lines": 38,
+      "imports": [
+        {
+          "line": 25,
+          "text": "import matplotlib.pyplot as plt"
+        }
+      ],
+      "calls": [
+        {
+          "line": 4,
+          "function": "print"
+        },
+        {
+          "line": 6,
+          "function": "freeze_bench.summarise"
+        },
+        {
+          "line": 8,
+          "function": "print"
+        },
+        {
+          "line": 9,
+          "function": "print"
+        },
+        {
+          "line": 38,
+          "function": "print"
+        },
+        {
+          "line": 11,
+          "function": "display"
+        },
+        {
+          "line": 18,
+          "function": "print"
+        },
+        {
+          "line": 19,
+          "function": "display"
+        },
+        {
+          "line": 20,
+          "function": "print"
+        },
+        {
+          "line": 21,
+          "function": "display"
+        },
+        {
+          "line": 27,
+          "function": "plt.subplots"
+        },
+        {
+          "line": 28,
+          "function": "ax.bar"
+        },
+        {
+          "line": 29,
+          "function": "ax.bar"
+        },
+        {
+          "line": 31,
+          "function": "ax.set"
+        },
+        {
+          "line": 32,
+          "function": "ax.legend"
+        },
+        {
+          "line": 32,
+          "function": "fig.tight_layout"
+        },
+        {
+          "line": 34,
+          "function": "fig.savefig"
+        },
+        {
+          "line": 34,
+          "function": "plt.close"
+        },
+        {
+          "line": 35,
+          "function": "display"
+        },
+        {
+          "line": 37,
+          "function": "print"
+        },
+        {
+          "line": 11,
+          "function": "FREEZE_SPEED_REPORT['summary'][['variant', 'completed_repeats', 'seconds_per_optimizer_update', 'measured_images_per_second', 'direct_train_minutes_per_epoch', 'calibrated_train_minutes_per_epoch', 'unchanged_validation_minutes_per_epoch', 'calibrated_total_minutes_per_epoch', 'estimated_epochs', 'estimated_steady_hours', 'training_time_reduction_percent', 'whole_epoch_time_reduction_percent', 'max_peak_allocated_mib', 'trainable_parameters', 'frozen_parameters']].round"
+        },
+        {
+          "line": 19,
+          "function": "FREEZE_SPEED_REPORT['paired'].round"
+        },
+        {
+          "line": 21,
+          "function": "FREEZE_SPEED_REPORT['trials'].reindex(columns=['label', 'status', 'precision', 'optimizer_updates_completed', 'mean_update_seconds', 'peak_allocated_mib', 'max_temperature_c', 'frozen_weights_unchanged', 'frozen_prefix_output_requires_grad', 'reason']).round"
+        },
+        {
+          "line": 35,
+          "function": "Image"
+        },
+        {
+          "line": 21,
+          "function": "FREEZE_SPEED_REPORT['trials'].reindex"
+        },
+        {
+          "line": 35,
+          "function": "str"
+        }
+      ]
+    },
+    {
+      "number": 47,
+      "id": "freeze-speed-interpret",
+      "type": "markdown",
+      "snapshot_source_line": 860,
+      "source_lines": 11,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 48,
+      "id": "context-crop-intro",
+      "type": "markdown",
+      "snapshot_source_line": 876,
+      "source_lines": 20,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 49,
+      "id": "context-crop-setup-help",
+      "type": "markdown",
+      "snapshot_source_line": 901,
+      "source_lines": 5,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 50,
+      "id": "context-crop-setup",
+      "type": "code",
+      "snapshot_source_line": 911,
+      "source_lines": 36,
+      "imports": [
+        {
+          "line": 1,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 2,
+          "text": "import importlib"
+        },
+        {
+          "line": 3,
+          "text": "import json"
+        },
+        {
+          "line": 4,
+          "text": "import sys"
+        },
+        {
+          "line": 5,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 6,
+          "text": "from IPython.display import display, Image"
+        },
+        {
+          "line": 12,
+          "text": "from video_pipeline import rfdetr_context_crop as context_crop"
+        },
+        {
+          "line": 13,
+          "text": "from video_pipeline import rfdetr_merged as crop_merged"
+        },
+        {
+          "line": 14,
+          "text": "from video_pipeline import rfdetr_merged_data as crop_data"
+        },
+        {
+          "line": 15,
+          "text": "from video_pipeline.pilot import plot_pilot"
+        }
+      ],
+      "calls": [
+        {
+          "line": 8,
+          "function": "next"
+        },
+        {
+          "line": 16,
+          "function": "importlib.reload"
+        },
+        {
+          "line": 20,
+          "function": "context_crop.configure"
+        },
+        {
+          "line": 22,
+          "function": "crop_merged.artifact_dir"
+        },
+        {
+          "line": 23,
+          "function": "context_crop.status"
+        },
+        {
+          "line": 25,
+          "function": "display"
+        },
+        {
+          "line": 26,
+          "function": "display"
+        },
+        {
+          "line": 33,
+          "function": "print"
+        },
+        {
+          "line": 34,
+          "function": "print"
+        },
+        {
+          "line": 35,
+          "function": "print"
+        },
+        {
+          "line": 36,
+          "function": "print"
+        },
+        {
+          "line": 10,
+          "function": "str"
+        },
+        {
+          "line": 11,
+          "function": "sys.path.insert"
+        },
+        {
+          "line": 25,
+          "function": "crop_data.frame_counts"
+        },
+        {
+          "line": 26,
+          "function": "pd.DataFrame"
+        },
+        {
+          "line": 11,
+          "function": "str"
+        },
+        {
+          "line": 9,
+          "function": "(p / 'notebooks/video_pipeline').is_dir"
+        },
+        {
+          "line": 8,
+          "function": "Path.cwd"
+        },
+        {
+          "line": 8,
+          "function": "Path.cwd"
+        }
+      ]
+    },
+    {
+      "number": 51,
+      "id": "context-crop-preview-help",
+      "type": "markdown",
+      "snapshot_source_line": 952,
+      "source_lines": 9,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 52,
+      "id": "context-crop-preview",
+      "type": "code",
+      "snapshot_source_line": 966,
+      "source_lines": 5,
+      "imports": [],
+      "calls": [
+        {
+          "line": 1,
+          "function": "context_crop.policy_preview"
+        },
+        {
+          "line": 3,
+          "function": "display"
+        },
+        {
+          "line": 4,
+          "function": "display"
+        },
+        {
+          "line": 5,
+          "function": "print"
+        },
+        {
+          "line": 3,
+          "function": "CROP_PREVIEW_RATES.round"
+        },
+        {
+          "line": 4,
+          "function": "Image"
+        },
+        {
+          "line": 4,
+          "function": "str"
+        }
+      ]
+    },
+    {
+      "number": 53,
+      "id": "context-crop-smoke-help",
+      "type": "markdown",
+      "snapshot_source_line": 976,
+      "source_lines": 5,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 54,
+      "id": "context-crop-smoke",
+      "type": "code",
+      "snapshot_source_line": 986,
+      "source_lines": 14,
+      "imports": [],
+      "calls": [
+        {
+          "line": 5,
+          "function": "context_crop.prepare_export"
+        },
+        {
+          "line": 6,
+          "function": "print"
+        },
+        {
+          "line": 8,
+          "function": "print"
+        },
+        {
+          "line": 11,
+          "function": "context_crop.smoke_check"
+        },
+        {
+          "line": 12,
+          "function": "print"
+        },
+        {
+          "line": 14,
+          "function": "print"
+        }
+      ]
+    },
+    {
+      "number": 55,
+      "id": "context-crop-train-help",
+      "type": "markdown",
+      "snapshot_source_line": 1005,
+      "source_lines": 11,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 56,
+      "id": "context-crop-stop-control",
+      "type": "code",
+      "snapshot_source_line": 1021,
+      "source_lines": 14,
+      "imports": [],
+      "calls": [
+        {
+          "line": 10,
+          "function": "print"
+        },
+        {
+          "line": 11,
+          "function": "print"
+        },
+        {
+          "line": 13,
+          "function": "print"
+        },
+        {
+          "line": 14,
+          "function": "print"
+        },
+        {
+          "line": 5,
+          "function": "context_crop.request_stop"
+        },
+        {
+          "line": 11,
+          "function": "CROP_STOP_MARKER.exists"
+        },
+        {
+          "line": 7,
+          "function": "CROP_STOP_MARKER.unlink"
+        },
+        {
+          "line": 9,
+          "function": "ValueError"
+        },
+        {
+          "line": 14,
+          "function": "str(CROP_STOP_MARKER).replace"
+        },
+        {
+          "line": 14,
+          "function": "str"
+        }
+      ]
+    },
+    {
+      "number": 57,
+      "id": "context-crop-train",
+      "type": "code",
+      "snapshot_source_line": 1040,
+      "source_lines": 13,
+      "imports": [],
+      "calls": [
+        {
+          "line": 5,
+          "function": "context_crop.status"
+        },
+        {
+          "line": 12,
+          "function": "print"
+        },
+        {
+          "line": 13,
+          "function": "print"
+        },
+        {
+          "line": 7,
+          "function": "context_crop.train"
+        },
+        {
+          "line": 9,
+          "function": "context_crop.status"
+        },
+        {
+          "line": 11,
+          "function": "print"
+        }
+      ]
+    },
+    {
+      "number": 58,
+      "id": "context-crop-progress-help",
+      "type": "markdown",
+      "snapshot_source_line": 1058,
+      "source_lines": 5,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 59,
+      "id": "context-crop-progress",
+      "type": "code",
+      "snapshot_source_line": 1068,
+      "source_lines": 35,
+      "imports": [
+        {
+          "line": 1,
+          "text": "import matplotlib.pyplot as plt"
+        }
+      ],
+      "calls": [
+        {
+          "line": 3,
+          "function": "context_crop.status"
+        },
+        {
+          "line": 34,
+          "function": "print"
+        },
+        {
+          "line": 35,
+          "function": "print"
+        },
+        {
+          "line": 5,
+          "function": "plot_pilot"
+        },
+        {
+          "line": 6,
+          "function": "pd.DataFrame"
+        },
+        {
+          "line": 7,
+          "function": "pd.read_csv"
+        },
+        {
+          "line": 8,
+          "function": "display"
+        },
+        {
+          "line": 12,
+          "function": "plt.subplots"
+        },
+        {
+          "line": 21,
+          "function": "zip"
+        },
+        {
+          "line": 26,
+          "function": "fig.savefig"
+        },
+        {
+          "line": 26,
+          "function": "plt.show"
+        },
+        {
+          "line": 26,
+          "function": "plt.close"
+        },
+        {
+          "line": 28,
+          "function": "print"
+        },
+        {
+          "line": 31,
+          "function": "CROP_AUDIT_PATH.exists"
+        },
+        {
+          "line": 32,
+          "function": "display"
+        },
+        {
+          "line": 33,
+          "function": "print"
+        },
+        {
+          "line": 8,
+          "function": "CROP_HISTORY.tail(8).round"
+        },
+        {
+          "line": 17,
+          "function": "axes[1].plot"
+        },
+        {
+          "line": 18,
+          "function": "axes[1].plot"
+        },
+        {
+          "line": 19,
+          "function": "axes[2].plot"
+        },
+        {
+          "line": 23,
+          "function": "crop_ax.set"
+        },
+        {
+          "line": 24,
+          "function": "crop_ax.grid"
+        },
+        {
+          "line": 24,
+          "function": "crop_ax.legend"
+        },
+        {
+          "line": 32,
+          "function": "pd.read_csv(CROP_AUDIT_PATH).tail(12).round"
+        },
+        {
+          "line": 15,
+          "function": "axes[0].plot"
+        },
+        {
+          "line": 8,
+          "function": "CROP_HISTORY.tail"
+        },
+        {
+          "line": 32,
+          "function": "pd.read_csv(CROP_AUDIT_PATH).tail"
+        },
+        {
+          "line": 32,
+          "function": "pd.read_csv"
+        }
+      ]
+    },
+    {
+      "number": 60,
+      "id": "context-crop-evaluation-help",
+      "type": "markdown",
+      "snapshot_source_line": 1108,
+      "source_lines": 9,
+      "imports": [],
+      "calls": []
+    },
+    {
+      "number": 61,
+      "id": "context-crop-evaluation",
+      "type": "code",
+      "snapshot_source_line": 1122,
+      "source_lines": 22,
+      "imports": [],
+      "calls": [
+        {
+          "line": 4,
+          "function": "context_crop.status"
+        },
+        {
+          "line": 3,
+          "function": "pd.DataFrame"
+        },
+        {
+          "line": 5,
+          "function": "CROP_RUN.best.exists"
+        },
+        {
+          "line": 6,
+          "function": "print"
+        },
+        {
+          "line": 8,
+          "function": "print"
+        },
+        {
+          "line": 10,
+          "function": "context_crop.evaluate"
+        },
+        {
+          "line": 22,
+          "function": "print"
+        },
+        {
+          "line": 13,
+          "function": "display"
+        },
+        {
+          "line": 13,
+          "function": "CROP_COMPARISON.reindex(columns=['model', 'scope', 'frames', 'AP50_95', 'AP50', 'AP75', 'precision50', 'recall50', 'TP', 'FP', 'FN']).round"
+        },
+        {
+          "line": 15,
+          "function": "set"
+        },
+        {
+          "line": 16,
+          "function": "CROP_COMPARISON.pivot"
+        },
+        {
+          "line": 17,
+          "function": "pd.DataFrame"
+        },
+        {
+          "line": 19,
+          "function": "print"
+        },
+        {
+          "line": 20,
+          "function": "display"
+        },
+        {
+          "line": 21,
+          "function": "crop_delta.to_csv"
+        },
+        {
+          "line": 20,
+          "function": "crop_delta.round"
+        },
+        {
+          "line": 13,
+          "function": "CROP_COMPARISON.reindex"
+        }
+      ]
+    },
+    {
+      "number": 62,
+      "id": "080340a5",
+      "type": "code",
+      "snapshot_source_line": 1149,
+      "source_lines": 0,
+      "imports": [],
+      "calls": []
+    }
+  ],
+  "modules": [
+    {
+      "path": "notebooks/video_pipeline/__init__.py",
+      "sha256": "c0c359e364768720c0686457d373d277e9c1d0fbd669b697583a2430e46d10b8",
+      "lines": 118,
+      "imports": [
+        {
+          "line": 3,
+          "text": "from .chimpact import ChimpACTAnnotationError, ChimpACTManifestResult, ManifestValidationError, PER_CHIMP_MANIFEST_FORMAT_VERSION, PerChimpManifestResult, build_chimpact_manifest, build_per_chimp_manifest, chimpact_behavior_index_to_action_id, audit_manifest_splits, extract_chimpact_actions, load_per_chimp_manifest, parse_chimpact_action_list, recording_group_from_video_id, save_per_chimp_manifest, summarize_action_support, validate_per_chimp_manifest, validate_video_manifest"
+        },
+        {
+          "line": 22,
+          "text": "from .checkpoint import prepare_privi_checkpoint"
+        },
+        {
+          "line": 23,
+          "text": "from .datasets import PerChimpRGBDataset, collate_per_chimp_samples, encode_multilabel_target"
+        },
+        {
+          "line": 24,
+          "text": "from .detection import ChimpDetectionDataset, box_iou_matrix, build_fasterrcnn_detector, build_frame_detection_manifest, collate_detection_samples, greedy_iou_match, sample_frames_across_videos"
+        },
+        {
+          "line": 33,
+          "text": "from .evaluation import multilabel_metrics, no_skill_macro_ap, per_class_average_precision, select_global_threshold, threshold_diagnostics"
+        },
+        {
+          "line": 40,
+          "text": "from .features import PriViFeatureConfig, checkpoint_file_id, extract_privi_features, feature_cache_mismatches, load_compatible_feature_cache, load_frozen_privi, pool_privi_tokens, save_feature_cache"
+        },
+        {
+          "line": 50,
+          "text": "from .video import VideoDecodeError, VideoPreprocessingError, crop_rgb_frames, expand_and_clip_bbox_xyxy, prepare_video_for_privi, preprocess_frames_for_privi, read_video_centered, read_video_uniform, sample_centered_frame_indices, sample_frame_indices"
+        },
+        {
+          "line": 62,
+          "text": "from .tracking import IoUTracker, summarize_tracking"
+        }
+      ],
+      "symbols": []
+    },
+    {
+      "path": "notebooks/video_pipeline/checkpoint.py",
+      "sha256": "6610fa4329131fa1603324287227a778a2cd169b4fbd6b900163beac4fa37f7a",
+      "lines": 42,
+      "imports": [
+        {
+          "line": 3,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 5,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 7,
+          "text": "import torch"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "prepare_privi_checkpoint",
+          "kind": "FunctionDef",
+          "line": 10,
+          "end_line": 42
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/chimpact.py",
+      "sha256": "15afbd8dbce326848d760f22ccea041dd5db8ff1ce7fad6c1d956e89e5051bb0",
+      "lines": 963,
+      "imports": [
+        {
+          "line": 3,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 5,
+          "text": "from collections import Counter"
+        },
+        {
+          "line": 6,
+          "text": "from dataclasses import dataclass"
+        },
+        {
+          "line": 7,
+          "text": "import csv"
+        },
+        {
+          "line": 8,
+          "text": "import hashlib"
+        },
+        {
+          "line": 9,
+          "text": "import json"
+        },
+        {
+          "line": 10,
+          "text": "import os"
+        },
+        {
+          "line": 11,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 12,
+          "text": "import re"
+        },
+        {
+          "line": 13,
+          "text": "from typing import Any, Iterable, Mapping, Sequence"
+        },
+        {
+          "line": 15,
+          "text": "import pandas as pd"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "ChimpACTAnnotationError",
+          "kind": "ClassDef",
+          "line": 18,
+          "end_line": 19
+        },
+        {
+          "name": "ManifestValidationError",
+          "kind": "ClassDef",
+          "line": 22,
+          "end_line": 23
+        },
+        {
+          "name": "ChimpACTManifestResult",
+          "kind": "ClassDef",
+          "line": 50,
+          "end_line": 56
+        },
+        {
+          "name": "PerChimpManifestResult",
+          "kind": "ClassDef",
+          "line": 60,
+          "end_line": 65
+        },
+        {
+          "name": "_require_file",
+          "kind": "FunctionDef",
+          "line": 68,
+          "end_line": 72
+        },
+        {
+          "name": "parse_chimpact_action_list",
+          "kind": "FunctionDef",
+          "line": 75,
+          "end_line": 108
+        },
+        {
+          "name": "_flatten_behavior_values",
+          "kind": "FunctionDef",
+          "line": 111,
+          "end_line": 124
+        },
+        {
+          "name": "_annotation_behavior_values",
+          "kind": "FunctionDef",
+          "line": 127,
+          "end_line": 131
+        },
+        {
+          "name": "_as_behavior_index",
+          "kind": "FunctionDef",
+          "line": 134,
+          "end_line": 141
+        },
+        {
+          "name": "chimpact_behavior_index_to_action_id",
+          "kind": "FunctionDef",
+          "line": 144,
+          "end_line": 172
+        },
+        {
+          "name": "extract_chimpact_actions",
+          "kind": "FunctionDef",
+          "line": 175,
+          "end_line": 225
+        },
+        {
+          "name": "_files_by_stem",
+          "kind": "FunctionDef",
+          "line": 228,
+          "end_line": 240
+        },
+        {
+          "name": "recording_group_from_video_id",
+          "kind": "FunctionDef",
+          "line": 243,
+          "end_line": 247
+        },
+        {
+          "name": "_read_split_mapping",
+          "kind": "FunctionDef",
+          "line": 250,
+          "end_line": 296
+        },
+        {
+          "name": "_fallback_group_splits",
+          "kind": "FunctionDef",
+          "line": 299,
+          "end_line": 319
+        },
+        {
+          "name": "_portable_path",
+          "kind": "FunctionDef",
+          "line": 322,
+          "end_line": 328
+        },
+        {
+          "name": "build_per_chimp_manifest",
+          "kind": "FunctionDef",
+          "line": 331,
+          "end_line": 518
+        },
+        {
+          "name": "build_chimpact_manifest",
+          "kind": "FunctionDef",
+          "line": 521,
+          "end_line": 571
+        },
+        {
+          "name": "validate_video_manifest",
+          "kind": "FunctionDef",
+          "line": 574,
+          "end_line": 625
+        },
+        {
+          "name": "validate_per_chimp_manifest",
+          "kind": "FunctionDef",
+          "line": 628,
+          "end_line": 760
+        },
+        {
+          "name": "load_per_chimp_manifest",
+          "kind": "FunctionDef",
+          "line": 763,
+          "end_line": 834
+        },
+        {
+          "name": "save_per_chimp_manifest",
+          "kind": "FunctionDef",
+          "line": 837,
+          "end_line": 871
+        },
+        {
+          "name": "audit_manifest_splits",
+          "kind": "FunctionDef",
+          "line": 874,
+          "end_line": 912
+        },
+        {
+          "name": "summarize_action_support",
+          "kind": "FunctionDef",
+          "line": 915,
+          "end_line": 963
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/comparison.py",
+      "sha256": "af688242a84641fd59a2d292b041c868244e3ea3b2b1b2615cbebf40ccf05d80",
+      "lines": 237,
+      "imports": [
+        {
+          "line": 3,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 5,
+          "text": "from collections import Counter, defaultdict"
+        },
+        {
+          "line": 6,
+          "text": "from contextlib import redirect_stdout"
+        },
+        {
+          "line": 7,
+          "text": "from io import StringIO"
+        },
+        {
+          "line": 8,
+          "text": "from types import SimpleNamespace"
+        },
+        {
+          "line": 10,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 11,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 13,
+          "text": "from .detection import box_iou_matrix, greedy_iou_match"
+        },
+        {
+          "line": 14,
+          "text": "from .tracking import IoUTracker"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "coco_annotations",
+          "kind": "FunctionDef",
+          "line": 17,
+          "end_line": 32
+        },
+        {
+          "name": "detection_ap",
+          "kind": "FunctionDef",
+          "line": 35,
+          "end_line": 63
+        },
+        {
+          "name": "detection_counts",
+          "kind": "FunctionDef",
+          "line": 66,
+          "end_line": 84
+        },
+        {
+          "name": "track_records",
+          "kind": "FunctionDef",
+          "line": 87,
+          "end_line": 142
+        },
+        {
+          "name": "_trackeval_sequence",
+          "kind": "FunctionDef",
+          "line": 145,
+          "end_line": 164
+        },
+        {
+          "name": "tracking_metrics",
+          "kind": "FunctionDef",
+          "line": 167,
+          "end_line": 200
+        },
+        {
+          "name": "track_diagnostics",
+          "kind": "FunctionDef",
+          "line": 203,
+          "end_line": 237
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/datasets.py",
+      "sha256": "ac78a3f932840e697e65ce9fcf056427b61d4bab46528cab6c041fecffec2dec",
+      "lines": 184,
+      "imports": [
+        {
+          "line": 3,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 5,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 6,
+          "text": "from typing import Any, Callable, Mapping, Sequence"
+        },
+        {
+          "line": 8,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 9,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 10,
+          "text": "import torch"
+        },
+        {
+          "line": 11,
+          "text": "from torch.utils.data import Dataset"
+        },
+        {
+          "line": 13,
+          "text": "from .video import crop_rgb_frames, preprocess_frames_for_privi, read_video_centered"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "encode_multilabel_target",
+          "kind": "FunctionDef",
+          "line": 16,
+          "end_line": 55
+        },
+        {
+          "name": "PerChimpRGBDataset",
+          "kind": "ClassDef",
+          "line": 58,
+          "end_line": 173
+        },
+        {
+          "name": "collate_per_chimp_samples",
+          "kind": "FunctionDef",
+          "line": 176,
+          "end_line": 184
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/detection.py",
+      "sha256": "9bf92964c002ddffac91e4d8b79e1f2c6bc28ad546523f9ccd9ab365d0e49942",
+      "lines": 282,
+      "imports": [
+        {
+          "line": 3,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 5,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 6,
+          "text": "from typing import Mapping, Sequence"
+        },
+        {
+          "line": 8,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 9,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 10,
+          "text": "import torch"
+        },
+        {
+          "line": 11,
+          "text": "from torch.utils.data import Dataset"
+        },
+        {
+          "line": 13,
+          "text": "from .video import read_video_centered"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "build_frame_detection_manifest",
+          "kind": "FunctionDef",
+          "line": 28,
+          "end_line": 86
+        },
+        {
+          "name": "sample_frames_across_videos",
+          "kind": "FunctionDef",
+          "line": 89,
+          "end_line": 115
+        },
+        {
+          "name": "ChimpDetectionDataset",
+          "kind": "ClassDef",
+          "line": 118,
+          "end_line": 179
+        },
+        {
+          "name": "collate_detection_samples",
+          "kind": "FunctionDef",
+          "line": 182,
+          "end_line": 186
+        },
+        {
+          "name": "box_iou_matrix",
+          "kind": "FunctionDef",
+          "line": 189,
+          "end_line": 202
+        },
+        {
+          "name": "greedy_iou_match",
+          "kind": "FunctionDef",
+          "line": 205,
+          "end_line": 238
+        },
+        {
+          "name": "build_fasterrcnn_detector",
+          "kind": "FunctionDef",
+          "line": 241,
+          "end_line": 282
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/evaluation.py",
+      "sha256": "93f40789e36f958ad2910080697a003c33f3a32d7010676329e00ecfaaecc950",
+      "lines": 183,
+      "imports": [
+        {
+          "line": 3,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 5,
+          "text": "from collections.abc import Iterable, Sequence"
+        },
+        {
+          "line": 7,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 8,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 9,
+          "text": "from sklearn.metrics import average_precision_score, f1_score, precision_score, recall_score"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "_validated_arrays",
+          "kind": "FunctionDef",
+          "line": 12,
+          "end_line": 32
+        },
+        {
+          "name": "per_class_average_precision",
+          "kind": "FunctionDef",
+          "line": 35,
+          "end_line": 75
+        },
+        {
+          "name": "multilabel_metrics",
+          "kind": "FunctionDef",
+          "line": 78,
+          "end_line": 114
+        },
+        {
+          "name": "no_skill_macro_ap",
+          "kind": "FunctionDef",
+          "line": 117,
+          "end_line": 129
+        },
+        {
+          "name": "threshold_diagnostics",
+          "kind": "FunctionDef",
+          "line": 132,
+          "end_line": 163
+        },
+        {
+          "name": "select_global_threshold",
+          "kind": "FunctionDef",
+          "line": 166,
+          "end_line": 183
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/features.py",
+      "sha256": "86b60ed494c8086f369337804e50f3524aff79f98e3337cc0281d8055d257b39",
+      "lines": 340,
+      "imports": [
+        {
+          "line": 3,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 5,
+          "text": "from collections.abc import Callable, Mapping, Sequence"
+        },
+        {
+          "line": 6,
+          "text": "from contextlib import nullcontext"
+        },
+        {
+          "line": 7,
+          "text": "from dataclasses import asdict, dataclass"
+        },
+        {
+          "line": 8,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 9,
+          "text": "import sys"
+        },
+        {
+          "line": 10,
+          "text": "from typing import Any"
+        },
+        {
+          "line": 12,
+          "text": "import torch"
+        },
+        {
+          "line": 13,
+          "text": "from tqdm.auto import tqdm"
+        },
+        {
+          "line": 15,
+          "text": "from .checkpoint import prepare_privi_checkpoint"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "PriViFeatureConfig",
+          "kind": "ClassDef",
+          "line": 23,
+          "end_line": 48
+        },
+        {
+          "name": "checkpoint_file_id",
+          "kind": "FunctionDef",
+          "line": 51,
+          "end_line": 62
+        },
+        {
+          "name": "pool_privi_tokens",
+          "kind": "FunctionDef",
+          "line": 65,
+          "end_line": 80
+        },
+        {
+          "name": "load_frozen_privi",
+          "kind": "FunctionDef",
+          "line": 83,
+          "end_line": 128
+        },
+        {
+          "name": "_layer_tokens",
+          "kind": "FunctionDef",
+          "line": 131,
+          "end_line": 139
+        },
+        {
+          "name": "_sample_ids_from_metadata",
+          "kind": "FunctionDef",
+          "line": 142,
+          "end_line": 155
+        },
+        {
+          "name": "extract_privi_features",
+          "kind": "FunctionDef",
+          "line": 159,
+          "end_line": 230
+        },
+        {
+          "name": "feature_cache_mismatches",
+          "kind": "FunctionDef",
+          "line": 233,
+          "end_line": 264
+        },
+        {
+          "name": "save_feature_cache",
+          "kind": "FunctionDef",
+          "line": 267,
+          "end_line": 307
+        },
+        {
+          "name": "load_compatible_feature_cache",
+          "kind": "FunctionDef",
+          "line": 310,
+          "end_line": 340
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/pilot.py",
+      "sha256": "5847317fc2cc8b3ba42fd6274e141a5d762e3ac2f308531eab6228a9700ea6f1",
+      "lines": 475,
+      "imports": [
+        {
+          "line": 3,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 5,
+          "text": "from copy import deepcopy"
+        },
+        {
+          "line": 6,
+          "text": "from dataclasses import asdict, dataclass"
+        },
+        {
+          "line": 7,
+          "text": "import hashlib"
+        },
+        {
+          "line": 8,
+          "text": "import json"
+        },
+        {
+          "line": 9,
+          "text": "import math"
+        },
+        {
+          "line": 10,
+          "text": "import os"
+        },
+        {
+          "line": 11,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 12,
+          "text": "import random"
+        },
+        {
+          "line": 13,
+          "text": "import time"
+        },
+        {
+          "line": 15,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 16,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 17,
+          "text": "import torch"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "atomic_write",
+          "kind": "FunctionDef",
+          "line": 20,
+          "end_line": 26
+        },
+        {
+          "name": "atomic_save",
+          "kind": "FunctionDef",
+          "line": 29,
+          "end_line": 36
+        },
+        {
+          "name": "atomic_json",
+          "kind": "FunctionDef",
+          "line": 39,
+          "end_line": 41
+        },
+        {
+          "name": "cpu_state",
+          "kind": "FunctionDef",
+          "line": 44,
+          "end_line": 52
+        },
+        {
+          "name": "rng_state",
+          "kind": "FunctionDef",
+          "line": 55,
+          "end_line": 59
+        },
+        {
+          "name": "restore_rng",
+          "kind": "FunctionDef",
+          "line": 62,
+          "end_line": 68
+        },
+        {
+          "name": "learning_rates",
+          "kind": "FunctionDef",
+          "line": 71,
+          "end_line": 74
+        },
+        {
+          "name": "optimizer_description",
+          "kind": "FunctionDef",
+          "line": 77,
+          "end_line": 84
+        },
+        {
+          "name": "PilotProgress",
+          "kind": "ClassDef",
+          "line": 88,
+          "end_line": 125
+        },
+        {
+          "name": "PilotRun",
+          "kind": "ClassDef",
+          "line": 128,
+          "end_line": 218
+        },
+        {
+          "name": "plot_pilot",
+          "kind": "FunctionDef",
+          "line": 221,
+          "end_line": 264
+        },
+        {
+          "name": "yolo_pilot_trainer",
+          "kind": "FunctionDef",
+          "line": 267,
+          "end_line": 403
+        },
+        {
+          "name": "rf_pilot_callback",
+          "kind": "FunctionDef",
+          "line": 406,
+          "end_line": 475
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/rfdetr_baseline.py",
+      "sha256": "925c5ba609a06ea4290680ec04998a19e0d7ab5e1cd7ed189614910ababa624d",
+      "lines": 625,
+      "imports": [
+        {
+          "line": 7,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 9,
+          "text": "import gc"
+        },
+        {
+          "line": 10,
+          "text": "import hashlib"
+        },
+        {
+          "line": 11,
+          "text": "import importlib.metadata"
+        },
+        {
+          "line": 12,
+          "text": "import json"
+        },
+        {
+          "line": 13,
+          "text": "import os"
+        },
+        {
+          "line": 14,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 15,
+          "text": "import time"
+        },
+        {
+          "line": 17,
+          "text": "import cv2"
+        },
+        {
+          "line": 18,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 19,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 20,
+          "text": "from PIL import Image"
+        },
+        {
+          "line": 21,
+          "text": "import torch"
+        },
+        {
+          "line": 22,
+          "text": "from tqdm.auto import tqdm"
+        },
+        {
+          "line": 24,
+          "text": "from .chimpact import build_per_chimp_manifest, audit_manifest_splits, recording_group_from_video_id"
+        },
+        {
+          "line": 25,
+          "text": "from .comparison import coco_annotations, detection_ap, detection_counts, track_records, tracking_metrics, track_diagnostics"
+        },
+        {
+          "line": 26,
+          "text": "from .detection import build_frame_detection_manifest, box_iou_matrix, greedy_iou_match"
+        },
+        {
+          "line": 27,
+          "text": "from .pilot import PilotRun, atomic_json, atomic_write, rf_pilot_callback, plot_pilot"
+        },
+        {
+          "line": 28,
+          "text": "from .video import read_video_centered, crop_rgb_frames"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "digest",
+          "kind": "FunctionDef",
+          "line": 31,
+          "end_line": 33
+        },
+        {
+          "name": "file_hash",
+          "kind": "FunctionDef",
+          "line": 36,
+          "end_line": 42
+        },
+        {
+          "name": "file_stamp",
+          "kind": "FunctionDef",
+          "line": 45,
+          "end_line": 48
+        },
+        {
+          "name": "versions",
+          "kind": "FunctionDef",
+          "line": 51,
+          "end_line": 60
+        },
+        {
+          "name": "code_identity",
+          "kind": "FunctionDef",
+          "line": 63,
+          "end_line": 66
+        },
+        {
+          "name": "guard_config",
+          "kind": "FunctionDef",
+          "line": 69,
+          "end_line": 76
+        },
+        {
+          "name": "image_dimension",
+          "kind": "FunctionDef",
+          "line": 79,
+          "end_line": 86
+        },
+        {
+          "name": "build_development_data",
+          "kind": "FunctionDef",
+          "line": 89,
+          "end_line": 178
+        },
+        {
+          "name": "read_rgb",
+          "kind": "FunctionDef",
+          "line": 181,
+          "end_line": 190
+        },
+        {
+          "name": "export_rf_data",
+          "kind": "FunctionDef",
+          "line": 193,
+          "end_line": 222
+        },
+        {
+          "name": "validate_export",
+          "kind": "FunctionDef",
+          "line": 225,
+          "end_line": 244
+        },
+        {
+          "name": "epoch_estimate",
+          "kind": "FunctionDef",
+          "line": 247,
+          "end_line": 254
+        },
+        {
+          "name": "make_run",
+          "kind": "FunctionDef",
+          "line": 257,
+          "end_line": 260
+        },
+        {
+          "name": "train_rf",
+          "kind": "FunctionDef",
+          "line": 263,
+          "end_line": 317
+        },
+        {
+          "name": "show_training",
+          "kind": "FunctionDef",
+          "line": 320,
+          "end_line": 337
+        },
+        {
+          "name": "_predict",
+          "kind": "FunctionDef",
+          "line": 340,
+          "end_line": 350
+        },
+        {
+          "name": "cached_validation",
+          "kind": "FunctionDef",
+          "line": 353,
+          "end_line": 410
+        },
+        {
+          "name": "detector_report",
+          "kind": "FunctionDef",
+          "line": 413,
+          "end_line": 418
+        },
+        {
+          "name": "confidence_report",
+          "kind": "FunctionDef",
+          "line": 421,
+          "end_line": 444
+        },
+        {
+          "name": "evaluate_trackers",
+          "kind": "FunctionDef",
+          "line": 447,
+          "end_line": 478
+        },
+        {
+          "name": "_save_figure",
+          "kind": "FunctionDef",
+          "line": 481,
+          "end_line": 487
+        },
+        {
+          "name": "_boxes",
+          "kind": "FunctionDef",
+          "line": 490,
+          "end_line": 497
+        },
+        {
+          "name": "_overlap",
+          "kind": "FunctionDef",
+          "line": 500,
+          "end_line": 503
+        },
+        {
+          "name": "ground_truth_grid",
+          "kind": "FunctionDef",
+          "line": 506,
+          "end_line": 524
+        },
+        {
+          "name": "select_visual_frames",
+          "kind": "FunctionDef",
+          "line": 527,
+          "end_line": 537
+        },
+        {
+          "name": "prediction_panel",
+          "kind": "FunctionDef",
+          "line": 540,
+          "end_line": 559
+        },
+        {
+          "name": "failure_gallery",
+          "kind": "FunctionDef",
+          "line": 562,
+          "end_line": 591
+        },
+        {
+          "name": "tracking_panel",
+          "kind": "FunctionDef",
+          "line": 594,
+          "end_line": 609
+        },
+        {
+          "name": "crop_panel",
+          "kind": "FunctionDef",
+          "line": 612,
+          "end_line": 625
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/rfdetr_context_crop.py",
+      "sha256": "117f96e9dc12b2c4755af10b0e96aa9415cd47d17b6e53fc8b1f6df6dabff4d8",
+      "lines": 537,
+      "imports": [
+        {
+          "line": 6,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 8,
+          "text": "from collections import Counter"
+        },
+        {
+          "line": 9,
+          "text": "from contextlib import contextmanager"
+        },
+        {
+          "line": 10,
+          "text": "from copy import deepcopy"
+        },
+        {
+          "line": 11,
+          "text": "import gc"
+        },
+        {
+          "line": 12,
+          "text": "import hashlib"
+        },
+        {
+          "line": 13,
+          "text": "import importlib.metadata"
+        },
+        {
+          "line": 14,
+          "text": "import json"
+        },
+        {
+          "line": 15,
+          "text": "import math"
+        },
+        {
+          "line": 16,
+          "text": "import os"
+        },
+        {
+          "line": 17,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 18,
+          "text": "import random"
+        },
+        {
+          "line": 19,
+          "text": "import time"
+        },
+        {
+          "line": 21,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 22,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 23,
+          "text": "from PIL import Image"
+        },
+        {
+          "line": 24,
+          "text": "import torch"
+        },
+        {
+          "line": 26,
+          "text": "from . import rfdetr_baseline as rf, rfdetr_merged as merged, rfdetr_merged_data as data"
+        },
+        {
+          "line": 27,
+          "text": "from .pilot import rf_pilot_callback"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "validate_policy",
+          "kind": "FunctionDef",
+          "line": 37,
+          "end_line": 44
+        },
+        {
+          "name": "_seed",
+          "kind": "FunctionDef",
+          "line": 47,
+          "end_line": 49
+        },
+        {
+          "name": "groups",
+          "kind": "FunctionDef",
+          "line": 52,
+          "end_line": 70
+        },
+        {
+          "name": "crop_membership",
+          "kind": "FunctionDef",
+          "line": 73,
+          "end_line": 79
+        },
+        {
+          "name": "choose_crop",
+          "kind": "FunctionDef",
+          "line": 82,
+          "end_line": 109
+        },
+        {
+          "name": "crop_image_target",
+          "kind": "FunctionDef",
+          "line": 112,
+          "end_line": 129
+        },
+        {
+          "name": "TargetTransform",
+          "kind": "ClassDef",
+          "line": 132,
+          "end_line": 142
+        },
+        {
+          "name": "augmentation_rng",
+          "kind": "FunctionDef",
+          "line": 146,
+          "end_line": 152
+        },
+        {
+          "name": "CropDataset",
+          "kind": "ClassDef",
+          "line": 155,
+          "end_line": 185
+        },
+        {
+          "name": "configure",
+          "kind": "FunctionDef",
+          "line": 188,
+          "end_line": 223
+        },
+        {
+          "name": "prepare_export",
+          "kind": "FunctionDef",
+          "line": 226,
+          "end_line": 229
+        },
+        {
+          "name": "policy_preview",
+          "kind": "FunctionDef",
+          "line": 232,
+          "end_line": 274
+        },
+        {
+          "name": "crop_audit_callback",
+          "kind": "FunctionDef",
+          "line": 277,
+          "end_line": 339
+        },
+        {
+          "name": "request_stop",
+          "kind": "FunctionDef",
+          "line": 342,
+          "end_line": 345
+        },
+        {
+          "name": "train",
+          "kind": "FunctionDef",
+          "line": 348,
+          "end_line": 428
+        },
+        {
+          "name": "status",
+          "kind": "FunctionDef",
+          "line": 431,
+          "end_line": 436
+        },
+        {
+          "name": "smoke_check",
+          "kind": "FunctionDef",
+          "line": 439,
+          "end_line": 509
+        },
+        {
+          "name": "evaluate",
+          "kind": "FunctionDef",
+          "line": 512,
+          "end_line": 537
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/rfdetr_fit_diagnostic.py",
+      "sha256": "0f4bf823142984b1b2ade6a4207a7360a4dd7908187205e68dfeef8981de6a2f",
+      "lines": 577,
+      "imports": [
+        {
+          "line": 7,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 9,
+          "text": "from collections import defaultdict, deque"
+        },
+        {
+          "line": 10,
+          "text": "from dataclasses import dataclass"
+        },
+        {
+          "line": 11,
+          "text": "import gc"
+        },
+        {
+          "line": 12,
+          "text": "import hashlib"
+        },
+        {
+          "line": 13,
+          "text": "from io import BytesIO"
+        },
+        {
+          "line": 14,
+          "text": "import json"
+        },
+        {
+          "line": 15,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 16,
+          "text": "import time"
+        },
+        {
+          "line": 18,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 19,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 20,
+          "text": "from PIL import Image"
+        },
+        {
+          "line": 21,
+          "text": "from tqdm.auto import tqdm"
+        },
+        {
+          "line": 23,
+          "text": "from . import rfdetr_baseline as rf"
+        },
+        {
+          "line": 24,
+          "text": "from . import rfdetr_merged_data as data"
+        },
+        {
+          "line": 25,
+          "text": "from .detection import greedy_iou_match"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "FitPlan",
+          "kind": "ClassDef",
+          "line": 35,
+          "end_line": 46
+        },
+        {
+          "name": "_rank",
+          "kind": "FunctionDef",
+          "line": 49,
+          "end_line": 50
+        },
+        {
+          "name": "_size_bin",
+          "kind": "FunctionDef",
+          "line": 53,
+          "end_line": 54
+        },
+        {
+          "name": "_box_features",
+          "kind": "FunctionDef",
+          "line": 57,
+          "end_line": 72
+        },
+        {
+          "name": "describe_frames",
+          "kind": "FunctionDef",
+          "line": 75,
+          "end_line": 86
+        },
+        {
+          "name": "select_cohort",
+          "kind": "FunctionDef",
+          "line": 89,
+          "end_line": 148
+        },
+        {
+          "name": "_assert_record",
+          "kind": "FunctionDef",
+          "line": 151,
+          "end_line": 165
+        },
+        {
+          "name": "_coverage",
+          "kind": "FunctionDef",
+          "line": 168,
+          "end_line": 177
+        },
+        {
+          "name": "prepare",
+          "kind": "FunctionDef",
+          "line": 180,
+          "end_line": 260
+        },
+        {
+          "name": "_verified_rgb",
+          "kind": "FunctionDef",
+          "line": 263,
+          "end_line": 271
+        },
+        {
+          "name": "_load_model",
+          "kind": "FunctionDef",
+          "line": 274,
+          "end_line": 276
+        },
+        {
+          "name": "infer",
+          "kind": "FunctionDef",
+          "line": 279,
+          "end_line": 356
+        },
+        {
+          "name": "_score",
+          "kind": "FunctionDef",
+          "line": 359,
+          "end_line": 368
+        },
+        {
+          "name": "analyse",
+          "kind": "FunctionDef",
+          "line": 371,
+          "end_line": 442
+        },
+        {
+          "name": "plot_report",
+          "kind": "FunctionDef",
+          "line": 445,
+          "end_line": 489
+        },
+        {
+          "name": "review_gallery",
+          "kind": "FunctionDef",
+          "line": 492,
+          "end_line": 517
+        },
+        {
+          "name": "report",
+          "kind": "FunctionDef",
+          "line": 520,
+          "end_line": 577
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/rfdetr_freeze_benchmark.py",
+      "sha256": "255378d2af2d7df754bd0f16925311e7ab04dac4afa3948c2ea9ace305325feb",
+      "lines": 574,
+      "imports": [
+        {
+          "line": 7,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 9,
+          "text": "import argparse"
+        },
+        {
+          "line": 10,
+          "text": "from contextlib import contextmanager"
+        },
+        {
+          "line": 11,
+          "text": "from dataclasses import dataclass"
+        },
+        {
+          "line": 12,
+          "text": "import gc"
+        },
+        {
+          "line": 13,
+          "text": "import hashlib"
+        },
+        {
+          "line": 14,
+          "text": "import importlib.util"
+        },
+        {
+          "line": 15,
+          "text": "import json"
+        },
+        {
+          "line": 16,
+          "text": "import os"
+        },
+        {
+          "line": 17,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 18,
+          "text": "import random"
+        },
+        {
+          "line": 19,
+          "text": "import shutil"
+        },
+        {
+          "line": 20,
+          "text": "import subprocess"
+        },
+        {
+          "line": 21,
+          "text": "import sys"
+        },
+        {
+          "line": 22,
+          "text": "import time"
+        },
+        {
+          "line": 23,
+          "text": "from unittest.mock import patch"
+        },
+        {
+          "line": 25,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 26,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 27,
+          "text": "from tqdm.auto import tqdm"
+        },
+        {
+          "line": 29,
+          "text": "from . import rfdetr_baseline as rf"
+        },
+        {
+          "line": 30,
+          "text": "from . import rfdetr_merged_data as data"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "BenchmarkPlan",
+          "kind": "ClassDef",
+          "line": 37,
+          "end_line": 45
+        },
+        {
+          "name": "_monitor_module",
+          "kind": "FunctionDef",
+          "line": 48,
+          "end_line": 54
+        },
+        {
+          "name": "_sha",
+          "kind": "FunctionDef",
+          "line": 57,
+          "end_line": 58
+        },
+        {
+          "name": "trial_order",
+          "kind": "FunctionDef",
+          "line": 61,
+          "end_line": 68
+        },
+        {
+          "name": "prepare",
+          "kind": "FunctionDef",
+          "line": 71,
+          "end_line": 174
+        },
+        {
+          "name": "freeze_prefix",
+          "kind": "FunctionDef",
+          "line": 177,
+          "end_line": 200
+        },
+        {
+          "name": "_tensor_fingerprint",
+          "kind": "FunctionDef",
+          "line": 203,
+          "end_line": 209
+        },
+        {
+          "name": "draw_rng",
+          "kind": "FunctionDef",
+          "line": 213,
+          "end_line": 222
+        },
+        {
+          "name": "ReplayDraws",
+          "kind": "ClassDef",
+          "line": 225,
+          "end_line": 238
+        },
+        {
+          "name": "_native_module",
+          "kind": "FunctionDef",
+          "line": 241,
+          "end_line": 258
+        },
+        {
+          "name": "_publish",
+          "kind": "FunctionDef",
+          "line": 261,
+          "end_line": 262
+        },
+        {
+          "name": "run_trial",
+          "kind": "FunctionDef",
+          "line": 265,
+          "end_line": 404
+        },
+        {
+          "name": "_stop_own_process",
+          "kind": "FunctionDef",
+          "line": 407,
+          "end_line": 412
+        },
+        {
+          "name": "run",
+          "kind": "FunctionDef",
+          "line": 415,
+          "end_line": 500
+        },
+        {
+          "name": "summarise",
+          "kind": "FunctionDef",
+          "line": 503,
+          "end_line": 565
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/rfdetr_merged.py",
+      "sha256": "bbbee16dcbf137aa979dde01d1a4d902c7eba89e04ac778c998444c16472da8a",
+      "lines": 561,
+      "imports": [
+        {
+          "line": 6,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 8,
+          "text": "from copy import deepcopy"
+        },
+        {
+          "line": 9,
+          "text": "import gc"
+        },
+        {
+          "line": 10,
+          "text": "import importlib.metadata"
+        },
+        {
+          "line": 11,
+          "text": "import json"
+        },
+        {
+          "line": 12,
+          "text": "import math"
+        },
+        {
+          "line": 13,
+          "text": "import os"
+        },
+        {
+          "line": 14,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 15,
+          "text": "import random"
+        },
+        {
+          "line": 17,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 18,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 19,
+          "text": "import torch"
+        },
+        {
+          "line": 21,
+          "text": "from . import rfdetr_baseline as rf"
+        },
+        {
+          "line": 22,
+          "text": "from . import rfdetr_merged_data as data"
+        },
+        {
+          "line": 23,
+          "text": "from .pilot import PilotRun, rf_pilot_callback"
+        },
+        {
+          "line": 24,
+          "text": "from .rfdetr_resolution import update_estimate"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "artifact_dir",
+          "kind": "FunctionDef",
+          "line": 31,
+          "end_line": 35
+        },
+        {
+          "name": "configure_environment",
+          "kind": "FunctionDef",
+          "line": 38,
+          "end_line": 55
+        },
+        {
+          "name": "implementation_identity",
+          "kind": "FunctionDef",
+          "line": 58,
+          "end_line": 60
+        },
+        {
+          "name": "configure",
+          "kind": "FunctionDef",
+          "line": 63,
+          "end_line": 144
+        },
+        {
+          "name": "aligned_draws",
+          "kind": "FunctionDef",
+          "line": 147,
+          "end_line": 149
+        },
+        {
+          "name": "reduced_draws",
+          "kind": "FunctionDef",
+          "line": 152,
+          "end_line": 159
+        },
+        {
+          "name": "sampler_weights",
+          "kind": "FunctionDef",
+          "line": 162,
+          "end_line": 175
+        },
+        {
+          "name": "epoch_sample_indices",
+          "kind": "FunctionDef",
+          "line": 178,
+          "end_line": 181
+        },
+        {
+          "name": "sampling_coverage_callback",
+          "kind": "FunctionDef",
+          "line": 184,
+          "end_line": 284
+        },
+        {
+          "name": "MergedRun",
+          "kind": "ClassDef",
+          "line": 287,
+          "end_line": 289
+        },
+        {
+          "name": "make_run",
+          "kind": "FunctionDef",
+          "line": 292,
+          "end_line": 295
+        },
+        {
+          "name": "verify_snapshot",
+          "kind": "FunctionDef",
+          "line": 298,
+          "end_line": 308
+        },
+        {
+          "name": "source_macro_callback",
+          "kind": "FunctionDef",
+          "line": 311,
+          "end_line": 356
+        },
+        {
+          "name": "train",
+          "kind": "FunctionDef",
+          "line": 359,
+          "end_line": 431
+        },
+        {
+          "name": "show_training",
+          "kind": "FunctionDef",
+          "line": 434,
+          "end_line": 438
+        },
+        {
+          "name": "reports",
+          "kind": "FunctionDef",
+          "line": 441,
+          "end_line": 488
+        },
+        {
+          "name": "evaluate",
+          "kind": "FunctionDef",
+          "line": 491,
+          "end_line": 513
+        },
+        {
+          "name": "smoke_check",
+          "kind": "FunctionDef",
+          "line": 516,
+          "end_line": 555
+        },
+        {
+          "name": "_smoke_image",
+          "kind": "FunctionDef",
+          "line": 558,
+          "end_line": 561
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/rfdetr_merged_data.py",
+      "sha256": "f874e6c978fe628762cf7c96e8e29cbba01b4980b9cb87a574b4fdca218b123f",
+      "lines": 421,
+      "imports": [
+        {
+          "line": 6,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 8,
+          "text": "from collections import Counter"
+        },
+        {
+          "line": 9,
+          "text": "from fractions import Fraction"
+        },
+        {
+          "line": 10,
+          "text": "import json"
+        },
+        {
+          "line": 11,
+          "text": "import math"
+        },
+        {
+          "line": 12,
+          "text": "import os"
+        },
+        {
+          "line": 13,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 14,
+          "text": "import sqlite3"
+        },
+        {
+          "line": 16,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 17,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 18,
+          "text": "from PIL import Image"
+        },
+        {
+          "line": 19,
+          "text": "from tqdm.auto import tqdm"
+        },
+        {
+          "line": 21,
+          "text": "from . import rfdetr_baseline as rf"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "require_v3",
+          "kind": "FunctionDef",
+          "line": 27,
+          "end_line": 33
+        },
+        {
+          "name": "within",
+          "kind": "FunctionDef",
+          "line": 36,
+          "end_line": 40
+        },
+        {
+          "name": "resolve_build",
+          "kind": "FunctionDef",
+          "line": 43,
+          "end_line": 58
+        },
+        {
+          "name": "build_identity",
+          "kind": "FunctionDef",
+          "line": 61,
+          "end_line": 72
+        },
+        {
+          "name": "_media_path",
+          "kind": "FunctionDef",
+          "line": 75,
+          "end_line": 82
+        },
+        {
+          "name": "select_frames",
+          "kind": "FunctionDef",
+          "line": 85,
+          "end_line": 201
+        },
+        {
+          "name": "save_manifest",
+          "kind": "FunctionDef",
+          "line": 204,
+          "end_line": 208
+        },
+        {
+          "name": "load_manifest",
+          "kind": "FunctionDef",
+          "line": 211,
+          "end_line": 215
+        },
+        {
+          "name": "load_frozen_dataset",
+          "kind": "FunctionDef",
+          "line": 218,
+          "end_line": 236
+        },
+        {
+          "name": "reuse_frozen_export",
+          "kind": "FunctionDef",
+          "line": 239,
+          "end_line": 265
+        },
+        {
+          "name": "frame_counts",
+          "kind": "FunctionDef",
+          "line": 268,
+          "end_line": 273
+        },
+        {
+          "name": "historical_reference_policy",
+          "kind": "FunctionDef",
+          "line": 276,
+          "end_line": 314
+        },
+        {
+          "name": "decode_frame",
+          "kind": "FunctionDef",
+          "line": 317,
+          "end_line": 341
+        },
+        {
+          "name": "preflight",
+          "kind": "FunctionDef",
+          "line": 344,
+          "end_line": 359
+        },
+        {
+          "name": "export_data",
+          "kind": "FunctionDef",
+          "line": 362,
+          "end_line": 421
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/rfdetr_resolution.py",
+      "sha256": "bd0e23c552911bfc6cdd2f84afc37187b316f1dfa410d78aa31a60b3ac088391",
+      "lines": 292,
+      "imports": [
+        {
+          "line": 6,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 8,
+          "text": "from copy import deepcopy"
+        },
+        {
+          "line": 9,
+          "text": "import gc"
+        },
+        {
+          "line": 10,
+          "text": "import importlib.metadata"
+        },
+        {
+          "line": 11,
+          "text": "import json"
+        },
+        {
+          "line": 12,
+          "text": "import os"
+        },
+        {
+          "line": 13,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 15,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 16,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 17,
+          "text": "import torch"
+        },
+        {
+          "line": 19,
+          "text": "from . import rfdetr_baseline as rf"
+        },
+        {
+          "line": 20,
+          "text": "from .detection import sample_frames_across_videos"
+        },
+        {
+          "line": 21,
+          "text": "from .pilot import PilotRun, rf_pilot_callback"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "configure",
+          "kind": "FunctionDef",
+          "line": 24,
+          "end_line": 64
+        },
+        {
+          "name": "prepare_shared_data",
+          "kind": "FunctionDef",
+          "line": 67,
+          "end_line": 106
+        },
+        {
+          "name": "make_run",
+          "kind": "FunctionDef",
+          "line": 109,
+          "end_line": 112
+        },
+        {
+          "name": "time_estimate",
+          "kind": "FunctionDef",
+          "line": 115,
+          "end_line": 133
+        },
+        {
+          "name": "update_estimate",
+          "kind": "FunctionDef",
+          "line": 136,
+          "end_line": 144
+        },
+        {
+          "name": "train_resolution",
+          "kind": "FunctionDef",
+          "line": 147,
+          "end_line": 213
+        },
+        {
+          "name": "smoke_check",
+          "kind": "FunctionDef",
+          "line": 216,
+          "end_line": 248
+        },
+        {
+          "name": "show_training",
+          "kind": "FunctionDef",
+          "line": 251,
+          "end_line": 259
+        },
+        {
+          "name": "evaluate",
+          "kind": "FunctionDef",
+          "line": 262,
+          "end_line": 292
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/tracking.py",
+      "sha256": "5a784655901294a97829a97e2362c8bc7a034fd1b552862d787bf19dc27d13c7",
+      "lines": 138,
+      "imports": [
+        {
+          "line": 3,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 5,
+          "text": "from dataclasses import dataclass"
+        },
+        {
+          "line": 6,
+          "text": "from typing import Sequence"
+        },
+        {
+          "line": 8,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 9,
+          "text": "import pandas as pd"
+        },
+        {
+          "line": 11,
+          "text": "from .detection import greedy_iou_match"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "_Track",
+          "kind": "ClassDef",
+          "line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "IoUTracker",
+          "kind": "ClassDef",
+          "line": 21,
+          "end_line": 88
+        },
+        {
+          "name": "summarize_tracking",
+          "kind": "FunctionDef",
+          "line": 91,
+          "end_line": 138
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/video.py",
+      "sha256": "ef7982dabfbf233466bf487e2467311650da2d62b75e8c028bac6480d2372567",
+      "lines": 323,
+      "imports": [
+        {
+          "line": 7,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 9,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 10,
+          "text": "from typing import Sequence"
+        },
+        {
+          "line": 12,
+          "text": "import cv2"
+        },
+        {
+          "line": 13,
+          "text": "import numpy as np"
+        },
+        {
+          "line": 14,
+          "text": "import torch"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "VideoPreprocessingError",
+          "kind": "ClassDef",
+          "line": 17,
+          "end_line": 18
+        },
+        {
+          "name": "VideoDecodeError",
+          "kind": "ClassDef",
+          "line": 21,
+          "end_line": 22
+        },
+        {
+          "name": "_positive_int",
+          "kind": "FunctionDef",
+          "line": 29,
+          "end_line": 32
+        },
+        {
+          "name": "sample_frame_indices",
+          "kind": "FunctionDef",
+          "line": 35,
+          "end_line": 47
+        },
+        {
+          "name": "sample_centered_frame_indices",
+          "kind": "FunctionDef",
+          "line": 50,
+          "end_line": 83
+        },
+        {
+          "name": "_open_video",
+          "kind": "FunctionDef",
+          "line": 86,
+          "end_line": 94
+        },
+        {
+          "name": "_decode_all_frames",
+          "kind": "FunctionDef",
+          "line": 97,
+          "end_line": 107
+        },
+        {
+          "name": "read_video_uniform",
+          "kind": "FunctionDef",
+          "line": 110,
+          "end_line": 153
+        },
+        {
+          "name": "read_video_centered",
+          "kind": "FunctionDef",
+          "line": 156,
+          "end_line": 209
+        },
+        {
+          "name": "expand_and_clip_bbox_xyxy",
+          "kind": "FunctionDef",
+          "line": 212,
+          "end_line": 255
+        },
+        {
+          "name": "crop_rgb_frames",
+          "kind": "FunctionDef",
+          "line": 258,
+          "end_line": 279
+        },
+        {
+          "name": "preprocess_frames_for_privi",
+          "kind": "FunctionDef",
+          "line": 282,
+          "end_line": 312
+        },
+        {
+          "name": "prepare_video_for_privi",
+          "kind": "FunctionDef",
+          "line": 315,
+          "end_line": 323
+        }
+      ]
+    },
+    {
+      "path": "notebooks/video_pipeline/viewer.py",
+      "sha256": "05df7c4e9aa81034175ff7ccfbabfca1ec972d46051715993888417de7dffb28",
+      "lines": 1352,
+      "imports": [
+        {
+          "line": 7,
+          "text": "from __future__ import annotations"
+        },
+        {
+          "line": 9,
+          "text": "import asyncio"
+        },
+        {
+          "line": 10,
+          "text": "import bisect"
+        },
+        {
+          "line": 11,
+          "text": "import colorsys"
+        },
+        {
+          "line": 12,
+          "text": "import copy"
+        },
+        {
+          "line": 13,
+          "text": "import csv"
+        },
+        {
+          "line": 14,
+          "text": "import hashlib"
+        },
+        {
+          "line": 15,
+          "text": "import html"
+        },
+        {
+          "line": 16,
+          "text": "import json"
+        },
+        {
+          "line": 17,
+          "text": "import math"
+        },
+        {
+          "line": 18,
+          "text": "import threading"
+        },
+        {
+          "line": 19,
+          "text": "import time"
+        },
+        {
+          "line": 20,
+          "text": "from dataclasses import dataclass, field, replace"
+        },
+        {
+          "line": 21,
+          "text": "from pathlib import Path"
+        },
+        {
+          "line": 22,
+          "text": "from uuid import uuid4"
+        }
+      ],
+      "symbols": [
+        {
+          "name": "Box",
+          "kind": "ClassDef",
+          "line": 30,
+          "end_line": 37
+        },
+        {
+          "name": "Source",
+          "kind": "ClassDef",
+          "line": 41,
+          "end_line": 62
+        },
+        {
+          "name": "VideoDataset",
+          "kind": "ClassDef",
+          "line": 66,
+          "end_line": 78
+        },
+        {
+          "name": "_records",
+          "kind": "FunctionDef",
+          "line": 81,
+          "end_line": 86
+        },
+        {
+          "name": "_value",
+          "kind": "FunctionDef",
+          "line": 89,
+          "end_line": 90
+        },
+        {
+          "name": "_list",
+          "kind": "FunctionDef",
+          "line": 93,
+          "end_line": 97
+        },
+        {
+          "name": "_integer",
+          "kind": "FunctionDef",
+          "line": 100,
+          "end_line": 103
+        },
+        {
+          "name": "_key",
+          "kind": "FunctionDef",
+          "line": 106,
+          "end_line": 107
+        },
+        {
+          "name": "_coverage",
+          "kind": "FunctionDef",
+          "line": 110,
+          "end_line": 115
+        },
+        {
+          "name": "_vocabulary",
+          "kind": "FunctionDef",
+          "line": 118,
+          "end_line": 119
+        },
+        {
+          "name": "_path",
+          "kind": "FunctionDef",
+          "line": 122,
+          "end_line": 128
+        },
+        {
+          "name": "_dimension",
+          "kind": "FunctionDef",
+          "line": 131,
+          "end_line": 138
+        },
+        {
+          "name": "_probe",
+          "kind": "FunctionDef",
+          "line": 141,
+          "end_line": 155
+        },
+        {
+          "name": "_score",
+          "kind": "FunctionDef",
+          "line": 158,
+          "end_line": 162
+        },
+        {
+          "name": "_xyxy",
+          "kind": "FunctionDef",
+          "line": 165,
+          "end_line": 171
+        },
+        {
+          "name": "_objects",
+          "kind": "FunctionDef",
+          "line": 174,
+          "end_line": 268
+        },
+        {
+          "name": "prediction_source_from_records",
+          "kind": "FunctionDef",
+          "line": 271,
+          "end_line": 313
+        },
+        {
+          "name": "load_detector_cache",
+          "kind": "FunctionDef",
+          "line": 316,
+          "end_line": 324
+        },
+        {
+          "name": "load_track_csv",
+          "kind": "FunctionDef",
+          "line": 327,
+          "end_line": 348
+        },
+        {
+          "name": "dataset_from_manifest",
+          "kind": "FunctionDef",
+          "line": 351,
+          "end_line": 445
+        },
+        {
+          "name": "dataset_from_chimpact",
+          "kind": "FunctionDef",
+          "line": 448,
+          "end_line": 516
+        },
+        {
+          "name": "compare_video",
+          "kind": "FunctionDef",
+          "line": 519,
+          "end_line": 529
+        },
+        {
+          "name": "VideoComparisonViewer",
+          "kind": "ClassDef",
+          "line": 532,
+          "end_line": 1340
+        },
+        {
+          "name": "_small_metadata",
+          "kind": "FunctionDef",
+          "line": 1343,
+          "end_line": 1352
+        }
+      ]
+    }
+  ],
+  "installed_rfdetr": {
+    "version": "1.11.2",
+    "root": "C:/Users/tzhik/.conda/envs/cvdl/Lib/site-packages/rfdetr",
+    "files": [
+      {
+        "path": "config.py",
+        "sha256": "674eaafb19a00fcfcaa6e4495ea4c6f20b3fa347002f0e5ead8fdd1fe30f77a1"
+      },
+      {
+        "path": "_namespace.py",
+        "sha256": "bde599a6f722b6e430d696245bbe97d4c7c85927ce548b093a4a8e46d6c8f726"
+      },
+      {
+        "path": "detr.py",
+        "sha256": "23d119d37ec9bfb05c0b6b1393a2c06faa89ab4e8a27c19cf4ad1bd172701625"
+      },
+      {
+        "path": "models/_defaults.py",
+        "sha256": "bd27cb67585e3812dc9007b8c36183c2aab8244e4e221a89db4173ab3cfca9ef"
+      },
+      {
+        "path": "models/lwdetr.py",
+        "sha256": "7d54fb4823e3bf87f2545fcd8191645aa9efabcadc137ff3203b95ad69791ad2"
+      },
+      {
+        "path": "models/weights.py",
+        "sha256": "2d44b3c8429d1639c9f30ea0625a7da3166b03689cfc4ae024b4c435bd8880f1"
+      },
+      {
+        "path": "models/criterion.py",
+        "sha256": "fbe37034157e512df146e8f20694adf91fb3156829496eb79bcd5a9c293815ef"
+      },
+      {
+        "path": "models/matcher.py",
+        "sha256": "2521d58fd5c3270f8f352c14ae299364347bd27792e18696de8bb20c637765f6"
+      },
+      {
+        "path": "models/transformer.py",
+        "sha256": "0a6a139a72cc0832599e64051b22997a814ef4d177e896d1eb010d02acdcae50"
+      },
+      {
+        "path": "models/backbone/backbone.py",
+        "sha256": "6dfb3003bab137aba181abe5e035d011654eca4879082088ffe4072c9e129499"
+      },
+      {
+        "path": "models/backbone/projector.py",
+        "sha256": "8279239bfdeb714875404b5a27b56a762658f066b108e74bcd8b3c3c2b8898de"
+      },
+      {
+        "path": "models/backbone/dinov2.py",
+        "sha256": "5c5c5b88cf09cab1f963427445bcf41d76d316707d9404d7491bf4feeb2b7040"
+      },
+      {
+        "path": "models/backbone/dinov2_with_windowed_attn.py",
+        "sha256": "acbc710e846902d75cc1eb0ba76c5e5d6f5ae8d9733298249ef9b3341b729633"
+      },
+      {
+        "path": "models/backbone/dinov2_configs/dinov2_small.json",
+        "sha256": "e0060385eab6755663ef016108cf53d99955e93ad9f17215ca3ab00611f3db03"
+      },
+      {
+        "path": "datasets/coco.py",
+        "sha256": "6f1d08811c0d85ee07dce5b2cdd4b014e9cb996630f1aca6955dc3f5468dd6fd"
+      },
+      {
+        "path": "datasets/_torchvision.py",
+        "sha256": "6b7bb1e597e86077a5535ad1695253689fecd2a79d95c82f8cf95b41df8252bf"
+      },
+      {
+        "path": "datasets/transforms.py",
+        "sha256": "d6f504aac5f277dc349ae59e597da7eac8faef7ed20b0c2b7923d3e2e91def15"
+      },
+      {
+        "path": "training/param_groups.py",
+        "sha256": "52e1bb979e95ba1908b912d4c6351342097dbe3a602555a944d4ef8b42462338"
+      },
+      {
+        "path": "training/module_model.py",
+        "sha256": "c0f27940af05aacef7c7b8b1124a8a20b668d3c18914aef29724519360f897db"
+      },
+      {
+        "path": "training/trainer.py",
+        "sha256": "a4c6a11b62aa611c317200f2de17d952d0b091b25b62e0fe36efd71370f254d3"
+      }
+    ]
+  },
+  "saved_evidence": [
+    {
+      "path": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/run_config.json",
+      "sha256": "055765aad5a13210a01c0a8e7cc93344d6547f4032df281ba9d873bb2e996cf1"
+    },
+    {
+      "path": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/data_counts.csv",
+      "sha256": "ec209e310598b76a29c4a555d52a28d7715de996d9a76a728e234941d2f03fb4"
+    },
+    {
+      "path": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/models/rfdetr_small/training_config.json",
+      "sha256": "0c4a5187eec64789b19623c565ee89a7125d5f61bef7a51f8880a927fbf4de4c"
+    },
+    {
+      "path": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/models/rfdetr_small/optimizer_groups.json",
+      "sha256": "f0eb1ec632448a94fbe5e6b06d3d2f39826bb10db0817ab95f877a0f5cc913cd"
+    },
+    {
+      "path": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/models/rfdetr_small/pilot_status.json",
+      "sha256": "930b94a57afe1ccd429ba84b6c8a2f555e9051da7bc5dd5272de9ae7ac119dfa"
+    },
+    {
+      "path": "tools/local_batch_probe.py",
+      "sha256": "1386366ccee25924a9da57db3f2081fb89a9bb1edc60c90de5012f7f2b4fb81a"
+    }
+  ]
+}

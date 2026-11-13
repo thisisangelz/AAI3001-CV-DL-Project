@@ -61,7 +61,8 @@ def implementation_identity():
 
 
 def configure(project_root, name, build, rows, dataset_identity, pretrained, reference_dir,
-              *, seed=42, balance="source", recipe_overrides=None, stopping_overrides=None):
+              *, seed=42, balance="source", recipe_overrides=None, stopping_overrides=None,
+              resolution=640, draw_fraction=1.0, baseline_epoch_draws=None, sampling_reference=None):
     root = Path(project_root).resolve()
     data.require_v3(build)
     if dataset_identity.get("schema_version") != 3 or dataset_identity.get("recording_unit") != "split_assignments.component_uid":
@@ -75,6 +76,8 @@ def configure(project_root, name, build, rows, dataset_identity, pretrained, ref
         raise ValueError("Use the SAME original released pretrained initialization as the ChimpACT 640 run")
     if balance not in {"source", "source_recording"}:
         raise ValueError("Balance must be source or source_recording")
+    if not isinstance(resolution, int) or isinstance(resolution, bool) or resolution <= 0 or resolution % 32:
+        raise ValueError("RF-DETR Small resolution must be a positive multiple of 32")
     recipe = deepcopy(reference["recipe"])
     recipe.update(num_workers=0, run_test=False, eval_base_model=False, eval_interval=1,
                   num_sanity_val_steps=0)
@@ -86,18 +89,27 @@ def configure(project_root, name, build, rows, dataset_identity, pretrained, ref
     stop = deepcopy(reference["stopping"]); stop.update(stopping_overrides or {})
     if stop["max_epochs"] != recipe["epochs"]:
         raise ValueError("Stopping and native epoch budgets disagree")
+    if not 1 <= stop["first_eligible_epoch"] <= stop["max_epochs"] or stop["patience"] < 1:
+        raise ValueError("Invalid early-stopping epoch/patience")
+    baseline_draws = aligned_draws(rows, recipe) if baseline_epoch_draws is None else baseline_epoch_draws
+    draws = reduced_draws(baseline_draws, draw_fraction, recipe)
     versions = {**rf.versions(), "av": importlib.metadata.version("av")}
     if versions["rfdetr"] != "1.11.2":
         raise RuntimeError("Use the existing pinned rfdetr==1.11.2 cvdl environment")
     reference_policy = data.historical_reference_policy(rows, reference_dir)
-    config = {"experiment": name, "resolution": 640, "seed": seed,
+    config = {"experiment": name, "resolution": resolution, "seed": seed,
         "merged_build": Path(build).resolve().relative_to(root).as_posix(),
         "dataset": dataset_identity["dataset_signature"], "dataset_identity": dataset_identity,
         "media_locations": {v: p for v,p in sorted(zip(rows.video_id, rows.video_path))},
         "reference_config_sha256": rf.file_hash(Path(reference_dir) / "run_config.json"),
         "historical_reference": reference_policy,
         "initialization_sha256": rf.file_hash(pretrained), "recipe": recipe, "stopping": stop,
-        "sampler": {"balance": balance, "replacement": True, "epoch_draws": aligned_draws(rows, recipe),
+        "sampler": {"balance": balance, "replacement": True, "epoch_draws": draws,
+                    "baseline_epoch_draws": baseline_draws, "draw_fraction": draw_fraction,
+                    "actual_draw_fraction": draws / baseline_draws,
+                    "training_pool_frames": int(rows.split.eq("train").sum()),
+                    "reference": sampling_reference,
+                    "coverage": "actual ordered training image IDs; checkpoint-authoritative cumulative counts",
                     "seed_rule": "seed + native zero-based epoch; single GPU"},
         "selection_metric": METRIC, "versions": versions, "code": implementation_identity(),
         "evaluation": {"min_score": .01, "max_detections": 100, "operating_confidence": .5},
@@ -137,6 +149,16 @@ def aligned_draws(rows, recipe):
     return max(batch * 4, math.ceil(int(rows.split.eq("train").sum()) / batch) * batch)
 
 
+def reduced_draws(baseline, fraction, recipe):
+    """Reduce the draw budget, never the pool; round up to full optimizer steps."""
+    effective = int(recipe["batch_size"]) * int(recipe["grad_accum_steps"])
+    if not isinstance(baseline, int) or isinstance(baseline, bool) or baseline < effective or baseline % effective:
+        raise ValueError("Baseline draw budget must contain complete effective batches")
+    if not isinstance(fraction, (int, float)) or isinstance(fraction, bool) or not math.isfinite(fraction) or not 0 < fraction <= 1:
+        raise ValueError("Draw fraction must be in (0, 1]")
+    return max(effective, math.ceil(baseline * fraction / effective) * effective)
+
+
 def sampler_weights(rows, balance="source"):
     """Equal source probability; optional equal recordings within each source."""
     train = rows.loc[rows.split.eq("train")].reset_index(drop=True)
@@ -159,6 +181,109 @@ def epoch_sample_indices(weights, count, seed, epoch):
                              replacement=True, generator=generator).tolist()
 
 
+def sampling_coverage_callback(rows, run, config):
+    """Audit images actually consumed, with cumulative coverage restored from checkpoints."""
+    from pytorch_lightning import Callback
+    pool = rows.loc[rows.split.eq("train")].reset_index(drop=True)
+    mapping = pool[["sample_id", "source_id", "video_id", "component_uid"]].copy()
+    mapping.index.name = "train_index"
+    pool_signature = rf.digest(mapping.to_dict("records"))
+    weights = sampler_weights(rows, config["sampler"]["balance"])
+    destination = run.directory.parent.parent / "sampling"
+    columns = ["epoch", "source_id", "pool_frames", "draws", "draws_cumulative",
+        "expected_source_probability", "unique_frames_epoch", "new_frames_this_epoch",
+        "unique_frames_cumulative", "cumulative_fraction", "unseen_frames", "pool_videos",
+        "videos_seen_cumulative", "pool_components", "components_seen_cumulative",
+        "epoch_seed", "sequence_sha256"]
+
+    class SamplingCoverage(Callback):
+        def __init__(self):
+            self.counts = np.zeros(len(pool), dtype=np.int64)
+            self.history = []
+            self.completed_epochs = 0
+
+        def state_dict(self):
+            return {"pool_signature": pool_signature, "counts": self.counts.tolist(),
+                    "history": deepcopy(self.history), "completed_epochs": self.completed_epochs}
+
+        def load_state_dict(self, state):
+            counts = np.asarray(state["counts"], dtype=np.int64)
+            epochs = int(state["completed_epochs"])
+            sources = sorted(pool.source_id.unique())
+            expected = [(e, s) for e in range(1, epochs + 1) for s in sources]
+            if (state["pool_signature"] != pool_signature or counts.shape != (len(pool),)
+                    or (counts < 0).any() or counts.sum() != epochs * config["sampler"]["epoch_draws"]
+                    or [(r["epoch"], r["source_id"]) for r in state["history"]] != expected):
+                raise ValueError("Sampling coverage does not match the frozen pool/committed epochs")
+            self.counts, self.history, self.completed_epochs = counts.copy(), deepcopy(state["history"]), epochs
+
+        def on_train_start(self, trainer, module):
+            if self.completed_epochs != run.progress.completed_epochs:
+                raise ValueError("Checkpoint sampling coverage and training progress disagree")
+            self.write_sidecars()
+
+        def on_train_epoch_start(self, trainer, module):
+            if trainer.current_epoch != self.completed_epochs:
+                raise ValueError("Sampling coverage requires contiguous completed epochs")
+            self.expected = epoch_sample_indices(weights, config["sampler"]["epoch_draws"],
+                                                 config["seed"], trainer.current_epoch)
+            self.seen = []
+
+        def on_train_batch_end(self, trainer, module, outputs, batch, batch_idx):
+            ids = torch.stack([t["image_id"].reshape(()) for t in batch[1]]).detach().cpu().tolist()
+            self.seen.extend(int(i) - 1 for i in ids)
+
+        def on_train_epoch_end(self, trainer, module):
+            if self.seen != self.expected:
+                raise ValueError("Consumed training image sequence differs from the reproducible sampler")
+            epoch = trainer.current_epoch + 1
+            before = self.counts > 0
+            drawn = np.bincount(self.seen, minlength=len(pool))
+            self.counts += drawn
+            sequence_hash = rf.digest(self.seen)
+            for source in sorted(pool.source_id.unique()):
+                mask = pool.source_id.eq(source).to_numpy()
+                available = pool.loc[mask]
+                covered = pool.loc[mask & (self.counts > 0)]
+                self.history.append(dict(epoch=epoch, source_id=source, pool_frames=int(mask.sum()),
+                    draws=int(drawn[mask].sum()), draws_cumulative=int(self.counts[mask].sum()),
+                    expected_source_probability=float(weights[mask].sum()),
+                    unique_frames_epoch=int((drawn[mask] > 0).sum()),
+                    new_frames_this_epoch=int((mask & ~before & (drawn > 0)).sum()),
+                    unique_frames_cumulative=len(covered), cumulative_fraction=len(covered) / len(available),
+                    unseen_frames=len(available) - len(covered), pool_videos=available.video_id.nunique(),
+                    videos_seen_cumulative=covered.video_id.nunique(),
+                    pool_components=available.component_uid.nunique(),
+                    components_seen_cumulative=covered.component_uid.nunique(),
+                    epoch_seed=int(config["seed"]) + trainer.current_epoch, sequence_sha256=sequence_hash))
+            self.completed_epochs = epoch
+            run.source_metrics = {**getattr(run, "source_metrics", {}), **{
+                f"{r['source_id']}_train_coverage": r["cumulative_fraction"]
+                for r in self.history if r["epoch"] == epoch}}
+
+        def write_sidecars(self):
+            # Called on resume and AFTER the full epoch checkpoint is committed.
+            if self.completed_epochs != run.progress.completed_epochs:
+                raise ValueError("Refusing to publish uncommitted sampling coverage")
+            destination.mkdir(parents=True, exist_ok=True)
+            rf.atomic_write(destination / "training_pool.csv", lambda p: mapping.to_csv(p, index=True))
+            rf.atomic_write(destination / "coverage_by_epoch.csv", lambda p:
+                pd.DataFrame(self.history, columns=columns).to_csv(p, index=False))
+            per_sample = mapping.assign(draws_cumulative=self.counts, seen=self.counts > 0)
+            rf.atomic_write(destination / "coverage_by_sample.csv", lambda p: per_sample.to_csv(p, index=True))
+            for epoch in range(1, self.completed_epochs + 1):
+                sequence = epoch_sample_indices(weights, config["sampler"]["epoch_draws"], config["seed"], epoch - 1)
+                rf.guard_config(destination / f"epoch_{epoch:04d}.json", {
+                    "epoch": epoch, "seed": int(config["seed"]) + epoch - 1,
+                    "pool_signature": pool_signature, "sequence_sha256": rf.digest(sequence),
+                    "train_indices": sequence})
+            rf.atomic_json({"completed_epochs": self.completed_epochs, "pool_signature": pool_signature,
+                "authority": "full last.ckpt callback state; interrupted epochs do not count"},
+                destination / "coverage_status.json")
+
+    return SamplingCoverage()
+
+
 class MergedRun(PilotRun):
     def record(self, epoch, ap, row):
         return super().record(epoch, ap, {**row, **getattr(self, "source_metrics", {})})
@@ -166,7 +291,7 @@ class MergedRun(PilotRun):
 
 def make_run(directory, config):
     directory = Path(directory)
-    return MergedRun("RF-DETR Small 640 merged", directory / "checkpoint_best_total.pth",
+    return MergedRun(f"RF-DETR Small {config['resolution']} merged", directory / "checkpoint_best_total.pth",
         directory / "last.ckpt", config, config["stopping"], METRIC, "EMA")
 
 
@@ -251,14 +376,14 @@ def train(run, rows, directory, pretrained, device="cuda"):
     from rfdetr.training.callbacks.best_model import BestModelCallback
     from pytorch_lightning.callbacks import ModelCheckpoint
     from torch.utils.data import DataLoader, Sampler
-    detector = RFDETRSmall(device=device, resolution=640, pretrain_weights=str(pretrained))
+    detector = RFDETRSmall(device=device, resolution=config["resolution"], pretrain_weights=str(pretrained))
     detector._align_num_classes_from_dataset(str(directory / "data/coco"))
     model_config = detector.model_config
     train_config = detector.get_train_config(dataset_dir=str(directory / "data/coco"),
         output_dir=str(run.directory), seed=config["seed"],
         resume=str(run.latest) if action == "resume" else None, **config["recipe"])
-    if model_config.resolution != 640 or model_config.num_classes != 1:
-        raise ValueError("Model must retain 640 resolution and one chimpanzee class")
+    if model_config.resolution != config["resolution"] or model_config.num_classes != 1:
+        raise ValueError("Model must retain configured resolution and one chimpanzee class")
     del detector; gc.collect(); torch.cuda.empty_cache()
     resolved = train_config.model_dump(mode="json"); resolved.pop("resume", None)
     run.resolved({"train_config": resolved, "model_config": model_config.model_dump(mode="json"),
@@ -286,6 +411,7 @@ def train(run, rows, directory, pretrained, device="cuda"):
     class MergedCheckpoint(type(rf_pilot_callback(run))):
         def on_train_epoch_end(self, trainer, module):
             super().on_train_epoch_end(trainer, module)
+            coverage.write_sidecars()
             update_estimate(run)
 
     native_csv = run.directory / "metrics.csv"
@@ -295,9 +421,10 @@ def train(run, rows, directory, pretrained, device="cuda"):
     module = RFDETRModelModule(model_config, train_config)
     datamodule = BalancedData(model_config, train_config)
     trainer = build_trainer(train_config, model_config, accelerator="gpu", devices=1)
+    coverage = sampling_coverage_callback(rows, run, config)
     # Native BestModelCallback selects pooled AP and could overwrite our macro-selected file.
     trainer.callbacks = [c for c in trainer.callbacks if not isinstance(c, (ModelCheckpoint, BestModelCallback))]
-    trainer.callbacks += [source_macro_callback(rows, run, config["evaluation"]), MergedCheckpoint()]
+    trainer.callbacks += [source_macro_callback(rows, run, config["evaluation"]), coverage, MergedCheckpoint()]
     try:
         trainer.fit(module, datamodule, ckpt_path=str(run.latest) if action == "resume" else None, weights_only=False)
     finally:
@@ -368,7 +495,7 @@ def evaluate(config, rows, directory, checkpoint, reference_checkpoint, *, devic
     provenance = {"dataset": config["dataset"], "code": config["code"], "versions": config["versions"],
                   "scope": "all frozen validation frames; sources reported separately"}
     predictions, status = {}, []
-    for name, weights, enabled in (("chimpact_640", reference_checkpoint, run_reference), ("merged_640", checkpoint, run)):
+    for name, weights, enabled in (("chimpact_640", reference_checkpoint, run_reference), (f"merged_{config['resolution']}", checkpoint, run)):
         role = "historical_reference" if name == "chimpact_640" else "current_v3_experiment"
         model_provenance = {**provenance, "comparison_role": role}
         if name == "chimpact_640":
@@ -403,23 +530,28 @@ def smoke_check(project_root, config, rows, directory, pretrained, reference_dir
     identity["smoke_only"] = True; identity["dataset_signature"] = rf.digest(identity)
     smoke_dir, smoke_config = configure(project_root, name, Path(project_root) / config["merged_build"], chosen,
         identity, pretrained, reference_dir, seed=config["seed"], balance=config["sampler"]["balance"],
-        recipe_overrides={"epochs": 1}, stopping_overrides={"max_epochs": 1, "first_eligible_epoch": 1, "patience": 1})
+        recipe_overrides={**config["recipe"], "epochs": 1}, resolution=config["resolution"],
+        stopping_overrides={"max_epochs": 1, "first_eligible_epoch": 1, "patience": 1})
     data.export_data(chosen, smoke_dir, smoke_config["dataset"])
     smoke_run = make_run(smoke_dir / "models/rfdetr_small", smoke_config)
     train(smoke_run, chosen, smoke_dir, pretrained)
     action, state = smoke_run.inspect()
     if action != "reuse" or not {"optimizer_states", "lr_schedulers", "callbacks", "loops", "pilot", "rng"} <= set(state):
         raise RuntimeError("Smoke did not save complete training recovery")
+    coverage = [s for s in state["callbacks"].values() if isinstance(s, dict) and "pool_signature" in s]
+    if (len(coverage) != 1 or coverage[0]["completed_epochs"] != 1
+            or sum(coverage[0]["counts"]) != smoke_config["sampler"]["epoch_draws"]):
+        raise RuntimeError("Smoke checkpoint lost committed sampling coverage")
     del state
     from rfdetr import RFDETRSmall
     model = RFDETRSmall.from_checkpoint(str(smoke_run.best), trust_checkpoint=True, device="cuda")
     try:
-        if model.model_config.resolution != 640 or model.model_config.num_classes != 1:
+        if model.model_config.resolution != config["resolution"] or model.model_config.num_classes != 1:
             raise RuntimeError("Reload lost resolution/class mapping")
         model.predict(_smoke_image(chosen), threshold=.01)
     finally:
         del model; gc.collect(); torch.cuda.empty_cache()
-    print("PASS: real merged CUDA smoke, source-macro EMA checkpoint, full recovery and native-640 reload")
+    print(f"PASS: real merged CUDA smoke, source-macro EMA checkpoint, full recovery and native-{config['resolution']} reload")
     return smoke_dir
 
 

@@ -209,9 +209,59 @@ def save_manifest(rows, path):
 
 
 def load_manifest(path):
-    rows = pd.read_csv(path, keep_default_na=False)
+    rows = pd.read_csv(path, keep_default_na=False, float_precision="round_trip")
     for name in ARRAY_COLUMNS:
         rows[name] = rows[name].map(json.loads)
+    return rows
+
+
+def load_frozen_dataset(project_root, reference_dir):
+    """Reuse the exact existing pool/split and image paths for a new training recipe."""
+    root, reference = Path(project_root).resolve(), Path(reference_dir).resolve()
+    config = json.loads((reference / "run_config.json").read_text())
+    build = resolve_build(root, run_dir=reference)
+    identity = config["dataset_identity"]
+    if any(identity.get(k) != v for k, v in build_identity(build).items()):
+        raise ValueError("Frozen dataset differs from its pinned v3 release")
+    manifest = reference / "frame_manifest.csv"
+    integrity = json.loads((reference / "manifest_integrity.json").read_text())
+    if rf.file_hash(manifest) != integrity["frames"] or integrity["dataset"] != config["dataset"]:
+        raise ValueError("Frozen reference manifest integrity mismatch")
+    rows = load_manifest(manifest)
+    if (set(rows.split) != {"train", "val"} or rows.sample_id.duplicated().any()
+            or any(rows.groupby("component_uid").split.nunique() != 1)):
+        raise ValueError("Frozen selection contains unsafe splits or duplicate samples")
+    if rf.digest(rows.drop(columns=["image_path", "video_path"]).to_dict("records")) != identity["selected_frames_sha256"]:
+        raise ValueError("Frozen dataset frame/box identity mismatch")
+    return build, rows, identity, config
+
+
+def reuse_frozen_export(rows, run_dir, signature, reference_dir):
+    """Write new COCO indices referencing verified existing JPEGs read-only."""
+    reference = Path(reference_dir).resolve()
+    source = json.loads((reference / "run_config.json").read_text())
+    if source["dataset"] != signature:
+        raise ValueError("Cannot reuse JPEGs for a different frozen dataset")
+    frozen = load_manifest(reference / "frame_manifest.csv")
+    if rf.digest(rows.to_dict("records")) != rf.digest(frozen.to_dict("records")):
+        raise ValueError("Reused export must retain the full ordered frozen pool and image paths")
+    target_data = Path(run_dir).resolve() / "data"
+    if target_data == reference / "data":
+        raise ValueError("Use a new experiment for the reused export")
+    # Checks pixels/boxes/split aliases before publishing any new indices.
+    rf.validate_export(rows, reference / "data", signature)
+    rf.guard_config(target_data / "export_identity.json", {"dataset": signature, "jpeg_quality": 95, "format": 1})
+    rf.atomic_json(json.loads((reference / "data/image_index.json").read_text()), target_data / "image_index.json")
+    for folder, split in (("train", "train"), ("valid", "val"), ("test", "val")):
+        target = target_data / "coco" / folder
+        records = rows.loc[rows.split.eq(split)].to_dict("records")
+        for r in records:
+            r["file_name"] = Path(os.path.relpath(r["image_path"], target)).as_posix()
+        rf.atomic_json(rf.coco_annotations(records), target / "_annotations.coco.json")
+    rf.atomic_json({"test_is_validation_alias": True, "held_out_test_exported": False,
+        "shared_images_read_only": True, "image_store": str(reference / "data/images"),
+        "source_export_identity_sha256": rf.file_hash(reference / "data/export_identity.json")},
+        target_data / "split_policy.json")
     return rows
 
 
