@@ -1,0 +1,10 @@
+# Keep the notebook, implementation, tests and small versioned correction inputs.
+# Generated releases, review media and copied reference material are reproducible.
+builds/
+_work/
+_test_work/
+reviews/
+references/
+CURRENT.json
+__pycache__/
+.ipynb_checkpoints/

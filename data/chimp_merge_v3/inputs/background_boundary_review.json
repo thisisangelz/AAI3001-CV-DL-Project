@@ -1,0 +1,80 @@
+{
+  "candidates": [
+    {
+      "cross_split": true,
+      "first": {
+        "coverage": 0.4143,
+        "inlier_fraction": 0.9444,
+        "inliers": 34,
+        "ratio_matches": 36
+      },
+      "left": "AUTO-022",
+      "left_split": "train",
+      "left_video": "panaf500_chimp/E8rQi9o7zh",
+      "review_decision": "user_approved_keep_in_one_split_block",
+      "right": "AUTO-031",
+      "right_split": "test",
+      "right_video": "panaf500_chimp/VdgV0NEBAH",
+      "score": 34,
+      "second": {
+        "coverage": 0.474,
+        "inlier_fraction": 0.9459,
+        "inliers": 35,
+        "ratio_matches": 37
+      }
+    },
+    {
+      "cross_split": true,
+      "first": {
+        "coverage": 0.0885,
+        "inlier_fraction": 0.9394,
+        "inliers": 31,
+        "ratio_matches": 33
+      },
+      "left": "AUTO-001",
+      "left_split": "train",
+      "left_video": "panaf500_chimp/BPuWo9PAPf",
+      "review_decision": "user_approved_keep_in_one_split_block",
+      "right": "SET-11",
+      "right_split": "validation",
+      "right_video": "panaf500_chimp/1xX9WMMJKg",
+      "score": 26,
+      "second": {
+        "coverage": 0.0917,
+        "inlier_fraction": 0.9286,
+        "inliers": 26,
+        "ratio_matches": 28
+      }
+    },
+    {
+      "cross_split": true,
+      "first": {
+        "coverage": 0.0641,
+        "inlier_fraction": 0.9565,
+        "inliers": 22,
+        "ratio_matches": 23
+      },
+      "left": "AUTO-001",
+      "left_split": "train",
+      "left_video": "panaf500_chimp/BPuWo9PAPf",
+      "review_decision": "user_approved_keep_in_one_split_block",
+      "right": "AUTO-004",
+      "right_split": "test",
+      "right_video": "panaf500_chimp/BHL5LulM09",
+      "score": 22,
+      "second": {
+        "coverage": 0.0646,
+        "inlier_fraction": 0.9286,
+        "inliers": 26,
+        "ratio_matches": 28
+      }
+    }
+  ],
+  "exact_recording_group_ids_changed": false,
+  "method": "SIFT on representative 25% and 75% frames; native chimp boxes enlarged 10% masked out; ratio .70, RANSAC 3px; both frames >=12 inliers, >=5% image hull area, >=40% inlier fraction",
+  "pairs_screened": 17558,
+  "review_status": "All three proposed background links approved by the user before training",
+  "scope": "candidate links only; background feature overlap is not automatic same-position/direction confirmation",
+  "screen_code_original_sha256": "43652eda1b44e6463b4fdeb05d356dd7c3ef4e055bfd60cba7a3ceb3c6798ef9",
+  "screened_candidate_build_id": "47fc669b540efd321006207f66293aaeee49dfe18414e3f898470b7e578df096"
+}

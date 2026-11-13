@@ -1,0 +1,270 @@
+{
+  "accepted_pairs": [
+    {
+      "a": "U1mji7aAOu",
+      "b": "dRThzhv2xU",
+      "confirmed_group": "REVIEW-014",
+      "decision": "USER_CONFIRMED_SAME_RECORDING_GROUP",
+      "pair_id": "PAIR-001"
+    },
+    {
+      "a": "DYB5VN4SJS",
+      "b": "XiST3wDyv4",
+      "confirmed_group": "REVIEW-015",
+      "decision": "USER_CONFIRMED_SAME_RECORDING_GROUP",
+      "pair_id": "PAIR-002"
+    },
+    {
+      "a": "VmgP5YW0qz",
+      "b": "Z4ZwPuzupc",
+      "confirmed_group": "REVIEW-016",
+      "decision": "USER_CONFIRMED_SAME_RECORDING_GROUP",
+      "pair_id": "PAIR-003"
+    },
+    {
+      "a": "05HcFfcIKf",
+      "b": "9bPxri0ZAb",
+      "confirmed_group": "REVIEW-017",
+      "decision": "USER_CONFIRMED_SAME_RECORDING_GROUP",
+      "pair_id": "PAIR-004"
+    },
+    {
+      "a": "05HcFfcIKf",
+      "b": "gHH1pDGyyd",
+      "confirmed_group": "REVIEW-017",
+      "decision": "USER_CONFIRMED_SAME_RECORDING_GROUP",
+      "pair_id": "PAIR-008"
+    },
+    {
+      "a": "9bPxri0ZAb",
+      "b": "gHH1pDGyyd",
+      "confirmed_group": "REVIEW-017",
+      "decision": "USER_CONFIRMED_SAME_RECORDING_GROUP",
+      "pair_id": "PAIR-005"
+    },
+    {
+      "a": "Pg7PluJCoM",
+      "b": "Q5NqloW62m",
+      "confirmed_group": "REVIEW-018",
+      "decision": "USER_CONFIRMED_SAME_RECORDING_GROUP",
+      "pair_id": "PAIR-006"
+    },
+    {
+      "a": "1DtGa13tFZ",
+      "b": "V6AED4afRp",
+      "confirmed_group": "REVIEW-019",
+      "decision": "USER_CONFIRMED_SAME_RECORDING_GROUP",
+      "pair_id": "PAIR-007"
+    },
+    {
+      "a": "AUzHHMMZtQ",
+      "b": "nrPU7Atyon",
+      "confirmed_group": "REVIEW-020",
+      "decision": "USER_CONFIRMED_SAME_RECORDING_GROUP",
+      "pair_id": "PAIR-009"
+    },
+    {
+      "a": "A4zvzNLBvi",
+      "b": "erK0Vgpf6Y",
+      "confirmed_group": "REVIEW-021",
+      "decision": "USER_CONFIRMED_SAME_RECORDING_GROUP",
+      "pair_id": "PAIR-010"
+    }
+  ],
+  "approved_pairs": 10,
+  "approved_sets": 8,
+  "assigned_recording_groups": 188,
+  "block_aliases": {
+    "REVIEW-BLOCK-043": "REVIEW-BLOCK-003",
+    "REVIEW-BLOCK-109": "REVIEW-BLOCK-107",
+    "REVIEW-BLOCK-126": "REVIEW-BLOCK-007",
+    "REVIEW-BLOCK-134": "REVIEW-BLOCK-128",
+    "REVIEW-BLOCK-140": "REVIEW-BLOCK-122",
+    "REVIEW-BLOCK-142": "REVIEW-BLOCK-045",
+    "REVIEW-BLOCK-146": "REVIEW-BLOCK-003",
+    "REVIEW-BLOCK-163": "REVIEW-BLOCK-046"
+  },
+  "changes": [
+    {
+      "approved_set": "SET-001",
+      "confirmed_block": "REVIEW-BLOCK-122",
+      "confirmed_group": "REVIEW-014",
+      "previous_block": "REVIEW-BLOCK-122",
+      "previous_group": "SINGLE-112",
+      "reference_video_id": "U1mji7aAOu",
+      "video_id": "U1mji7aAOu"
+    },
+    {
+      "approved_set": "SET-001",
+      "confirmed_block": "REVIEW-BLOCK-122",
+      "confirmed_group": "REVIEW-014",
+      "previous_block": "REVIEW-BLOCK-140",
+      "previous_group": "SINGLE-140",
+      "reference_video_id": "U1mji7aAOu",
+      "video_id": "dRThzhv2xU"
+    },
+    {
+      "approved_set": "SET-002",
+      "confirmed_block": "REVIEW-BLOCK-011",
+      "confirmed_group": "REVIEW-015",
+      "previous_block": "REVIEW-BLOCK-011",
+      "previous_group": "SINGLE-054",
+      "reference_video_id": "DYB5VN4SJS",
+      "video_id": "DYB5VN4SJS"
+    },
+    {
+      "approved_set": "SET-002",
+      "confirmed_block": "REVIEW-BLOCK-011",
+      "confirmed_group": "REVIEW-015",
+      "previous_block": "REVIEW-BLOCK-011",
+      "previous_group": "SINGLE-126",
+      "reference_video_id": "DYB5VN4SJS",
+      "video_id": "XiST3wDyv4"
+    },
+    {
+      "approved_set": "SET-003",
+      "confirmed_block": "REVIEW-BLOCK-128",
+      "confirmed_group": "REVIEW-016",
+      "previous_block": "REVIEW-BLOCK-128",
+      "previous_group": "SINGLE-120",
+      "reference_video_id": "VmgP5YW0qz",
+      "video_id": "VmgP5YW0qz"
+    },
+    {
+      "approved_set": "SET-003",
+      "confirmed_block": "REVIEW-BLOCK-128",
+      "confirmed_group": "REVIEW-016",
+      "previous_block": "REVIEW-BLOCK-134",
+      "previous_group": "SINGLE-132",
+      "reference_video_id": "VmgP5YW0qz",
+      "video_id": "Z4ZwPuzupc"
+    },
+    {
+      "approved_set": "SET-004",
+      "confirmed_block": "REVIEW-BLOCK-003",
+      "confirmed_group": "REVIEW-017",
+      "previous_block": "REVIEW-BLOCK-003",
+      "previous_group": "SINGLE-003",
+      "reference_video_id": "05HcFfcIKf",
+      "video_id": "05HcFfcIKf"
+    },
+    {
+      "approved_set": "SET-004",
+      "confirmed_block": "REVIEW-BLOCK-003",
+      "confirmed_group": "REVIEW-017",
+      "previous_block": "REVIEW-BLOCK-043",
+      "previous_group": "SINGLE-035",
+      "reference_video_id": "05HcFfcIKf",
+      "video_id": "9bPxri0ZAb"
+    },
+    {
+      "approved_set": "SET-004",
+      "confirmed_block": "REVIEW-BLOCK-003",
+      "confirmed_group": "REVIEW-017",
+      "previous_block": "REVIEW-BLOCK-146",
+      "previous_group": "SINGLE-145",
+      "reference_video_id": "05HcFfcIKf",
+      "video_id": "gHH1pDGyyd"
+    },
+    {
+      "approved_set": "SET-005",
+      "confirmed_block": "REVIEW-BLOCK-107",
+      "confirmed_group": "REVIEW-018",
+      "previous_block": "REVIEW-BLOCK-107",
+      "previous_group": "SINGLE-094",
+      "reference_video_id": "Pg7PluJCoM",
+      "video_id": "Pg7PluJCoM"
+    },
+    {
+      "approved_set": "SET-005",
+      "confirmed_block": "REVIEW-BLOCK-107",
+      "confirmed_group": "REVIEW-018",
+      "previous_block": "REVIEW-BLOCK-109",
+      "previous_group": "SINGLE-097",
+      "reference_video_id": "Pg7PluJCoM",
+      "video_id": "Q5NqloW62m"
+    },
+    {
+      "approved_set": "SET-006",
+      "confirmed_block": "REVIEW-BLOCK-007",
+      "confirmed_group": "REVIEW-019",
+      "previous_block": "REVIEW-BLOCK-007",
+      "previous_group": "SINGLE-005",
+      "reference_video_id": "1DtGa13tFZ",
+      "video_id": "1DtGa13tFZ"
+    },
+    {
+      "approved_set": "SET-006",
+      "confirmed_block": "REVIEW-BLOCK-007",
+      "confirmed_group": "REVIEW-019",
+      "previous_block": "REVIEW-BLOCK-126",
+      "previous_group": "SINGLE-118",
+      "reference_video_id": "1DtGa13tFZ",
+      "video_id": "V6AED4afRp"
+    },
+    {
+      "approved_set": "SET-007",
+      "confirmed_block": "REVIEW-BLOCK-046",
+      "confirmed_group": "REVIEW-020",
+      "previous_block": "REVIEW-BLOCK-046",
+      "previous_group": "SINGLE-039",
+      "reference_video_id": "AUzHHMMZtQ",
+      "video_id": "AUzHHMMZtQ"
+    },
+    {
+      "approved_set": "SET-007",
+      "confirmed_block": "REVIEW-BLOCK-046",
+      "confirmed_group": "REVIEW-020",
+      "previous_block": "REVIEW-BLOCK-163",
+      "previous_group": "SINGLE-171",
+      "reference_video_id": "AUzHHMMZtQ",
+      "video_id": "nrPU7Atyon"
+    },
+    {
+      "approved_set": "SET-008",
+      "confirmed_block": "REVIEW-BLOCK-045",
+      "confirmed_group": "REVIEW-021",
+      "previous_block": "REVIEW-BLOCK-045",
+      "previous_group": "SINGLE-037",
+      "reference_video_id": "A4zvzNLBvi",
+      "video_id": "A4zvzNLBvi"
+    },
+    {
+      "approved_set": "SET-008",
+      "confirmed_block": "REVIEW-BLOCK-045",
+      "confirmed_group": "REVIEW-021",
+      "previous_block": "REVIEW-BLOCK-142",
+      "previous_group": "SINGLE-143",
+      "reference_video_id": "A4zvzNLBvi",
+      "video_id": "erK0Vgpf6Y"
+    }
+  ],
+  "conservative_split_blocks": 176,
+  "definition": "Same place and broadly the same camera angle; recording day may differ.",
+  "earlier_singleton_to_existing_group_approvals": 9,
+  "eligible_videos": 358,
+  "grouped_videos": 241,
+  "multi_video_groups": 71,
+  "new_group_ids": [
+    "REVIEW-014",
+    "REVIEW-015",
+    "REVIEW-016",
+    "REVIEW-017",
+    "REVIEW-018",
+    "REVIEW-019",
+    "REVIEW-020",
+    "REVIEW-021"
+  ],
+  "newly_grouped_videos": 17,
+  "output_sha256": "cfabed2ec6dee503f7253dc384531f485d53b40d45a34f3b5c880965767e8c76",
+  "recommended_next_step": "Freeze this grouping version, assign whole split blocks to train/validation/test, then perform a targeted background check across proposed split boundaries.",
+  "remaining_singletons": 117,
+  "reviewed_csv_sha256": "cfabed2ec6dee503f7253dc384531f485d53b40d45a34f3b5c880965767e8c76",
+  "scope_note": "The original official split and full_review pair counts are historical provenance. No new train/validation/test split has been assigned.",
+  "source_sha256": "b89bb20ce7778cd47f95b31f2eebe40fcb4cc00bea5224c34252a94deb580688",
+  "unresolved_holdouts": [
+    "TPVFqYjKtu"
+  ],
+  "validation": "Verified exact CSV round-trip, all 10 approved pair links, group/block consistency, and unchanged prior inputs.",
+  "videos": 359
+}

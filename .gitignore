@@ -8,6 +8,8 @@ __pycache__/
 data/*.pth
 data/*.pth.tar
 *.pt
+*.pth.tar
+*.ckpt
 #notebooks/privi-main/data/privi_original.pth
 notebooks/privi-main/data/*.pth
 
@@ -47,8 +49,10 @@ chimpbehave*.tar.xz
 /audit_work/
 /notebooks/work/chimp_detector_tracker_comparison_artifacts/
 /notebooks/work/chimp_rfdetr_tuning_artifacts/
+/notebooks/work/chimp_rfdetr_merged_training_artifacts/
 notebooks/chimp_rfdetr_tuning_archive.ipynb
 /merged_chimpwatch_seed42_v1
+/notebooks/work/augmentation_comparison/
 
 # Downloaded datasets and archives
 /data/chimpbehave/
@@ -60,3 +64,10 @@ notebooks/chimp_rfdetr_tuning_archive.ipynb
 
 # Jupyter checkpoint copies
 .ipynb_checkpoints/
+/data/chimp_merge_v3/inputs/review_assets
+notebooks/chimp_rfdetr_merged_training_archive.ipynb
+/notebooks/work/detector_model_comparison_artifacts/
+
+
+
+

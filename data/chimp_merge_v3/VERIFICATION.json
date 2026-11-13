@@ -1,0 +1,97 @@
+{
+  "action16_class_split_rows": 48,
+  "additional_user_approved_background_links_applied": 3,
+  "checksums": {
+    "all_match": true,
+    "build_id": "c94a42ccc5d176c515e19327656287bc67e18b180f907108293194b1188efa6d",
+    "verified_files": 577
+  },
+  "condition_frames_sampled": 4629,
+  "executed_notebook_cells": 17,
+  "master_counts": {
+    "frames": 338627,
+    "instances": 390325,
+    "tracklets": 2483,
+    "videos": 1543,
+    "windows": 84156
+  },
+  "missing_actions_masked": 4,
+  "native_source_fingerprints_unchanged_vs_v2": 3095,
+  "notebook_error_outputs": 0,
+  "panaf_effective_split_components": 173,
+  "preview_images": 524,
+  "recording_representatives": 262,
+  "release": "c94a42ccc5d176c515e19327656287bc67e18b180f907108293194b1188efa6d",
+  "same_recording_or_known_component_or_exact_video_hash_cross_split": 0,
+  "source_split_counts": [
+    {
+      "groups": 4,
+      "source_id": "chimpact",
+      "split": "test",
+      "videos": 29
+    },
+    {
+      "groups": 16,
+      "source_id": "chimpact",
+      "split": "train",
+      "videos": 115
+    },
+    {
+      "groups": 3,
+      "source_id": "chimpact",
+      "split": "validation",
+      "videos": 19
+    },
+    {
+      "groups": 8,
+      "source_id": "chimpbehave",
+      "split": "test",
+      "videos": 157
+    },
+    {
+      "groups": 35,
+      "source_id": "chimpbehave",
+      "split": "train",
+      "videos": 715
+    },
+    {
+      "groups": 7,
+      "source_id": "chimpbehave",
+      "split": "validation",
+      "videos": 149
+    },
+    {
+      "groups": 1,
+      "source_id": "panaf500_chimp",
+      "split": "holdout",
+      "videos": 1
+    },
+    {
+      "groups": 32,
+      "source_id": "panaf500_chimp",
+      "split": "test",
+      "videos": 53
+    },
+    {
+      "groups": 129,
+      "source_id": "panaf500_chimp",
+      "split": "train",
+      "videos": 249
+    },
+    {
+      "groups": 27,
+      "source_id": "panaf500_chimp",
+      "split": "validation",
+      "videos": 56
+    }
+  ],
+  "task_view_rows": {
+    "behavior_action16": 47174,
+    "behavior_motion": 53120,
+    "behavior_native": 78335,
+    "detection_boxes": 196688,
+    "detection_frames": 144895,
+    "tracking_observations": 390060
+  },
+  "v2_current_unchanged": true
+}
