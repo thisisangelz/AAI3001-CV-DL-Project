@@ -59,6 +59,8 @@ notebooks/chimp_rfdetr_tuning_archive.ipynb
 /data/chimpbehave/
 /data/PanAf500_chimp/
 /data/*.zip
+/data/chimp_merge_v3/
+/data/chimp_merge_v3_zip/
 
 # Generated boundary-inspection outputs
 /artifacts/chimpbehave_boundary_check/
