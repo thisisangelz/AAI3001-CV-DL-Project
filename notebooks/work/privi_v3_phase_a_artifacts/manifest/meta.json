@@ -1,0 +1,98 @@
+{
+  "build_id": "db094f011d0b1f24233c4f960ca0faf6895919063a8dd50f0e2ef650d3ee5221",
+  "protocol": "chimp_merge_v3_recording_holdout_action16_background_v2",
+  "task": "action16 (ChimpACT native, multilabel)",
+  "class_names": [
+    "moving",
+    "climbing",
+    "resting",
+    "sleeping",
+    "solitary object playing",
+    "eating",
+    "manipulating object",
+    "grooming",
+    "being groomed",
+    "embracing",
+    "carrying",
+    "being carried",
+    "nursing",
+    "being nursed",
+    "playing",
+    "touching"
+  ],
+  "filter": "source_id == chimpact and training_approved == 1 and all 16 targets known",
+  "windows_per_split": {
+    "test": 7067,
+    "train": 33250,
+    "validation": 6661
+  },
+  "videos_per_split": {
+    "test": 28,
+    "train": 115,
+    "validation": 19
+  },
+  "recordings_per_split": {
+    "test": 4,
+    "train": 16,
+    "validation": 3
+  },
+  "positives_per_split": {
+    "test": {
+      "moving": 396,
+      "climbing": 149,
+      "resting": 2966,
+      "sleeping": 449,
+      "solitary object playing": 1417,
+      "eating": 221,
+      "manipulating object": 17,
+      "grooming": 302,
+      "being groomed": 293,
+      "embracing": 311,
+      "carrying": 28,
+      "being carried": 24,
+      "nursing": 68,
+      "being nursed": 68,
+      "playing": 543,
+      "touching": 552
+    },
+    "train": {
+      "moving": 1418,
+      "climbing": 715,
+      "resting": 11722,
+      "sleeping": 2055,
+      "solitary object playing": 4741,
+      "eating": 2112,
+      "manipulating object": 418,
+      "grooming": 2373,
+      "being groomed": 2070,
+      "embracing": 3052,
+      "carrying": 210,
+      "being carried": 128,
+      "nursing": 614,
+      "being nursed": 528,
+      "playing": 2444,
+      "touching": 2812
+    },
+    "validation": {
+      "moving": 766,
+      "climbing": 181,
+      "resting": 1318,
+      "sleeping": 1078,
+      "solitary object playing": 1544,
+      "eating": 650,
+      "manipulating object": 126,
+      "grooming": 588,
+      "being groomed": 588,
+      "embracing": 322,
+      "carrying": 117,
+      "being carried": 16,
+      "nursing": 294,
+      "being nursed": 196,
+      "playing": 117,
+      "touching": 831
+    }
+  },
+  "skipped": {
+    "not approved": 196
+  }
+}

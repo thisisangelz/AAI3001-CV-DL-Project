@@ -62,6 +62,11 @@ notebooks/chimp_rfdetr_tuning_archive.ipynb
 /data/chimp_merge_v3/
 /data/chimp_merge_v3_zip/
 
+# PriVi v3 phase A: keep the manifest, ignore extracted features and logs
+/notebooks/work/privi_v3_phase_a_artifacts/full/
+/notebooks/work/privi_v3_phase_a_artifacts/smoke/
+/notebooks/work/smoke_extract.log
+
 # Generated boundary-inspection outputs
 /artifacts/chimpbehave_boundary_check/
 
