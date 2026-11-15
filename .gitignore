@@ -72,3 +72,6 @@ notebooks/chimp_rfdetr_tuning_archive.ipynb
 
 # Jupyter checkpoint copies
 .ipynb_checkpoints/
+
+# Phase A heads: per-run probability files (CSV/JSON/PNG summaries are committed)
+/notebooks/work/v3_phase_a_heads_artifacts/runs/
