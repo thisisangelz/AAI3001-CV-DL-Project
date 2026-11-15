@@ -22,6 +22,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Iterable, Iterator, Mapping
 
+import cv2
 import numpy as np
 import pandas as pd
 import torch
@@ -58,6 +59,80 @@ def targets_array(windows: pd.DataFrame) -> np.ndarray:
     return np.asarray(windows["target"].tolist(), dtype=np.float32)
 
 
+# Single-label rule agreed for phase A (docs/v3_single_label_rule.md). When a window has
+# several action16 labels, the label with the best (lowest) rank wins. Paired roles share a
+# rank: they never co-occur on one chimp except mutual grooming, handled separately.
+SINGLE_LABEL_RANK = {
+    "nursing": 1, "being nursed": 1,
+    "grooming": 2, "being groomed": 2,
+    "carrying": 3, "being carried": 3,
+    "eating": 4,
+    "embracing": 5,
+    "playing": 6,
+    "manipulating object": 7,
+    "solitary object playing": 8,
+    "touching": 9,
+    "moving": 10, "climbing": 10, "sleeping": 10, "resting": 10,
+}
+MUTUAL_GROOMING = frozenset({"grooming", "being groomed"})
+
+
+def single_label_targets(windows: pd.DataFrame, class_names: list[str], *,
+                         mutual_grooming: str = "drop") -> tuple[np.ndarray, pd.Series]:
+    """Collapse v3's multi-hot action16 targets to one class per window.
+
+    Returns ``(labels, drop_reason)``: ``labels`` is an int array of class indices in
+    ``class_names`` order, with -1 for dropped windows; ``drop_reason`` is "" for kept windows,
+    otherwise one of:
+
+    - ``no_action16_label``: the chimp only has ChimpACT labels v3 excludes (displaying, begging, ...)
+    - ``mutual_grooming``: grooming + being groomed on the same chimp (when ``mutual_grooming="drop"``)
+    - ``tied_labels``: two labels of the same rank, e.g. moving + resting (a contradiction)
+
+    ``mutual_grooming="grooming"`` labels mutual grooming as grooming instead of dropping it
+    (the side comparison agreed for phase A).
+    """
+
+    if mutual_grooming not in ("drop", "grooming"):
+        raise ValueError(f"mutual_grooming must be 'drop' or 'grooming', got {mutual_grooming!r}")
+    missing = sorted(set(class_names) - set(SINGLE_LABEL_RANK))
+    if missing:
+        raise ValueError(f"classes without a single-label rank: {missing}")
+    index = {name: i for i, name in enumerate(class_names)}
+    labels = np.full(len(windows), -1, dtype=np.int64)
+    reasons = []
+    for row, target in enumerate(windows["target"]):
+        present = [class_names[i] for i, value in enumerate(target) if value]
+        if not present:
+            reasons.append("no_action16_label")
+            continue
+        best = min(SINGLE_LABEL_RANK[name] for name in present)
+        top = [name for name in present if SINGLE_LABEL_RANK[name] == best]
+        if len(top) == 1:
+            labels[row] = index[top[0]]
+            reasons.append("")
+        elif set(top) == MUTUAL_GROOMING:
+            if mutual_grooming == "grooming":
+                labels[row] = index["grooming"]
+                reasons.append("")
+            else:
+                reasons.append("mutual_grooming")
+        else:
+            reasons.append("tied_labels")
+    return labels, pd.Series(reasons, index=windows.index, name="drop_reason")
+
+
+def resize_frames_uint8(frames: np.ndarray, image_size: int = 224) -> np.ndarray:
+    """INTER_AREA resize of (T, h, w, 3) uint8 frames to (T, image_size, image_size, 3) uint8.
+
+    The same resize as ``preprocess_frames_for_privi``; normalising its output with ImageNet
+    statistics gives exactly that function's result.
+    """
+
+    return np.stack([cv2.resize(frame, (image_size, image_size), interpolation=cv2.INTER_AREA)
+                     for frame in frames])
+
+
 def iter_video_windows(
     video_path: str | Path,
     video: Mapping,
@@ -65,11 +140,14 @@ def iter_video_windows(
     *,
     image_size: int = 224,
     as_tensor: bool = True,
+    uint8: bool = False,
 ) -> Iterator[tuple[torch.Tensor | np.ndarray, str]]:
     """Yield (clip, window_uid) for every window of one video, decoding it once.
 
-    ``clip`` is a PriVi tensor (3, 16, image_size, image_size), or with
-    ``as_tensor=False`` the raw cropped RGB uint8 frames (16, h, w, 3) for previews.
+    ``clip`` is a PriVi tensor (3, 16, image_size, image_size); with ``uint8=True`` the resized
+    but unnormalised frames as a uint8 tensor (16, image_size, image_size, 3), so several
+    backbones can each apply their own normalisation; with ``as_tensor=False`` the raw cropped
+    RGB uint8 frames (16, h, w, 3) for previews.
     """
 
     import av   # imported here so the module loads without PyAV for non-decoding uses
@@ -108,7 +186,10 @@ def iter_video_windows(
             while position < len(plan) and max(plan[position][1]) <= index:
                 uid, indices, (x1, y1, x2, y2) = plan[position]
                 clip = np.stack([buffer[i][y1:y2, x1:x2] for i in indices])
-                yield (preprocess_frames_for_privi(clip, image_size=image_size) if as_tensor else clip), uid
+                if uint8:
+                    yield torch.from_numpy(resize_frames_uint8(clip, image_size)), uid
+                else:
+                    yield (preprocess_frames_for_privi(clip, image_size=image_size) if as_tensor else clip), uid
                 position += 1
                 if position < len(plan):
                     for stale in [k for k in buffer if k < release_below[position]]:
@@ -122,13 +203,14 @@ class V3WindowClips(IterableDataset):
     """Stream (clip, window_uid, video_file) for the given videos; DataLoader workers split by video."""
 
     def __init__(self, windows: pd.DataFrame, videos: Mapping, video_dir: str | Path,
-                 video_files: Iterable[str], *, image_size: int = 224) -> None:
+                 video_files: Iterable[str], *, image_size: int = 224, uint8: bool = False) -> None:
         super().__init__()
         self.windows = windows
         self.videos = videos
         self.video_dir = Path(video_dir)
         self.video_files = sorted(video_files)
         self.image_size = image_size
+        self.uint8 = uint8
         self.by_video = {name: group for name, group in windows.groupby("video_file", sort=False)}
 
     def __iter__(self):
@@ -136,5 +218,5 @@ class V3WindowClips(IterableDataset):
         files = self.video_files if info is None else self.video_files[info.id::info.num_workers]
         for name in files:
             for clip, uid in iter_video_windows(self.video_dir / name, self.videos[name], self.by_video[name],
-                                                image_size=self.image_size):
+                                                image_size=self.image_size, uint8=self.uint8):
                 yield clip, uid, name
