@@ -208,7 +208,7 @@ def plot_confusion(ax, confusion, class_names, *, title="", well_supported=None)
     image = ax.imshow(share, cmap="Blues", vmin=0, vmax=1)
     labels = [f"{n}{'' if well_supported is None or well_supported[i] else ' *'}" for i, n in enumerate(class_names)]
     ax.set_xticks(range(len(class_names)), labels, rotation=90, fontsize=7)
-    ax.set_yticks(range(len(class_names)), [f"{l} ({int(r)})" for l, r in zip(labels, rows[:, 0])], fontsize=7)
+    ax.set_yticks(range(len(class_names)), [f"{l} ({round(r)})" for l, r in zip(labels, rows[:, 0])], fontsize=7)
     for (i, j), value in np.ndenumerate(share):
         if value >= 0.05:
             ax.text(j, i, f"{value:.2f}"[1:] if value < 0.995 else "1", ha="center", va="center", fontsize=5.5,

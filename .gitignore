@@ -66,6 +66,8 @@ notebooks/chimp_rfdetr_tuning_archive.ipynb
 /notebooks/work/privi_v3_phase_a_artifacts/full/
 /notebooks/work/privi_v3_phase_a_artifacts/smoke/
 /notebooks/work/smoke_extract.log
+# Set 2: V-JEPA weights kept locally (1.2 GB)
+/notebooks/work/shared_vjepa/
 
 # Generated boundary-inspection outputs
 /artifacts/chimpbehave_boundary_check/
