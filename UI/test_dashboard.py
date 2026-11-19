@@ -1,0 +1,124 @@
+"""Regression tests for label indexing, geometry and honest sample statistics."""
+
+import copy
+import unittest
+from pathlib import Path
+import tempfile
+from unittest.mock import patch
+
+from analysis import summarize, validate_result
+
+
+class ObservationContractTests(unittest.TestCase):
+    def setUp(self):
+        self.video = {"width": 720, "height": 576, "frame_count": 1000, "fps": 25, "duration": 40}
+        self.result = {"sample_step_seconds": .4, "frames": [
+            {"frame_index": 0, "objects": [{"track_id": "original-uuid", "bbox": [10, 20, 100, 200],
+              "score": None, "actions": [{"id": 0, "name": "moving", "score": None},
+                                          {"id": 1, "name": "climbing", "score": None}]}]},
+            {"frame_index": 10, "objects": [{"track_id": "original-uuid", "bbox": [20, 20, 100, 200],
+              "score": .95, "actions": [{"id": 0, "name": "moving", "score": .8}]}]},
+        ]}
+
+    def test_zero_is_moving_and_multilabel_time_can_overlap(self):
+        result = validate_result(self.result, self.video)
+        summary = summarize(result, self.video)
+        self.assertEqual(summary["track_count"], 1)
+        self.assertEqual(summary["behaviour_count"], 2)
+        self.assertEqual(summary["tracks"][0]["actions"]["moving"]["observations"], 2)
+        self.assertAlmostEqual(summary["tracks"][0]["actions"]["moving"]["estimated_seconds"], .8)
+        self.assertAlmostEqual(summary["tracks"][0]["estimated_visible_seconds"], .8)
+        self.assertAlmostEqual(sum(a["estimated_seconds"] for a in summary["actions"]), 1.2)
+
+    def test_shifted_label_is_rejected(self):
+        self.result["frames"][0]["objects"][0]["actions"][0]["id"] = 1
+        with self.assertRaises(ValueError):
+            validate_result(self.result, self.video)
+
+    def test_final_model_can_declare_an_explicit_merged_taxonomy(self):
+        for frame in self.result["frames"]:
+            frame["objects"][0]["actions"] = [{"id": 0, "name": "locomotion", "score": .8}]
+        validate_result(self.result, self.video, action_names=("locomotion", "feeding"))
+
+    def test_duplicate_identity_in_same_frame_is_rejected(self):
+        self.result["frames"][0]["objects"].append(copy.deepcopy(self.result["frames"][0]["objects"][0]))
+        with self.assertRaises(ValueError):
+            validate_result(self.result, self.video)
+
+    def test_sparse_boxes_are_not_interpolated(self):
+        result = validate_result(self.result, self.video)
+        self.assertEqual(result["frames"][0]["end_frame"], 1)
+        self.assertEqual(result["frames"][1]["frame_index"], 10)
+        self.assertNotIn(5, range(result["frames"][0]["frame_index"], result["frames"][0]["end_frame"]))
+
+    def test_invalid_bbox_and_nan_are_rejected(self):
+        for box in ([100,20,10,200], [0,0,721,576], [0,0,float("nan"),100]):
+            result = copy.deepcopy(self.result)
+            result["frames"][0]["objects"][0]["bbox"] = box
+            with self.subTest(box=box), self.assertRaises(ValueError):
+                validate_result(result,self.video)
+
+    def test_empty_detections_do_not_create_an_animal(self):
+        result = {"sample_step_seconds": .4, "frames": [{"frame_index": 0, "objects": []}]}
+        summary = summarize(validate_result(result,self.video),self.video)
+        self.assertEqual(summary["analysed_frames"],1)
+        self.assertEqual(summary["track_count"],0)
+        self.assertEqual(summary["actions"],[])
+
+    def test_empty_actions_are_not_invented(self):
+        for frame in self.result["frames"]:
+            frame["objects"][0]["actions"] = []
+        summary = summarize(validate_result(self.result,self.video),self.video)
+        self.assertEqual(summary["behaviour_count"],0)
+        self.assertEqual(summary["track_count"],1)
+
+    def test_duration_clips_at_source_end(self):
+        self.result["frames"] = [self.result["frames"][0]]
+        self.result["frames"][0]["frame_index"] = 999
+        summary = summarize(validate_result(self.result,self.video),self.video)
+        self.assertAlmostEqual(summary["tracks"][0]["estimated_visible_seconds"],.04)
+
+
+class JobLifecycleTests(unittest.TestCase):
+    def test_unconfigured_profile_cannot_start_inference(self):
+        import app
+        from fastapi import HTTPException
+        with patch.object(app, "get_video", return_value={"filename": "input.mp4"}):
+            with self.assertRaises(HTTPException) as raised:
+                app.create_run(app.RunRequest(video_id="demo", model_id="baseline"))
+        self.assertEqual(raised.exception.status_code, 409)
+
+    def test_external_path_cannot_be_requested_as_video_id(self):
+        import app
+        from fastapi import HTTPException
+        for invalid in ("../models.json", "C:/Windows/win.ini", "..\\..\\README.md"):
+            with self.subTest(invalid=invalid), self.assertRaises(HTTPException) as raised:
+                app.resolve_video(invalid)
+            self.assertEqual(raised.exception.status_code, 404)
+
+    def test_adapter_job_persists_a_valid_result_and_progress(self):
+        import app
+        video = {"id":"test", "filename":"input.mp4", "width":100,"height":100,"fps":25,"frame_count":25,"duration":1}
+        profile = {"id":"test", "name":"Test fixture", "class_names":None}
+        job = {"id":"testjob", "video_id":"test", "status":"queued"}
+        def fake_adapter(path, output, config, progress):
+            progress(50,"Test observation")
+            return {"sample_step_seconds":.04,"frames":[{"frame_index":0,"objects":[]}]}
+        # Isolated temporary storage: no test output is mixed with dashboard runs.
+        with tempfile.TemporaryDirectory(prefix="canopy-test-") as directory:
+            root = Path(directory)
+            (root/"runs/testjob").mkdir(parents=True)
+            with patch.object(app,"RUNTIME",root), patch.object(app,"JOBS",{"testjob":job}), \
+                 patch.object(app,"get_video",return_value=video), patch.object(app,"resolve_video",return_value=root/"input.mp4"), \
+                 patch.object(app.model_adapter,"run_inference",side_effect=fake_adapter):
+                app.execute_job("testjob",profile)
+                self.assertEqual(app.get_run("testjob")["status"],"completed")
+                result=app.get_result("testjob")
+                self.assertEqual(result["summary"]["track_count"],0)
+                self.assertEqual(result["model_id"],"test")
+                self.assertTrue((root/"runs/testjob/job.json").is_file())
+                self.assertTrue((root/"runs/testjob/result.json").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

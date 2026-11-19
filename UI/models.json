@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "id": "baseline",
+      "name": "Baseline pipeline",
+      "description": "Your reference detector, IoU tracker and behaviour classifier.",
+      "enabled": false,
+      "adapter": "custom",
+      "class_names": null,
+      "weights": {
+        "detector": null,
+        "action_encoder": null,
+        "action_head": null
+      },
+      "settings": {"device": "cuda", "frame_stride": 10, "tracker": "iou"}
+    },
+    {
+      "id": "experimental",
+      "name": "Experimental pipeline",
+      "description": "Connect the model selected from your comparison experiments.",
+      "enabled": false,
+      "adapter": "custom",
+      "class_names": null,
+      "weights": {
+        "detector": null,
+        "action_encoder": null,
+        "action_head": null
+      },
+      "settings": {"device": "cuda", "frame_stride": 10, "tracker": "iou"}
+    }
+  ]
+}
