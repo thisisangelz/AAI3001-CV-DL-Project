@@ -84,6 +84,10 @@ notebooks/chimp_rfdetr_merged_training_archive.ipynb
 /notebooks/work/mobilenet_experiment_rankingloss_artifacts/
 /notebooks/work/mobilenet_training_redundancy_artifacts/
 /notebooks/work/mobilenet_experiment_budget_artifacts/
+/notebooks/work/mobilenet_augmentation_shared/
+/notebooks/work/mobilenet_augmentation_share_*/
+/notebooks/work/mobilenet_augmentation_share_*.zip
+/notebooks/work/mobilenet_augmentation_feasibility/
 
 
 

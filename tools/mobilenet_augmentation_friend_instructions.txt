@@ -1,0 +1,137 @@
+MOBILENET AUGMENTATION: START HERE (v2)
+
+QUICKEST ROUTE: THE TWO FRIEND PRESETS
+If your package includes friend1_obstruction.ipynb and friend2_lighting.ipynb,
+use this quick route. Otherwise use the generic notebook procedure below.
+These are copies of the same notebook with only the experiment/run constants
+preset. Representative training-image previews for obstruction and lighting
+were visually checked before packaging. Training is ENABLED in these presets.
+
+1. Extract the WHOLE v2 package. Keep video_pipeline/ and shared/ beside the notebooks.
+2. Copy the decoded JPEG folder into the extracted package as images/.
+   If you keep the images elsewhere, edit IMAGE_ROOT in section 2, for example
+   IMAGE_ROOT=Path(r'D:/chimp_images'). Leave the other settings alone.
+3. Friend 1 opens friend1_obstruction.ipynb.
+   Friend 2 opens friend2_lighting.ipynb.
+4. Select your working cvdl CUDA kernel, save, and click Run All.
+   You do not need to create cutouts or turn on individual report switches.
+5. Wait for completed_epochs=25 and finished=True. Reports follow automatically.
+6. If interrupted: keep the whole output folder, reopen the SAME preset with the
+   same environment/settings, and click Run All again. It resumes automatically.
+7. Return results/, models/<experiment>/best.pt and the saved notebook outputs.
+   Keep last.pt and the full run folder locally. Detailed recovery notes are below.
+
+The generic mobilenet_augmentation.ipynb is also included, with training OFF.
+Use the longer preview-first procedure below if using that generic notebook.
+If a preset's previews look wrong on your computer, interrupt and contact the owner.
+
+ASSIGNMENTS
+Friend 1: EXPERIMENT = 'obstruction'
+Friend 2: EXPERIMENT = 'lighting'
+Project owner: EXPERIMENT = 'chimp_overlap' (extra cutout preparation required).
+Both friends use the SAME notebook. They do not need chimp cutouts.
+
+1. EXTRACT THE WHOLE PACKAGE
+   Use mobilenet_augmentation_share_v2, not the earlier v1 package.
+   Extract it to a local folder, for example C:/cvdl_aug.
+   Keep these items together:
+       mobilenet_augmentation.ipynb
+       video_pipeline/
+       shared/ (recipe, manifests, JPEG checksums, pretrained weights)
+       START_HERE.txt
+   Do not send/open just the notebook without its helper and shared folders.
+
+2. COPY THE DATASET
+   Copy the complete decoded JPEG store supplied by the project owner.
+   Easiest layout: C:/cvdl_aug/images/*.jpg
+   Preserve original filenames and image bytes. The notebook does not need the
+   original videos or any previously trained checkpoint.
+   If the images are elsewhere, set IMAGE_ROOT to that folder in section 2.
+   It must directly contain the JPEGs, not another nested images folder.
+
+3. OPEN THE NOTEBOOK WITH A WORKING CUDA PYTORCH KERNEL
+   Use your existing working cvdl environment where possible.
+   Original versions: torch 2.5.1+cu118 and torchvision 0.20.1+cu118.
+   Other required libraries are listed in requirements.txt. PyTorch must be
+   installed as a compatible CUDA build, not a CPU-only default.
+   Check setup output for your GPU; preparation stops if CUDA is unavailable.
+   Run the notebook from its package folder so video_pipeline can be found.
+
+4. SET ONLY YOUR ASSIGNMENT AND IMAGE PATH (SECTION 2)
+   Friend 1: EXPERIMENT='obstruction'
+   Friend 2: EXPERIMENT='lighting'
+   If the dataset is in the package's images folder, IMAGE_ROOT is automatic.
+   Otherwise use, for example: IMAGE_ROOT=Path(r'D:/chimp_images')
+   Leave SHARED_INPUTS, OUTPUT_ROOT, SETTINGS, EXECUTION, TRAIN_TO_EPOCH and
+   SESSION_MINUTES at their defaults. In particular, keep workers=0 initially.
+
+5. FIRST RUN ALL: PREVIEW ONLY
+   Leave:
+       RUN_FULL_EXPERIMENT=False
+       PREVIEWS_REVIEWED=False
+   Save the notebook, then choose Run All.
+   This checks files, prepares the original initial weights and displays previews.
+   It does NOT start training.
+   Section 4's cutout cells are automatically skipped for both friends.
+   In section 6, compare originals with augmented images. Cyan boxes must still
+   describe the targets. Some small/unsafe targets are deliberately unchanged.
+   Do not proceed if many images become implausible, animals almost disappear,
+   or boxes are invalid. Send those examples to the project owner instead.
+
+6. SECOND RUN ALL: START THE FULL EXPERIMENT
+   After preview inspection, change ONLY:
+       RUN_FULL_EXPERIMENT=True
+       PREVIEWS_REVIEWED=True
+   Save, then choose Run All again.
+   The notebook runs/reuses preflight, trains to epoch 25, validates every epoch,
+   then automatically generates curves, metrics and real validation examples.
+   There is no separate pilot, and no need to turn on other training/report flags.
+   Do not modify augmentation strength, seed, budget, model, runtime or helper
+   files independently. Keep the computer plugged in and awake during training.
+
+7. IF TRAINING IS INTERRUPTED
+   Do NOT delete the output folder or rename/change the experiment.
+   last.pt contains weights, optimizer, scheduler, random state and frame cursor.
+   It is saved every 25 optimizer updates and at every training-epoch boundary.
+   Fully validated epochs are also archived; best.pt is saved separately.
+   Interrupted work since the last save may replay (about 25 updates at most,
+   plus unfinished gradient accumulation), but completed epochs are retained.
+   If interrupted during validation, completed shards are reused and training
+   for that pending epoch is not repeated.
+   Reopen the SAME notebook, select the SAME kernel/environment, retain the
+   same settings and True flags, then choose Run All. No manual torch.load needed.
+   If you deliberately created a STOP file, remove that file before resuming.
+   The final report waits until training finishes; an incomplete run is not a
+   completed experiment. If a changed-identity error appears, restore the old
+   environment/settings/files rather than deleting checkpoints or changing output.
+
+8. WHEN IT FINISHES
+   Check the status shows completed_epochs=25 and finished=True.
+   The run folder is printed in section 5. Send the project owner:
+       the complete results/ folder
+       models/<your experiment>/best.pt
+       your saved notebook with outputs (useful for reviewing previews/curves)
+   Keep the whole run folder locally, including last.pt and epoch archives.
+   Telemetry and models/<experiment>/sessions can be shared if timing needs review.
+   Do not compare total hours between different GPUs as augmentation overhead.
+
+OWNER ONLY: CHIMP OVERLAP
+Before full training, create candidate cutouts in section 4 once using
+CREATE_CUTOUT_CANDIDATES=True. Then return that switch to False so Run All does
+not try to regenerate an existing bank. Inspect masks and approve at least eight
+complete, clean TRAIN-derived chimp foregrounds using APPROVED_CUTOUT_FILES.
+GrabCut proposals are not ground truth: reject incomplete animals, vegetation,
+logs and background fragments. After approvals are saved, the list may be reset
+to [] so Run All simply reuses review.json. Then preview and follow steps 5-8.
+Never use validation or friend-labelled external images as donor assets.
+
+WHAT IS SAVED
+history.csv: training loss, per-source/macro AP50:95, AP50, AP75, AR100, exposure,
+             augmentation counts per source, learning rates and per-epoch times.
+results/: selected checkpoint metrics, historical comparison, condition proxies,
+          per-recording metrics, session timing summary and presentation plots.
+last.pt: exact recovery state at the last durable save.
+best.pt: model selected by full-validation equal-source AP50:95.
+epochs/: model archive for each fully validated epoch.
+predictions/: reusable full-validation prediction shards and metrics.
+telemetry/: GPU/CPU observations when available; no claim of future improvement.

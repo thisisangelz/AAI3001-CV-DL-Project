@@ -1,0 +1,22 @@
+{
+  "source_sample_id": "chimpact__c3f79241e4b2c63a76915795",
+  "recording_group": "chimpact/Azibo_ObsChimp_2017_06_22_c",
+  "split": "train",
+  "tool": "built-in image_gen",
+  "kind": "AI-edited before/after illustrations using a real dataset frame, not training-code outputs",
+  "ground_truth_generated": false,
+  "used_in_training": false,
+  "original_sha256": "193e5a3f49bdffa99d410ede81c7ea4f97c6f5b85acd1ec1178c00a79cedf903",
+  "source_files_modified": false,
+  "prompt_set": {
+    "shared": "Make a two-panel before/after comparison using the attached actual ChimpACT frame. Preserve the full original low-resolution scene, chimp identity, pose, anatomy, size and position, all original structures and textures, and camera framing. Left panel reproduces the original frame. Right panel changes only the specified augmentation. No crops, sharpening, bounding boxes, metrics or arrows. Label Original ChimpACT frame on the left and the augmentation on the right. Footer: AI-edited illustration from a real training frame — not training-code output.",
+    "obstruction": "Add a narrow irregular woody branch diagonally across part of the lower torso and forearm, with a small cluster of leaves. Leave the head, most of the torso and original outer body extents visible. Change only pixels under the added branch/leaves, with no second chimp.",
+    "chimp_overlap": "Illustrate foreground-mask copy-paste by duplicating the existing reference chimp, removing its background, optionally flipping it, shrinking it slightly and placing it slightly to the right and in front of the original. Partly obscure the lower-right torso/arm, leaving the original head and most of the body visible. Show two coherent distinct bodies and heads, without rectangular donor background.",
+    "lighting": "Change only illumination with moderate smooth dappled shade across part of the face, torso and nearby wall/mesh while retaining brighter areas. Keep the chimp identifiable with its exact original silhouette, pose and position. No new animals or objects; only the shadow pattern."
+  },
+  "review_notes": [
+    "The displayed comparisons are generative illustrations and are not guaranteed pixel-identical outside edits; original_frame.jpg is the exact unchanged source copy.",
+    "No foreground-mask bank or valid augmented training annotations were produced by these illustrations.",
+    "The obstruction and overlap previews show partial visibility loss; strengths here are illustrative, not measured visibility percentages."
+  ]
+}
