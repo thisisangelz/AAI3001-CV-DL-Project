@@ -91,6 +91,7 @@ viewer.configure(left="raw", right="Full")           # Raw | predictions.
 viewer.configure(left="ground_truth", right="Full")  # GT | predictions.
 viewer.configure(single_panel=True, left="Full")
 viewer.configure(confidence=.3, iou=.5, text="Full", display_width=900)
+viewer.configure(show_actions=False, show_ids=True, show_scores=False)
 viewer.configure(classes=("chimpanzee",), actions=("grooming",))
 viewer.configure(ids=("ground_truth:UUID",))         # Source-aware namespace.
 viewer.reset_filters()                             # Empty tuples mean all.
@@ -111,6 +112,53 @@ viewer.close()                                     # Idempotent.
 
 Every secondary UI setting is also available through configure(...) and
 viewer.controls. No capability depends on executing the example notebook.
+
+## Review friends' ChimpBehave annotations
+
+The appended **Review friends' ChimpBehave annotations** section in
+`notebooks/video_viewer.ipynb` runs independently of its ChimpACT example.
+It uses `notebooks/video_pipeline/chimpbehave_review.py` to read the current
+v3 manifest and the submissions in `data/chimp_merge_v4` without changing them.
+
+~~~python
+from notebooks.video_pipeline.chimpbehave_review import (
+    ChimpBehaveReviewCatalog, ChimpBehaveReviewWorkbench,
+)
+
+catalog = ChimpBehaveReviewCatalog(PROJECT_ROOT)
+review_workbench = ChimpBehaveReviewWorkbench(catalog)
+display(review_workbench.ui)
+review_workbench.select_video("Colebe6_2498_4130").seek(122)
+review_workbench.viewer.configure(left="raw", show_actions=False)
+# When finished: review_workbench.close()
+~~~
+
+The reviewer/batch selector covers the 70 Friend 1 clips and 40 unique Friend 2
+clips; duplicate entries in the two Friend 2 exports are removed. A clip's
+original focal boxes and the available submission can be selected independently
+in either synchronized panel. Only the selected clip is expanded/probed.
+Friend 1 corrections are checked against actual source hashes and replayed with
+the existing native adapter. Friend 2 reads submitted rectangle results, converts
+percentage coordinates, maps this delivery's frame positions 1..N to 0..N-1,
+and interpolates with enabled/disabled visibility boundaries. Text and choice
+results do not create extra boxes.
+
+The workbench adds clip search, previous/next clip, frame/time jumps and
+previous/next saved edit/keyframe. Appearance settings persist across clips.
+**Filters & appearance** has independent **Show actions**, **Show track IDs**
+and **Show scores** checkboxes. Actions get a separate label line. Full/Concise
+text presets enable/disable action text; the checkbox can then override the
+preset. Text None hides all box text. Display filters remain separate from
+label visibility, and hiding action text does not hide animals.
+
+The status panel shows box counts, recorded full-scene/alignment approval and
+stored/interpolated box counts. Clip notes are expandable; temporal action notes
+are not automatically converted into frame labels. Missing actions and track IDs
+remain missing. Both original and submitted boxes use `Source(kind="annotation")`;
+they do not enable detector TP/FP/FN diagnostics. In particular, unboxed animals
+in the focal-only baseline must not make extra submitted boxes false positives.
+Crop inspection, custom colours, playback, screenshots and optional MP4 exports
+use the shared viewer. Run `test_chimpbehave_review.py` for the adapter/UI checks.
 
 ## Dataset contract
 
@@ -187,7 +235,10 @@ and combine original-coordinate records.
 
 Both panels reuse one decoded source frame. Rendering/crops are BGR; MP4 input
 explicitly converts BGR to RGB. Source frame/FPS timestamps assume constant FPS.
-Playback spacing and exports retain source time, including sparse frame steps.
+Playback follows source time, including sparse frame steps, with at most eight
+preview updates per second. Intermediate preview frames may be skipped when
+needed so notebook controls remain responsive. Exact frame steps and error jumps
+remain available. Exports retain source FPS and are not preview-subsampled.
 Empty predictions, unprocessed frames, unknown CSV coverage, unavailable GT and
 explicitly empty GT have separate messages. Hold is off by default, bounded,
 labelled approximate with its source frame, and cleared by exact empty frames.

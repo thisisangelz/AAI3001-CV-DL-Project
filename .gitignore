@@ -8,10 +8,19 @@ __pycache__/
 data/*.pth
 data/*.pth.tar
 *.pt
+*.pth
 *.pth.tar
 *.ckpt
+*.safetensors
+*.onnx
 #notebooks/privi-main/data/privi_original.pth
 notebooks/privi-main/data/*.pth
+
+# Dependencies and development caches
+node_modules/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Videos and generated outputs
 data/samples/
@@ -41,9 +50,14 @@ notebooks/work/shared_privi/privi_original_with_epoch.pth
 /notebooks/work/chimp_detector_tracker_comparison_artifacts/
 /notebooks/work/chimp_rfdetr_tuning_artifacts/
 /notebooks/work/chimp_rfdetr_merged_training_artifacts/
+/notebooks/work/*_artifacts/
+/notebooks/work/video_viewer_review_verification/
 notebooks/chimp_rfdetr_tuning_archive.ipynb
 /merged_chimpwatch_seed42_v1
 /notebooks/work/augmentation_comparison/
+
+/notebooks/detector_model_comparison copy.ipynb
+/notebooks/mobilenet_experiment_budget copy.ipynb
 
 # Downloaded datasets and archives
 /data/chimpbehave/
@@ -53,11 +67,23 @@ notebooks/chimp_rfdetr_tuning_archive.ipynb
 # Generated boundary-inspection outputs
 /artifacts/chimpbehave_boundary_check/
 
+# Generated audit images
+/docs/chimpbehave_review_audit/*.jpg
+
+# Keep summary illustrations
+!/docs/chimpbehave_review_audit/sample_overlays.jpg
+!/docs/chimpbehave_review_audit/survey_sheet_*.jpg
+
 # Jupyter checkpoint copies
 .ipynb_checkpoints/
 /data/chimp_merge_v3/inputs/review_assets
 notebooks/chimp_rfdetr_merged_training_archive.ipynb
 /notebooks/work/detector_model_comparison_artifacts/
+/notebooks/work/mobilenet_boxquality_artifacts/
+/notebooks/work/mobilenet_experiment_sampling_artifacts/
+/notebooks/work/mobilenet_experiment_rankingloss_artifacts/
+/notebooks/work/mobilenet_training_redundancy_artifacts/
+/notebooks/work/mobilenet_experiment_budget_artifacts/
 
 
 

@@ -7,6 +7,7 @@ import json
 import shutil
 import sys
 import tempfile
+import time
 import types
 import unittest
 from pathlib import Path
@@ -330,6 +331,32 @@ class ViewerTests(unittest.TestCase):
 
 
 class PlaybackTests(unittest.IsolatedAsyncioTestCase):
+    async def test_slow_preview_yields_for_pause_and_settings_without_catchup_bursts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'slow.avi';tiny_video(path)
+            dataset=api.dataset_from_manifest([],videos={'v':path})
+            viewer=api.compare_video(dataset=dataset,left='raw',right='raw',speed=2.)
+            original=viewer.seek;renders=[]
+            def slow_seek(frame,**kwargs):
+                renders.append(frame)
+                time.sleep(.04)  # Simulate decoding/rendering three panels.
+                return original(frame,**kwargs)
+            try:
+                with patch.object(viewer,'seek',side_effect=slow_seek):
+                    viewer.play_button.click()
+                    loop=asyncio.get_running_loop()
+                    loop.call_later(.23,lambda:viewer.controls['confidence'].set_trait('value',.75))
+                    loop.call_later(.42,viewer.play_button.click)
+                    await asyncio.sleep(.65)
+                    self.assertEqual(viewer.controls['confidence'].value,.75)
+                    self.assertIsNone(viewer._play_task)
+                    self.assertGreaterEqual(len(renders),1)
+                    self.assertLessEqual(len(renders),3)
+                    stopped=viewer.frame
+                    await asyncio.sleep(.15)
+                    self.assertEqual(viewer.frame,stopped)
+            finally:viewer.close()
+
     async def test_source_timing_pause_video_change_and_close(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "tiny.avi"

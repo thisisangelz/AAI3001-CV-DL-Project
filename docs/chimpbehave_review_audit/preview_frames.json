@@ -1,0 +1,98 @@
+[
+  {
+    "friend": "friend1",
+    "video_id": "Colebe4_9_154",
+    "frame_index": 70,
+    "decode": true,
+    "boxes": 2,
+    "coverage": "full_scene_reviewed"
+  },
+  {
+    "friend": "friend1",
+    "video_id": "Colebe6_2498_4130",
+    "frame_index": 122,
+    "decode": true,
+    "boxes": 3,
+    "coverage": "full_scene_reviewed"
+  },
+  {
+    "friend": "friend1",
+    "video_id": "Jacky4_413_1153",
+    "frame_index": 370,
+    "decode": true,
+    "boxes": 2,
+    "coverage": "focal_only"
+  },
+  {
+    "friend": "friend1",
+    "video_id": "Colebe5_1224_1700",
+    "frame_index": 238,
+    "decode": true,
+    "boxes": 3,
+    "coverage": "focal_only"
+  },
+  {
+    "friend": "friend2",
+    "video_id": "Benga1_5280_5446",
+    "frame_index": 83,
+    "decode": true,
+    "boxes": 2,
+    "coverage": "provisional interpolation"
+  },
+  {
+    "friend": "friend2",
+    "video_id": "Benga4_6127_6433",
+    "frame_index": 153,
+    "decode": true,
+    "boxes": 2,
+    "coverage": "provisional interpolation"
+  },
+  {
+    "friend": "friend2",
+    "video_id": "Fahamu4_6174_6250",
+    "frame_index": 38,
+    "decode": true,
+    "boxes": 3,
+    "coverage": "provisional interpolation"
+  },
+  {
+    "friend": "friend2",
+    "video_id": "Jacky3_625_735",
+    "frame_index": 55,
+    "decode": true,
+    "boxes": 3,
+    "coverage": "provisional interpolation"
+  },
+  {
+    "friend": "friend2",
+    "video_id": "Fahamu4_1_1007",
+    "frame_index": 503,
+    "decode": true,
+    "boxes": 2,
+    "coverage": "provisional interpolation"
+  },
+  {
+    "friend": "friend2",
+    "video_id": "Benga4_6807_9175",
+    "frame_index": 1184,
+    "decode": true,
+    "boxes": 1,
+    "coverage": "provisional interpolation"
+  },
+  {
+    "friend": "friend2",
+    "video_id": "Jacky8_3344_6411",
+    "frame_index": 1533,
+    "decode": true,
+    "boxes": 2,
+    "coverage": "provisional interpolation"
+  },
+  {
+    "friend": "friend2",
+    "video_id": "Jacky6_6272_13388",
+    "frame_index": 3558,
+    "decode": true,
+    "boxes": 2,
+    "coverage": "provisional interpolation"
+  }
+]

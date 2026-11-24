@@ -1,0 +1,91 @@
+{
+  "report_identity": "3e457ba29fd45ba8e425800c44bce02544ed408d9066b14be5e289316e017dc2",
+  "reviewer": "Codex visual inspection of saved annotated full frames and native-detail crops",
+  "limitation": "Mixed seeded-random, boundary and near-miss sample; not a random audit, human annotation, learning-equivalence certification or population false-merge estimate.",
+  "examples": {
+    "strict_chimpact_seeded_random": {
+      "anchor_index": 1452,
+      "candidate_index": 1453,
+      "review_status": "visually near-duplicate, minor motion",
+      "review_notes": "Same crowded layout, ropes and partial visibility. Small head/hand changes remain; this is a plausible near-duplicate at box-detection scale, not proof of equal training value."
+    },
+    "strict_chimpact_borderline": {
+      "anchor_index": 4363,
+      "candidate_index": 4364,
+      "review_status": "borderline: minor animal motion",
+      "review_notes": "Box layout and rope occlusion are stable, but facial/head changes remain, including the central animal. The threshold does not imply pixel or pose identity."
+    },
+    "strict_panaf500_chimp_seeded_random": {
+      "anchor_index": 12141,
+      "candidate_index": 12142,
+      "review_status": "visually near-duplicate background",
+      "review_notes": "Nearly identical forest background, with no obvious chimp visible in these panels. Empty-frame annotations were not independently exhaustively reverified."
+    },
+    "strict_panaf500_chimp_borderline": {
+      "anchor_index": 18534,
+      "candidate_index": 18536,
+      "review_status": "borderline: visible head change",
+      "review_notes": "Same seated chimp and foliage, but the head lowers and face visibility changes. Even the strict proxy can merge potentially useful appearance variation."
+    },
+    "balanced_chimpact_seeded_random": {
+      "anchor_index": 1240,
+      "candidate_index": 1243,
+      "review_status": "visually near-duplicate, minor motion",
+      "review_notes": "Crowded arrangement, foreground ropes and small central chimp are very similar. Small posture details differ. Plausible redundancy without claiming zero learning value."
+    },
+    "balanced_chimpact_borderline": {
+      "anchor_index": 2739,
+      "candidate_index": 2742,
+      "review_status": "borderline: visible pose change",
+      "review_notes": "The seated focus chimp changes head/upper-body angle and box extent. The scene is similar, but dropping every such frame could remove useful pose variation."
+    },
+    "balanced_panaf500_chimp_seeded_random": {
+      "anchor_index": 12203,
+      "candidate_index": 12206,
+      "review_status": "visually near-duplicate, minor motion",
+      "review_notes": "Large back-facing chimp has a very similar silhouette and background. There is slight head/shoulder motion; not an exact duplicate."
+    },
+    "balanced_panaf500_chimp_borderline": {
+      "anchor_index": 15584,
+      "candidate_index": 15585,
+      "review_status": "borderline: exposure and pose variation",
+      "review_notes": "Overexposed/infrared-looking overlapping group. Contrast and small head/arm positions differ. Similar annotations alone do not certify redundant learning content."
+    },
+    "exploratory_chimpact_seeded_random": {
+      "anchor_index": 1147,
+      "candidate_index": 1148,
+      "review_status": "borderline: visible pose variation",
+      "review_notes": "Similar clustered animals and ropes, with some forearm/head movement around the focus animal. The looser gate groups more appearance variation."
+    },
+    "exploratory_chimpact_borderline": {
+      "anchor_index": 9995,
+      "candidate_index": 9996,
+      "review_status": "risky omission: meaningful limb change",
+      "review_notes": "Clear changes in raised arm/hand position around the head and branch. This is evidence against using the exploratory profile for aggressive pruning."
+    },
+    "exploratory_panaf500_chimp_seeded_random": {
+      "anchor_index": 12201,
+      "candidate_index": 12204,
+      "review_status": "borderline: head-view change",
+      "review_notes": "The back-facing chimp turns its head, changing visible face/head profile. Coarse crop similarity can miss potentially useful viewpoint variation."
+    },
+    "exploratory_panaf500_chimp_borderline": {
+      "anchor_index": 19473,
+      "candidate_index": 19475,
+      "review_status": "risky omission: motion and truncation change",
+      "review_notes": "Walking chimp moves farther out of the right image edge, with changed limb position and less visible head/body. The shared edge flag does not measure equal truncation severity."
+    },
+    "balanced_chimpact_near_miss": {
+      "anchor_index": 1878,
+      "candidate_index": 1880,
+      "review_status": "retained: useful appearance variation",
+      "review_notes": "Adult/infant overlap remains, but head direction and the infant hand/forearm visibility change. Retaining the candidate is sensible; this is not a pure isolated occlusion example."
+    },
+    "balanced_panaf500_chimp_near_miss": {
+      "anchor_index": 15586,
+      "candidate_index": 15589,
+      "review_status": "retained: numerical boundary is uncertain",
+      "review_notes": "Same bright overlapping scene as the accepted borderline pair, with subtle pose/contrast changes. A barely exceeded numeric limit is not a semantic guarantee of distinctness."
+    }
+  }
+}

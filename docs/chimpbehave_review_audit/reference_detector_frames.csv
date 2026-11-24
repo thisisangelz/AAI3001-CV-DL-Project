@@ -1,0 +1,11 @@
+source_id,split,annotated_frames,native_eligible_frames,human_approved_frames,empty_frames
+chimpact,test,2790,2790,0,6
+chimpact,train,11362,11362,0,14
+chimpact,validation,1900,1900,0,4
+chimpbehave,test,29586,0,0,0
+chimpbehave,train,134681,0,0,0
+chimpbehave,validation,29105,0,0,0
+panaf500_chimp,holdout,360,360,0,95
+panaf500_chimp,test,19071,19071,0,3682
+panaf500_chimp,train,89628,89628,0,17732
+panaf500_chimp,validation,20144,20144,0,3972

@@ -56,8 +56,10 @@ class Source:
             boxes = self.frames[key]
             return boxes, ("available" if boxes else
                            "explicitly annotated empty" if self.kind == "ground_truth"
+                           else "no boxes in submitted annotation" if self.kind == "annotation"
                            else "processed; no outputs")
         return None, ("ground truth unavailable" if self.kind == "ground_truth" else
+                      "annotation unavailable" if self.kind == "annotation" else
                       "not processed" if self.coverage_known else
                       "coverage unknown; no exported rows")
 
@@ -577,6 +579,9 @@ class VideoComparisonViewer:
         c["ids"] = W.SelectMultiple(description="IDs", options=[], rows=3, layout=W.Layout(width="48%"))
         c["actions"] = W.SelectMultiple(description="Actions", options=[], rows=3, layout=W.Layout(width="48%"))
         c["text"] = dropdown("Text", ["Concise", "Full", "None"], "Concise")
+        c["show_actions"] = W.Checkbox(value=False, description="Show actions", indent=False)
+        c["show_ids"] = W.Checkbox(value=True, description="Show track IDs", indent=False)
+        c["show_scores"] = W.Checkbox(value=True, description="Show scores", indent=False)
         c["colour_by"] = dropdown("Colour", ["Identity / source", "Class / source"], "Identity / source")
         c["line"] = W.IntSlider(description="Line", min=1, max=5, value=2, continuous_update=False, layout=W.Layout(width="210px"))
         sizes = sorted({400, 640, 900, 1120, display_width})
@@ -603,6 +608,7 @@ class VideoComparisonViewer:
         filters = W.Accordion(children=[W.VBox([
             wrap([c["split"], self._button("Reset filters", self.reset_filters)]),
             wrap([c["classes"], c["ids"]]), wrap([c["actions"], c["text"], c["colour_by"]]),
+            wrap([c["show_actions"], c["show_ids"], c["show_scores"]]),
             wrap([c["line"], c["display_width"], c["display_height"]]),
             wrap([c["speed"], c["play_step"], c["hold_max"]]),
             W.HTML("Hold 0 = exact. Nonzero hold is bounded and approximate; held overlays never produce error counts.")])],
@@ -633,7 +639,8 @@ class VideoComparisonViewer:
             if name in {"start", "end", "include_unselected_frames"}:
                 continue
             callback = (self._filter_videos if name in {"search", "split"} else self._load if name == "video" else
-                        self._crop_changed if name in {"crop", "crop_margin"} else self._colour_changed if name == "box_colour" else self.refresh)
+                        self._crop_changed if name in {"crop", "crop_margin"} else self._colour_changed if name == "box_colour" else
+                        self._text_changed if name == "text" else self.refresh)
             widget.observe(lambda change, fn=callback: self._safe(fn) if not self._busy else None, names="value")
         self._busy = False
         self._filter_videos(video_id)
@@ -768,6 +775,8 @@ class VideoComparisonViewer:
                 raise ValueError(f"Unknown setting {key!r}; available: {sorted(self.controls)}")
         self._busy = True
         try:
+            if "text" in settings and "show_actions" not in settings:
+                self.controls["show_actions"].value = settings["text"] == "Full"
             for key, value in settings.items():
                 self.controls[key].value = tuple(value) if key in {"classes", "ids", "actions"} else value
         finally:
@@ -777,6 +786,10 @@ class VideoComparisonViewer:
         else:
             self.refresh()
         return self
+
+    def _text_changed(self):
+        # Preserve Full/Concise presets while allowing an independent action toggle.
+        self.configure(show_actions=self.controls["text"].value == "Full")
 
     def reset_filters(self):
         self.configure(classes=(), ids=(), actions=(), tracker_score=0)
@@ -872,8 +885,8 @@ class VideoComparisonViewer:
         if not approximate and boxes:
             status = f"available: {len(kept)}/{len(boxes)} boxes shown"
             if not kept:
-                status = "processed; no retained detections" if self.sources[source].kind != "ground_truth" else "annotated; all boxes hidden by display filters"
-        if self.sources[source].kind != "ground_truth" and any(b.score is None for b in boxes):
+                status = "processed; no retained detections" if self.sources[source].kind in {"detector", "tracker"} else "annotated; all boxes hidden by display filters"
+        if self.sources[source].kind in {"detector", "tracker"} and any(b.score is None for b in boxes):
             status += "; unscored boxes kept without score filtering"
         return kept, status, origin, approximate
 
@@ -887,7 +900,7 @@ class VideoComparisonViewer:
         source = source or self.controls["diagnostic_source"].value
         settings = settings or self._settings()
         video, frame = video_id or self.video_id, self.frame if frame is None else frame
-        if source not in self.sources or self.sources[source].kind == "ground_truth":
+        if source not in self.sources or self.sources[source].kind not in {"detector", "tracker"}:
             return {"available": False, "reason": "Choose a prediction source for diagnostics."}
         gt, gt_status = self.sources["ground_truth"].at(video, frame)
         pred, pred_status = self.sources[source].at(video, frame)
@@ -976,8 +989,10 @@ class VideoComparisonViewer:
             p1, p2 = (round(x1 * sx), round(y1 * sy)), (min(width - 1, round(x2 * sx)), min(height - 1, round(y2 * sy)))
             self.cv2.rectangle(panel, p1, p2, colour, settings["line"], self.cv2.LINE_AA)
             if text:
-                y = max(13, p1[1] - 4)
-                self._stamp(panel, text, (max(0, p1[0]), y), colour)
+                lines = text.split("\n")
+                y = max(13, p1[1] - 4 - 14 * (len(lines) - 1))
+                for line_index, line in enumerate(lines):
+                    self._stamp(panel, line, (max(0, p1[0]), min(height - 4, y + 14 * line_index)), colour)
 
         active = settings["diagnostic_overlay"] and diagnostic.get("available") and not held and not outside
         for box in boxes:
@@ -989,12 +1004,12 @@ class VideoComparisonViewer:
                 index = diagnostic["ground_truth"].index(box)
                 colour = (40, 60, 255) if index in diagnostic["missed_ground_truth"] else (80, 230, 80)
             label = self._class_name(box)
-            if box.identity is not None:
+            if settings["show_ids"] and box.identity is not None:
                 label += " ID " + box.identity[:8]  # Source header supplies namespace; never rename via GT.
-            if box.score is not None:
+            if settings["show_scores"] and box.score is not None:
                 label += f" {box.score:.2f}"
-            if settings["text"] == "Full" and box.actions:
-                label += " | " + ", ".join(box.actions)
+            if settings["show_actions"] and box.actions:
+                label += "\n" + ", ".join(box.actions)
             rectangle(box, colour, "" if settings["text"] == "None" else label)
         if active and name == settings["diagnostic_source"]:
             for index in diagnostic["missed_ground_truth"]:
@@ -1116,21 +1131,41 @@ class VideoComparisonViewer:
         self.refresh()
 
     async def _play(self):
+        task = asyncio.current_task()
         try:
             started, first = time.monotonic(), self.frame
             rate, expected = self.controls["speed"].value, self.frame
-            while not self._closed and self.frame < self._allowed[-1]:
+            step = self.controls["play_step"].value
+            presented = started
+            while not self._closed and self._play_task is task and self.frame < self._allowed[-1]:
                 current = self.frame
-                if current != expected or self.controls["speed"].value != rate:
+                if (current != expected or self.controls["speed"].value != rate
+                        or self.controls["play_step"].value != step):
                     started, first, rate = time.monotonic(), current, self.controls["speed"].value
+                    step = self.controls["play_step"].value
                 index = bisect.bisect_right(self._allowed, self.frame)
-                target = self._allowed[min(len(self._allowed) - 1, index + self.controls["play_step"].value - 1)]
+                next_index = min(len(self._allowed) - 1, index + step - 1)
+                target = self._allowed[next_index]
                 delay = (target - first) / (self.dataset.info[self.video_id]["fps"] * rate)
-                await asyncio.sleep(max(.001, started + delay - time.monotonic()))
-                if self.frame != current:  # Respect a scrub made while waiting.
+                # Leave a real idle interval for notebook comm events. Do not
+                # flood the frontend with catch-up renders when decoding is slow.
+                now = time.monotonic()
+                await asyncio.sleep(max(.05, started + delay - now, presented + .125 - now))
+                if self._closed or self._play_task is not task:
+                    break
+                if (self.frame != current or self.controls["speed"].value != rate
+                        or self.controls["play_step"].value != step):
                     continue
+                # Preserve source-time playback at up to eight preview updates/s.
+                # Exact frame inspection is still available through seek/steps.
+                due_frame = first + (time.monotonic() - started) * self.dataset.info[self.video_id]["fps"] * rate
+                due_index = bisect.bisect_right(self._allowed, due_frame) - 1
+                first_index = bisect.bisect_left(self._allowed, first)
+                grid_index = first_index + max(0, (due_index - first_index) // step) * step
+                target = self._allowed[min(len(self._allowed)-1,max(next_index,grid_index))]
                 self.seek(target)
                 expected = target
+                presented = time.monotonic()
         except asyncio.CancelledError:
             pass
         except Exception as exc:

@@ -1,0 +1,382 @@
+[
+  {
+    "case_id": "SM01",
+    "image_sha256": "66733af9ef3c88247c9a9136cbd34546ddbd5a9a98e3b97c2a30870123ab40f2",
+    "verdict": "useful small-target example",
+    "focus_GT": "G0",
+    "confounds": "distant detail, forest texture",
+    "notes": "One small, interior labelled chimp. Useful scale example; not evidence that every small target is unobstructed.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "SM02",
+    "image_sha256": "402afd8100c9e05fc8bcefd24df7efb33c52bda9e77a515644a1ed16c7cf5539",
+    "verdict": "useful small-target control",
+    "focus_GT": "G0",
+    "confounds": "dark body against forest",
+    "notes": "Separated single chimp with a largely visible silhouette; no chimp-on-chimp overlap visible.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "CR01",
+    "image_sha256": "d1a2c8cc008819d3394151d5fd468a638e04241eb1c9fc46ebc173251bc87038",
+    "verdict": "valid separated crowd, mixed control",
+    "focus_GT": "G0-G4",
+    "confounds": "edge truncation; tree/branches; scale variation",
+    "notes": "Five disjoint GT boxes. G3 reaches the top and G4 the bottom; this is not a clean crowd-only scene.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "CR02",
+    "image_sha256": "42830ef9192b48f940787ee39f4f415c367fb87de2a9c49a75065086ff56c627",
+    "verdict": "valid separated crowd, mixed control",
+    "focus_GT": "G0-G5",
+    "confounds": "right-edge animal; small distant animals",
+    "notes": "Six spatially separated chimps. Useful contrast to overlap, but clipping and size prevent an isolated crowd effect.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "OV01",
+    "image_sha256": "14ce1e5779e1831c2d841280acb2eabc145bcf7bddf1d7e61a0786287bd5b84d",
+    "verdict": "genuine mixed overlap and substantial external occlusion",
+    "focus_GT": "G4, plus G0/G1/G2",
+    "confounds": "wooden post; lower-edge truncation; mesh; multiple animals",
+    "notes": "G4 is largely obscured around the wooden post and other animals. A legitimate severe visibility example, not an isolated chimp-overlap example. Visibility fraction cannot be certified from this frame.",
+    "review_targets": {
+      "substantial_external_occlusion_mixed": [
+        4
+      ]
+    },
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "OV02",
+    "image_sha256": "7aeba748f9f4b07262f44b83b60c5b9f92689ec302f1bdf83bd4360a2c067bac",
+    "verdict": "genuine chimp overlap, relatively isolated",
+    "focus_GT": "G0/G1",
+    "confounds": "smaller rear chimp; forest background",
+    "notes": "Two animals visibly coincide, with the rear animal partly hidden by the nearer animal. Better overlap illustration than OV01; not a heavy external-obstruction example.",
+    "review_targets": {
+      "chimp_on_chimp_overlap": [
+        0,
+        1
+      ]
+    },
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "ED01",
+    "image_sha256": "db35ca5d69222926371b2ea64dc2a4bbe3cfe3405839fd81460d6a7b8b9239c1",
+    "verdict": "valid edge case, strongly mixed",
+    "focus_GT": "G1/G2/G3",
+    "confounds": "chimp overlap; post; multiple truncated animals",
+    "notes": "Contains actual edge clipping, but cannot isolate it from overlap and obstruction.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "ED02",
+    "image_sha256": "94be6be7db3991ce1c9fa89da08bd38ca952ad13cc1bcf914875242580e5f335",
+    "verdict": "valid edge example",
+    "focus_GT": "G0/G1",
+    "confounds": "dark forest; small visible portions",
+    "notes": "The left chimp is clipped by the left border and the lower chimp reaches the bottom. Not a clean visibility control.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "LL01",
+    "image_sha256": "609bb66860795f5fd02cfc06ed9d5be9daa893a8dffb1961d9043d993d712a5d",
+    "verdict": "valid low-light example",
+    "focus_GT": "G0",
+    "confounds": "monochrome night imaging; low contrast",
+    "notes": "Very dark single-chimp night frame. Darkness does not establish heavy physical occlusion.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "LL02",
+    "image_sha256": "f0fc996557c65e94a91b95d94c9b7769dfda1b46bc3aeddb3fca71a356677928",
+    "verdict": "mixed lighting and scale example",
+    "focus_GT": "G0",
+    "confounds": "small distant chimp; foliage; uneven illumination",
+    "notes": "Bright sky and dark foreground coexist. A small partly obscured target means this is not a pure low-light example.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "BG01",
+    "image_sha256": "ea89b6cf176991122e29fa0c505eecd4a31f1cc4db03cdf53f5d3ac8785b3f05",
+    "verdict": "reject as clean empty-scene control",
+    "focus_GT": "none in native annotation",
+    "confounds": "apparent foreground animal/body part; bright monochrome image",
+    "notes": "Native GT is empty but an apparent body occupies the lower-right foreground. Matches the earlier annotation warning; an unmatched detection here is not automatically a genuine false alarm.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "BG02",
+    "image_sha256": "045189730cc7609ae88e32266accbfbfb891144935a9a0740651e264b55c178c",
+    "verdict": "plausible empty-scene control",
+    "focus_GT": "none",
+    "confounds": "dense forest texture",
+    "notes": "No clear chimp is apparent on inspection. Suitable background illustration, without claiming certified exhaustive absence.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "D1",
+    "image_sha256": "6c9add516bcd4564c9fb862b70e94054dad40cbb7e9ee07f88f254b215a53343",
+    "verdict": "valid separated crowd, mixed control",
+    "focus_GT": "G0/G1/G2",
+    "confounds": "top truncation on G1; climbing structure; mesh",
+    "notes": "Three spatially separated animals. Useful earlier diagnostic, but G1 is clipped at the top.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "D2",
+    "image_sha256": "150c8c3fa189b9725db4ead3344d41f32a8efa15c657b5f545d76c6e8a0f1af2",
+    "verdict": "valid separated crowd, mixed control",
+    "focus_GT": "G0-G4",
+    "confounds": "top/bottom clipping; tree; scale variation",
+    "notes": "No chimp-on-chimp intersection of GT boxes; top/bottom animals and tree-related visibility make it an imperfect crowd-only control.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "D3",
+    "image_sha256": "5d24f0f59cae4bfe52e54a8f2c530a2907fbe11ad96ce9fb0063070a7b0988f4",
+    "verdict": "genuine mixed overlap and substantial external occlusion",
+    "focus_GT": "G2, plus G0/G3",
+    "confounds": "wooden post; lower-edge truncation; other chimps; mesh",
+    "notes": "G2 has little visible body around the post and foreground chimps. Good severe-visibility mechanism example, but no isolated external-occlusion effect can be attributed.",
+    "review_targets": {
+      "substantial_external_occlusion_mixed": [
+        2
+      ]
+    },
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "D4",
+    "image_sha256": "c4f62cd635e6cc59b22ea0a3f6dd6066e913a9823a9716ecc7e9ec967391fa9c",
+    "verdict": "valid separated crowd, size-confounded",
+    "focus_GT": "G0-G3",
+    "confounds": "small distant animals; foliage",
+    "notes": "Four separated GT boxes with no scene-edge truncation apparent. Better separated-crowd illustration than CR02 for edges, but still not matched in scale.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "C1",
+    "image_sha256": "62048eb5aa997f2c41231cf6cec5d23ee22e0d15832c87641eb2173fd96ef3af",
+    "verdict": "useful mixed external-obstruction case",
+    "focus_GT": "G2",
+    "confounds": "left-edge clipping; wooden post; right-edge clipping on another chimp",
+    "notes": "The left animal is partly behind the wooden post and near the border. The other animals are separated, illustrating that separated boxes do not guarantee visibility.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "NEW_chimpact_single_1",
+    "image_sha256": "7bb1350f535bc2122a3b432e172b9fd0a9cddfadc6f01fc765217bc20d2383f1",
+    "verdict": "reject as clean single-chimp control",
+    "focus_GT": "G0; unboxed bottom partial chimp",
+    "confounds": "native annotation coverage; partial animal at bottom border",
+    "notes": "A second chimp face/head is visible at the bottom. Raw native COCO image 000021.jpg (id 721, video frame 210) contains only one annotation. Geometric single means one labelled box, not necessarily one visible animal.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "NEW_chimpact_single_2",
+    "image_sha256": "adc5b7acd97a18a4ce49c8101f53b247aad5d2ccb62220e6aaf67cd08d768191",
+    "verdict": "single labelled chimp with external obstruction",
+    "focus_GT": "G0",
+    "confounds": "short wooden stump; grass; mesh",
+    "notes": "The lower body is obscured around the stump and vegetation. Not an unobstructed single control, despite disjoint-box geometry.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "NEW_chimpact_crowded_separated_1",
+    "image_sha256": "213ab7f70b331c4a9aafd1b96a75810ca58feef510e7b1849b243ee532480d5c",
+    "verdict": "useful separated-crowd control",
+    "focus_GT": "G0/G1/G2",
+    "confounds": "grass and enclosure mesh; moderate shade",
+    "notes": "Three distinct, interior, adequately sized animals with no chimp-on-chimp overlap. Better crowd control than CR01/D2. Minor vegetation remains; do not call every body pixel unobstructed.",
+    "review_targets": {
+      "separated_crowd_control": [
+        0,
+        1,
+        2
+      ]
+    },
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "NEW_chimpact_crowded_separated_2",
+    "image_sha256": "13c72fa319ca9cf9a07abf862bb54f74132c18d87ab4798522cca62130ba1307",
+    "verdict": "separated crowd with external obstruction",
+    "focus_GT": "G2",
+    "confounds": "tree blocks G2; shade; mesh",
+    "notes": "Four disjoint boxes, but the chimp beside the tree is partly hidden. Do not use as a pure crowd-only example.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "NEW_chimpact_substantial_box_overlap_1",
+    "image_sha256": "f176a614a350409afcc78d5e5433ef9966f06fe8f199f8a146d27d1b4785d717",
+    "verdict": "genuine chimp overlap, relatively isolated",
+    "focus_GT": "G0/G1",
+    "confounds": "enclosure mesh and image softness",
+    "notes": "Two large interior chimps overlap substantially. No major central post, tiny target, edge clipping or severe darkness. Both models produce only one IoU .50 match and zero IoU .75 matches at score .5, with confident unmatched part/loose boxes. Strong localisation/instance-separation example; cached final boxes alone do not identify which pipeline stage caused it.",
+    "review_targets": {
+      "chimp_on_chimp_overlap": [
+        0,
+        1
+      ]
+    },
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "NEW_chimpact_substantial_box_overlap_2",
+    "image_sha256": "3821304380c082ce9d3764325c85c750cd1354e18697812010ffd05510115c25",
+    "verdict": "genuine overlap, mixed climbing scene",
+    "focus_GT": "G1/G2",
+    "confounds": "ropes/branches; articulated hanging poses; mesh",
+    "notes": "The two lower animals visibly overlap. Upper climbing animal and surrounding structures add pose/obstruction difficulties; not the cleanest overlap illustration.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "NEW_panaf500_chimp_single_1",
+    "image_sha256": "565c08f22fe274ff49bf619aba4fee53ca1a5b344886e1ff6f239e6d7d34e26f",
+    "verdict": "single labelled chimp with external obstruction",
+    "focus_GT": "G0",
+    "confounds": "tree/foliage; moderate target size",
+    "notes": "The body is partly concealed around the tree and leaves. Not a clean unobstructed single-chimp control.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "NEW_panaf500_chimp_single_2",
+    "image_sha256": "8a14dde9c01949e07ac11419dbc9ef0ec37cf85cc2a6a0115aa380f0c3eb3b99",
+    "verdict": "near-single control with vegetation",
+    "focus_GT": "G0",
+    "confounds": "foreground leaves and uneven light",
+    "notes": "One animal is apparent, but leaves obscure some body/legs. Retain as realistic mixed visibility rather than a clean control.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "NEW_panaf500_chimp_substantial_box_overlap_1",
+    "image_sha256": "e0b45c181e92d9e1f4e96e0422eda236a94a7a3bc4047b4714e64e1188138aa1",
+    "verdict": "genuine chimp overlap, mixed with log",
+    "focus_GT": "G0/G1",
+    "confounds": "foreground log covers lower bodies; uneven background brightness",
+    "notes": "Two animals visibly coincide, but the log also obscures the lower outline. Good real deployment-style overlap, not an isolated chimp-overlap case.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "NEW_panaf500_chimp_substantial_box_overlap_2",
+    "image_sha256": "13047d031857c337a57831d08f0e0509f1915b36f3bd6fe35034995dfcd53046",
+    "verdict": "useful moderate overlap example",
+    "focus_GT": "G0/G1",
+    "confounds": "forest clutter; thin branches",
+    "notes": "Two close animals have partly overlapping silhouettes. This is moderate overlap, not clear evidence of heavy occlusion.",
+    "review_targets": {
+      "chimp_on_chimp_overlap": [
+        0,
+        1
+      ]
+    },
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22"
+  },
+  {
+    "case_id": "CHECK_chimpact_0",
+    "image_sha256": "cbecec69db786d3b36d4852df272ad3df0560720bbf18bd73f59f91598333d30",
+    "verdict": "useful single-chimp control",
+    "focus_GT": "G0",
+    "confounds": "shared enclosure mesh; grass",
+    "notes": "One large, interior, largely visible chimp. No extra visible chimp or severe obstruction apparent. Selected from prediction-blind control search, not chosen for model success.",
+    "review_targets": {
+      "single_chimp_control": [
+        0
+      ]
+    },
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22",
+    "added_case": {
+      "video_id": "chimpact/Azibo_ObsChimp_2017_05_27_b_clip_3000_4000",
+      "frame": 700,
+      "tag": "single"
+    }
+  },
+  {
+    "case_id": "CHECK_chimpact_3",
+    "image_sha256": "c6a9a0fba64afeefd484a380c142fe4f13ff4b2388b6a66fd06db7c27ce11e6e",
+    "verdict": "useful single-chimp control",
+    "focus_GT": "G0",
+    "confounds": "mesh and pose; some grass",
+    "notes": "Interior chimp with a largely visible body, no overlap with another animal and no major solid obstruction. Same recording family as the other outdoor control; not an independent recording replication.",
+    "review_targets": {
+      "single_chimp_control": [
+        0
+      ]
+    },
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22",
+    "added_case": {
+      "video_id": "chimpact/Azibo_ObsChimp_2017_05_27_b_clip_9000_10000",
+      "frame": 260,
+      "tag": "single"
+    }
+  },
+  {
+    "case_id": "CHECK_panaf500_chimp_5",
+    "image_sha256": "dbe7ea8252ec52187bc7256450d5e6cd48ba889cf76dff8a97d79a3f9eb01251",
+    "verdict": "useful single-chimp control",
+    "focus_GT": "G0",
+    "confounds": "rear view; natural forest texture; moderate scale",
+    "notes": "A separated interior chimp with a largely visible outline. No substantial physical occluder apparent. Not directly size-matched to the larger ChimpACT illustration.",
+    "review_targets": {
+      "single_chimp_control": [
+        0
+      ]
+    },
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22",
+    "added_case": {
+      "video_id": "panaf500_chimp/fWbkbYkPwr",
+      "frame": 150,
+      "tag": "single"
+    }
+  },
+  {
+    "case_id": "CHECK_panaf_crowded_4",
+    "image_sha256": "b7e0bf13249dbc1353fcdc06a89457c373e5a76197a9b29b9142eddcaab92647",
+    "verdict": "useful separated crowd, size-confounded",
+    "focus_GT": "G0-G3",
+    "confounds": "small distant animals; leaves partly obscure bodies",
+    "notes": "Four interior, disjoint animals; no chimp-on-chimp overlap apparent. Clean PanAf crowds without small/edge flags were unavailable under the filters. This illustrates separated crowding but does not isolate crowding from scale.",
+    "reviewer": "assistant visual inspection",
+    "review_date": "2026-11-22",
+    "added_case": {
+      "video_id": "panaf500_chimp/pbMMPocj0m",
+      "frame": 50,
+      "tag": "crowded_separated"
+    }
+  }
+]

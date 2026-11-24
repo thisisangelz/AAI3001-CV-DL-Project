@@ -1,0 +1,427 @@
+{
+  "reference_build": "c94a42ccc5d176c515e19327656287bc67e18b180f907108293194b1188efa6d",
+  "inputs": {
+    "friend1_corrections.json": "8848e378bf301d620dbfc169935d6c4160028ba6bc7add33fe57e592f7da99a3",
+    "friend1_reviews.json": "437f0ba05f91ce58597ad6b8a12a1d8c142e509d81841cb9cd24889afb2bb6b3",
+    "friend2_batch_001_reviewed.json": "dff2b67be6dec581a5d792a3b3ef3c0944ae29835e4ac42e35dda2b6e89e20e2",
+    "friend2_batch_016_reviewed.json": "3e642c21247f2d39fd75fa6d5470ada6902b0bad5d12c7782a69f140f19645b6"
+  },
+  "scope": "Read-only audit; submissions not applied to frozen dataset; no splits changed.",
+  "reference_sources": [
+    {
+      "source_id": "chimpact",
+      "videos": 163,
+      "recording_groups": 23,
+      "video_frames": 161980,
+      "seconds": 5779.2
+    },
+    {
+      "source_id": "chimpbehave",
+      "videos": 1021,
+      "recording_groups": 50,
+      "video_frames": 193372,
+      "seconds": 7734.88
+    },
+    {
+      "source_id": "panaf500_chimp",
+      "videos": 359,
+      "recording_groups": 189,
+      "video_frames": 129203,
+      "seconds": 5383.458333333333
+    }
+  ],
+  "reference_detector_frames": [
+    {
+      "source_id": "chimpact",
+      "split": "test",
+      "annotated_frames": 2790,
+      "native_eligible_frames": 2790,
+      "human_approved_frames": 0,
+      "empty_frames": 6
+    },
+    {
+      "source_id": "chimpact",
+      "split": "train",
+      "annotated_frames": 11362,
+      "native_eligible_frames": 11362,
+      "human_approved_frames": 0,
+      "empty_frames": 14
+    },
+    {
+      "source_id": "chimpact",
+      "split": "validation",
+      "annotated_frames": 1900,
+      "native_eligible_frames": 1900,
+      "human_approved_frames": 0,
+      "empty_frames": 4
+    },
+    {
+      "source_id": "chimpbehave",
+      "split": "test",
+      "annotated_frames": 29586,
+      "native_eligible_frames": 0,
+      "human_approved_frames": 0,
+      "empty_frames": 0
+    },
+    {
+      "source_id": "chimpbehave",
+      "split": "train",
+      "annotated_frames": 134681,
+      "native_eligible_frames": 0,
+      "human_approved_frames": 0,
+      "empty_frames": 0
+    },
+    {
+      "source_id": "chimpbehave",
+      "split": "validation",
+      "annotated_frames": 29105,
+      "native_eligible_frames": 0,
+      "human_approved_frames": 0,
+      "empty_frames": 0
+    },
+    {
+      "source_id": "panaf500_chimp",
+      "split": "holdout",
+      "annotated_frames": 360,
+      "native_eligible_frames": 360,
+      "human_approved_frames": 0,
+      "empty_frames": 95
+    },
+    {
+      "source_id": "panaf500_chimp",
+      "split": "test",
+      "annotated_frames": 19071,
+      "native_eligible_frames": 19071,
+      "human_approved_frames": 0,
+      "empty_frames": 3682
+    },
+    {
+      "source_id": "panaf500_chimp",
+      "split": "train",
+      "annotated_frames": 89628,
+      "native_eligible_frames": 89628,
+      "human_approved_frames": 0,
+      "empty_frames": 17732
+    },
+    {
+      "source_id": "panaf500_chimp",
+      "split": "validation",
+      "annotated_frames": 20144,
+      "native_eligible_frames": 20144,
+      "human_approved_frames": 0,
+      "empty_frames": 3972
+    }
+  ],
+  "reference_detector_instances": [
+    {
+      "source_id": "chimpact",
+      "valid_boxes": 56324
+    },
+    {
+      "source_id": "panaf500_chimp",
+      "valid_boxes": 140629
+    }
+  ],
+  "friend1": {
+    "patches": 3950,
+    "operations": {
+      "add_instance": 3437,
+      "set_frame_coverage": 147,
+      "update_instance": 366
+    },
+    "videos_touched": 70,
+    "duplicate_patch_ids": 0,
+    "review_frame_entries": 147,
+    "apply_errors": [],
+    "invalid_boxes": [],
+    "track_collision_frames": [],
+    "hash_mismatches": [],
+    "review_approval_mismatches": [],
+    "added_instances_without_track": 148,
+    "added_instance_labels": {
+      "[]": 1387,
+      "['sitting']": 723,
+      "['walking']": 244,
+      "['standing']": 226,
+      "['climbing_up']": 81,
+      "['running']": 83,
+      "['hanging']": 693
+    },
+    "changed_fields": {
+      "bbox_xyxy": 59,
+      "native_labels": 310
+    },
+    "totals": {
+      "total_video_frames": 5749,
+      "frames_with_any_patch": 3172,
+      "add_boxes": 3437,
+      "full_scene_coverage_frames": 147,
+      "approved_full_scene_frames": 147,
+      "boxes_in_approved_frames": 295
+    },
+    "unique_parent_recordings": 38
+  },
+  "friend2": {
+    "exports": [
+      {
+        "file": "friend2_batch_001_reviewed.json",
+        "tasks": 20,
+        "submitted_non_cancelled": 20
+      },
+      {
+        "file": "friend2_batch_016_reviewed.json",
+        "tasks": 40,
+        "submitted_non_cancelled": 40
+      }
+    ],
+    "unique_videos": 40,
+    "duplicates": [
+      {
+        "video_uid": "chimpbehave/Benga1_5280_5446",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Benga2_2275_2477",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Benga4_6127_6433",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Fahamu1_2605_2866",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Fahamu5_393_671",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Fahamu6_211_408",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Colebe7_4258_4403",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Garissa3_2162_2304",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Garissa1_49_172",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Jacky3_625_735",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Garissa2_3906_4010",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Colebe9_22510_22594",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Xindra3_1099_1177",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Fahamu4_6174_6250",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Colebe8_23716_23774",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Jacky5_721_777",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Fahamu7_5513_5561",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Xindra2_3902_3943",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Colebe4_366_444",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      },
+      {
+        "video_uid": "chimpbehave/Colebe10_4830_4870",
+        "annotation_results_identical": true,
+        "result_content_identical": true
+      }
+    ],
+    "issues": [],
+    "action_values": {
+      "sitting": 53,
+      "climbing_up": 3,
+      "mixed_or_transition": 8,
+      "climbing_down": 2,
+      "walking": 17,
+      "standing": 10,
+      "hanging": 2,
+      "unknown": 2
+    },
+    "notes": [
+      {
+        "video_id": "Benga4_6127_6433",
+        "region_id": "52031fe310fd",
+        "text": [
+          "1-261: climbing_up 262-307: sitting"
+        ]
+      },
+      {
+        "video_id": "Fahamu3_823_2428",
+        "region_id": "b333eb4864ea",
+        "text": [
+          "1-68, 211-255, 712-1095: walking. 282-690: sitting. 1145-1606: standing"
+        ]
+      },
+      {
+        "video_id": "Fahamu6_19110_20744",
+        "region_id": "P6fIJ95AXu",
+        "text": [
+          "1473-1601: walking, 1602-1635: sitting"
+        ]
+      },
+      {
+        "video_id": "Jacky3_625_735",
+        "region_id": "7zEuhBbtSj",
+        "text": [
+          "1-59: sitting, 50-111: walking"
+        ]
+      },
+      {
+        "video_id": "Jacky5_14361_17548",
+        "region_id": "5a63d207cbf7",
+        "text": [
+          "1-973: sitting, 1507-1569: running"
+        ]
+      },
+      {
+        "video_id": "Jacky6_1805_3835",
+        "region_id": "8a0644a32111",
+        "text": [
+          "1-265: sitting, 266-340: walking"
+        ]
+      },
+      {
+        "video_id": "Jacky6_6272_13388",
+        "region_id": "876fe1229d35",
+        "text": [
+          "1-402: sitting, 403-459: walking"
+        ]
+      },
+      {
+        "video_id": "Jacky8_3344_6411",
+        "region_id": "yzXDSjHI-H",
+        "text": [
+          "1-230: sitting, 231-360: running"
+        ]
+      },
+      {
+        "video_id": "Xindra5_1468_3398",
+        "region_id": "4cd1937b19b5",
+        "text": [
+          "swinging?"
+        ]
+      }
+    ],
+    "action_label_count_histogram": {
+      "1": 97,
+      "0": 3
+    },
+    "keyframe_geometry_flags": {},
+    "result_origins": {
+      "prediction-changed": 100,
+      "prediction": 70,
+      "manual": 36
+    },
+    "alignment_ious": {
+      "export_frame_as_zero_based": {
+        "regions_compared": 40,
+        "mean_iou": 0.9474394517055463
+      },
+      "export_frame_minus_one": {
+        "regions_compared": 40,
+        "mean_iou": 0.9973415070897318
+      }
+    },
+    "identical_region_pairs": [],
+    "metadata_errors": [],
+    "totals": {
+      "frames": 43438,
+      "duration_seconds": 1737.52,
+      "region_tracks": 100,
+      "stored_region_keyframes": 24862,
+      "distinct_explicit_frame_positions": 22386,
+      "provisional_dense_boxes": 73607,
+      "provisional_frames_with_boxes": 43438,
+      "provisional_frames_without_boxes": 0,
+      "provisional_multi_chimp_frames": 24967,
+      "unknown_action_regions": 2,
+      "missing_action_regions": 3
+    },
+    "unique_parent_recordings": 26,
+    "by_batch": {
+      "yc_batch_001": {
+        "videos": 20,
+        "frames": 2613
+      },
+      "yc_batch_016": {
+        "videos": 20,
+        "frames": 40825
+      }
+    },
+    "by_existing_split": {
+      "test": {
+        "videos": 7,
+        "frames": 10626
+      },
+      "train": {
+        "videos": 30,
+        "frames": 29541
+      },
+      "validation": {
+        "videos": 3,
+        "frames": 3271
+      }
+    },
+    "overlap_with_friend1_video_ids": []
+  },
+  "media_presence": {
+    "friend1_missing_original_videos": [],
+    "friend2_missing_original_videos": []
+  },
+  "overlap_candidate_pairs_by_video": {
+    "friend2/Fahamu4_6174_6250": 1,
+    "friend2/Fahamu5_393_671": 8,
+    "friend2/Xindra5_1468_3398": 1
+  }
+}
