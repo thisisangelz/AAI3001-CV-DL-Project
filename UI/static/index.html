@@ -37,9 +37,9 @@
     <a class="brand" href="/" aria-label="Canopy home"><span class="brand-mark"><svg><use href="#leaf"/></svg></span>canopy<span class="brand-period">.</span></a>
     <div class="sidebar-caption">BEHAVIOUR WORKSPACE</div>
     <nav aria-label="Main navigation">
-      <a class="nav-item active" href="#workspace" aria-current="page"><svg><use href="#grid"/></svg><span>Video analysis</span></a>
-      <button class="nav-item" id="open-runs"><svg><use href="#history"/></svg><span>Saved runs</span><span class="nav-count" id="run-count">0</span></button>
-      <button class="nav-item" id="open-models"><svg><use href="#layers"/></svg><span>Model setup</span></button>
+      <a class="nav-item active" href="#workspace" aria-current="page" aria-label="Video analysis"><svg><use href="#grid"/></svg><span>Video analysis</span></a>
+      <button class="nav-item" id="open-runs" aria-label="Saved runs"><svg><use href="#history"/></svg><span>Saved runs</span><span class="nav-count" id="run-count">0</span></button>
+      <button class="nav-item" id="open-models" aria-label="Model setup"><svg><use href="#layers"/></svg><span>Model setup</span></button>
     </nav>
     <div class="sidebar-note"><span class="note-label">A CLOSER LOOK</span><p>From movement to meaning.</p><span>Observe, compare and explore chimpanzee behaviour.</span><svg class="sidebar-leaf"><use href="#leaf"/></svg></div>
     <div class="sidebar-bottom"><span class="local-label"><i></i>Local workspace</span><span>AAI3001 · Computer Vision</span></div>
@@ -79,7 +79,7 @@
       <article class="metric-card"><span class="metric-icon"><svg><use href="#focus"/></svg></span><div><span id="tracks-label">Tracks observed</span><strong id="metric-tracks">—</strong><small id="tracks-note">Track segments, not unique animals</small></div></article>
       <article class="metric-card"><span class="metric-icon amber"><svg><use href="#activity"/></svg></span><div><span>Behaviours observed</span><strong id="metric-actions">—</strong><small>Multiple labels can co-occur</small></div></article>
       <article class="metric-card"><span class="metric-icon blue"><svg><use href="#clock"/></svg></span><div><span>Video duration</span><strong id="metric-duration">—</strong><small id="metric-frame-count">Original source video</small></div></article>
-      <article class="metric-card"><span class="metric-icon violet"><svg><use href="#film"/></svg></span><div><span>Observed frames</span><strong id="metric-frames">—</strong><small id="sample-note">Awaiting analysis</small></div></article>
+      <article class="metric-card"><span class="metric-icon violet"><svg><use href="#film"/></svg></span><div><span id="sampled-frames-label">Observed frames</span><strong id="metric-frames">—</strong><small id="sample-note">Awaiting analysis</small></div></article>
     </section>
 
     <section class="insights-heading"><div><div class="eyebrow">THE BIGGER PICTURE</div><h2>Behaviour insights</h2></div><button class="button secondary" id="export-button" disabled><svg><use href="#download"/></svg>Export CSV</button></section>

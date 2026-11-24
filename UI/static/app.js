@@ -44,6 +44,10 @@ function actionColor(name) {
   return actionColors[Math.max(0, names.indexOf(name)) % actionColors.length];
 }
 function selectedTrack(trackId) { return $("track-filter").value === "all" || $("track-filter").value === trackId; }
+function actionText(obj) {
+  return obj.actions.map((a) => a.name).join(" · ") ||
+    (Object.hasOwn(obj,"action_source_frame") && obj.action_source_frame === null ? "Awaiting behaviour sample" : "No action label");
+}
 
 function selectedModels() {
   return {
@@ -103,6 +107,7 @@ function clearResult() {
   $("metric-tracks").textContent = "—";
   $("metric-actions").textContent = "—";
   $("metric-frames").textContent = "—";
+  $("sampled-frames-label").textContent = "Observed frames";
   $("sample-note").textContent = "Awaiting analysis";
   $("tracks-label").textContent = "Tracks observed";
   $("tracks-note").textContent = "Track segments, not unique animals";
@@ -132,31 +137,42 @@ function setResult(result, resultId) {
   if (result.classifier_id && state.config.classifiers.some((m) => m.id === result.classifier_id)) $("classifier-select").value = result.classifier_id;
   $("source-badge").hidden = false;
   $("source-badge").textContent = demo ? "Annotation demo" : result.model_name;
+  $("source-badge").title = $("source-badge").textContent;
   $("source-badge").className = `badge ${demo ? "demo-badge" : "ready"}`;
   $("overlay-kind").textContent = demo ? "ANNOTATION PREVIEW" : "MODEL PREDICTIONS";
   $("result-origin").textContent = demo ? "Ground-truth demo" : result.model_name;
+  $("result-origin").title = $("result-origin").textContent;
   $("metric-tracks").textContent = result.summary.track_count;
   $("metric-actions").textContent = result.summary.behaviour_count;
   $("metric-frames").textContent = result.summary.analysed_frames.toLocaleString();
-  $("sample-note").textContent = `Sampled every ${Number(result.sample_step_seconds.toFixed(3))}s`;
+  $("sampled-frames-label").textContent = demo ? "Annotated frames" : "Behaviour samples";
+  $("sample-note").textContent = result.overlay_frames
+    ? `Boxes: ${result.overlay_frames.length.toLocaleString()} frames · actions every ${Number(result.sample_step_seconds.toFixed(3))}s`
+    : `Sampled every ${Number(result.sample_step_seconds.toFixed(3))}s`;
   $("tracks-label").textContent = demo ? "Annotated identities" : "Tracks observed";
   $("tracks-note").textContent = demo ? "Original ChimpACT target IDs" : "Track segments, not unique animals";
   $("duration-note").textContent = result.summary.duration_note;
-  $("context-note").innerHTML = `${icon("info")}<p>${escapeHTML(demo ? "Source annotations, not predictions. Boxes appear only on exact labelled frames. Use the evidence-frame controls to inspect them." : "Overlays appear only within model-reported frame support. Anonymous tracks can fragment or switch identities.")}</p>`;
+  $("context-note").innerHTML = `${icon("info")}<p>${escapeHTML(demo ? "Source annotations, not predictions. Boxes appear only on exact labelled frames. Use the evidence-frame controls to inspect them." : result.overlay_frames ? "Boxes follow frame-specific detections. Behaviour labels update at the classifier sample rate. Anonymous tracks can fragment or switch identities." : "Overlays appear only within model-reported frame support. Anonymous tracks can fragment or switch identities.")}</p>`;
   $("track-filter").innerHTML += state.tracks.map((t) => `<option value="${escapeHTML(t.id)}">${escapeHTML(t.name)}</option>`).join("");
   $("export-button").disabled = false;
   $("previous-frame").disabled = !result.frames.length;
   $("next-frame").disabled = !result.frames.length;
   renderInsights();
   updateModelState();
-  message(demo ? "Demo mode · Showing your local ChimpACT annotations. Upload a video and connect a model to generate new predictions." : "");
+  message(demo ? "Demo mode · Showing your local ChimpACT annotations. Upload a video and select the baseline detector and classifier to generate predictions." : result.note || "");
   drawOverlay(true);
 }
 
 function observationFrame(index) {
   if (!state.result || !state.video) return null;
-  // Use only explicitly supported frame intervals. Never hold a stale box.
-  return state.result.frames.findLast((f) => f.frame_index <= index && f.end_frame > index) || null;
+  // Dense model overlays and sparse annotation demos both use supported frames.
+  const frames = state.result.overlay_frames || state.result.frames;
+  let low = 0, high = frames.length-1, found = -1;
+  while (low <= high) {
+    const mid = (low+high) >>> 1;
+    if (frames[mid].frame_index <= index) {found=mid;low=mid+1;} else high=mid-1;
+  }
+  return found >= 0 && frames[found].end_frame > index ? frames[found] : null;
 }
 
 function drawOverlay(force = false, mediaTime = null) {
@@ -193,7 +209,7 @@ function drawOverlay(force = false, mediaTime = null) {
     if ($("show-boxes").checked) ctx.strokeRect(x, y, w, h);
     const labels = [];
     if ($("show-boxes").checked) labels.push(track?.name || obj.track_id.slice(0,8));
-    if ($("show-actions").checked) labels.push(obj.actions.map((a) => a.name).join(" · ") || "No action label");
+    if ($("show-actions").checked) labels.push(actionText(obj));
     if (labels.length) {
       const label = labels.join(" / ");
       ctx.font = "500 11px Segoe UI, Arial, sans-serif";
@@ -209,7 +225,7 @@ function drawOverlay(force = false, mediaTime = null) {
   if (index !== state.frameIndex || force) {
     state.frameIndex = index;
     $("visible-count").textContent = objects.length;
-    $("live-observations").innerHTML = objects.length ? objects.map((obj) => `<article class="chimp-observation"><header><span><i class="track-dot" style="background:${trackColor(obj.track_id)}"></i>${escapeHTML(trackInfo(obj.track_id)?.name || obj.track_id.slice(0,8))}</span><small>${obj.score === null || obj.score === undefined ? "labelled" : `${Math.round(obj.score*100)}%`}</small></header><p>${escapeHTML(obj.actions.map((a) => a.name).join(" · ") || "No action label")}</p></article>`).join("") : `<div class="quiet-empty">${state.result ? "No supported observations on this exact frame. Use the evidence controls to inspect labelled frames." : "No predictions yet. Select a connected model to analyse this video."}</div>`;
+    $("live-observations").innerHTML = objects.length ? objects.map((obj) => `<article class="chimp-observation"><header><span><i class="track-dot" style="background:${trackColor(obj.track_id)}"></i>${escapeHTML(trackInfo(obj.track_id)?.name || obj.track_id.slice(0,8))}</span><small>${obj.score === null || obj.score === undefined ? "labelled" : `det. ${Math.round(obj.score*100)}%`}</small></header><p title="${obj.action_source_frame == null ? "" : `Behaviour prediction from frame ${obj.action_source_frame}${obj.action_carried_forward ? "; retained until the next classifier update" : ""}`}">${escapeHTML(actionText(obj))}</p></article>`).join("") : `<div class="quiet-empty">${state.result ? "No model detections recorded on this frame." : "No predictions yet. Select a connected model to analyse this video."}</div>`;
   }
   document.querySelectorAll(".timeline-cursor").forEach((node) => node.style.left = `${Math.min(100, video.currentTime/state.video.duration*100)}%`);
 }

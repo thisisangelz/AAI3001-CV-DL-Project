@@ -4,6 +4,8 @@ import copy
 import unittest
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
+import json
 from unittest.mock import patch
 
 from analysis import summarize, validate_result
@@ -72,6 +74,16 @@ class ObservationContractTests(unittest.TestCase):
         self.assertEqual(summary["behaviour_count"],0)
         self.assertEqual(summary["track_count"],1)
 
+    def test_track_between_classifier_samples_has_identity_but_no_invented_action(self):
+        result={"sample_step_seconds":.4,"frames":[{"frame_index":0,"objects":[]}],
+                "overlay_frames":[{"frame_index":5,"objects":[{"track_id":"brief-track", "bbox":[10,20,100,200],
+                                       "actions":[],"action_source_frame":None,"action_carried_forward":False}]}]}
+        summary=summarize(validate_result(result,self.video),self.video)
+        self.assertEqual(summary["track_count"],1)
+        self.assertEqual(summary["target_observations"],0)
+        self.assertEqual(summary["actions"],[])
+        self.assertAlmostEqual(summary["tracks"][0]["estimated_visible_seconds"],.04)
+
     def test_duration_clips_at_source_end(self):
         self.result["frames"] = [self.result["frames"][0]]
         self.result["frames"][0]["frame_index"] = 999
@@ -85,7 +97,7 @@ class JobLifecycleTests(unittest.TestCase):
         from fastapi import HTTPException
         with patch.object(app, "get_video", return_value={"filename": "input.mp4"}):
             with self.assertRaises(HTTPException) as raised:
-                app.create_run(app.RunRequest(video_id="demo", detector_id="baseline", classifier_id="baseline"))
+                app.create_run(app.RunRequest(video_id="demo", detector_id="experimental", classifier_id="baseline"))
         self.assertEqual(raised.exception.status_code, 409)
 
     def test_detector_and_classifier_choices_are_independent(self):
@@ -157,6 +169,77 @@ class JobLifecycleTests(unittest.TestCase):
                 self.assertEqual(result["classifier_id"],"classifier-b")
                 self.assertTrue((root/"runs/testjob/job.json").is_file())
                 self.assertTrue((root/"runs/testjob/result.json").is_file())
+
+
+class BaselineAdapterTests(unittest.TestCase):
+    def test_tracking_boxes_move_between_classifier_samples_without_inflating_actions(self):
+        import model_adapter
+        detections=[SimpleNamespace(frame=i,track_id=1,x1=10+i,y1=20,x2=100+i,y2=200,
+                                    detection_score=.95) for i in range(10)]
+        classified=[{"frame_index":0,"objects":[{"track_id":"1","bbox":[10,20,100,200],"score":.95,
+                      "actions":[{"id":0,"name":"moving","score":.8}]}]}]
+        overlays=model_adapter.tracking_observations(detections,classified,range(10),10)
+        self.assertEqual(overlays[5]["objects"][0]["bbox"][0],15)
+        self.assertEqual(overlays[5]["objects"][0]["action_source_frame"],0)
+        self.assertTrue(overlays[5]["objects"][0]["action_carried_forward"])
+        video={"width":720,"height":576,"frame_count":100,"fps":25,"duration":4}
+        result=validate_result({"sample_step_seconds":.4,"frames":classified,"overlay_frames":overlays},video)
+        summary=summarize(result,video)
+        self.assertEqual(summary["analysed_frames"],1)
+        self.assertEqual(summary["actions"][0]["observations"],1)
+        self.assertAlmostEqual(summary["actions"][0]["estimated_seconds"],.4)
+        self.assertAlmostEqual(summary["tracks"][0]["estimated_visible_seconds"],.4)
+
+    def test_carried_labels_expire_and_do_not_transfer_to_another_track(self):
+        import model_adapter
+        detections=[SimpleNamespace(frame=i,track_id=track,x1=10,y1=20,x2=100,y2=200,detection_score=.95)
+                    for i,track in [(0,1),(5,2),(10,1)]]
+        samples=[{"frame_index":0,"objects":[{"track_id":"1","actions":[{"id":0,"name":"moving","score":.8}]}]}]
+        overlays=model_adapter.tracking_observations(detections,samples,range(11),10)
+        self.assertEqual(overlays[1]["objects"],[])  # No invented box on a missed frame.
+        self.assertEqual(overlays[5]["objects"][0]["actions"],[])
+        self.assertEqual(overlays[10]["objects"][0]["actions"],[])
+        self.assertIsNone(overlays[10]["objects"][0]["action_source_frame"])
+
+    def test_invalid_dense_box_is_rejected(self):
+        video={"width":100,"height":100,"frame_count":10,"fps":25,"duration":.4}
+        result={"sample_step_seconds":.4,"frames":[],"overlay_frames":[{"frame_index":1,"objects":[
+            {"track_id":"1","bbox":[0,0,200,100],"actions":[]}]}]}
+        with self.assertRaises(ValueError):
+            validate_result(result,video)
+
+    def test_calibrated_moving_survives_and_empty_sampled_frames_remain(self):
+        import model_adapter
+        row = SimpleNamespace(frame=10, track_id=7, x1=10, y1=20, x2=100, y2=200,
+                              detection_score=.95, actions="moving|climbing",
+                              probabilities_json=json.dumps({"moving":.8,"climbing":.7}))
+        result = model_adapter.observations([row], [0,10,20], ("moving","climbing"))
+        self.assertEqual([f["frame_index"] for f in result],[0,10,20])
+        self.assertEqual(result[0]["objects"],[])
+        self.assertEqual(result[2]["objects"],[])
+        obj=result[1]["objects"][0]
+        self.assertEqual(obj["track_id"],"7")
+        self.assertEqual([a["id"] for a in obj["actions"]],[0,1])
+        self.assertEqual(obj["probabilities"]["moving"],.8)
+        self.assertNotIn("keypoints",obj)
+
+    def test_missing_thresholds_keep_classifier_unavailable(self):
+        import app
+        config={"classifiers":[{"id":"baseline","name":"Baseline","enabled":True,"adapter":"privi_mean",
+                                "weights":{"action_encoder":__file__,"action_head":__file__},"settings":{}}]}
+        with tempfile.TemporaryDirectory(prefix="canopy-config-test-") as folder:
+            path=Path(folder)/"models.json"
+            path.write_text(json.dumps(config),encoding="utf-8")
+            with patch.object(app,"MODEL_CONFIG",path):
+                model=app.profiles("classifiers")[0]
+        self.assertFalse(model["ready"])
+        self.assertIn("calibration",model["status"])
+
+    def test_unknown_adapter_cannot_be_enabled_by_providing_a_file(self):
+        import model_adapter
+        self.assertIsNone(model_adapter.required_weights("detectors","custom"))
+        self.assertIsNone(model_adapter.required_weights("classifiers","unimplemented"))
+        self.assertIn("thresholds",model_adapter.required_weights("classifiers","privi_mean"))
 
 
 if __name__ == "__main__":

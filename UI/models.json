@@ -2,12 +2,12 @@
   "detectors": [
     {
       "id": "baseline",
-      "name": "Baseline detector",
-      "description": "Connect your original chimp detector here.",
-      "enabled": false,
-      "adapter": "custom",
-      "weights": {"detector": null},
-      "settings": {"device": "cuda", "frame_stride": 10, "tracker": "iou"}
+      "name": "Baseline · augmented ChimpACT detector",
+      "description": "ChimpACT detection and IoU tracking on every frame; PriVi behaviour updates every 10 frames.",
+      "enabled": true,
+      "adapter": "chimpact_pose",
+      "weights": {"detector": "../data/chimpact_pose_stage1_augmented.pth"},
+      "settings": {"device": "auto", "frame_stride": 10, "tracking_stride": 1, "max_samples": null, "tracker": "iou", "score_threshold": 0.9, "nms_iou": 0.4, "tracker_iou": 0.3, "tracker_max_missed": 5}
     },
     {
       "id": "experimental",
@@ -31,13 +31,17 @@
   "classifiers": [
     {
       "id": "baseline",
-      "name": "Baseline classifier",
-      "description": "Connect your original behaviour classifier here.",
-      "enabled": false,
-      "adapter": "custom",
+      "name": "Baseline · PriVi + MLP",
+      "description": "Frozen PriVi with the trained MLP head and matching 23-class calibrated thresholds.",
+      "enabled": true,
+      "adapter": "privi_mean",
       "class_names": null,
-      "weights": {"action_encoder": null, "action_head": null},
-      "settings": {"device": "cuda"}
+      "weights": {
+        "action_encoder": "../notebooks/work/shared_privi/privi_original_with_epoch.pth",
+        "action_head": "../notebooks/work/privi_per_chimp_classifier_artifacts/mlp_head.pt",
+        "thresholds": "../notebooks/work/privi_per_chimp_classifier_artifacts/selected_action_thresholds.csv"
+      },
+      "settings": {"device": "auto"}
     },
     {
       "id": "experimental",

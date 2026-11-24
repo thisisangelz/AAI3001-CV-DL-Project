@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT.parent
 RUNTIME = Path(os.environ.get("CANOPY_RUNTIME", ROOT / "runtime")).resolve()
 DATA_ROOT = Path(os.environ.get("CANOPY_DATA_ROOT", PROJECT / "data")).resolve()
+MODEL_CONFIG = Path(os.environ.get("CANOPY_MODELS", ROOT / "models.json")).resolve()
 MAX_BYTES = int(os.environ.get("CANOPY_MAX_UPLOAD_MB", "500")) * 1024 * 1024
 DEMO_STEM = "Azibo_ObsChimp_2015_11_25_d_clip_1000_2000"
 DEMO_VIDEO = DATA_ROOT / "ChimpACT_release_v1" / "videos_full" / f"{DEMO_STEM}.mp4"
@@ -118,7 +119,7 @@ def get_video(video_id):
 
 def profiles(kind):
     """Independent detector/classifier registries, with separate readiness checks."""
-    config = json.loads((ROOT / "models.json").read_text(encoding="utf-8"))
+    config = json.loads(MODEL_CONFIG.read_text(encoding="utf-8"))
     rows = []
     for item in config[kind]:
         row = dict(item)
@@ -126,10 +127,10 @@ def profiles(kind):
         row["weights"] = weights
         if not item["enabled"]:
             reason = "Awaiting model integration"
-        elif item["adapter"] != "custom" or not model_adapter.CUSTOM_ADAPTER_IMPLEMENTED:
-            reason = "Implement model_adapter.py first"
-        elif not any(weights.values()):
-            reason = "Add at least one checkpoint path"
+        elif model_adapter.required_weights(kind, item["adapter"]) is None:
+            reason = "Awaiting inference adapter"
+        elif any(not weights.get(k) for k in model_adapter.required_weights(kind, item["adapter"])):
+            reason = "Add all required checkpoint/calibration paths"
         elif any(v and not Path(v).is_file() for v in weights.values()):
             reason = "A configured checkpoint is missing"
         else:
@@ -217,9 +218,9 @@ def execute_job(job_id, profile):
         result["summary"] = summarize(result, video)
         save_json(RUNTIME / "runs" / job_id / "result.json", result)
         update_job(job_id, status="completed", progress=100, message="Analysis complete")
-    except Exception:
+    except Exception as exc:
         LOGGER.exception("Analysis failed: %s", job_id)
-        update_job(job_id, status="failed", message="Analysis failed. Check the server terminal, model setup and video codec.")
+        update_job(job_id, status="failed", message=f"Analysis failed: {str(exc)[:500]}. Check the server terminal for details.")
 
 
 @asynccontextmanager

@@ -24,8 +24,17 @@ def validate_result(result, video, action_names=ACTION_NAMES):
     step = result.get("sample_step_seconds")
     if not finite(step) or step <= 0:
         raise ValueError("sample_step_seconds must be positive and finite.")
+    _validate_frames(result["frames"], video, action_names)
+    if "overlay_frames" in result:
+        if not isinstance(result["overlay_frames"], list):
+            raise ValueError("overlay_frames must be a list.")
+        _validate_frames(result["overlay_frames"], video, action_names)
+    return result
+
+
+def _validate_frames(frames, video, action_names):
     previous = -1
-    for frame in result["frames"]:
+    for frame in frames:
         index = frame.get("frame_index")
         if type(index) is not int or not previous < index < video["frame_count"]:
             raise ValueError("Observation frames must be unique, ordered, zero-based source frames.")
@@ -43,6 +52,9 @@ def validate_result(result, video, action_names=ACTION_NAMES):
             if not isinstance(track, str) or not track or track in identities:
                 raise ValueError("Each observation needs a distinct non-empty string track_id.")
             identities.add(track)
+            source_frame = obj.get("action_source_frame")
+            if source_frame is not None and (type(source_frame) is not int or not 0 <= source_frame <= index):
+                raise ValueError("Action provenance must reference a current or earlier source frame.")
             box = obj.get("bbox", [])
             if len(box) != 4 or not all(finite(x) for x in box):
                 raise ValueError("bbox must contain four finite XYXY pixel coordinates.")
@@ -69,7 +81,7 @@ def validate_result(result, video, action_names=ACTION_NAMES):
             for point in obj.get("keypoints", []):
                 if len(point) != 3 or not all(finite(x) for x in point):
                     raise ValueError("Keypoints must be finite [x, y, visibility] triples.")
-    return result
+
 
 
 def summarize(result, video):
@@ -77,17 +89,29 @@ def summarize(result, video):
     counts = Counter()
     seconds = defaultdict(float)
     tracks = {}
+    dense_tracking = "overlay_frames" in result
+
+    def ensure_track(key):
+        if key not in tracks:
+            tracks[key] = {"id": key, "name": f"Chimp {chr(65 + len(tracks))}" if len(tracks) < 26 else f"Track {len(tracks)+1}",
+                           "observations": 0, "estimated_visible_seconds": 0, "actions": {}}
+        return tracks[key]
+
+    # Dense tracking determines detected time and identities, including short-lived
+    # tracks that never coincide with a classifier sample. Carried labels are not counted.
+    for frame in result.get("overlay_frames", []):
+        duration = (frame["end_frame"]-frame["frame_index"])/video["fps"]
+        for obj in frame["objects"]:
+            ensure_track(obj["track_id"])["estimated_visible_seconds"] += duration
     for frame in result["frames"]:
         remaining = video["duration"] - frame["time"]
         weight = min(result["sample_step_seconds"], remaining)
         for obj in frame["objects"]:
             key = obj["track_id"]
-            if key not in tracks:
-                tracks[key] = {"id": key, "name": f"Chimp {chr(65 + len(tracks))}" if len(tracks) < 26 else f"Track {len(tracks)+1}",
-                               "observations": 0, "estimated_visible_seconds": 0, "actions": {}}
-            track = tracks[key]
+            track = ensure_track(key)
             track["observations"] += 1
-            track["estimated_visible_seconds"] += weight
+            if not dense_tracking:
+                track["estimated_visible_seconds"] += weight
             for action in obj["actions"]:
                 name = action["name"]
                 counts[name] += 1
@@ -102,7 +126,8 @@ def summarize(result, video):
         "tracks": list(tracks.values()),
         "actions": [{"name": name, "observations": n, "estimated_seconds": seconds[name]}
                     for name, n in counts.most_common()],
-        "duration_note": "Estimated from sampled observations; visibility between samples is unverified. "
+        "duration_note": ("Detected time uses frame-specific box totals; action time is estimated from classifier samples. " if dense_tracking else
+                         "Estimated from sampled observations; visibility between samples is unverified. ") +
                          "Multi-label action durations overlap and can exceed video duration. "
                          "Track IDs do not establish the number of unique animals.",
     }
