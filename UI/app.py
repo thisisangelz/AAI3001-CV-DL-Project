@@ -116,10 +116,11 @@ def get_video(video_id):
     return json.loads((path.parent / "metadata.json").read_text(encoding="utf-8"))
 
 
-def profiles():
+def profiles(kind):
+    """Independent detector/classifier registries, with separate readiness checks."""
     config = json.loads((ROOT / "models.json").read_text(encoding="utf-8"))
     rows = []
-    for item in config["models"]:
+    for item in config[kind]:
         row = dict(item)
         weights = {k: str((ROOT / v).resolve()) if v else None for k, v in item["weights"].items()}
         row["weights"] = weights
@@ -136,6 +137,27 @@ def profiles():
         row.update(ready=reason is None, status=reason or "Ready")
         rows.append(row)
     return rows
+
+
+def selected_pipeline(detector_id, classifier_id):
+    selected = {}
+    for kind, component_id in (("detectors", detector_id), ("classifiers", classifier_id)):
+        component = next((p for p in profiles(kind) if p["id"] == component_id), None)
+        label = "Detector" if kind == "detectors" else "Classifier"
+        if component is None:
+            raise HTTPException(404, f"Unknown {label.lower()} model.")
+        if not component["ready"]:
+            raise HTTPException(409, f"{label}: {component['status']}. Open Model setup for connection instructions.")
+        selected[kind] = component
+    detector, classifier = selected["detectors"], selected["classifiers"]
+    return {
+        "id": f"{detector_id}__{classifier_id}",
+        "name": f"{detector['name']} + {classifier['name']}",
+        "detector": detector, "classifier": classifier,
+        "class_names": classifier.get("class_names"),
+        "weights": {**detector["weights"], **classifier["weights"]},
+        "settings": dict(detector["settings"]),
+    }
 
 
 @lru_cache(maxsize=1)
@@ -156,15 +178,13 @@ def demo_result():
         raw_ids = annotation["behaviors"]
         if any(type(i) is not int or not 0 <= i <= 22 for i in raw_ids):
             raise ValueError("Demo annotations contain an invalid raw action ID.")
-        keypoints = annotation.get("keypoints", [])
         frame["objects"].append({
             "track_id": annotation["bbox_id_ori"], "bbox": [x, y, x+w, y+h], "score": None,
             "actions": [{"id": i, "name": ACTION_NAMES[i], "score": None} for i in sorted(set(raw_ids))],
-            "keypoints": [keypoints[i:i+3] for i in range(0, len(keypoints), 3)],
         })
     result = {"kind": "annotation_demo", "model_id": "annotation-demo", "model_name": "ChimpACT annotation demo",
               "sample_step_seconds": 10 / video["fps"], "frames": sorted(frame_map.values(), key=lambda f: f["frame_index"]),
-              "note": "Original dataset annotations, not model predictions. Boxes and poses are shown only "
+              "note": "Original dataset annotations, not model predictions. Boxes are shown only "
                       "on their exact annotated frames; no interpolation or identity inference."}
     validate_result(result, video)
     result["summary"] = summarize(result, video)
@@ -191,6 +211,9 @@ def execute_job(job_id, profile):
         validate_result(result, video, class_names)
         result["class_names"] = class_names
         result.update(kind="model", model_id=profile["id"], model_name=profile["name"], video=video)
+        for component in ("detector", "classifier"):
+            result[f"{component}_id"] = profile[component]["id"]
+            result[f"{component}_name"] = profile[component]["name"]
         result["summary"] = summarize(result, video)
         save_json(RUNTIME / "runs" / job_id / "result.json", result)
         update_job(job_id, status="completed", progress=100, message="Analysis complete")
@@ -220,7 +243,9 @@ app = FastAPI(title="Canopy · Chimpanzee behaviour workspace", lifespan=lifespa
 
 @app.get("/api/config")
 def configuration():
-    return {"models": [{k: v for k, v in row.items() if k not in {"weights", "settings", "adapter"}} for row in profiles()],
+    def public(kind):
+        return [{k: v for k, v in row.items() if k not in {"weights", "settings", "adapter"}} for row in profiles(kind)]
+    return {"detectors": public("detectors"), "classifiers": public("classifiers"),
             "demo_available": DEMO_VIDEO.is_file() and DEMO_LABELS.is_file(),
             "max_upload_mb": MAX_BYTES // (1024*1024), "action_names": ACTION_NAMES}
 
@@ -307,17 +332,14 @@ def poster(video_id: str):
 
 class RunRequest(BaseModel):
     video_id: str
-    model_id: str
+    detector_id: str
+    classifier_id: str
 
 
 @app.post("/api/runs", status_code=202)
 def create_run(payload: RunRequest):
     video = get_video(payload.video_id)
-    profile = next((p for p in profiles() if p["id"] == payload.model_id), None)
-    if profile is None:
-        raise HTTPException(404, "Unknown model profile.")
-    if not profile["ready"]:
-        raise HTTPException(409, profile["status"] + ". Open Model setup for connection instructions.")
+    profile = selected_pipeline(payload.detector_id, payload.classifier_id)
     with LOCK:
         if any(job["status"] in {"queued", "running"} for job in JOBS.values()):
             raise HTTPException(409, "One analysis is already running. Wait for it to finish.")
@@ -326,6 +348,8 @@ def create_run(payload: RunRequest):
         folder.mkdir()
         JOBS[job_id] = {"id": job_id, "video_id": payload.video_id, "filename": video["filename"],
                         "model_id": profile["id"], "model_name": profile["name"],
+                        "detector_id": profile["detector"]["id"], "detector_name": profile["detector"]["name"],
+                        "classifier_id": profile["classifier"]["id"], "classifier_name": profile["classifier"]["name"],
                         "status": "queued", "progress": 0, "message": "Waiting to start"}
         save_json(folder / "job.json", JOBS[job_id])
         save_json(folder / "profile.json", profile)
@@ -365,12 +389,12 @@ def export(result_id: str, format: str = "csv"):
         raise HTTPException(400, "Choose csv or json.")
     text = io.StringIO(newline="")
     writer = csv.writer(text)
-    writer.writerow(["source", "model", "video", "track_id", "display_name", "action",
+    writer.writerow(["source", "model", "detector", "classifier", "video", "track_id", "display_name", "action",
                      "observations", "estimated_seconds", "duration_note"])
     for track in result["summary"]["tracks"]:
         for action, values in track["actions"].items():
             # Formula-safe fields when a future adapter provides external identifiers.
-            cells = [result["kind"], result["model_name"], result["video"]["filename"], track["id"], track["name"],
+            cells = [result["kind"], result["model_name"], result.get("detector_name", ""), result.get("classifier_name", ""), result["video"]["filename"], track["id"], track["name"],
                      action, values["observations"], round(values["estimated_seconds"], 3), result["summary"]["duration_note"]]
             writer.writerow(["'"+x if isinstance(x, str) and x.startswith(("=", "+", "-", "@")) else x for x in cells])
     return Response(text.getvalue(), media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="canopy-behaviour-summary.csv"'})

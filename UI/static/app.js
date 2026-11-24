@@ -45,18 +45,26 @@ function actionColor(name) {
 }
 function selectedTrack(trackId) { return $("track-filter").value === "all" || $("track-filter").value === trackId; }
 
+function selectedModels() {
+  return {
+    detector: state.config?.detectors.find((m) => m.id === $("detector-select").value),
+    classifier: state.config?.classifiers.find((m) => m.id === $("classifier-select").value),
+  };
+}
+
 function updateModelState() {
-  const id = $("model-select").value;
-  const demo = id === "annotation-demo";
-  const model = state.config?.models.find((m) => m.id === id);
-  const ready = !demo && Boolean(model?.ready);
-  $("model-status").textContent = demo ? "Dataset annotations" : model?.status || "Unavailable";
+  const {detector, classifier} = selectedModels();
+  const ready = Boolean(detector?.ready && classifier?.ready);
+  $("model-status").textContent = ready ? "Both models ready" : "Models not connected";
   $("model-status").className = `badge ${ready ? "ready" : "neutral"}`;
+  $("detector-status").textContent = detector?.status || "Choose a detector";
+  $("classifier-status").textContent = classifier?.status || "Choose a classifier";
   $("run-button").disabled = state.busy || !state.video || !ready;
-  $("run-button").title = demo ? "Use Explore demo to view the reference annotations." : ready ? "Run the selected pipeline on this video" : "Connect this model in Model setup first";
+  $("run-button").title = ready ? "Run the selected detector and classifier on this video" : "Connect both models in Model setup first";
   $("upload-button").disabled = state.busy;
   $("load-demo").disabled = state.busy || !state.config?.demo_available;
-  $("model-select").disabled = state.busy;
+  $("detector-select").disabled = state.busy;
+  $("classifier-select").disabled = state.busy;
 }
 
 function setVideo(metadata) {
@@ -119,7 +127,9 @@ function setResult(result, resultId) {
   state.tracks = result.summary.tracks;
   if (state.video?.id !== result.video.id) setVideo(result.video);
   const demo = result.kind === "annotation_demo";
-  $("model-select").value = result.model_id;
+  // Demo/legacy results have no independent model selection to restore.
+  if (result.detector_id && state.config.detectors.some((m) => m.id === result.detector_id)) $("detector-select").value = result.detector_id;
+  if (result.classifier_id && state.config.classifiers.some((m) => m.id === result.classifier_id)) $("classifier-select").value = result.classifier_id;
   $("source-badge").hidden = false;
   $("source-badge").textContent = demo ? "Annotation demo" : result.model_name;
   $("source-badge").className = `badge ${demo ? "demo-badge" : "ready"}`;
@@ -171,7 +181,6 @@ function drawOverlay(force = false, mediaTime = null) {
   const offsetX = (rect.width - playbackWidth * scale) / 2;
   const offsetY = (rect.height - playbackHeight * scale) / 2;
   ctx.lineWidth = 1.7;
-  const edges = [[0,1],[1,2],[0,3],[3,4],[0,5],[5,10],[10,11],[11,12],[5,13],[13,14],[14,15],[6,7],[6,8],[6,9]];
   for (const obj of objects) {
     const colour = trackColor(obj.track_id);
     const track = trackInfo(obj.track_id);
@@ -195,15 +204,6 @@ function drawOverlay(force = false, mediaTime = null) {
       ctx.fillRect(labelX, labelY, labelWidth, 21);
       ctx.save();ctx.beginPath();ctx.rect(labelX+5,labelY,labelWidth-9,21);ctx.clip();
       ctx.fillStyle = "#1e352b";ctx.fillText(label, labelX+7, labelY+14);ctx.restore();
-    }
-    if ($("show-pose").checked && obj.keypoints?.length === 16) {
-      ctx.lineWidth = 1.2;
-      for (const [a,b] of edges) {
-        const pa = obj.keypoints[a], pb = obj.keypoints[b];
-        if (pa[2] > 0 && pb[2] > 0) {ctx.beginPath();ctx.moveTo(offsetX+pa[0]*scale,offsetY+pa[1]*scale);ctx.lineTo(offsetX+pb[0]*scale,offsetY+pb[1]*scale);ctx.stroke();}
-      }
-      ctx.fillStyle = colour;
-      for (const [px,py,vis] of obj.keypoints) if (vis > 0) {ctx.beginPath();ctx.arc(offsetX+px*scale,offsetY+py*scale,2,0,Math.PI*2);ctx.fill();}
     }
   }
   if (index !== state.frameIndex || force) {
@@ -306,9 +306,9 @@ async function uploadVideo(file) {
       xhr.send(file);
     });
     clearResult();setVideo(metadata);
-    $("model-select").value = state.config.models.find((m) => m.ready)?.id || state.config.models[0]?.id || "annotation-demo";
     $("overlay-kind").textContent = "SOURCE VIDEO";
-    message(state.config.models.some((m) => m.ready) ? "Video ready. Run your selected model to begin analysis." : "Video uploaded and ready to preview. Connect your baseline or experimental pipeline in Model setup to analyse it.");
+    const {detector, classifier} = selectedModels();
+    message(detector?.ready && classifier?.ready ? "Video ready. Run your selected detector and classifier to begin analysis." : "Video uploaded and ready to preview. Connect your detector and classifier in Model setup to analyse it.");
     localStorage.removeItem("canopy-active-run");
     toast("Video uploaded successfully.");
   } catch (error) { message(error.message, true); }
@@ -344,13 +344,13 @@ async function runAnalysis() {
   if (!state.video || state.busy) return;
   try {
     message("");
-    const job = await api("/api/runs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({video_id:state.video.id,model_id:$("model-select").value})});
+    const job = await api("/api/runs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({video_id:state.video.id,detector_id:$("detector-select").value,classifier_id:$("classifier-select").value})});
     await monitorJob(job.id);
   } catch(error) {message(error.message,true);}
 }
 
 function showModels() {
-  $("model-cards").innerHTML = state.config.models.map((model) => `<article class="model-card"><header><h3>${escapeHTML(model.name)}</h3><span class="badge ${model.ready ? "ready" : "neutral"}">${escapeHTML(model.status)}</span></header><p>${escapeHTML(model.description)}</p></article>`).join("");
+  $("model-cards").innerHTML = [["Detectors",state.config.detectors],["Classifiers",state.config.classifiers]].map(([label,models]) => `<section class="model-group"><h3>${label}</h3>${models.map((model) => `<article class="model-card"><header><h3>${escapeHTML(model.name)}</h3><span class="badge ${model.ready ? "ready" : "neutral"}">${escapeHTML(model.status)}</span></header><p>${escapeHTML(model.description)}</p></article>`).join("")}</section>`).join("");
   $("models-dialog").showModal();
 }
 
@@ -358,12 +358,13 @@ $("load-demo").addEventListener("click",loadDemo);
 ["upload-button","empty-upload"].forEach((id) => $(id).addEventListener("click",() => $("video-file").click()));
 $("video-file").addEventListener("change",(event) => uploadVideo(event.target.files[0]));
 $("run-button").addEventListener("click",runAnalysis);
-$("model-select").addEventListener("change",() => {
+["detector-select","classifier-select"].forEach((id) => $(id).addEventListener("change",() => {
   updateModelState();
-  const id = $("model-select").value;
-  const model = state.config.models.find((m) => m.id === id);
-  message(model && !model.ready ? `${model.name} is awaiting integration. ${state.result ? `The video and insights currently show ${state.result.model_name}. ` : ""}Open Model setup to connect it.` : state.result && id !== state.result.model_id ? `Results shown: ${state.result.model_name}. Run the selected model to replace these results.` : "");
-});
+  const {detector, classifier} = selectedModels();
+  const unavailable = [detector, classifier].filter((m) => m && !m.ready).map((m) => m.name);
+  const resultNote = state.result ? `Results currently shown: ${state.result.model_name}. ` : "";
+  message(unavailable.length ? `${resultNote}${unavailable.join(" and ")} awaiting integration. Open Model setup to connect them.` : state.result ? `${resultNote}Run analysis to apply the selected detector and classifier.` : "");
+}));
 ["open-models","model-details"].forEach((id) => $(id).addEventListener("click",showModels));
 $("open-runs").addEventListener("click",async () => {try {await refreshRuns();$("runs-dialog").showModal();}catch(error){message(error.message,true);}});
 document.querySelectorAll(".close-dialog").forEach((button) => button.addEventListener("click",() => button.closest("dialog").close()));
@@ -387,7 +388,7 @@ $("playback-speed").addEventListener("change",() => $("video").playbackRate=Numb
 $("fullscreen").addEventListener("click",() => {if(document.fullscreenElement)document.exitFullscreen();else $("video-stage").requestFullscreen?.().catch(() => toast("Fullscreen is unavailable in this browser."));});
 $("previous-frame").addEventListener("click",() => stepEvidence(-1));
 $("next-frame").addEventListener("click",() => stepEvidence(1));
-["show-boxes","show-actions","show-pose"].forEach((id) => $(id).addEventListener("change",() => drawOverlay(true)));
+["show-boxes","show-actions"].forEach((id) => $(id).addEventListener("change",() => drawOverlay(true)));
 $("track-filter").addEventListener("change",renderInsights);
 $("timeline").addEventListener("click",(event) => {const button=event.target.closest(".timeline-mark");if(button)seekToFrame(Number(button.dataset.frame));});
 $("track-table").addEventListener("click",(event) => {const button=event.target.closest(".inspect-track");if(!button)return;$("track-filter").value=button.dataset.track;renderInsights();const frame=state.result.frames.find((f)=>f.objects.some((o)=>o.track_id===button.dataset.track));if(frame)seekToFrame(frame.frame_index);$("video-stage").scrollIntoView({behavior:"smooth",block:"center"});});
@@ -410,7 +411,9 @@ window.addEventListener("drop",(event) => event.preventDefault());
 async function initialize() {
   try {
     state.config=await api("/api/config");
-    $("model-select").innerHTML = (state.config.demo_available ? '<option value="annotation-demo">ChimpACT annotation demo</option>' : "") + state.config.models.map((m) => `<option value="${escapeHTML(m.id)}">${escapeHTML(m.name)}</option>`).join("");
+    for (const [id,models] of [["detector-select",state.config.detectors],["classifier-select",state.config.classifiers]]) {
+      $(id).innerHTML = models.map((m) => `<option value="${escapeHTML(m.id)}">${escapeHTML(m.name)}</option>`).join("");
+    }
     $("upload-limit").textContent=state.config.max_upload_mb;
     updateModelState();await refreshRuns();
     const jobs=await api("/api/runs");
@@ -420,7 +423,7 @@ async function initialize() {
     if(saved){try{const result=await api(`/api/runs/${saved}/result`);setResult(result,saved);return;}catch{localStorage.removeItem("canopy-active-run");}}
     const lastVideo=localStorage.getItem("canopy-active-video");
     if(lastVideo && lastVideo!=="demo"){
-      try{clearResult();setVideo(await api(`/api/videos/${lastVideo}`));$("model-select").value=state.config.models.find((m)=>m.ready)?.id||state.config.models[0]?.id;updateModelState();message("Your uploaded video has been restored. Select a connected model to analyse it.");return;}
+      try{clearResult();setVideo(await api(`/api/videos/${lastVideo}`));updateModelState();message("Your uploaded video has been restored. Select a connected detector and classifier to analyse it.");return;}
       catch{localStorage.removeItem("canopy-active-video");}
     }
     if(state.config.demo_available)await loadDemo();

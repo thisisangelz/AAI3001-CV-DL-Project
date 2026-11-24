@@ -21,8 +21,12 @@ def run_inference(
 ) -> dict:
     """Return normalized observations for the original input video.
 
-    profile['id'] selects baseline vs experimental. profile['weights'] contains
-    validated absolute checkpoint paths; profile['settings'] contains parameters.
+    profile['detector'] and profile['classifier'] contain the INDEPENDENT choices:
+    each has its own id, weights (validated absolute paths) and settings.
+    Dispatch detection by profile['detector']['id'], classification by
+    profile['classifier']['id']. The combined profile['id'] identifies the pair.
+    profile['settings'] retains the detector's tracking/sampling configuration;
+    classifier-specific settings remain in profile['classifier']['settings'].
     report_progress(0..99, 'message') updates the dashboard while inference runs.
     Write any model-specific intermediate files only inside output_dir.
 

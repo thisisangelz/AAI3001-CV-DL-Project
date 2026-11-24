@@ -85,8 +85,43 @@ class JobLifecycleTests(unittest.TestCase):
         from fastapi import HTTPException
         with patch.object(app, "get_video", return_value={"filename": "input.mp4"}):
             with self.assertRaises(HTTPException) as raised:
-                app.create_run(app.RunRequest(video_id="demo", model_id="baseline"))
+                app.create_run(app.RunRequest(video_id="demo", detector_id="baseline", classifier_id="baseline"))
         self.assertEqual(raised.exception.status_code, 409)
+
+    def test_detector_and_classifier_choices_are_independent(self):
+        import app
+        def components(kind):
+            return [{"id": name, "name": name, "ready": True, "weights": {kind: name},
+                     "settings": {"tracker": "iou"} if kind == "detectors" else {"head": name},
+                     "class_names": ["moving"]} for name in ("baseline", "experimental")]
+        with patch.object(app, "profiles", side_effect=components):
+            first = app.selected_pipeline("baseline", "baseline")
+            changed_classifier = app.selected_pipeline("baseline", "experimental")
+            changed_detector = app.selected_pipeline("experimental", "baseline")
+        self.assertEqual(first["detector"], changed_classifier["detector"])
+        self.assertEqual(first["classifier"], changed_detector["classifier"])
+        self.assertNotEqual(first["id"], changed_classifier["id"])
+        self.assertNotEqual(first["id"], changed_detector["id"])
+        self.assertEqual(changed_classifier["settings"]["tracker"], "iou")
+        self.assertEqual(changed_classifier["classifier"]["settings"]["head"], "experimental")
+
+    def test_ready_detector_does_not_bypass_unready_classifier(self):
+        import app
+        from fastapi import HTTPException
+        def components(kind):
+            return [{"id": "baseline", "ready": kind == "detectors", "status": "Awaiting model integration"}]
+        with patch.object(app, "profiles", side_effect=components), self.assertRaises(HTTPException) as raised:
+            app.selected_pipeline("baseline", "baseline")
+        self.assertEqual(raised.exception.status_code, 409)
+        self.assertIn("Classifier:", raised.exception.detail)
+
+    def test_public_configuration_separates_model_types(self):
+        import app
+        config = app.configuration()
+        self.assertGreaterEqual(len(config["detectors"]), 2)
+        self.assertGreaterEqual(len(config["classifiers"]), 2)
+        self.assertNotIn("weights", config["detectors"][0])
+        self.assertNotIn("weights", config["classifiers"][0])
 
     def test_external_path_cannot_be_requested_as_video_id(self):
         import app
@@ -99,7 +134,9 @@ class JobLifecycleTests(unittest.TestCase):
     def test_adapter_job_persists_a_valid_result_and_progress(self):
         import app
         video = {"id":"test", "filename":"input.mp4", "width":100,"height":100,"fps":25,"frame_count":25,"duration":1}
-        profile = {"id":"test", "name":"Test fixture", "class_names":None}
+        profile = {"id":"test", "name":"Test fixture", "class_names":None,
+                   "detector":{"id":"detector-a", "name":"Test detector"},
+                   "classifier":{"id":"classifier-b", "name":"Test classifier"}}
         job = {"id":"testjob", "video_id":"test", "status":"queued"}
         def fake_adapter(path, output, config, progress):
             progress(50,"Test observation")
@@ -116,6 +153,8 @@ class JobLifecycleTests(unittest.TestCase):
                 result=app.get_result("testjob")
                 self.assertEqual(result["summary"]["track_count"],0)
                 self.assertEqual(result["model_id"],"test")
+                self.assertEqual(result["detector_id"],"detector-a")
+                self.assertEqual(result["classifier_id"],"classifier-b")
                 self.assertTrue((root/"runs/testjob/job.json").is_file())
                 self.assertTrue((root/"runs/testjob/result.json").is_file())
 

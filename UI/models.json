@@ -1,32 +1,63 @@
 {
-  "models": [
+  "detectors": [
     {
       "id": "baseline",
-      "name": "Baseline pipeline",
-      "description": "Your reference detector, IoU tracker and behaviour classifier.",
+      "name": "Baseline detector",
+      "description": "Connect your original chimp detector here.",
       "enabled": false,
       "adapter": "custom",
-      "class_names": null,
-      "weights": {
-        "detector": null,
-        "action_encoder": null,
-        "action_head": null
-      },
+      "weights": {"detector": null},
       "settings": {"device": "cuda", "frame_stride": 10, "tracker": "iou"}
     },
     {
       "id": "experimental",
-      "name": "Experimental pipeline",
-      "description": "Connect the model selected from your comparison experiments.",
+      "name": "Detector candidate A",
+      "description": "Placeholder for a detector from your model comparison.",
+      "enabled": false,
+      "adapter": "custom",
+      "weights": {"detector": null},
+      "settings": {"device": "cuda", "frame_stride": 10, "tracker": "iou"}
+    },
+    {
+      "id": "candidate-b",
+      "name": "Detector candidate B",
+      "description": "Placeholder for another detector to compare.",
+      "enabled": false,
+      "adapter": "custom",
+      "weights": {"detector": null},
+      "settings": {"device": "cuda", "frame_stride": 10, "tracker": "iou"}
+    }
+  ],
+  "classifiers": [
+    {
+      "id": "baseline",
+      "name": "Baseline classifier",
+      "description": "Connect your original behaviour classifier here.",
       "enabled": false,
       "adapter": "custom",
       "class_names": null,
-      "weights": {
-        "detector": null,
-        "action_encoder": null,
-        "action_head": null
-      },
-      "settings": {"device": "cuda", "frame_stride": 10, "tracker": "iou"}
+      "weights": {"action_encoder": null, "action_head": null},
+      "settings": {"device": "cuda"}
+    },
+    {
+      "id": "experimental",
+      "name": "Classifier candidate A",
+      "description": "Placeholder for an experimental behaviour classifier.",
+      "enabled": false,
+      "adapter": "custom",
+      "class_names": null,
+      "weights": {"action_encoder": null, "action_head": null},
+      "settings": {"device": "cuda"}
+    },
+    {
+      "id": "candidate-b",
+      "name": "Classifier candidate B",
+      "description": "Placeholder for another behaviour classifier to compare.",
+      "enabled": false,
+      "adapter": "custom",
+      "class_names": null,
+      "weights": {"action_encoder": null, "action_head": null},
+      "settings": {"device": "cuda"}
     }
   ]
 }

@@ -1,7 +1,7 @@
 # Canopy · Chimpanzee behaviour dashboard
 
-A local-first video workspace with selectable pipeline profiles, video upload,
-frame-aligned boxes/IDs/actions, optional 16-keypoint skeletons, a clickable
+A local-first video workspace with independent detector and classifier selection, video upload,
+frame-aligned boxes/IDs/actions, a clickable
 behaviour timeline, per-track statistics, CSV export and saved model runs.
 Everything for this UI, including local uploads and generated results, stays here.
 
@@ -32,9 +32,11 @@ uploads or analysis. No Node/npm build or internet connection is needed at runti
   is available. The demo is loaded from the dataset without copying/modifying it.
 - Inspect an exact evidence frame, filter by chimp, toggle overlays, inspect
   sample-based statistics, and export the demo's statistics.
-- Select Baseline or Experimental from the required model dropdown.
+- Select a detector and a classifier independently from two separate dropdowns.
+  Each offers Baseline, Candidate A and Candidate B placeholders. Identification
+  and track-ID display retain the existing behaviour. No skeleton output is required.
 - Real inference, progress, saved runs, resuming the UI after page refresh, and
-  exports are wired through an adapter. Both model profiles initially show
+  exports are wired through an adapter. All model placeholders initially show
   **Awaiting model integration** and cannot run until connected.
 
 The annotation demo is **ground truth, not model output**. It only works with its
@@ -49,21 +51,26 @@ that a chimp is absent. The original dataset is optional for the upload workspac
 
 Only **two files** need model-specific edits:
 
-1. **models.json**: rename/add model profiles, supply checkpoint paths, set the
+1. **models.json**: rename/add entries under `detectors` and `classifiers`, supply
+   checkpoint paths for each component, set the
    device/tracker settings, and set `enabled` to `true` when ready. Relative paths
    are resolved from `UI`; `../data/example.pth` points into the existing project.
    At least one checkpoint must be configured. Every non-null checkpoint path is
    validated before a model becomes selectable for inference.
-   `class_names: null` selects the corrected native ChimpACT order. If your final
+   For classifiers, `class_names: null` selects the corrected native ChimpACT order. If your final
    model uses a different merged taxonomy, supply its ordered class-name list
    explicitly; its class indices must then be zero-based within that list.
-2. **model_adapter.py**: implement `run_inference(...)`, dispatch by `profile['id']`,
-   and set `CUSTOM_ADAPTER_IMPLEMENTED = True`. Load ML dependencies inside this
+2. **model_adapter.py**: implement `run_inference(...)`,
+   and set `CUSTOM_ADAPTER_IMPLEMENTED = True`. Dispatch detection with
+   `profile['detector']['id']` and classification with `profile['classifier']['id']`.
+   Each component has its own `weights` and `settings`. Load ML dependencies inside this
    function (or lazily cached loaders), not when starting the interface. Preserve
    the calibrated IoU tracker when integrating the existing baseline.
 
 The adapter receives the original video path, a per-run output directory, a
-profile with absolute checkpoint paths, and a progress callback. Connect the
+combined profile containing both selected components and their absolute checkpoint
+paths, and a progress callback. Each job and result records the detector and
+classifier IDs/names separately; CSV exports also include both names. Connect the
 existing detector/tracker/action pipeline here, rather than retraining it.
 The older PriVi CLI in `notebooks/predict_privi_raw_video.py` can supply baseline
 predictions; convert its output fields into this contract. It is not invoked
@@ -81,15 +88,14 @@ return {
             "track_id": "anonymous-track-1",  # stable tracker ID, string
             "bbox": [100, 80, 240, 300],      # original-image XYXY pixels
             "score": 0.96,
-            "actions": [{"id": 0, "name": "moving", "score": 0.83}],
-            "keypoints": []                  # optional [x, y, visibility] triples
+            "actions": [{"id": 0, "name": "moving", "score": 0.83}]
         }]
     }]
 }
 ```
 
 Return all sampled frames, including an empty `objects` list for a frame with no
-detections. IDs and names must match the profile's explicit `class_names`, or the
+detections. IDs and names must match the classifier's explicit `class_names`, or the
 default native 23-class ChimpACT taxonomy in `analysis.py`: model index 0 = moving,
 22 = displaying. Never silently shift indices. Do not label empty actions as background.
 Return full-frame coordinates, reversing any resizing/letterboxing done by the
