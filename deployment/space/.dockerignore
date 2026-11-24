@@ -1,0 +1,16 @@
+*
+!Dockerfile
+!requirements-serving.txt
+!UI/
+!UI/**
+!notebooks/
+!notebooks/**
+!calibration/
+!calibration/**
+**/__pycache__
+**/*.pyc
+**/*.pt
+**/*.pth
+**/*.safetensors
+**/.env*
+UI/runtime

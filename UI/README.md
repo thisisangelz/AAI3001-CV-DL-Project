@@ -1,0 +1,218 @@
+# Canopy · Chimpanzee behaviour dashboard
+
+A local-first video workspace with independent detector and classifier selection, video upload,
+frame-aligned boxes/IDs/actions, a clickable
+behaviour timeline, per-track statistics, CSV export and saved model runs.
+Everything for this UI, including local uploads and generated results, stays here.
+
+## Run locally
+
+From the **project root**, using your project's Python environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r UI\requirements.txt
+.\.venv\Scripts\python.exe -B UI\app.py
+```
+
+For a fresh RTX 4060 environment, install the CUDA build before the other
+requirements (the existing project environment already has these versions):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu118
+```
+
+Open **http://127.0.0.1:8000**. Stop the server with Ctrl+C.
+If the port is occupied, add `--port 8001`.
+This application uses a Python server; opening index.html directly will not connect
+uploads or analysis. No Node/npm build or internet connection is needed at runtime.
+
+## What works now
+
+- Upload or drop a video; preview, seek, adjust speed and enter fullscreen.
+- Videos with unsupported browser codecs (including the source demo's FMP4)
+  receive a cached, silent H.264 playback copy inside `runtime/preview/`.
+  Original resolution/content and frame timing are retained (an odd dimension
+  receives at most one padding pixel); decoding verifies the frame count/FPS.
+  Inference always receives the original file. No source video is overwritten.
+  Creating the first preview can take a moment; repeated playback reuses it.
+- Explore the built-in **annotation demo** if the original local ChimpACT sample
+  is available. The demo is loaded from the dataset without copying/modifying it.
+- Inspect an exact evidence frame, filter by chimp, toggle overlays, inspect
+  sample-based statistics, and export the demo's statistics.
+- Select a detector and a classifier independently from two separate dropdowns.
+  The baseline entries are connected; Candidates A and B remain disabled placeholders.
+  Identification and track-ID display retain the existing behaviour. No skeleton
+  output is required by the UI.
+- Real baseline inference, progress, saved runs, refresh recovery and CSV exports
+  work through the existing calibrated IoU/PriVi pipeline. Weight loading is lazy;
+  opening the dashboard alone does not allocate GPU model memory.
+
+## Test the connected baseline
+
+The registry references existing files; it does not copy or modify them:
+
+- `data/chimpact_pose_stage1_augmented.pth`: augmented ChimpACT detector.
+- `notebooks/work/shared_privi/privi_original_with_epoch.pth`: prepared PriVi backbone.
+- `notebooks/work/privi_per_chimp_classifier_artifacts/mlp_head.pt`: MLP head.
+- `notebooks/work/privi_per_chimp_classifier_artifacts/selected_action_thresholds.csv`:
+  matching validation-calibrated thresholds.
+
+Upload a short chimp video, select **Baseline · augmented ChimpACT detector** and
+**Baseline · PriVi + MLP**, then click **Run analysis**. Device `auto` uses CUDA
+when available, otherwise CPU. During playback, boxes use frame-specific
+detections. Behaviour labels are refreshed at the classifier sample rate; use
+the evidence controls to inspect those exact classifier samples. The detector is a pose-trained model, but only its boxes/scores are used;
+skeletons are not exported to the UI.
+
+The default configuration detects/tracks the **full video on every frame**
+(`tracking_stride: 1`) and classifies behaviour every 10 frames (`frame_stride: 10`),
+with `settings.max_samples: null` (no behaviour-sample limit). Omitting the limit
+also means unlimited sampling. At 25 fps, behaviour updates are 0.4 seconds apart.
+Raw boxes are freshly detected on every frame; the latest behaviour labels are retained
+only for the same track and expire after one classifier interval. Missing detections
+produce no box. Playback shows only the recorded frame-specific detections. Detector
+processing is more expensive than the previous stride-10 detector configuration.
+The IoU algorithm is preserved; missed-update tolerance is scaled to retain its
+approximate calibrated time allowance at the denser tracking rate. For example, a 40-second/1,000-frame video produces 100
+behaviour samples from frame 0 through frame 990 (39.6 seconds), plus 1,000
+frame-specific detection/tracking results through the final frame.
+
+For an optional short smoke test, set the baseline detector's `max_samples` to
+`30`: this stops at frame 290 (11.6 seconds at 25 fps). Classifier context can
+include nearby source frames outside the centre-frame range. The UI explicitly
+identifies limited runs. Set the value back to `null` for full-video sampling,
+then run analysis again; saved limited results are not automatically extended.
+Longer videos require more inference time.
+
+The older Mac handover's temporary-config command explicitly sets
+`baseline["settings"]["max_samples"] = 30`. That older bundle's adapter also uses
+`int(settings.get("max_samples", 120))`, which cannot accept `None`. Both its
+adapter and temporary override must be updated; changing only the override to
+`None` would fail. The updated adapter resolves the optional value first and
+passes `None` through to `build_sampling_plan` for unlimited sampling. Use this
+checkout's integration for the current two-dropdown UI. Updating this checkout
+does not change an existing ZIP or a separate temporary configuration.
+
+Verified locally on 24 November 2026 using the original
+`Azibo_ObsChimp_2015_11_25_d_clip_1000_2000.mp4`: upload → real CUDA inference →
+overlays → CSV export passed. Thirty samples produced 73 target observations and
+5 track segments in 27.6 seconds, with 1,266 MB peak PyTorch CUDA allocation.
+These are integration results, not behaviour accuracy or unique-animal counts.
+The adapter is adapted from the team's ChimpWatch handover and reuses the existing
+baseline's detection, cropping, classification and calibration functions.
+
+The annotation demo is **ground truth, not model output**. It only works with its
+known source video; uploaded videos never receive fabricated boxes/actions.
+The demo uses file-name frame indices × 10, XYWH-to-XYXY conversion, original
+`bbox_id_ori` identities, and native action IDs 0..22. Raw ID 0 remains moving.
+Sparse boxes are visible only on their exact observed source frames. Use the
+previous/next evidence buttons to inspect them. Missing boxes are not evidence
+that a chimp is absent. The original dataset is optional for the upload workspace.
+
+## Connect the final models
+
+Only **two files** need model-specific edits:
+
+1. **models.json**: rename/add entries under `detectors` and `classifiers`, supply
+   checkpoint paths for each component, set the
+   device/tracker settings, and set `enabled` to `true` when ready. Relative paths
+   are resolved from `UI`; `../data/example.pth` points into the existing project.
+   Every file required by the selected adapter must be present, including classifier
+   thresholds. Every non-null path is checked before a model becomes ready.
+   For classifiers, `class_names: null` selects the corrected native ChimpACT order. If your final
+   model uses a different merged taxonomy, supply its ordered class-name list
+   explicitly; its class indices must then be zero-based within that list.
+2. **model_adapter.py**: add the new adapter to `REQUIRED_WEIGHTS` and its dispatch
+   in `run_inference(...)`. The connected baseline uses detector adapter
+   `chimpact_pose` and classifier adapter `privi_mean`. Each is selected through
+   its own `profile['detector']` or `profile['classifier']` component.
+   Each component has its own `weights` and `settings`. Load ML dependencies inside this
+   function (or lazily cached loaders), not when starting the interface. Preserve
+   the calibrated IoU tracker when integrating the existing baseline.
+
+The adapter receives the original video path, a per-run output directory, a
+combined profile containing both selected components and their absolute checkpoint
+paths, and a progress callback. Each job and result records the detector and
+classifier IDs/names separately; CSV exports also include both names. Connect the
+existing detector/tracker/action pipeline here, rather than retraining it.
+The adapter calls the baseline functions in `notebooks/predict_privi_raw_video.py`
+and converts their output to this contract. No features or classifiers are retrained.
+
+Minimal adapter result (example structure only):
+
+```python
+return {
+    "sample_step_seconds": 0.4,  # actual inference sampling period
+    "frames": [{
+        "frame_index": 0,      # zero-based frame in the ORIGINAL input
+        "end_frame": 1,        # exclusive; default is frame_index + 1
+        "objects": [{
+            "track_id": "anonymous-track-1",  # stable tracker ID, string
+            "bbox": [100, 80, 240, 300],      # original-image XYXY pixels
+            "score": 0.96,
+            "actions": [{"id": 0, "name": "moving", "score": 0.83}]
+        }]
+    }]
+}
+```
+
+Return all sampled frames, including an empty `objects` list for a frame with no
+detections. IDs and names must match the classifier's explicit `class_names`, or the
+default native 23-class ChimpACT taxonomy in `analysis.py`: model index 0 = moving,
+22 = displaying. Never silently shift indices. Do not label empty actions as background.
+Return full-frame coordinates, reversing any resizing/letterboxing done by the
+detector. Never claim supported overlay intervals for frames where the tracked
+position is unknown. The optional end_frame permits dense tracked predictions
+with explicitly supported validity. The player does not interpolate/extrapolate
+box positions or hide short-lived tracks.
+
+The baseline now additionally returns `overlay_frames`, containing frame-specific
+boxes/IDs and `action_source_frame` / `action_carried_forward` metadata. The
+player uses those dense overlays while the timeline and action statistics continue
+to use `frames` (the classifier samples). Detected time sums the dense per-frame
+box support. Carried action labels never add extra action observations or inflate
+action durations. Tracks appearing only between classifier samples still receive
+display IDs and detected-time totals, with no invented behaviour labels. The
+annotation demo and old saved results remain sparse; rerun model analysis to obtain
+the new continuous overlays.
+
+### Raw detection display
+
+The player displays the recorded model boxes on each supported frame, including
+short-lived detections. There is no position estimation, gap filling, or track
+suppression in the frontend. A missed detection therefore produces no box.
+Behaviour labels can retain the last classifier prediction within their documented
+sample interval, but box positions always come from the detector on that frame.
+Saved model outputs, statistics and exports are unchanged by this display policy.
+
+
+## Files and local data
+
+- `app.py`: FastAPI routes, streaming upload, queued inference and run persistence.
+- `analysis.py`: observation validation, class mapping and statistics.
+- `static/`: the complete responsive dashboard, with no external fonts/assets.
+- `runtime/`: generated automatically; local uploads and per-run results. Ignored
+  by `UI/.gitignore`; completed results persist across server restarts. Interrupted
+  model jobs are marked interrupted and can be rerun; partial inference itself
+  is not checkpoint-resumed. Uploads are retained until you remove them locally.
+- `test_dashboard.py`: small, meaningful contract/statistics tests.
+
+Tests: `.\.venv\Scripts\python.exe -B -m unittest discover -s UI -p test_dashboard.py`
+
+## Later cloud deployment
+
+The frontend uses relative `/api/...` URLs and the backend is an ASGI application.
+Run `uvicorn app:app --app-dir UI --host 0.0.0.0 --port 8000 --workers 1` in a
+GPU-capable service with your model environment. Configurable environment variables:
+`CANOPY_DATA_ROOT`, `CANOPY_RUNTIME`, `CANOPY_MODELS` (alternate registry path),
+`CANOPY_MAX_UPLOAD_MB` (default 500), `PORT`.
+Run one worker because the local inference queue is process-local and serializes
+GPU jobs. Before a shared public deployment, add user authentication/authorization,
+upload retention, persistent/object storage and a durable worker queue. This
+version is configured for trusted local use, not a multi-user public service.
+
+The team's older deployment ZIP expects a single `models` list and a `model_id`
+request. This UI uses independent `detectors`/`classifiers` registries and
+`POST /api/runs` takes `video_id`, `detector_id`, `classifier_id`. Update the cloud
+registry/adapter/staging source to this version instead of replacing UI with the
+old bundled copy. Share weights privately, not in Git or the Docker build context.

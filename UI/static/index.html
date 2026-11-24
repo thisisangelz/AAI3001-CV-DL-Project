@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d34">
+  <meta name="description" content="A video-first workspace for chimpanzee detection, tracking and behaviour analysis.">
+  <title>Canopy · Chimpanzee behaviour workspace</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23173d34'/%3E%3Cpath d='M9 24C9 8 16 7 25 7c0 12-5 15-13 15M10 22l10-10' stroke='%23d5efa5' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 20C5 6 11 4 21 4c0 11-5 15-13 15M5 20 16 9"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7M12 7v5l3 2"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m8 4 13 8-13 8z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol>
+    <symbol id="film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+    <symbol id="focus" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><rect x="8" y="8" width="8" height="8" rx="2"/></symbol>
+    <symbol id="activity" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L20 5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="previous" viewBox="0 0 24 24"><path d="M5 4v16m14-16L7 12l12 8z"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M19 4v16M5 4l12 8-12 8z"/></symbol>
+  </svg>
+
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Canopy home"><span class="brand-mark"><svg><use href="#leaf"/></svg></span>canopy<span class="brand-period">.</span></a>
+    <div class="sidebar-caption">BEHAVIOUR WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <a class="nav-item active" href="#workspace" aria-current="page" aria-label="Video analysis"><svg><use href="#grid"/></svg><span>Video analysis</span></a>
+      <button class="nav-item" id="open-runs" aria-label="Saved runs"><svg><use href="#history"/></svg><span>Saved runs</span><span class="nav-count" id="run-count">0</span></button>
+      <button class="nav-item" id="open-models" aria-label="Model setup"><svg><use href="#layers"/></svg><span>Model setup</span></button>
+    </nav>
+    <div class="sidebar-note"><span class="note-label">A CLOSER LOOK</span><p>From movement to meaning.</p><span>Observe, compare and explore chimpanzee behaviour.</span><svg class="sidebar-leaf"><use href="#leaf"/></svg></div>
+    <div class="sidebar-bottom"><span class="local-label"><i></i>Local workspace</span><span>AAI3001 · Computer Vision</span></div>
+  </aside>
+
+  <main id="workspace">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Video analysis</strong></div><div class="research-label">CHIMPANZEE RESEARCH <span class="avatar">YC</span></div></header>
+    <section class="page-heading"><div><div class="eyebrow">OBSERVE. UNDERSTAND. COMPARE.</div><h1>A window into their world.</h1><p>Explore chimpanzee movement and behaviour, one video at a time.</p></div><button class="button secondary" id="load-demo"><svg><use href="#film"/></svg>Explore demo</button></section>
+
+    <section class="model-toolbar" aria-label="Analysis setup">
+      <div class="model-field"><span class="field-icon"><svg><use href="#focus"/></svg></span><label for="detector-select">Detector model<select id="detector-select" aria-label="Detector model"><option value="">Loading detectors…</option></select><small id="detector-status" class="component-status">Locates chimpanzees</small></label></div>
+      <div class="model-field"><span class="field-icon"><svg><use href="#activity"/></svg></span><label for="classifier-select">Classifier model<select id="classifier-select" aria-label="Classifier model"><option value="">Loading classifiers…</option></select><small id="classifier-status" class="component-status">Recognises behaviours</small></label></div>
+      <div class="model-state"><span id="model-status" class="badge neutral">Loading workspace</span><button class="text-button" id="model-details">View setup</button></div>
+      <div class="toolbar-actions"><input type="file" id="video-file" accept=".mp4,.mov,.webm,.m4v,video/mp4,video/webm,video/quicktime" hidden><button class="button secondary" id="upload-button"><svg><use href="#upload"/></svg>Upload video</button><button class="button primary" id="run-button" disabled><svg><use href="#play"/></svg>Run analysis</button></div>
+    </section>
+    <div id="message" class="message" role="status" hidden></div>
+    <div id="progress-panel" class="progress-panel" hidden><div><span id="progress-message">Preparing analysis</span><strong id="progress-label">0%</strong></div><progress id="progress" value="0" max="100">0%</progress></div>
+
+    <section class="workspace-grid" aria-label="Video and live observations">
+      <div class="video-panel panel">
+        <div class="panel-heading video-heading"><div><span class="small-label">VIDEO WORKSPACE</span><h2 id="video-title">Your next observation starts here</h2></div><span class="badge demo-badge" id="source-badge" hidden>Annotation demo</span></div>
+        <div class="video-stage" id="video-stage">
+          <video id="video" preload="metadata" playsinline muted aria-label="Chimpanzee source video"></video>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <div class="video-top-label" id="video-top-label" hidden><span id="overlay-kind">ANNOTATION PREVIEW</span><span id="frame-label">FRAME 0</span></div>
+          <div class="empty-video" id="empty-video"><span class="empty-icon"><svg><use href="#film"/></svg></span><h3>Bring your fieldwork into focus.</h3><p>Drop a video here, or choose one from your computer.</p><button class="button light" id="empty-upload">Choose a video</button><span class="upload-formats">MP4, MOV, WebM, M4V · up to <span id="upload-limit">500</span> MB</span></div>
+          <div class="drop-overlay" id="drop-overlay" hidden><svg><use href="#upload"/></svg><strong>Drop your video to open it</strong></div>
+        </div>
+        <div class="player-controls"><button class="icon-button" id="play-button" aria-label="Play video" disabled><svg><use href="#play"/></svg></button><span id="current-time" class="player-time">00:00</span><input id="seek" type="range" min="0" max="100" step="0.01" value="0" aria-label="Video position" disabled><span id="duration" class="player-time">00:00</span><select id="playback-speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button class="icon-button" id="fullscreen" aria-label="Enter fullscreen"><svg><use href="#expand"/></svg></button></div>
+        <div class="overlay-toolbar"><div class="overlay-toggles"><label><input id="show-boxes" type="checkbox" checked><span>Boxes & IDs</span></label><label><input id="show-actions" type="checkbox" checked><span>Actions</span></label></div><div class="evidence-controls"><span>Evidence frame</span><button class="icon-button small" id="previous-frame" aria-label="Previous observed frame" disabled><svg><use href="#previous"/></svg></button><button class="icon-button small" id="next-frame" aria-label="Next observed frame" disabled><svg><use href="#next"/></svg></button></div></div>
+      </div>
+
+      <aside class="observation-panel panel"><div class="panel-heading"><h2>At a glance</h2><svg class="muted-icon"><use href="#focus"/></svg></div><div class="session-meta"><div><span>Source</span><strong id="session-source">No video selected</strong></div><div><span>Resolution</span><strong id="session-resolution">—</strong></div><div><span>Frame rate</span><strong id="session-fps">—</strong></div></div><div class="observations-heading"><h3>In this frame</h3><span id="visible-count" class="count-pill">0</span></div><div id="live-observations" class="live-observations"><div class="quiet-empty">Open a demo or analyse a video to explore target observations.</div></div><div class="context-note" id="context-note"><svg><use href="#info"/></svg><p>Model profiles are ready to connect when your final weights are selected.</p></div></aside>
+    </section>
+
+    <section class="metrics" aria-label="Analysis overview">
+      <article class="metric-card"><span class="metric-icon"><svg><use href="#focus"/></svg></span><div><span id="tracks-label">Tracks observed</span><strong id="metric-tracks">—</strong><small id="tracks-note">Track segments, not unique animals</small></div></article>
+      <article class="metric-card"><span class="metric-icon amber"><svg><use href="#activity"/></svg></span><div><span>Behaviours observed</span><strong id="metric-actions">—</strong><small>Multiple labels can co-occur</small></div></article>
+      <article class="metric-card"><span class="metric-icon blue"><svg><use href="#clock"/></svg></span><div><span>Video duration</span><strong id="metric-duration">—</strong><small id="metric-frame-count">Original source video</small></div></article>
+      <article class="metric-card"><span class="metric-icon violet"><svg><use href="#film"/></svg></span><div><span id="sampled-frames-label">Observed frames</span><strong id="metric-frames">—</strong><small id="sample-note">Awaiting analysis</small></div></article>
+    </section>
+
+    <section class="insights-heading"><div><div class="eyebrow">THE BIGGER PICTURE</div><h2>Behaviour insights</h2></div><button class="button secondary" id="export-button" disabled><svg><use href="#download"/></svg>Export CSV</button></section>
+    <div class="insights-grid">
+      <section class="panel timeline-panel"><div class="panel-heading"><div><h3>Activity timeline</h3><p>Explore sampled behaviours across the video.</p></div><label class="visually-hidden" for="track-filter">Filter by chimp</label><select id="track-filter"><option value="all">All chimps</option></select></div><div id="timeline" class="timeline"><div class="quiet-empty">Your behaviour timeline will appear after analysis.</div></div><div id="timeline-legend" class="timeline-legend"></div><div class="panel-footnote"><svg><use href="#info"/></svg><span>Click an observation to inspect its exact source frame. Gaps are unobserved.</span></div></section>
+      <section class="panel distribution-panel"><div class="panel-heading"><div><h3>Behaviour distribution</h3><p>Share of target observations</p></div></div><div id="distribution" class="distribution"><div class="quiet-empty">No behaviour observations yet.</div></div><div class="panel-footnote"><span>Multi-label percentages may total more than 100%.</span></div></section>
+    </div>
+    <section class="panel track-panel"><div class="panel-heading"><div><h3>Individual track summary</h3><p>Estimated action time for each observed track.</p></div><span id="result-origin" class="badge neutral">Awaiting analysis</span></div><div class="table-scroll"><table><thead><tr><th>Target</th><th>Observed behaviours</th><th>Observations</th><th>Estimated visible time</th><th></th></tr></thead><tbody id="track-table"><tr><td colspan="5" class="quiet-empty">Analyse a video to see per-track statistics.</td></tr></tbody></table></div><p id="duration-note" class="duration-note">Statistics will be derived from your selected pipeline's observations.</p></section>
+    <footer class="page-footer"><span><svg><use href="#leaf"/></svg>Canopy · Built for closer observation</span><span>Chimpanzee behaviour research workspace</span></footer>
+  </main>
+
+  <dialog id="models-dialog"><div class="dialog-header"><div><div class="eyebrow">COMPARE YOUR MODELS</div><h2>Model setup</h2></div><button class="icon-button close-dialog" aria-label="Close model setup"><svg><use href="#close"/></svg></button></div><p class="dialog-intro">Choose the detector and behaviour classifier independently. Keep one fixed while changing the other to compare models on the same video.</p><div id="model-cards"></div><div class="integration-note"><h3>Where to connect your models</h3><ol><li>Set the detector and classifier names, checkpoint paths and settings in <code>UI/models.json</code>.</li><li>Connect both selected components in <code>UI/model_adapter.py</code> using the shared observation format.</li><li>Enable each component and restart the dashboard.</li></ol><p>The demo displays source annotations. It does not run a detector or predict behaviour for uploaded videos.</p></div></dialog>
+  <dialog id="runs-dialog"><div class="dialog-header"><div><div class="eyebrow">YOUR ANALYSIS HISTORY</div><h2>Saved runs</h2></div><button class="icon-button close-dialog" aria-label="Close saved runs"><svg><use href="#close"/></svg></button></div><p class="dialog-intro">Completed runs are saved locally. Reopen different model results for the same video to compare.</p><div id="runs-list"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+--- a/UI/app.py
++++ b/UI/app.py
+@@ -24,13 +24,14 @@
+ 
+ import model_adapter
+ from analysis import ACTION_NAMES, summarize, validate_result
++from registry import resolve_pipeline, weight_status
+ 
+ 
+ ROOT = Path(__file__).resolve().parent
+ PROJECT = ROOT.parent
+ RUNTIME = Path(os.environ.get("CANOPY_RUNTIME", ROOT / "runtime")).resolve()
+ DATA_ROOT = Path(os.environ.get("CANOPY_DATA_ROOT", PROJECT / "data")).resolve()
+-MODEL_CONFIG = Path(os.environ.get("CANOPY_MODELS", ROOT / "models.json")).resolve()
++MODEL_CONFIG = Path(os.getenv("CANOPY_MODELS") or os.getenv("CHIMPWATCH_MODELS") or ROOT / "models.json").resolve()
+ MAX_BYTES = int(os.environ.get("CANOPY_MAX_UPLOAD_MB", "500")) * 1024 * 1024
+ DEMO_STEM = "Azibo_ObsChimp_2015_11_25_d_clip_1000_2000"
+ DEMO_VIDEO = DATA_ROOT / "ChimpACT_release_v1" / "videos_full" / f"{DEMO_STEM}.mp4"
+@@ -123,18 +124,16 @@
+     rows = []
+     for item in config[kind]:
+         row = dict(item)
+-        weights = {k: str((ROOT / v).resolve()) if v else None for k, v in item["weights"].items()}
+-        row["weights"] = weights
++        weights = item["weights"]
++        required = model_adapter.required_weights(kind, item["adapter"])
+         if not item["enabled"]:
+             reason = "Awaiting model integration"
+-        elif model_adapter.required_weights(kind, item["adapter"]) is None:
++        elif required is None:
+             reason = "Awaiting inference adapter"
+-        elif any(not weights.get(k) for k in model_adapter.required_weights(kind, item["adapter"])):
++        elif not all(weights.get(key) for key in required):
+             reason = "Add all required checkpoint/calibration paths"
+-        elif any(v and not Path(v).is_file() for v in weights.values()):
+-            reason = "A configured checkpoint is missing"
+         else:
+-            reason = None
++            reason = weight_status(weights)
+         row.update(ready=reason is None, status=reason or "Ready")
+         rows.append(row)
+     return rows
+@@ -205,6 +204,8 @@
+         with LOCK:
+             job = dict(JOBS[job_id])
+         video = get_video(job["video_id"])
++        update_job(job_id, progress=2, message="Checking selected checkpoint files")
++        profile = resolve_pipeline(profile)
+         result = model_adapter.run_inference(resolve_video(job["video_id"]), RUNTIME / "runs" / job_id,
+                                             profile, lambda percent, message: update_job(
+                                                 job_id, progress=max(1, min(99, int(percent))), message=str(message)))
+@@ -240,6 +241,11 @@
+ 
+ 
+ app = FastAPI(title="Canopy · Chimpanzee behaviour workspace", lifespan=lifespan)
++
++
++@app.get("/healthz")
++def health():
++    return {"status": "ok"}
+ 
+ 
+ @app.get("/api/config")
