@@ -78,6 +78,16 @@ An artifact can be a local path (absolute or relative to `UI/`) or a Hub object 
 - `GET /healthz` checks startup. `GET /api/config` exposes separate detector and classifier lists and their readiness. Checkpoint access and compatibility are verified during the run.
 - `POST /api/videos` accepts a raw video body and an `X-Filename` header.
 - `POST /api/runs` accepts `{"video_id":"…","detector_id":"baseline","classifier_id":"baseline"}` and returns a job ID. Poll `GET /api/runs/{id}`, then get `GET /api/runs/{id}/result` when complete.
-- The shipped combination uses `chimpact_pose` and `privi_mean`. The existing mean-pooled PriVi adapter accepts the baseline-compatible linear or MLP head format. A different head needs its matching class order and threshold CSV. Other architectures need an inference adapter. Unfinished entries stay disabled.
+- The classifier uses the `privi_mean` adapter. The existing mean-pooled PriVi adapter accepts the baseline-compatible linear or MLP head format. A different head needs its matching class order and threshold CSV. Other architectures need an inference adapter. Unfinished entries stay disabled.
 
-The seven detector comparisons on `wy` are YOLO26 n/s/m, Faster R-CNN MobileNet/ResNet and RF-DETR Nano/Small. These are chimp-box detectors and need tracker and behaviour-head choices to form Canopy pipelines. The tracked classifier experiments also include attentive, logistic regression, kNN, LightGBM and ensemble variants with separate inference requirements. The team still needs to select the presentation profiles and supply their inference artifacts before they can be enabled. The experimental placeholder stays disabled until that selection is made.
+## Trained detector options
+
+The baseline ChimpACT detector and the PriVi classifier are still available. To enable the three additional detectors, include the following files in the same private model repository, then set the Space's `CHIMPWATCH_MODEL_REVISION` to the commit containing them.
+
+| Dropdown option | Path in the model repository |
+| --- | --- |
+| Faster R-CNN MobileNet | `detectors/fasterrcnn_mobile_best.pt` |
+| YOLO26n | `detectors/yolo26n_best.pt` |
+| RF-DETR Small | `detectors/rfdetr_small_merged512_best.pth` |
+
+The two benchmark checkpoints restore their saved model state and use the benchmark's 512-pixel preprocessing. The native RF-DETR loader restores the saved one-class configuration. All three send original-image boxes and scores to the existing IoU tracker and can be paired with **Baseline · PriVi + MLP**. Their confidence threshold starts at 0.50. Set a detector's `score_threshold` to the operating point chosen by the team after reviewing results. Use the same short clip to check each detector and the original baseline after deployment.

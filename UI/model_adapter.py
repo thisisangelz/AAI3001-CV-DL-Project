@@ -13,11 +13,12 @@ import sys
 import time
 
 from analysis import ACTION_NAMES
+from detector_runtime import COMPARISON_DETECTORS, load_comparison_detector
 
 
 PROJECT = Path(__file__).resolve().parent.parent
 REQUIRED_WEIGHTS = {
-    "detectors": {"chimpact_pose": ("detector",)},
+    "detectors": {name: ("detector",) for name in ("chimpact_pose", *COMPARISON_DETECTORS)},
     "classifiers": {"privi_mean": ("action_encoder", "action_head", "thresholds")},
 }
 
@@ -93,9 +94,10 @@ def tracking_observations(detections, action_frames, frame_indices, action_strid
 
 
 def run_inference(video_path, output_dir, profile, report_progress):
-    """Reuse calibrated ChimpACT detector → IoU → frozen PriVi → MLP inference."""
+    """Track predictions from the selected detector and classify with PriVi."""
     detector_profile, classifier_profile = profile["detector"], profile["classifier"]
-    if detector_profile["adapter"] != "chimpact_pose" or classifier_profile["adapter"] != "privi_mean":
+    detector_kind = detector_profile["adapter"]
+    if not required_weights("detectors", detector_kind) or classifier_profile["adapter"] != "privi_mean":
         raise ValueError("This detector/classifier combination has no inference adapter yet.")
     # Script and uvicorn entrypoints may initially have only UI on sys.path.
     if str(PROJECT) not in sys.path:
@@ -138,12 +140,22 @@ def run_inference(video_path, output_dir, profile, report_progress):
         pipeline.torch.cuda.reset_peak_memory_stats(device)
 
     report_progress(15, f"Detecting and tracking {len(tracking_frames)} frames on {device}")
-    detector = pipeline._load_pose_model(Path(detector_profile["weights"]["detector"]), device)
+    checkpoint = Path(detector_profile["weights"]["detector"])
+    score_threshold = float(settings.get("score_threshold", .9))
+    if detector_kind == "chimpact_pose":
+        detector = pipeline._load_pose_model(checkpoint, device)
+        frame_device = device
+        nms_iou = float(settings.get("nms_iou", .4))
+    else:
+        detector = load_comparison_detector(detector_kind, checkpoint, device, score_threshold)
+        # The comparison models apply their own RGB preprocessing and box filtering.
+        frame_device = pipeline.torch.device("cpu")
+        nms_iou = 1.0
+
     try:
         detections = pipeline._detect_and_track(
-            Path(video_path), detector, device, tracking_frames,
-            score_threshold=float(settings.get("score_threshold", .9)),
-            nms_iou=float(settings.get("nms_iou", .4)),
+            Path(video_path), detector, frame_device, tracking_frames,
+            score_threshold=score_threshold, nms_iou=nms_iou,
             tracker_iou=float(settings.get("tracker_iou", .3)),
             # Calibration counted missed action-sample updates. Preserve its
             # approximate time allowance when updating the same IoU tracker more often.
@@ -181,7 +193,7 @@ def run_inference(video_path, output_dir, profile, report_progress):
 
     limited = sampled_end < metadata["frame_count"]
     last_time = frames[-1] / metadata["fps"]
-    note = (f"Baseline tracked {len(tracking_frames)} video frames and classified {len(frames)} "
+    note = (f"Tracked {len(tracking_frames)} video frames and classified {len(frames)} "
             f"behaviour samples at stride {stride}; last behaviour sample {last_time:.2f}s. "
             + ("A sample limit is enabled; the rest of the video has not been analysed. " if limited
                else "Tracking spans the full video. ")

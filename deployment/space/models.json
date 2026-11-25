@@ -24,33 +24,69 @@
       }
     },
     {
-      "id": "experimental",
-      "name": "Detector candidate A",
-      "description": "Placeholder for a detector from your model comparison.",
-      "enabled": false,
-      "adapter": "custom",
+      "id": "fasterrcnn_mobile",
+      "name": "Faster R-CNN MobileNet",
+      "description": "Trained on the merged chimpanzee dataset at 512 pixels. Uses the shared IoU tracker.",
+      "enabled": true,
+      "adapter": "fasterrcnn_mobile",
       "weights": {
-        "detector": null
+        "detector": {
+          "filename": "detectors/fasterrcnn_mobile_best.pt"
+        }
       },
       "settings": {
-        "device": "cuda",
+        "device": "auto",
         "frame_stride": 10,
-        "tracker": "iou"
+        "tracking_stride": 1,
+        "max_samples": 30,
+        "tracker": "iou",
+        "score_threshold": 0.5,
+        "tracker_iou": 0.3,
+        "tracker_max_missed": 5
       }
     },
     {
-      "id": "candidate-b",
-      "name": "Detector candidate B",
-      "description": "Placeholder for another detector to compare.",
-      "enabled": false,
-      "adapter": "custom",
+      "id": "yolo26n",
+      "name": "YOLO26n",
+      "description": "Trained on the merged chimpanzee dataset at 512 pixels. Uses the shared IoU tracker.",
+      "enabled": true,
+      "adapter": "yolo26n",
       "weights": {
-        "detector": null
+        "detector": {
+          "filename": "detectors/yolo26n_best.pt"
+        }
       },
       "settings": {
-        "device": "cuda",
+        "device": "auto",
         "frame_stride": 10,
-        "tracker": "iou"
+        "tracking_stride": 1,
+        "max_samples": 30,
+        "tracker": "iou",
+        "score_threshold": 0.5,
+        "tracker_iou": 0.3,
+        "tracker_max_missed": 5
+      }
+    },
+    {
+      "id": "rfdetr_small",
+      "name": "RF-DETR Small",
+      "description": "Trained on the merged chimpanzee dataset at 512 pixels. Uses the shared IoU tracker.",
+      "enabled": true,
+      "adapter": "rfdetr_small",
+      "weights": {
+        "detector": {
+          "filename": "detectors/rfdetr_small_merged512_best.pth"
+        }
+      },
+      "settings": {
+        "device": "auto",
+        "frame_stride": 10,
+        "tracking_stride": 1,
+        "max_samples": 30,
+        "tracker": "iou",
+        "score_threshold": 0.5,
+        "tracker_iou": 0.3,
+        "tracker_max_missed": 5
       }
     }
   ],
