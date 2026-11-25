@@ -1,0 +1,8 @@
+head (ranked on validation),val AP (well supported),test AP (well supported),val macro AP,test macro AP,tied with best (val)?,setting chosen on val,parameters,seconds per run
+ensemble_linear_attentive,0.406 ± 0.039,0.345 ± 0.030,0.319,0.270,best,mean of saved linear and attentive probabilities,n/a,0.0
+logistic_regression,0.396 ± 0.000,0.354 ± 0.000,0.307,0.274,tied,C=0.1,"21,525",12.9
+mlp,0.366 ± 0.018,0.375 ± 0.004,0.296,0.293,below,best epoch 13,"538,647",11.5
+attentive,0.363 ± 0.060,0.293 ± 0.041,0.295,0.236,tied,best epoch 8 (v2 run),"220,759",0.0
+linear,0.355 ± 0.008,0.343 ± 0.014,0.282,0.268,below,best epoch 1 (v2 run),"25,623",0.0
+knn,0.334 ± 0.000,0.314 ± 0.000,0.259,0.244,below,k=25,n/a,0.3
+lightgbm,0.310 ± 0.013,0.338 ± 0.021,0.239,0.263,below,300 trees,n/a,97.7

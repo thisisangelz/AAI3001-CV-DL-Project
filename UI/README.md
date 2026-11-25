@@ -53,12 +53,24 @@ The registry references existing files; it does not copy or modify them:
 
 - `data/chimpact_pose_stage1_augmented.pth`: augmented ChimpACT detector.
 - `notebooks/work/shared_privi/privi_original_with_epoch.pth`: prepared PriVi backbone.
-- `notebooks/work/privi_per_chimp_classifier_artifacts/mlp_head.pt`: MLP head.
-- `notebooks/work/privi_per_chimp_classifier_artifacts/selected_action_thresholds.csv`:
-  matching validation-calibrated thresholds.
+- `notebooks/work/v3_final_models/privi_logreg.pt`: the classifier v3 head. Copy it from the
+  team Drive, `classifier_v3_phase_a/full/final_models/privi_logreg.pt` (80 KB).
 
 Upload a short chimp video, select **Baseline · augmented ChimpACT detector** and
-**Baseline · PriVi + MLP**, then click **Run analysis**. Device `auto` uses CUDA
+**Classifier v3 · PriVi + logistic regression**, then click **Run analysis**.
+
+### Classifier v3
+
+`v3_classifier.py` (adapter `v3_privi`) is the behaviour classifier trained on chimp_merge_v3:
+one behaviour per chimp out of 16 classes, from frozen PriVi features and a head refitted on all
+19 train + validation recordings (`notebooks/classifier_v3_final_models.ipynb`). Each tracked chimp
+on each classified frame gets a clip cut exactly like the v3 training windows: 16 frames over 0.8 s
+around the frame, one square crop (the union of the chimp's tracked boxes over those frames,
+longest side x 1.3), resized to 224 x 224. This is why the classifier needs tracking on the frames
+around each classified frame (the default `tracking_stride: 1` provides it). The result shows the
+most probable behaviour, and each observation also carries all 16 probabilities. No thresholds are
+used. The old PriVi + MLP classifier (23 classes, several labels at once) was trained before v3
+and is no longer listed; its `privi_mean` adapter is kept for older registries. Device `auto` uses CUDA
 when available, otherwise CPU. During playback, boxes use frame-specific
 detections. Behaviour labels are refreshed at the classifier sample rate; use
 the evidence controls to inspect those exact classifier samples. The detector is a pose-trained model, but only its boxes/scores are used;

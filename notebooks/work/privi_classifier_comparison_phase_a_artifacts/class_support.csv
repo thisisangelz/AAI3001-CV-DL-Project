@@ -1,0 +1,24 @@
+action_id,action,group,train_positives,val_positives,test_positives,well_supported
+1,moving,Locomotion,318,38,64,True
+2,climbing,Locomotion,84,70,14,True
+3,resting,Locomotion,1590,201,247,True
+4,sleeping,Locomotion,461,4,9,True
+5,solitary object playing,Object Interaction,728,81,121,True
+6,eating,Object Interaction,261,52,42,True
+7,manipulating object,Object Interaction,43,12,16,True
+8,grooming,Social Interaction,255,58,42,True
+9,being groomed,Social Interaction,226,61,39,True
+10,aggressing,Social Interaction,3,36,1,False
+11,embracing,Social Interaction,411,6,16,True
+12,begging,Social Interaction,0,40,5,False
+13,being begged from,Social Interaction,1,42,5,False
+14,taking object,Social Interaction,7,7,0,False
+15,losing object,Social Interaction,7,7,0,False
+16,carrying,Social Interaction,29,5,10,True
+17,being carried,Social Interaction,24,5,5,True
+18,nursing,Social Interaction,68,20,10,True
+19,being nursed,Social Interaction,61,10,10,True
+20,playing,Social Interaction,311,49,41,True
+21,touching,Social Interaction,289,86,126,True
+22,erection,Others,0,0,1,False
+23,displaying,Others,4,36,53,False
