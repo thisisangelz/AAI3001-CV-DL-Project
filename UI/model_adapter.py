@@ -18,6 +18,7 @@ from v3_classifier import ADAPTER_WEIGHTS as V3_ADAPTERS
 
 
 PROJECT = Path(__file__).resolve().parent.parent
+TRACKER_CALIBRATION_STRIDE = 10  # Original calibration counted misses every ten source frames.
 REQUIRED_WEIGHTS = {
     "detectors": {name: ("detector",) for name in ("chimpact_pose", *COMPARISON_DETECTORS)},
     # Classifier v3 (single label, 16 classes): see v3_classifier.py for the four adapters.
@@ -117,6 +118,11 @@ def tracking_observations(detections, action_frames, frame_indices, action_strid
     return output
 
 
+def tracker_missed_updates(settings, tracking_stride):
+    """Preserve the calibrated track lifetime independently of behaviour cadence."""
+    return math.ceil(int(settings.get("tracker_max_missed", 5)) * TRACKER_CALIBRATION_STRIDE / tracking_stride)
+
+
 def run_inference(video_path, output_dir, profile, report_progress):
     """Track predictions from the selected detector and classify with PriVi."""
     detector_profile, classifier_profile = profile["detector"], profile["classifier"]
@@ -133,7 +139,7 @@ def run_inference(video_path, output_dir, profile, report_progress):
     settings = detector_profile["settings"]
     classifier_settings = classifier_profile["settings"]
     metadata = pipeline._video_metadata(video_path)
-    stride = int(settings.get("frame_stride", 10))
+    stride = int(settings.get("frame_stride", 1))
     tracking_stride = int(settings.get("tracking_stride", 1))
     maximum = settings.get("max_samples")
     maximum = int(maximum) if maximum is not None else None
@@ -188,9 +194,9 @@ def run_inference(video_path, output_dir, profile, report_progress):
             Path(video_path), detector, frame_device, tracking_frames,
             score_threshold=score_threshold, nms_iou=nms_iou,
             tracker_iou=float(settings.get("tracker_iou", .3)),
-            # Calibration counted missed action-sample updates. Preserve its
-            # approximate time allowance when updating the same IoU tracker more often.
-            tracker_max_missed=math.ceil(int(settings.get("tracker_max_missed", 5))*stride/tracking_stride),
+            # Keep the original stride-10 calibration budget when behaviour cadence changes.
+            # Missing detections keep an association alive; they never produce a displayed box.
+            tracker_max_missed=tracker_missed_updates(settings, tracking_stride),
             tracker_type="iou", tracker_center_distance=.5,
             tracker_high_threshold=.9, tracker_low_iou=.1,
         )
@@ -239,7 +245,9 @@ def run_inference(video_path, output_dir, profile, report_progress):
             f"behaviour samples at stride {stride}; last behaviour sample {last_time:.2f}s. "
             + ("A sample limit is enabled; the rest of the video has not been analysed. " if limited
                else "Tracking spans the full video. ")
-            + "Boxes use frame-specific detections. Behaviour labels are retained between classifier updates for the same track.")
+            + "Boxes use frame-specific detections. "
+            + ("Behaviour is classified on every detected frame." if stride == 1 else
+               "Behaviour labels are retained between classifier updates for the same track."))
     action_observations = (v3_observations(rows, frames, class_names) if classifier_kind in V3_ADAPTERS
                            else observations(rows, frames, class_names))
     return {

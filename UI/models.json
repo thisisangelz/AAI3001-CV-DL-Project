@@ -3,11 +3,11 @@
     {
       "id": "baseline",
       "name": "Baseline · augmented ChimpACT detector",
-      "description": "ChimpACT detection and IoU tracking on every frame; PriVi behaviour updates every 10 frames.",
+      "description": "ChimpACT detection and IoU tracking on every frame; Behaviour updates on every detected frame.",
       "enabled": true,
       "adapter": "chimpact_pose",
       "weights": {"detector": "../data/chimpact_pose_stage1_augmented.pth"},
-      "settings": {"device": "auto", "frame_stride": 10, "tracking_stride": 1, "max_samples": null, "tracker": "iou", "score_threshold": 0.9, "nms_iou": 0.4, "tracker_iou": 0.3, "tracker_max_missed": 5}
+      "settings": {"device": "auto", "frame_stride": 1, "tracking_stride": 1, "max_samples": null, "tracker": "iou", "score_threshold": 0.9, "nms_iou": 0.4, "tracker_iou": 0.3, "tracker_max_missed": 5}
     },
     {
       "id": "experimental",
@@ -16,7 +16,7 @@
       "enabled": false,
       "adapter": "custom",
       "weights": {"detector": null},
-      "settings": {"device": "cuda", "frame_stride": 10, "tracker": "iou"}
+      "settings": {"device": "cuda", "frame_stride": 1, "tracker": "iou"}
     },
     {
       "id": "candidate-b",
@@ -25,7 +25,7 @@
       "enabled": false,
       "adapter": "custom",
       "weights": {"detector": null},
-      "settings": {"device": "cuda", "frame_stride": 10, "tracker": "iou"}
+      "settings": {"device": "cuda", "frame_stride": 1, "tracker": "iou"}
     }
   ],
   "classifiers": [

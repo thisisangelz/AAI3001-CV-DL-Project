@@ -3,7 +3,7 @@
     {
       "id": "baseline",
       "name": "Baseline \u00b7 augmented ChimpACT detector",
-      "description": "ChimpACT detection and IoU tracking on every frame; PriVi behaviour updates every 10 frames.",
+      "description": "ChimpACT detection and IoU tracking on every frame; Behaviour updates on every detected frame.",
       "enabled": true,
       "adapter": "chimpact_pose",
       "weights": {
@@ -13,9 +13,9 @@
       },
       "settings": {
         "device": "auto",
-        "frame_stride": 10,
+        "frame_stride": 1,
         "tracking_stride": 1,
-        "max_samples": 30,
+        "max_samples": null,
         "tracker": "iou",
         "score_threshold": 0.9,
         "nms_iou": 0.4,
@@ -36,9 +36,9 @@
       },
       "settings": {
         "device": "auto",
-        "frame_stride": 10,
+        "frame_stride": 1,
         "tracking_stride": 1,
-        "max_samples": 30,
+        "max_samples": null,
         "tracker": "iou",
         "score_threshold": 0.5,
         "tracker_iou": 0.3,
@@ -58,9 +58,9 @@
       },
       "settings": {
         "device": "auto",
-        "frame_stride": 10,
+        "frame_stride": 1,
         "tracking_stride": 1,
-        "max_samples": 30,
+        "max_samples": null,
         "tracker": "iou",
         "score_threshold": 0.5,
         "tracker_iou": 0.3,
@@ -80,9 +80,9 @@
       },
       "settings": {
         "device": "auto",
-        "frame_stride": 10,
+        "frame_stride": 1,
         "tracking_stride": 1,
-        "max_samples": 30,
+        "max_samples": null,
         "tracker": "iou",
         "score_threshold": 0.5,
         "tracker_iou": 0.3,

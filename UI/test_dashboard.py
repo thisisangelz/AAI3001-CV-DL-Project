@@ -172,6 +172,59 @@ class JobLifecycleTests(unittest.TestCase):
 
 
 class BaselineAdapterTests(unittest.TestCase):
+
+    def test_default_registries_process_the_full_video_every_frame(self):
+        root = Path(__file__).resolve().parent.parent
+        paths = [root / "UI/models.json", root / "deployment/space/models.json"]
+        for path in paths:
+            if not path.exists():  # A staged bundle contains only the copied UI registry.
+                continue
+            registry = json.loads(path.read_text(encoding="utf-8"))
+            for detector in registry["detectors"]:
+                if not detector["enabled"]:
+                    continue
+                with self.subTest(registry=str(path), detector=detector["id"]):
+                    self.assertIsNone(detector["settings"]["max_samples"])
+                    self.assertEqual(detector["settings"]["frame_stride"], 1)
+                    self.assertEqual(detector["settings"]["tracking_stride"], 1)
+
+    def test_classifier_cadence_does_not_shorten_the_calibrated_tracker_lifetime(self):
+        import model_adapter
+        for action_stride in (1, 10):
+            settings = {"frame_stride": action_stride, "tracker_max_missed": 5}
+            with self.subTest(action_stride=action_stride):
+                self.assertEqual(model_adapter.tracker_missed_updates(settings, 1), 50)
+                self.assertEqual(model_adapter.tracker_missed_updates(settings, 2), 25)
+
+    def test_every_frame_uses_its_own_behaviour_and_detection_without_filling_a_miss(self):
+        import model_adapter
+        detections = [
+            SimpleNamespace(frame=i, track_id=1, x1=10+i, y1=20, x2=50+i, y2=70,
+                            detection_score=.95)
+            for i in (0, 1, 3)
+        ]
+        samples = [
+            {"frame_index": i, "objects": ([{"track_id": "1", "bbox": [10+i, 20, 50+i, 70],
+                "score": .95, "actions": [
+                {"id": label, "name": name, "score": .9}]}] if i != 2 else [])}
+            for i, label, name in [(0, 0, "moving"), (1, 2, "resting"),
+                                    (2, 0, "moving"), (3, 1, "climbing")]
+        ]
+        overlays = model_adapter.tracking_observations(detections, samples, range(4), 1)
+        self.assertEqual(overlays[2]["objects"], [])
+        for i, label in [(0, "moving"), (1, "resting"), (3, "climbing")]:
+            obj = overlays[i]["objects"][0]
+            self.assertEqual(obj["bbox"], [10+i, 20, 50+i, 70])
+            self.assertEqual(obj["actions"][0]["name"], label)
+            self.assertEqual(obj["action_source_frame"], i)
+            self.assertFalse(obj["action_carried_forward"])
+        video = {"width": 100, "height": 100, "frame_count": 4, "fps": 25, "duration": .16}
+        result = validate_result({"sample_step_seconds": .04, "frames": samples,
+                                  "overlay_frames": overlays}, video)
+        summary = summarize(result, video)
+        self.assertEqual(summary["target_observations"], 3)
+        self.assertAlmostEqual(summary["tracks"][0]["estimated_visible_seconds"], .12)
+
     def test_tracking_boxes_move_between_classifier_samples_without_inflating_actions(self):
         import model_adapter
         detections=[SimpleNamespace(frame=i,track_id=1,x1=10+i,y1=20,x2=100+i,y2=200,
