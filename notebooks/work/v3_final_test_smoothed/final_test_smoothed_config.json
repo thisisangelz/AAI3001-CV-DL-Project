@@ -1,0 +1,9 @@
+{
+  "window_samples": 21,
+  "window_seconds": 8.4,
+  "window_chosen_on": "cross-validation (classifier_v3_temporal_smoothing.ipynb); fixed before this test",
+  "predictions": "classifier_v3_final_test.ipynb (final models trained on all 19 recordings)",
+  "bootstrap_unit": "chimp-track",
+  "n_bootstrap": 2000,
+  "test_annotation_switches_per_chimp_minute": 2.364
+}

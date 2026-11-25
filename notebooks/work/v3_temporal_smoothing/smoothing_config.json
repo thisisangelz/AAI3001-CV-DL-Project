@@ -1,0 +1,29 @@
+{
+  "method": "centred moving average of each tracked chimp's 16 probabilities over time, gaps respected",
+  "sample_step_seconds": 0.4,
+  "chosen_on": "out-of-fold predictions of the 19 train + validation recordings (CV partition 1); test not used",
+  "annotation_switches_per_chimp_minute": 2.044,
+  "models": {
+    "combination (average)": {
+      "window_samples": 21,
+      "window_seconds": 8.4,
+      "macro_f1_before": 0.2672,
+      "macro_f1_after": 0.2865,
+      "gain_reliable_over_recordings": true
+    },
+    "fine-tuned VideoMAE-B": {
+      "window_samples": 11,
+      "window_seconds": 4.4,
+      "macro_f1_before": 0.2398,
+      "macro_f1_after": 0.2522,
+      "gain_reliable_over_recordings": true
+    },
+    "frozen PriVi + logreg": {
+      "window_samples": 31,
+      "window_seconds": 12.4,
+      "macro_f1_before": 0.2547,
+      "macro_f1_after": 0.2826,
+      "gain_reliable_over_recordings": true
+    }
+  }
+}
