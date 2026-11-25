@@ -14,7 +14,7 @@ if ! git -C "$repo" cat-file -e "$revision^{commit}" 2>/dev/null; then
 fi
 
 ui="$repo/UI"
-for file in app.py analysis.py model_adapter.py detector_runtime.py requirements.txt README.md test_dashboard.py; do
+for file in app.py analysis.py model_adapter.py detector_runtime.py v3_classifier.py requirements.txt README.md test_dashboard.py; do
     if [[ ! -f "$ui/$file" ]]; then
         echo "Missing UI/$file in the current checkout." >&2
         exit 1
@@ -24,7 +24,7 @@ done
 mkdir -p -- "$1"
 out="$(cd -- "$1" && pwd)"
 mkdir "$out/UI"
-cp "$ui"/{app.py,analysis.py,model_adapter.py,detector_runtime.py,requirements.txt,README.md,test_dashboard.py} "$out/UI/"
+cp "$ui"/{app.py,analysis.py,model_adapter.py,detector_runtime.py,v3_classifier.py,requirements.txt,README.md,test_dashboard.py} "$out/UI/"
 tar -C "$ui" --exclude='.DS_Store' -cf - static | tar -xf - -C "$out/UI"
 
 calibration=notebooks/work/privi_per_chimp_classifier_artifacts/selected_action_thresholds.csv

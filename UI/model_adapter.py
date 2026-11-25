@@ -19,7 +19,9 @@ from detector_runtime import COMPARISON_DETECTORS, load_comparison_detector
 PROJECT = Path(__file__).resolve().parent.parent
 REQUIRED_WEIGHTS = {
     "detectors": {name: ("detector",) for name in ("chimpact_pose", *COMPARISON_DETECTORS)},
-    "classifiers": {"privi_mean": ("action_encoder", "action_head", "thresholds")},
+    "classifiers": {"privi_mean": ("action_encoder", "action_head", "thresholds"),
+                    # Classifier v3 (single label, 16 classes): frozen PriVi + a saved final head.
+                    "v3_privi": ("backbone", "head")},
 }
 
 
@@ -40,6 +42,28 @@ def cpu_backbone(checkpoint, byte_size, modified_ns):
     return VJEPA(cfg={
         "pretrained_path": checkpoint, "training_mode": "frozen", "out_layers": [23],
     }, device="cpu").requires_grad_(False).eval()
+
+
+@lru_cache(maxsize=1)
+def v3_backbone(checkpoint, byte_size, modified_ns, device):
+    """Retain one PriVi loaded with the v3 settings (16 frames); file changes invalidate the key."""
+    import v3_classifier
+
+    return v3_classifier.FrozenPriVi(checkpoint, device)
+
+
+def v3_observations(results, frames, class_names):
+    """Classifier v3 output: the most probable behaviour per chimp, with all 16 probabilities."""
+    by_frame = {int(frame): [] for frame in frames}
+    for row in results:
+        if row["top_name"] != class_names[row["top_id"]]:
+            raise ValueError("The v3 head's classes do not match the registry's class_names.")
+        by_frame[row["frame"]].append({
+            "track_id": row["track_id"], "bbox": row["bbox"], "score": row["score"],
+            "actions": [{"id": row["top_id"], "name": row["top_name"], "score": row["top_score"]}],
+            "probabilities": row["probabilities"],
+        })
+    return [{"frame_index": index, "objects": objects} for index, objects in by_frame.items()]
 
 
 def observations(predictions, frames, class_names):
@@ -97,7 +121,8 @@ def run_inference(video_path, output_dir, profile, report_progress):
     """Track predictions from the selected detector and classify with PriVi."""
     detector_profile, classifier_profile = profile["detector"], profile["classifier"]
     detector_kind = detector_profile["adapter"]
-    if not required_weights("detectors", detector_kind) or classifier_profile["adapter"] != "privi_mean":
+    classifier_kind = classifier_profile["adapter"]
+    if not required_weights("detectors", detector_kind) or classifier_kind not in ("privi_mean", "v3_privi"):
         raise ValueError("This detector/classifier combination has no inference adapter yet.")
     # Script and uvicorn entrypoints may initially have only UI on sys.path.
     if str(PROJECT) not in sys.path:
@@ -123,14 +148,22 @@ def run_inference(video_path, output_dir, profile, report_progress):
         range(frames[-1]+tracking_stride, sampled_end, tracking_stride)))
     class_names = tuple(classifier_profile.get("class_names") or ACTION_NAMES)
     weights = classifier_profile["weights"]
-    report_progress(5, "Checking calibrated baseline checkpoints")
-    thresholds = pipeline.load_action_thresholds(weights["thresholds"], expected_action_names=class_names)
-    head, head_metadata = pipeline.load_action_head(
-        weights["action_head"], expected_head=thresholds.head,
-        expected_class_names=class_names, device="cpu",
-    )
-    if int(head_metadata["embedding_dim"]) != 1024:
-        raise ValueError("The baseline mean-pooled PriVi adapter requires a 1,024-feature head.")
+    if classifier_kind == "v3_privi":
+        import v3_classifier
+
+        report_progress(5, "Checking the classifier v3 head")
+        head = v3_classifier.SavedHead(weights["head"])
+        if head.backbone != "privi" or head.class_names != class_names:
+            raise ValueError("The v3 head must be a PriVi head whose classes match the registry's class_names.")
+    else:
+        report_progress(5, "Checking calibrated baseline checkpoints")
+        thresholds = pipeline.load_action_thresholds(weights["thresholds"], expected_action_names=class_names)
+        head, head_metadata = pipeline.load_action_head(
+            weights["action_head"], expected_head=thresholds.head,
+            expected_class_names=class_names, device="cpu",
+        )
+        if int(head_metadata["embedding_dim"]) != 1024:
+            raise ValueError("The baseline mean-pooled PriVi adapter requires a 1,024-feature head.")
     device = pipeline._resolve_device(settings.get("device", "auto"))
     if classifier_settings.get("device", "auto") not in ("auto", str(device)):
         raise ValueError("Select the same inference device for the baseline detector and classifier.")
@@ -171,7 +204,18 @@ def run_inference(video_path, output_dir, profile, report_progress):
 
     rows = []
     action_detections = detections[detections["frame"].isin(frames)] if not detections.empty else detections
-    if not action_detections.empty:
+    if classifier_kind == "v3_privi":
+        if not action_detections.empty:
+            report_progress(45, "Loading PriVi (classifier v3)")
+            checkpoint = Path(weights["backbone"])
+            stat = checkpoint.stat()
+            backbone = v3_backbone(str(checkpoint), stat.st_size, stat.st_mtime_ns, str(device))
+            rows = v3_classifier.classify_tracks(
+                Path(video_path), detections, frames, metadata, backbone, head,
+                progress=lambda done, total: report_progress(
+                    50 + int(45*done/total), f"Classifying chimp clip {done}/{total}"),
+            )
+    elif not action_detections.empty:
         report_progress(45, "Loading the frozen PriVi backbone")
         checkpoint = Path(weights["action_encoder"])
         stat = checkpoint.stat()
@@ -198,7 +242,8 @@ def run_inference(video_path, output_dir, profile, report_progress):
             + ("A sample limit is enabled; the rest of the video has not been analysed. " if limited
                else "Tracking spans the full video. ")
             + "Boxes use frame-specific detections. Behaviour labels are retained between classifier updates for the same track.")
-    action_observations = observations(rows, frames, class_names)
+    action_observations = (v3_observations(rows, frames, class_names) if classifier_kind == "v3_privi"
+                           else observations(rows, frames, class_names))
     return {
         "sample_step_seconds": stride / metadata["fps"],
         "frames": action_observations,
