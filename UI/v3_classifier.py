@@ -1,4 +1,4 @@
-"""Behaviour classifier v3 for the dashboard: tracked chimp -> v3 clip -> frozen PriVi -> saved head.
+"""Behaviour classifier v3 for the dashboard: tracked chimp -> v3 clip -> model -> 16 probabilities.
 
 The clips are cut exactly as the v3 training windows were (``data/chimp_merge_v3/merge_core.py``),
 so the cross-validation scores apply:
@@ -8,16 +8,21 @@ so the cross-validation scores apply:
 - One crop for all 16 frames: the union of the chimp's tracked boxes from the first to the last of
   those frames, made square (longest side x 1.3, i.e. a 15% margin each side), centred, clipped to
   the image. The crop is resized to 224 x 224 with INTER_AREA.
-- PriVi (ViT-L) at 16 frames, layer 23 tokens averaged over space and time (1,024 features),
-  ImageNet normalisation; then the saved head (standardisation + logistic regression or MLP) gives
-  the 16 class probabilities. Single-label: the reported behaviour is the most probable class.
+
+The models (one behaviour per chimp: the most probable of the 16 classes):
+
+- ``v3_privi``: frozen PriVi (ViT-L, 16 frames, layer 23 tokens averaged) + a saved final head.
+- ``v3_mobilenet``: frozen MobileNetV3-Large (each frame, last conv map averaged) + a saved final head.
+- ``v3_videomae``: VideoMAE-B fine-tuned on all 19 recordings. Its frames go through the same JPEG
+  (quality 90) round trip as its training cache.
+- ``v3_privi_videomae``: the average of the ``v3_privi`` and ``v3_videomae`` probabilities.
 
 Differences from training that cannot be avoided: boxes come from the detector and tracker, not from
 annotations, and near the start and end of a video the missing frames repeat the first or last frame
 (v3 had no windows there).
 
-Self-contained (NumPy, OpenCV, PyTorch and the vendored PriVi code), so it runs both in this checkout
-and in the staged Hugging Face bundle.
+Self-contained (NumPy, OpenCV, PyTorch, torchvision, transformers and the vendored PriVi code), so it
+runs both in this checkout and in the staged Hugging Face bundle.
 """
 
 from __future__ import annotations
@@ -38,6 +43,17 @@ IMAGE_SIZE = 224
 PRIVI_LAYER = 23
 IMAGENET_MEAN, IMAGENET_STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
 HEAD_FORMAT_VERSION = 1
+CLASS_NAMES = ("moving", "climbing", "resting", "sleeping", "solitary object playing", "eating",
+               "manipulating object", "grooming", "being groomed", "embracing", "carrying",
+               "being carried", "nursing", "being nursed", "playing", "touching")
+
+# The weight files each adapter needs (keys of the registry entry's "weights").
+ADAPTER_WEIGHTS = {
+    "v3_privi": ("backbone", "head"),
+    "v3_mobilenet": ("head",),
+    "v3_videomae": ("model",),
+    "v3_privi_videomae": ("backbone", "head", "model"),
+}
 
 
 def window_indices(anchor: int, fps: float, frame_count: int) -> list[int]:
@@ -103,8 +119,21 @@ def iter_clips(video_path, plan):
         capture.release()
 
 
+def jpeg_round_trip(clip: np.ndarray, quality: int = 90) -> np.ndarray:
+    """(16, 224, 224, 3) RGB uint8 through JPEG and back, as the fine-tuning clip cache stored frames."""
+    out = []
+    for frame in clip:
+        ok, encoded = cv2.imencode(".jpg", frame[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, quality])
+        if not ok:
+            raise RuntimeError("JPEG encoding failed")
+        out.append(cv2.cvtColor(cv2.imdecode(encoded, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB))
+    return np.stack(out)
+
+
 class FrozenPriVi:
     """PriVi with the v3 extraction settings: 16 frames, layer 23, float16 on CUDA, float32 on CPU."""
+
+    name = "privi"
 
     def __init__(self, checkpoint, device):
         import torch
@@ -131,6 +160,30 @@ class FrozenPriVi:
             if tokens.shape[1] != 8 * 14 * 14:
                 raise ValueError(f"Unexpected PriVi token count {tokens.shape[1]}")
             return tokens.mean(dim=1).cpu().numpy()
+
+
+class FrozenMobileNet:
+    """MobileNetV3-Large (ImageNet) as in the v3 extraction: each frame, last conv map averaged (960)."""
+
+    name = "mobilenet_v3_large"
+
+    def __init__(self, device):
+        import torch
+        from torchvision.models import MobileNet_V3_Large_Weights, mobilenet_v3_large
+
+        weights = MobileNet_V3_Large_Weights.IMAGENET1K_V2
+        self.torch, self.device = torch, torch.device(device)
+        self.model = mobilenet_v3_large(weights=weights).features.requires_grad_(False).eval().to(self.device)
+        self.mean = torch.tensor(weights.transforms().mean, device=self.device).view(1, 3, 1, 1)
+        self.std = torch.tensor(weights.transforms().std, device=self.device).view(1, 3, 1, 1)
+
+    def features(self, clips: np.ndarray) -> np.ndarray:
+        torch = self.torch
+        b, t = clips.shape[:2]
+        with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16, enabled=self.device.type == "cuda"):
+            x = torch.from_numpy(clips).to(self.device).reshape(b * t, *clips.shape[2:]).permute(0, 3, 1, 2)
+            maps = self.model((x.float().div_(255.0) - self.mean) / self.std)       # (B*T, 960, 7, 7)
+        return maps.float().reshape(b, t, *maps.shape[1:]).mean(dim=(1, 3, 4)).cpu().numpy()
 
 
 class SavedHead:
@@ -166,16 +219,96 @@ class SavedHead:
             return logits.softmax(1).numpy()
 
 
-def classify_tracks(video_path, detections, action_frames, metadata, backbone, head,
-                    progress=None, batch_size=8):
+class FrozenScorer:
+    """Frozen backbone + saved head."""
+
+    def __init__(self, backbone, head):
+        if head.backbone != backbone.name:
+            raise ValueError(f"The head was trained on {head.backbone} features, not {backbone.name}.")
+        self.backbone, self.head, self.class_names = backbone, head, head.class_names
+
+    def predict(self, clips: np.ndarray) -> np.ndarray:
+        return self.head.predict_proba(self.backbone.features(clips))
+
+
+class FineTunedVideoMAE:
+    """VideoMAE-B fine-tuned on v3 (classifier_v3_phase_a2_finetune_videomae_all.ipynb), in 32-bit."""
+
+    def __init__(self, path, device):
+        import torch
+        from transformers import VideoMAEConfig, VideoMAEForVideoClassification
+
+        saved = torch.load(path, map_location="cpu", weights_only=False)
+        settings = saved.get("settings", {})
+        if settings.get("backbone") != "videomae_b" or settings.get("image_size") != IMAGE_SIZE:
+            raise ValueError(f"{Path(path).name} is not a fine-tuned v3 VideoMAE-B checkpoint.")
+        self.torch, self.device = torch, torch.device(device)
+        self.quality = int(settings["jpeg_quality"])
+        config = VideoMAEConfig.from_pretrained(settings["videomae_weights"], num_labels=len(CLASS_NAMES))
+        self.net = VideoMAEForVideoClassification(config)
+        state = {k.removeprefix("net."): v.float() for k, v in saved["model"].items()}
+        self.net.load_state_dict(state)
+        self.net.requires_grad_(False).eval().to(self.device)
+        self.mean = torch.tensor(IMAGENET_MEAN, device=self.device).view(1, 1, 3, 1, 1)
+        self.std = torch.tensor(IMAGENET_STD, device=self.device).view(1, 1, 3, 1, 1)
+        self.class_names = CLASS_NAMES
+
+    def predict(self, clips: np.ndarray) -> np.ndarray:
+        torch = self.torch
+        clips = np.stack([jpeg_round_trip(clip, self.quality) for clip in clips])
+        with torch.no_grad():
+            x = torch.from_numpy(clips).to(self.device).permute(0, 1, 4, 2, 3).float().div_(255.0)   # (B, T, 3, H, W)
+            tokens = self.net.videomae(pixel_values=(x - self.mean) / self.std).last_hidden_state
+            logits = self.net.classifier(self.net.fc_norm(tokens.mean(1)))
+            return logits.float().softmax(1).cpu().numpy()
+
+
+class AverageScorer:
+    """The average of several models' probabilities (equal weights, fixed in advance)."""
+
+    def __init__(self, *scorers):
+        if len({s.class_names for s in scorers}) != 1:
+            raise ValueError("The combined models must use the same classes in the same order.")
+        self.scorers, self.class_names = scorers, scorers[0].class_names
+
+    def predict(self, clips: np.ndarray) -> np.ndarray:
+        return np.mean([s.predict(clips) for s in self.scorers], axis=0)
+
+
+def check_weights(adapter: str, weights: dict, class_names) -> None:
+    """Cheap checks before tracking starts: the heads' backbone and classes."""
+    if adapter not in ADAPTER_WEIGHTS:
+        raise ValueError(f"Unknown classifier v3 adapter {adapter!r}.")
+    if tuple(class_names) != CLASS_NAMES:
+        raise ValueError("Classifier v3 entries must list the 16 v3 class_names in order.")
+    if "head" in weights:
+        head = SavedHead(weights["head"])
+        wanted = "mobilenet_v3_large" if adapter == "v3_mobilenet" else "privi"
+        if head.backbone != wanted or head.class_names != CLASS_NAMES:
+            raise ValueError(f"The head file must be a {wanted} head with the 16 v3 classes.")
+
+
+def build_scorer(adapter: str, weights: dict, device):
+    """The model for a registry entry. ``weights`` maps the ADAPTER_WEIGHTS keys to file paths."""
+    if adapter == "v3_privi":
+        return FrozenScorer(FrozenPriVi(weights["backbone"], device), SavedHead(weights["head"]))
+    if adapter == "v3_mobilenet":
+        return FrozenScorer(FrozenMobileNet(device), SavedHead(weights["head"]))
+    if adapter == "v3_videomae":
+        return FineTunedVideoMAE(weights["model"], device)
+    if adapter == "v3_privi_videomae":
+        return AverageScorer(FrozenScorer(FrozenPriVi(weights["backbone"], device), SavedHead(weights["head"])),
+                             FineTunedVideoMAE(weights["model"], device))
+    raise ValueError(f"Unknown classifier v3 adapter {adapter!r}.")
+
+
+def classify_tracks(video_path, detections, action_frames, metadata, scorer, progress=None, batch_size=8):
     """Classify every tracked chimp on every action frame.
 
     ``detections``: the tracker's DataFrame (frame, track_id, x1, y1, x2, y2, detection_score), ideally
     on every frame. Returns one dict per (action frame, track): the frame's box and score, the 16
     probabilities and the top class.
     """
-    if head.backbone != "privi":
-        raise ValueError(f"This classifier needs a PriVi head, not {head.backbone!r}.")
     if detections.empty:
         return []
     width, height = int(metadata["width"]), int(metadata["height"])
@@ -195,7 +328,7 @@ def classify_tracks(video_path, detections, action_frames, metadata, backbone, h
     results, keys, clips = [], [], []
 
     def flush():
-        probabilities = head.predict_proba(backbone.features(np.stack(clips)))
+        probabilities = scorer.predict(np.stack(clips))
         for key, p in zip(keys, probabilities):
             row = anchor_rows[key]
             top = int(p.argmax())
@@ -203,8 +336,8 @@ def classify_tracks(video_path, detections, action_frames, metadata, backbone, h
                 "frame": key[0], "track_id": key[1],
                 "bbox": [float(row.x1), float(row.y1), float(row.x2), float(row.y2)],
                 "score": float(row.detection_score),
-                "top_id": top, "top_name": head.class_names[top], "top_score": float(p[top]),
-                "probabilities": {name: round(float(v), 6) for name, v in zip(head.class_names, p)},
+                "top_id": top, "top_name": scorer.class_names[top], "top_score": float(p[top]),
+                "probabilities": {name: round(float(v), 6) for name, v in zip(scorer.class_names, p)},
             })
         keys.clear(), clips.clear()
         if progress:

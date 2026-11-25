@@ -128,33 +128,108 @@
       }
     },
     {
-      "id": "experimental",
-      "name": "Classifier candidate A",
-      "description": "Placeholder for an experimental behaviour classifier.",
-      "enabled": false,
-      "adapter": "custom",
-      "class_names": null,
+      "id": "v3_videomae_finetuned",
+      "name": "Classifier v3 \u00b7 fine-tuned VideoMAE-B",
+      "description": "VideoMAE-B fine-tuned end to end on all 19 train + validation recordings. Cross-validated macro-F1 0.240; about 3\u00d7 faster than PriVi.",
+      "enabled": true,
+      "adapter": "v3_videomae",
+      "class_names": [
+        "moving",
+        "climbing",
+        "resting",
+        "sleeping",
+        "solitary object playing",
+        "eating",
+        "manipulating object",
+        "grooming",
+        "being groomed",
+        "embracing",
+        "carrying",
+        "being carried",
+        "nursing",
+        "being nursed",
+        "playing",
+        "touching"
+      ],
       "weights": {
-        "action_encoder": null,
-        "action_head": null
+        "model": {
+          "filename": "classifiers/videomae_b_finetuned_all.pt"
+        }
       },
       "settings": {
-        "device": "cuda"
+        "device": "auto"
       }
     },
     {
-      "id": "candidate-b",
-      "name": "Classifier candidate B",
-      "description": "Placeholder for another behaviour classifier to compare.",
-      "enabled": false,
-      "adapter": "custom",
-      "class_names": null,
+      "id": "v3_privi_videomae",
+      "name": "Classifier v3 \u00b7 PriVi + fine-tuned VideoMAE-B (average)",
+      "description": "The average of the two models' probabilities. Cross-validated macro-F1 0.267 (not reliably above PriVi alone); runs both models, so it is the slowest.",
+      "enabled": true,
+      "adapter": "v3_privi_videomae",
+      "class_names": [
+        "moving",
+        "climbing",
+        "resting",
+        "sleeping",
+        "solitary object playing",
+        "eating",
+        "manipulating object",
+        "grooming",
+        "being groomed",
+        "embracing",
+        "carrying",
+        "being carried",
+        "nursing",
+        "being nursed",
+        "playing",
+        "touching"
+      ],
       "weights": {
-        "action_encoder": null,
-        "action_head": null
+        "backbone": {
+          "filename": "privi_original_with_epoch.pth"
+        },
+        "head": {
+          "filename": "classifiers/privi_logreg.pt"
+        },
+        "model": {
+          "filename": "classifiers/videomae_b_finetuned_all.pt"
+        }
       },
       "settings": {
-        "device": "cuda"
+        "device": "auto"
+      }
+    },
+    {
+      "id": "v3_mobilenet_logreg",
+      "name": "Classifier v3 \u00b7 MobileNetV3 + logistic regression (fast)",
+      "description": "Frozen MobileNetV3-Large (ImageNet) per frame, logistic-regression head on all 19 recordings. Cross-validated macro-F1 0.148; about 15\u00d7 faster than PriVi.",
+      "enabled": true,
+      "adapter": "v3_mobilenet",
+      "class_names": [
+        "moving",
+        "climbing",
+        "resting",
+        "sleeping",
+        "solitary object playing",
+        "eating",
+        "manipulating object",
+        "grooming",
+        "being groomed",
+        "embracing",
+        "carrying",
+        "being carried",
+        "nursing",
+        "being nursed",
+        "playing",
+        "touching"
+      ],
+      "weights": {
+        "head": {
+          "filename": "classifiers/mobilenet_v3_large_logreg.pt"
+        }
+      },
+      "settings": {
+        "device": "auto"
       }
     }
   ]
