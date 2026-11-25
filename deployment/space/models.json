@@ -92,20 +92,36 @@
   ],
   "classifiers": [
     {
-      "id": "baseline",
-      "name": "Baseline \u00b7 PriVi + MLP",
-      "description": "Frozen PriVi with the trained MLP head and matching 23-class calibrated thresholds.",
+      "id": "v3_privi_logreg",
+      "name": "Classifier v3 \u00b7 PriVi + logistic regression",
+      "description": "Frozen PriVi on 0.8 s clips cut as in v3 training; one behaviour per chimp from 16 classes. Cross-validated macro-F1 0.249.",
       "enabled": true,
-      "adapter": "privi_mean",
-      "class_names": null,
+      "adapter": "v3_privi",
+      "class_names": [
+        "moving",
+        "climbing",
+        "resting",
+        "sleeping",
+        "solitary object playing",
+        "eating",
+        "manipulating object",
+        "grooming",
+        "being groomed",
+        "embracing",
+        "carrying",
+        "being carried",
+        "nursing",
+        "being nursed",
+        "playing",
+        "touching"
+      ],
       "weights": {
-        "action_encoder": {
+        "backbone": {
           "filename": "privi_original_with_epoch.pth"
         },
-        "action_head": {
-          "filename": "mlp_head.pt"
-        },
-        "thresholds": "../calibration/selected_action_thresholds.csv"
+        "head": {
+          "filename": "classifiers/privi_logreg.pt"
+        }
       },
       "settings": {
         "device": "auto"
