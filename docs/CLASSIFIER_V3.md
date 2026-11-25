@@ -2,7 +2,7 @@
 
 The behaviour classifier trained on **chimp_merge_v3**: for each tracked chimp, one behaviour out of 16 classes, from a short video clip of that chimp. This page collects the results for the report. The notebooks named below hold the full tables. Their outputs and files are on the team Drive in `ChimpACT_release_v1/classifier_v3_phase_a/full/`.
 
-**Chosen model: frozen PriVi + logistic regression.** Cross-validated macro-F1 **0.249** [95% interval 0.170–0.293] over the 19 train + validation recordings. It is the default in the UI.
+**Chosen model: frozen PriVi + logistic regression.** Cross-validated macro-F1 **0.249** [95% interval 0.170–0.293] over the 19 train + validation recordings; **0.157 on the 4 test recordings**. It is the default in the UI. The average of PriVi and a fine-tuned VideoMAE-B scored a little higher in both (CV 0.267, test 0.181) and is offered in the UI as an option.
 
 ## 1. Data and clip design
 
@@ -98,7 +98,28 @@ F1 per behaviour on held-out recordings (partition 1), sorted by number of train
 
 ## 7. Test (4 held-back recordings)
 
-**Fold models** (`classifier_v3_phase_a2_finetune_test.ipynb`): each model trained on 3 of the 4 folds, then averaged.
+**Final models** (`classifier_v3_final_test.ipynb`): trained on all 19 recordings, the ones in the UI. 7,067 test windows, 128 chimp-tracks; intervals over chimp-tracks.
+
+| Model | macro-F1 | Well supported | Balanced accuracy | macro AP | vs frozen PriVi [95%] |
+|---|---|---|---|---|---|
+| **frozen PriVi + logreg** (UI default) | **0.157** | 0.199 | 0.169 | 0.205 | |
+| fine-tuned VideoMAE-B | 0.183 | 0.241 | 0.192 | 0.209 | +0.026 [−0.013, +0.065] |
+| combination (PriVi + fine-tuned VideoMAE-B) | 0.181 | 0.240 | 0.186 | 0.236 | **+0.024 [+0.000, +0.049]** |
+| frozen V-JEPA ViT-L + logreg | 0.170 | 0.199 | 0.168 | 0.201 | +0.013 [−0.021, +0.041] |
+| frozen MViT-v2-S + logreg | 0.162 | 0.193 | 0.187 | 0.167 | +0.005 [−0.028, +0.037] |
+| frozen DINOv2 ViT-B/14 + logreg | 0.139 | 0.172 | 0.161 | 0.145 | −0.018 [−0.053, +0.016] |
+| frozen VideoMAE-B + logreg | 0.131 | 0.174 | 0.141 | 0.155 | −0.025 [−0.057, +0.004] |
+| frozen X3D-M + logreg | 0.125 | 0.169 | 0.177 | 0.164 | −0.032 [−0.071, +0.007] |
+| frozen R(2+1)D-18 + logreg | 0.120 | 0.153 | 0.178 | 0.142 | −0.037 [−0.070, −0.004] |
+| frozen MobileNetV3-Large + logreg | 0.119 | 0.185 | 0.133 | 0.149 | −0.038 [−0.080, +0.008] |
+
+- **Every model scores lower on test** (0.12–0.18) than in cross-validation (0.15–0.25): the 4 test recordings are harder.
+- **The combination is the only model reliably above frozen PriVi on test,** by a hair (unrounded interval [+0.0004, +0.049]). In cross-validation it was +0.012 [−0.008, +0.040]. Both point the same way: a small, credible gain.
+- **The fine-tuned VideoMAE-B trained on all 19 recordings** scores 0.183, much better than its 4 fold models averaged (0.138), and level with or above frozen PriVi (interval includes zero).
+- **Per behaviour, test differs from cross-validation.** Grooming, being groomed, embracing and playing fall to 0.01–0.02 for PriVi on test (0.34, 0.21, 0.40 and 0.18 in cross-validation), and stay at 0.14 or below for every model. Moving (0.62), resting (0.47), solitary object playing (0.33) and touching (0.26) hold up. Six behaviours have too few chimp-tracks or recordings in test to score reliably (eating, nursing, being nursed, manipulating object, carrying, being carried).
+- **The decision is unchanged,** as fixed before the test: frozen PriVi + logistic regression stays the default, chosen on the 19 cross-validation recordings. Fine-tuned VideoMAE-B and the combination are offered as UI options.
+
+**Fold models** (`classifier_v3_phase_a2_finetune_test.ipynb`): each model trained on 3 of the 4 folds, then averaged. This was the first look at test, before the final models existed.
 
 | Model | macro-F1 | Balanced accuracy | macro AP | vs frozen PriVi [95%, chimp-tracks] |
 |---|---|---|---|---|
@@ -108,17 +129,15 @@ F1 per behaviour on held-out recordings (partition 1), sorted by number of train
 | fine-tuned MViT-v2-S (fold 1 only) | 0.145 | 0.179 | 0.194 | [−0.052, +0.025] |
 | frozen MViT-v2-S + logreg | 0.161 | 0.187 | 0.168 | [−0.032, +0.038] |
 
-**Final models** (trained on all 19 recordings, the ones in the UI): *pending*, in `classifier_v3_final_test.ipynb`.
-
-Every model scores lower on test (0.12–0.16) than in cross-validation (about 0.25): the 4 test recordings are harder. As in cross-validation, fine-tuning does not beat frozen PriVi. Frozen MViT-v2-S is level with frozen PriVi on test (within noise), while over the 19 cross-validation recordings PriVi was ahead (0.249 vs 0.199).
+With the fold models, fine-tuning did not beat frozen PriVi on test, and frozen MViT-v2-S was level with it (within noise).
 
 ## 8. Main findings
 
-1. **Frozen PriVi + logistic regression is the best model** (CV macro-F1 0.249). Pretraining on primate video is what makes the difference (+0.045 over the same network pretrained on general video).
-2. **Frozen beats fine-tuned here.** Fine-tuning VideoMAE-B improves it over its own frozen features (+0.047) but does not reach frozen PriVi, and costs hours of GPU time per model. With only 19 recordings to learn from, a frozen backbone pretrained on the right kind of video did better than adapting a general one.
-3. **A linear head is enough.** An MLP or a temporal CNN on the same features is never reliably better.
-4. **Frame order does not matter** within the 0.8 s clips: shuffling it changes nothing measurable. What the clip shows (appearance, posture, context) carries the information.
-5. **Combining PriVi with fine-tuned VideoMAE-B** gains +0.012 on average, but not reliably, so it is kept as an option and not as the default.
+1. **Frozen PriVi + logistic regression is the best single frozen model** (CV macro-F1 0.249; test 0.157). Pretraining on primate video is what makes the difference in cross-validation (+0.045 over the same network pretrained on general video).
+2. **Fine-tuning a general video model gets level with frozen PriVi, not clearly past it.** Fine-tuning VideoMAE-B improves it a lot over its own frozen features (+0.047 in CV; 0.183 vs 0.131 on test). Against frozen PriVi it is −0.015 in CV and +0.026 on test, both within noise, and it costs 2–3 GPU hours per model to train.
+3. **The two get different behaviours right, and combining them is the best overall:** +0.012 over PriVi in CV (not reliable) and +0.024 on test (just reliable). It is offered in the UI; PriVi stays the default because that choice was fixed on the cross-validation before the test.
+4. **A linear head is enough.** An MLP or a temporal CNN on the same features is never reliably better.
+5. **Frame order does not matter** within the 0.8 s clips: shuffling it changes nothing measurable. What the clip shows (appearance, posture, context) carries the information.
 6. **Evaluate on recordings, not windows.** Neighbouring windows of one recording are nearly identical, and a 3-recording validation split gave a ranking that did not hold on test. Cross-validation over recordings is what every decision here is based on.
 
 ## 9. Where things are
