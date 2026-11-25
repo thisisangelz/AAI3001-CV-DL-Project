@@ -9,3 +9,5 @@ numpy>=1.26,<3
 pandas>=2.2,<4
 scipy>=1.13,<2
 tqdm>=4,<5
+# Classifier v3 fine-tuned VideoMAE-B (same version as deployment/space/requirements-serving.txt).
+transformers==5.18.0

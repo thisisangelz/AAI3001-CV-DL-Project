@@ -53,28 +53,46 @@ The registry references existing files; it does not copy or modify them:
 
 - `data/chimpact_pose_stage1_augmented.pth`: augmented ChimpACT detector.
 - `notebooks/work/shared_privi/privi_original_with_epoch.pth`: prepared PriVi backbone.
-- `notebooks/work/v3_final_models/privi_logreg.pt`: the classifier v3 head. Copy it from the
-  team Drive, `classifier_v3_phase_a/full/final_models/privi_logreg.pt` (80 KB).
+- `notebooks/work/v3_final_models/`: the classifier v3 files, copied from the team Drive
+  (`ChimpACT_release_v1/classifier_v3_phase_a/full/`):
+
+  | File here | From the Drive | Used by |
+  |---|---|---|
+  | `privi_logreg.pt` (80 KB) | `final_models/privi_logreg.pt` | PriVi + logistic regression, the combination |
+  | `mobilenet_v3_large_logreg.pt` (76 KB) | `final_models/mobilenet_v3_large_logreg.pt` | MobileNetV3 + logistic regression |
+  | `videomae_b_finetuned_all.pt` (345 MB) | `finetune/videomae_b/all/final_weights.pt` (renamed) | fine-tuned VideoMAE-B, the combination |
+
+  The fine-tuned VideoMAE-B also needs `transformers` (in `requirements.txt`) and downloads its
+  small configuration file from the Hugging Face Hub once; MobileNetV3 downloads its ImageNet
+  weights from torchvision once.
 
 Upload a short chimp video, select **Baseline · augmented ChimpACT detector** and
-**Classifier v3 · PriVi + logistic regression**, then click **Run analysis**.
+**Classifier v3 · PriVi + logistic regression**, then click **Run analysis**. Device `auto` uses CUDA
+when available, otherwise CPU. During playback, boxes use frame-specific
+detections. Behaviour labels are refreshed at the classifier sample rate; use
+the evidence controls to inspect those exact classifier samples. The detector is a pose-trained model, but only its boxes/scores are used;
+skeletons are not exported to the UI.
 
 ### Classifier v3
 
-`v3_classifier.py` (adapter `v3_privi`) is the behaviour classifier trained on chimp_merge_v3:
-one behaviour per chimp out of 16 classes, from frozen PriVi features and a head refitted on all
-19 train + validation recordings (`notebooks/classifier_v3_final_models.ipynb`). Each tracked chimp
+`v3_classifier.py` holds the behaviour classifiers trained on chimp_merge_v3: one behaviour per
+chimp out of 16 classes, all trained on the 19 train + validation recordings.
+
+| Dropdown entry | Adapter | Cross-validated macro-F1 | Speed per chimp clip (T4 GPU) |
+|---|---|---|---|
+| PriVi + logistic regression (default) | `v3_privi` | 0.249 | about 90 ms |
+| fine-tuned VideoMAE-B | `v3_videomae` | 0.240 | about 35 ms |
+| PriVi + fine-tuned VideoMAE-B (average) | `v3_privi_videomae` | 0.267 (not reliably above PriVi) | about 125 ms |
+| MobileNetV3 + logistic regression (fast) | `v3_mobilenet` | 0.148 | about 6 ms |
+
+On a CPU each is much slower (PriVi about 7 s per clip on a laptop). Each tracked chimp
 on each classified frame gets a clip cut exactly like the v3 training windows: 16 frames over 0.8 s
 around the frame, one square crop (the union of the chimp's tracked boxes over those frames,
 longest side x 1.3), resized to 224 x 224. This is why the classifier needs tracking on the frames
 around each classified frame (the default `tracking_stride: 1` provides it). The result shows the
 most probable behaviour, and each observation also carries all 16 probabilities. No thresholds are
 used. The old PriVi + MLP classifier (23 classes, several labels at once) was trained before v3
-and is no longer listed; its `privi_mean` adapter is kept for older registries. Device `auto` uses CUDA
-when available, otherwise CPU. During playback, boxes use frame-specific
-detections. Behaviour labels are refreshed at the classifier sample rate; use
-the evidence controls to inspect those exact classifier samples. The detector is a pose-trained model, but only its boxes/scores are used;
-skeletons are not exported to the UI.
+and is no longer listed; its `privi_mean` adapter is kept for older registries.
 
 The default configuration detects/tracks the **full video on every frame**
 (`tracking_stride: 1`) and classifies behaviour every 10 frames (`frame_stride: 10`),

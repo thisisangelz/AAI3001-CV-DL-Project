@@ -14,14 +14,14 @@ import time
 
 from analysis import ACTION_NAMES
 from detector_runtime import COMPARISON_DETECTORS, load_comparison_detector
+from v3_classifier import ADAPTER_WEIGHTS as V3_ADAPTERS
 
 
 PROJECT = Path(__file__).resolve().parent.parent
 REQUIRED_WEIGHTS = {
     "detectors": {name: ("detector",) for name in ("chimpact_pose", *COMPARISON_DETECTORS)},
-    "classifiers": {"privi_mean": ("action_encoder", "action_head", "thresholds"),
-                    # Classifier v3 (single label, 16 classes): frozen PriVi + a saved final head.
-                    "v3_privi": ("backbone", "head")},
+    # Classifier v3 (single label, 16 classes): see v3_classifier.py for the four adapters.
+    "classifiers": {"privi_mean": ("action_encoder", "action_head", "thresholds"), **V3_ADAPTERS},
 }
 
 
@@ -45,11 +45,11 @@ def cpu_backbone(checkpoint, byte_size, modified_ns):
 
 
 @lru_cache(maxsize=1)
-def v3_backbone(checkpoint, byte_size, modified_ns, device):
-    """Retain one PriVi loaded with the v3 settings (16 frames); file changes invalidate the key."""
+def v3_scorer(adapter, files, device):
+    """Retain the last classifier v3 model. ``files``: ((key, path, size, mtime), ...), so a changed file reloads."""
     import v3_classifier
 
-    return v3_classifier.FrozenPriVi(checkpoint, device)
+    return v3_classifier.build_scorer(adapter, {key: path for key, path, _, _ in files}, device)
 
 
 def v3_observations(results, frames, class_names):
@@ -122,7 +122,7 @@ def run_inference(video_path, output_dir, profile, report_progress):
     detector_profile, classifier_profile = profile["detector"], profile["classifier"]
     detector_kind = detector_profile["adapter"]
     classifier_kind = classifier_profile["adapter"]
-    if not required_weights("detectors", detector_kind) or classifier_kind not in ("privi_mean", "v3_privi"):
+    if not required_weights("detectors", detector_kind) or classifier_kind not in ("privi_mean", *V3_ADAPTERS):
         raise ValueError("This detector/classifier combination has no inference adapter yet.")
     # Script and uvicorn entrypoints may initially have only UI on sys.path.
     if str(PROJECT) not in sys.path:
@@ -148,13 +148,11 @@ def run_inference(video_path, output_dir, profile, report_progress):
         range(frames[-1]+tracking_stride, sampled_end, tracking_stride)))
     class_names = tuple(classifier_profile.get("class_names") or ACTION_NAMES)
     weights = classifier_profile["weights"]
-    if classifier_kind == "v3_privi":
+    if classifier_kind in V3_ADAPTERS:
         import v3_classifier
 
-        report_progress(5, "Checking the classifier v3 head")
-        head = v3_classifier.SavedHead(weights["head"])
-        if head.backbone != "privi" or head.class_names != class_names:
-            raise ValueError("The v3 head must be a PriVi head whose classes match the registry's class_names.")
+        report_progress(5, "Checking the classifier v3 files")
+        v3_classifier.check_weights(classifier_kind, weights, class_names)
     else:
         report_progress(5, "Checking calibrated baseline checkpoints")
         thresholds = pipeline.load_action_thresholds(weights["thresholds"], expected_action_names=class_names)
@@ -204,14 +202,14 @@ def run_inference(video_path, output_dir, profile, report_progress):
 
     rows = []
     action_detections = detections[detections["frame"].isin(frames)] if not detections.empty else detections
-    if classifier_kind == "v3_privi":
+    if classifier_kind in V3_ADAPTERS:
         if not action_detections.empty:
-            report_progress(45, "Loading PriVi (classifier v3)")
-            checkpoint = Path(weights["backbone"])
-            stat = checkpoint.stat()
-            backbone = v3_backbone(str(checkpoint), stat.st_size, stat.st_mtime_ns, str(device))
+            report_progress(45, f"Loading {classifier_profile.get('name', 'the classifier')}")
+            files = tuple((key, str(Path(weights[key])), Path(weights[key]).stat().st_size, Path(weights[key]).stat().st_mtime_ns)
+                          for key in V3_ADAPTERS[classifier_kind])
+            scorer = v3_scorer(classifier_kind, files, str(device))
             rows = v3_classifier.classify_tracks(
-                Path(video_path), detections, frames, metadata, backbone, head,
+                Path(video_path), detections, frames, metadata, scorer,
                 progress=lambda done, total: report_progress(
                     50 + int(45*done/total), f"Classifying chimp clip {done}/{total}"),
             )
@@ -242,7 +240,7 @@ def run_inference(video_path, output_dir, profile, report_progress):
             + ("A sample limit is enabled; the rest of the video has not been analysed. " if limited
                else "Tracking spans the full video. ")
             + "Boxes use frame-specific detections. Behaviour labels are retained between classifier updates for the same track.")
-    action_observations = (v3_observations(rows, frames, class_names) if classifier_kind == "v3_privi"
+    action_observations = (v3_observations(rows, frames, class_names) if classifier_kind in V3_ADAPTERS
                            else observations(rows, frames, class_names))
     return {
         "sample_step_seconds": stride / metadata["fps"],
