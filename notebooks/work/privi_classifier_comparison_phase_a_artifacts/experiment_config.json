@@ -1,0 +1,51 @@
+{
+  "source": "notebooks\\work\\privi_baseline_attentive_head_v2_artifacts",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "min_train_positives": 20,
+  "neural_recipe": {
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "warmup_epochs": 1,
+    "weight_decay": 0.01,
+    "max_epochs": 20,
+    "patience": 5,
+    "pos_weight_cap": 50.0
+  },
+  "mlp": {
+    "hidden": 512,
+    "dropout": 0.2
+  },
+  "grids": {
+    "logreg_C": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "lightgbm_trees": [
+      100,
+      300
+    ],
+    "knn_k": [
+      10,
+      25,
+      50
+    ]
+  },
+  "lightgbm_params": {
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "min_child_samples": 10,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.5
+  },
+  "samples": {
+    "train": 4633,
+    "val": 718,
+    "test": 697
+  }
+}

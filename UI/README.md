@@ -53,36 +53,71 @@ The registry references existing files; it does not copy or modify them:
 
 - `data/chimpact_pose_stage1_augmented.pth`: augmented ChimpACT detector.
 - `notebooks/work/shared_privi/privi_original_with_epoch.pth`: prepared PriVi backbone.
-- `notebooks/work/privi_per_chimp_classifier_artifacts/mlp_head.pt`: MLP head.
-- `notebooks/work/privi_per_chimp_classifier_artifacts/selected_action_thresholds.csv`:
-  matching validation-calibrated thresholds.
+- `notebooks/work/v3_final_models/`: the classifier v3 files, copied from the team Drive
+  (`ChimpACT_release_v1/classifier_v3_phase_a/full/`):
+
+  | File here | From the Drive | Used by |
+  |---|---|---|
+  | `privi_logreg.pt` (80 KB) | `final_models/privi_logreg.pt` | PriVi + logistic regression, the combination |
+  | `mobilenet_v3_large_logreg.pt` (76 KB) | `final_models/mobilenet_v3_large_logreg.pt` | MobileNetV3 + logistic regression |
+  | `videomae_b_finetuned_all.pt` (345 MB) | `finetune/videomae_b/all/final_weights.pt` (renamed) | fine-tuned VideoMAE-B, the combination |
+
+  The fine-tuned VideoMAE-B also needs `transformers` (in `requirements.txt`) and downloads its
+  small configuration file from the Hugging Face Hub once; MobileNetV3 downloads its ImageNet
+  weights from torchvision once.
 
 Upload a short chimp video, select **Baseline · augmented ChimpACT detector** and
-**Baseline · PriVi + MLP**, then click **Run analysis**. Device `auto` uses CUDA
+**Classifier v3 · PriVi + logistic regression**, then click **Run analysis**. Device `auto` uses CUDA
 when available, otherwise CPU. During playback, boxes use frame-specific
 detections. Behaviour labels are refreshed at the classifier sample rate; use
 the evidence controls to inspect those exact classifier samples. The detector is a pose-trained model, but only its boxes/scores are used;
 skeletons are not exported to the UI.
 
-The default configuration detects/tracks the **full video on every frame**
-(`tracking_stride: 1`) and classifies behaviour every 10 frames (`frame_stride: 10`),
-with `settings.max_samples: null` (no behaviour-sample limit). Omitting the limit
-also means unlimited sampling. At 25 fps, behaviour updates are 0.4 seconds apart.
-Raw boxes are freshly detected on every frame; the latest behaviour labels are retained
-only for the same track and expire after one classifier interval. Missing detections
-produce no box. Playback shows only the recorded frame-specific detections. Detector
-processing is more expensive than the previous stride-10 detector configuration.
-The IoU algorithm is preserved; missed-update tolerance is scaled to retain its
-approximate calibrated time allowance at the denser tracking rate. For example, a 40-second/1,000-frame video produces 100
-behaviour samples from frame 0 through frame 990 (39.6 seconds), plus 1,000
-frame-specific detection/tracking results through the final frame.
+### Classifier v3
 
-For an optional short smoke test, set the baseline detector's `max_samples` to
-`30`: this stops at frame 290 (11.6 seconds at 25 fps). Classifier context can
-include nearby source frames outside the centre-frame range. The UI explicitly
-identifies limited runs. Set the value back to `null` for full-video sampling,
-then run analysis again; saved limited results are not automatically extended.
-Longer videos require more inference time.
+`v3_classifier.py` holds the behaviour classifiers trained on chimp_merge_v3: one behaviour per
+chimp out of 16 classes, all trained on the 19 train + validation recordings.
+
+| Dropdown entry | Adapter | Cross-validated macro-F1 | Speed per chimp clip (T4 GPU) |
+|---|---|---|---|
+| PriVi + logistic regression (default) | `v3_privi` | 0.249 | about 90 ms |
+| fine-tuned VideoMAE-B | `v3_videomae` | 0.240 | about 35 ms |
+| PriVi + fine-tuned VideoMAE-B (average) | `v3_privi_videomae` | 0.267 (not reliably above PriVi) | about 125 ms |
+| MobileNetV3 + logistic regression (fast) | `v3_mobilenet` | 0.148 | about 6 ms |
+
+On a CPU each is much slower (PriVi about 7 s per clip on a laptop). Each tracked chimp
+on each classified frame gets a clip cut exactly like the v3 training windows: 16 frames over 0.8 s
+around the frame, one square crop (the union of the chimp's tracked boxes over those frames,
+longest side x 1.3), resized to 224 x 224. This is why the classifier needs tracking on the frames
+around each classified frame (the default `tracking_stride: 1` provides it). The result shows the
+most probable behaviour, and each observation also carries all 16 probabilities. No thresholds are
+used. The old PriVi + MLP classifier (23 classes, several labels at once) was trained before v3
+and is no longer listed; its `privi_mean` adapter is kept for older registries.
+
+The default local and deployment configurations analyse the **full video on every frame**:
+detection/tracking uses tracking_stride: 1, behaviour classification uses frame_stride: 1,
+and max_samples: null removes the sample cap. Omitting the cap also means unlimited analysis.
+At 25 fps, each detected chimp receives a fresh behaviour prediction every 0.04 seconds.
+Each prediction still uses the classifier's normal temporal clip; only the anchor cadence changes.
+
+Boxes always come from actual detections on that frame. There is no position holding,
+interpolation, extrapolation or gap filling. With the default stride of 1, behaviour labels
+are not carried from another frame either. A missed detection produces no box or fabricated action.
+For a 40-second/1,000-frame video, the pipeline records 1,000 detection/tracking frames
+and 1,000 behaviour frame slots, including empty slots wherever no chimp was detected.
+
+The IoU tracker keeps its original calibrated missed-detection allowance independently of
+the classifier stride: tracker_max_missed: 5 means five original stride-10 updates,
+or 50 source frames (about two seconds at 25 fps). This retains association memory only;
+it never draws an estimated box during a detector miss.
+
+An explicit positive max_samples still enables an optional smoke-test cap. At the default
+stride of 1, a value of 30 covers frames 0-29 (about 1.2 seconds at 25 fps), not 12 seconds.
+Set it back to null for a full run. Existing saved runs retain their old settings and
+are not automatically extended; start a new analysis after updating the settings.
+Full-video, every-frame behaviour classification takes longer than the old stride-10 setup.
+Regenerate and rebuild/redeploy any existing staged hosting bundle to use these defaults;
+also check any alternate registry selected through environment variables.
 
 The older Mac handover's temporary-config command explicitly sets
 `baseline["settings"]["max_samples"] = 30`. That older bundle's adapter also uses
@@ -181,8 +216,9 @@ the new continuous overlays.
 The player displays the recorded model boxes on each supported frame, including
 short-lived detections. There is no position estimation, gap filling, or track
 suppression in the frontend. A missed detection therefore produces no box.
-Behaviour labels can retain the last classifier prediction within their documented
-sample interval, but box positions always come from the detector on that frame.
+With the default every-frame classifier, labels come from that same frame's classification.
+Explicit sparse-classifier overrides may retain labels within their documented interval;
+box positions always come from the detector on that frame.
 Saved model outputs, statistics and exports are unchanged by this display policy.
 
 

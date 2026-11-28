@@ -3,7 +3,7 @@
     {
       "id": "baseline",
       "name": "Baseline \u00b7 augmented ChimpACT detector",
-      "description": "ChimpACT detection and IoU tracking on every frame; PriVi behaviour updates every 10 frames.",
+      "description": "ChimpACT detection and IoU tracking on every frame; Behaviour updates on every detected frame.",
       "enabled": true,
       "adapter": "chimpact_pose",
       "weights": {
@@ -13,9 +13,9 @@
       },
       "settings": {
         "device": "auto",
-        "frame_stride": 10,
+        "frame_stride": 1,
         "tracking_stride": 1,
-        "max_samples": 30,
+        "max_samples": null,
         "tracker": "iou",
         "score_threshold": 0.9,
         "nms_iou": 0.4,
@@ -24,85 +24,212 @@
       }
     },
     {
-      "id": "experimental",
-      "name": "Detector candidate A",
-      "description": "Placeholder for a detector from your model comparison.",
-      "enabled": false,
-      "adapter": "custom",
+      "id": "fasterrcnn_mobile",
+      "name": "Faster R-CNN MobileNet",
+      "description": "Trained on the merged chimpanzee dataset at 512 pixels. Uses the shared IoU tracker.",
+      "enabled": true,
+      "adapter": "fasterrcnn_mobile",
       "weights": {
-        "detector": null
+        "detector": {
+          "filename": "detectors/fasterrcnn_mobile_best.pt"
+        }
       },
       "settings": {
-        "device": "cuda",
-        "frame_stride": 10,
-        "tracker": "iou"
+        "device": "auto",
+        "frame_stride": 1,
+        "tracking_stride": 1,
+        "max_samples": null,
+        "tracker": "iou",
+        "score_threshold": 0.5,
+        "tracker_iou": 0.3,
+        "tracker_max_missed": 5
       }
     },
     {
-      "id": "candidate-b",
-      "name": "Detector candidate B",
-      "description": "Placeholder for another detector to compare.",
-      "enabled": false,
-      "adapter": "custom",
+      "id": "yolo26n",
+      "name": "YOLO26n",
+      "description": "Trained on the merged chimpanzee dataset at 512 pixels. Uses the shared IoU tracker.",
+      "enabled": true,
+      "adapter": "yolo26n",
       "weights": {
-        "detector": null
+        "detector": {
+          "filename": "detectors/yolo26n_best.pt"
+        }
       },
       "settings": {
-        "device": "cuda",
-        "frame_stride": 10,
-        "tracker": "iou"
+        "device": "auto",
+        "frame_stride": 1,
+        "tracking_stride": 1,
+        "max_samples": null,
+        "tracker": "iou",
+        "score_threshold": 0.5,
+        "tracker_iou": 0.3,
+        "tracker_max_missed": 5
+      }
+    },
+    {
+      "id": "rfdetr_small",
+      "name": "RF-DETR Small",
+      "description": "Trained on the merged chimpanzee dataset at 512 pixels. Uses the shared IoU tracker.",
+      "enabled": true,
+      "adapter": "rfdetr_small",
+      "weights": {
+        "detector": {
+          "filename": "detectors/rfdetr_small_merged512_best.pth"
+        }
+      },
+      "settings": {
+        "device": "auto",
+        "frame_stride": 1,
+        "tracking_stride": 1,
+        "max_samples": null,
+        "tracker": "iou",
+        "score_threshold": 0.5,
+        "tracker_iou": 0.3,
+        "tracker_max_missed": 5
       }
     }
   ],
   "classifiers": [
     {
-      "id": "baseline",
-      "name": "Baseline \u00b7 PriVi + MLP",
-      "description": "Frozen PriVi with the trained MLP head and matching 23-class calibrated thresholds.",
+      "id": "v3_privi_logreg",
+      "name": "Classifier v3 \u00b7 PriVi + logistic regression",
+      "description": "Frozen PriVi on 0.8 s clips cut as in v3 training; one behaviour per chimp from 16 classes. Cross-validated macro-F1 0.249.",
       "enabled": true,
-      "adapter": "privi_mean",
-      "class_names": null,
+      "adapter": "v3_privi",
+      "class_names": [
+        "moving",
+        "climbing",
+        "resting",
+        "sleeping",
+        "solitary object playing",
+        "eating",
+        "manipulating object",
+        "grooming",
+        "being groomed",
+        "embracing",
+        "carrying",
+        "being carried",
+        "nursing",
+        "being nursed",
+        "playing",
+        "touching"
+      ],
       "weights": {
-        "action_encoder": {
+        "backbone": {
           "filename": "privi_original_with_epoch.pth"
         },
-        "action_head": {
-          "filename": "mlp_head.pt"
-        },
-        "thresholds": "../calibration/selected_action_thresholds.csv"
+        "head": {
+          "filename": "classifiers/privi_logreg.pt"
+        }
       },
       "settings": {
         "device": "auto"
       }
     },
     {
-      "id": "experimental",
-      "name": "Classifier candidate A",
-      "description": "Placeholder for an experimental behaviour classifier.",
-      "enabled": false,
-      "adapter": "custom",
-      "class_names": null,
+      "id": "v3_videomae_finetuned",
+      "name": "Classifier v3 \u00b7 fine-tuned VideoMAE-B",
+      "description": "VideoMAE-B fine-tuned end to end on all 19 train + validation recordings. Cross-validated macro-F1 0.240; about 3\u00d7 faster than PriVi.",
+      "enabled": true,
+      "adapter": "v3_videomae",
+      "class_names": [
+        "moving",
+        "climbing",
+        "resting",
+        "sleeping",
+        "solitary object playing",
+        "eating",
+        "manipulating object",
+        "grooming",
+        "being groomed",
+        "embracing",
+        "carrying",
+        "being carried",
+        "nursing",
+        "being nursed",
+        "playing",
+        "touching"
+      ],
       "weights": {
-        "action_encoder": null,
-        "action_head": null
+        "model": {
+          "filename": "classifiers/videomae_b_finetuned_all.pt"
+        }
       },
       "settings": {
-        "device": "cuda"
+        "device": "auto"
       }
     },
     {
-      "id": "candidate-b",
-      "name": "Classifier candidate B",
-      "description": "Placeholder for another behaviour classifier to compare.",
-      "enabled": false,
-      "adapter": "custom",
-      "class_names": null,
+      "id": "v3_privi_videomae",
+      "name": "Classifier v3 \u00b7 PriVi + fine-tuned VideoMAE-B (average)",
+      "description": "The average of the two models' probabilities. Cross-validated macro-F1 0.267 (not reliably above PriVi alone); runs both models, so it is the slowest.",
+      "enabled": true,
+      "adapter": "v3_privi_videomae",
+      "class_names": [
+        "moving",
+        "climbing",
+        "resting",
+        "sleeping",
+        "solitary object playing",
+        "eating",
+        "manipulating object",
+        "grooming",
+        "being groomed",
+        "embracing",
+        "carrying",
+        "being carried",
+        "nursing",
+        "being nursed",
+        "playing",
+        "touching"
+      ],
       "weights": {
-        "action_encoder": null,
-        "action_head": null
+        "backbone": {
+          "filename": "privi_original_with_epoch.pth"
+        },
+        "head": {
+          "filename": "classifiers/privi_logreg.pt"
+        },
+        "model": {
+          "filename": "classifiers/videomae_b_finetuned_all.pt"
+        }
       },
       "settings": {
-        "device": "cuda"
+        "device": "auto"
+      }
+    },
+    {
+      "id": "v3_mobilenet_logreg",
+      "name": "Classifier v3 \u00b7 MobileNetV3 + logistic regression (fast)",
+      "description": "Frozen MobileNetV3-Large (ImageNet) per frame, logistic-regression head on all 19 recordings. Cross-validated macro-F1 0.148; about 15\u00d7 faster than PriVi.",
+      "enabled": true,
+      "adapter": "v3_mobilenet",
+      "class_names": [
+        "moving",
+        "climbing",
+        "resting",
+        "sleeping",
+        "solitary object playing",
+        "eating",
+        "manipulating object",
+        "grooming",
+        "being groomed",
+        "embracing",
+        "carrying",
+        "being carried",
+        "nursing",
+        "being nursed",
+        "playing",
+        "touching"
+      ],
+      "weights": {
+        "head": {
+          "filename": "classifiers/mobilenet_v3_large_logreg.pt"
+        }
+      },
+      "settings": {
+        "device": "auto"
       }
     }
   ]

@@ -1,0 +1,3 @@
+configuration,feature_dimension,best_epoch,best_val_macro_ap
+local,1024,11,0.25142900059572487
+local+global,2048,3,0.23611354377560173

@@ -3,11 +3,11 @@
     {
       "id": "baseline",
       "name": "Baseline · augmented ChimpACT detector",
-      "description": "ChimpACT detection and IoU tracking on every frame; PriVi behaviour updates every 10 frames.",
+      "description": "ChimpACT detection and IoU tracking on every frame; Behaviour updates on every detected frame.",
       "enabled": true,
       "adapter": "chimpact_pose",
       "weights": {"detector": "../data/chimpact_pose_stage1_augmented.pth"},
-      "settings": {"device": "auto", "frame_stride": 10, "tracking_stride": 1, "max_samples": null, "tracker": "iou", "score_threshold": 0.9, "nms_iou": 0.4, "tracker_iou": 0.3, "tracker_max_missed": 5}
+      "settings": {"device": "auto", "frame_stride": 1, "tracking_stride": 1, "max_samples": null, "tracker": "iou", "score_threshold": 0.9, "nms_iou": 0.4, "tracker_iou": 0.3, "tracker_max_missed": 5}
     },
     {
       "id": "experimental",
@@ -16,7 +16,7 @@
       "enabled": false,
       "adapter": "custom",
       "weights": {"detector": null},
-      "settings": {"device": "cuda", "frame_stride": 10, "tracker": "iou"}
+      "settings": {"device": "cuda", "frame_stride": 1, "tracker": "iou"}
     },
     {
       "id": "candidate-b",
@@ -25,43 +25,68 @@
       "enabled": false,
       "adapter": "custom",
       "weights": {"detector": null},
-      "settings": {"device": "cuda", "frame_stride": 10, "tracker": "iou"}
+      "settings": {"device": "cuda", "frame_stride": 1, "tracker": "iou"}
     }
   ],
   "classifiers": [
     {
-      "id": "baseline",
-      "name": "Baseline · PriVi + MLP",
-      "description": "Frozen PriVi with the trained MLP head and matching 23-class calibrated thresholds.",
+      "id": "v3_privi_logreg",
+      "name": "Classifier v3 · PriVi + logistic regression",
+      "description": "Frozen PriVi on 0.8 s clips cut as in v3 training; logistic-regression head refitted on all 19 train + validation recordings. One behaviour per chimp from 16 classes. Cross-validated macro-F1 0.249.",
       "enabled": true,
-      "adapter": "privi_mean",
-      "class_names": null,
+      "adapter": "v3_privi",
+      "class_names": ["moving", "climbing", "resting", "sleeping", "solitary object playing", "eating",
+                      "manipulating object", "grooming", "being groomed", "embracing", "carrying",
+                      "being carried", "nursing", "being nursed", "playing", "touching"],
       "weights": {
-        "action_encoder": "../notebooks/work/shared_privi/privi_original_with_epoch.pth",
-        "action_head": "../notebooks/work/privi_per_chimp_classifier_artifacts/mlp_head.pt",
-        "thresholds": "../notebooks/work/privi_per_chimp_classifier_artifacts/selected_action_thresholds.csv"
+        "backbone": "../notebooks/work/shared_privi/privi_original_with_epoch.pth",
+        "head": "../notebooks/work/v3_final_models/privi_logreg.pt"
       },
       "settings": {"device": "auto"}
     },
     {
-      "id": "experimental",
-      "name": "Classifier candidate A",
-      "description": "Placeholder for an experimental behaviour classifier.",
-      "enabled": false,
-      "adapter": "custom",
-      "class_names": null,
-      "weights": {"action_encoder": null, "action_head": null},
-      "settings": {"device": "cuda"}
+      "id": "v3_videomae_finetuned",
+      "name": "Classifier v3 · fine-tuned VideoMAE-B",
+      "description": "VideoMAE-B fine-tuned end to end on all 19 train + validation recordings. Cross-validated macro-F1 0.240; about 3× faster than PriVi.",
+      "enabled": true,
+      "adapter": "v3_videomae",
+      "class_names": ["moving", "climbing", "resting", "sleeping", "solitary object playing", "eating",
+                      "manipulating object", "grooming", "being groomed", "embracing", "carrying",
+                      "being carried", "nursing", "being nursed", "playing", "touching"],
+      "weights": {
+        "model": "../notebooks/work/v3_final_models/videomae_b_finetuned_all.pt"
+      },
+      "settings": {"device": "auto"}
     },
     {
-      "id": "candidate-b",
-      "name": "Classifier candidate B",
-      "description": "Placeholder for another behaviour classifier to compare.",
-      "enabled": false,
-      "adapter": "custom",
-      "class_names": null,
-      "weights": {"action_encoder": null, "action_head": null},
-      "settings": {"device": "cuda"}
+      "id": "v3_privi_videomae",
+      "name": "Classifier v3 · PriVi + fine-tuned VideoMAE-B (average)",
+      "description": "The average of the two models' probabilities. Cross-validated macro-F1 0.267 (not reliably above PriVi alone); runs both models, so it is the slowest.",
+      "enabled": true,
+      "adapter": "v3_privi_videomae",
+      "class_names": ["moving", "climbing", "resting", "sleeping", "solitary object playing", "eating",
+                      "manipulating object", "grooming", "being groomed", "embracing", "carrying",
+                      "being carried", "nursing", "being nursed", "playing", "touching"],
+      "weights": {
+        "backbone": "../notebooks/work/shared_privi/privi_original_with_epoch.pth",
+        "head": "../notebooks/work/v3_final_models/privi_logreg.pt",
+        "model": "../notebooks/work/v3_final_models/videomae_b_finetuned_all.pt"
+      },
+      "settings": {"device": "auto"}
+    },
+    {
+      "id": "v3_mobilenet_logreg",
+      "name": "Classifier v3 · MobileNetV3 + logistic regression (fast)",
+      "description": "Frozen MobileNetV3-Large (ImageNet) per frame, logistic-regression head on all 19 recordings. Cross-validated macro-F1 0.148; about 15× faster than PriVi.",
+      "enabled": true,
+      "adapter": "v3_mobilenet",
+      "class_names": ["moving", "climbing", "resting", "sleeping", "solitary object playing", "eating",
+                      "manipulating object", "grooming", "being groomed", "embracing", "carrying",
+                      "being carried", "nursing", "being nursed", "playing", "touching"],
+      "weights": {
+        "head": "../notebooks/work/v3_final_models/mobilenet_v3_large_logreg.pt"
+      },
+      "settings": {"device": "auto"}
     }
   ]
 }

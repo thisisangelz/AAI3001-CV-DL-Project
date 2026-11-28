@@ -13,12 +13,16 @@ import sys
 import time
 
 from analysis import ACTION_NAMES
+from detector_runtime import COMPARISON_DETECTORS, load_comparison_detector
+from v3_classifier import ADAPTER_WEIGHTS as V3_ADAPTERS
 
 
 PROJECT = Path(__file__).resolve().parent.parent
+TRACKER_CALIBRATION_STRIDE = 10  # Original calibration counted misses every ten source frames.
 REQUIRED_WEIGHTS = {
-    "detectors": {"chimpact_pose": ("detector",)},
-    "classifiers": {"privi_mean": ("action_encoder", "action_head", "thresholds")},
+    "detectors": {name: ("detector",) for name in ("chimpact_pose", *COMPARISON_DETECTORS)},
+    # Classifier v3 (single label, 16 classes): see v3_classifier.py for the four adapters.
+    "classifiers": {"privi_mean": ("action_encoder", "action_head", "thresholds"), **V3_ADAPTERS},
 }
 
 
@@ -39,6 +43,28 @@ def cpu_backbone(checkpoint, byte_size, modified_ns):
     return VJEPA(cfg={
         "pretrained_path": checkpoint, "training_mode": "frozen", "out_layers": [23],
     }, device="cpu").requires_grad_(False).eval()
+
+
+@lru_cache(maxsize=1)
+def v3_scorer(adapter, files, device):
+    """Retain the last classifier v3 model. ``files``: ((key, path, size, mtime), ...), so a changed file reloads."""
+    import v3_classifier
+
+    return v3_classifier.build_scorer(adapter, {key: path for key, path, _, _ in files}, device)
+
+
+def v3_observations(results, frames, class_names):
+    """Classifier v3 output: the most probable behaviour per chimp, with all 16 probabilities."""
+    by_frame = {int(frame): [] for frame in frames}
+    for row in results:
+        if row["top_name"] != class_names[row["top_id"]]:
+            raise ValueError("The v3 head's classes do not match the registry's class_names.")
+        by_frame[row["frame"]].append({
+            "track_id": row["track_id"], "bbox": row["bbox"], "score": row["score"],
+            "actions": [{"id": row["top_id"], "name": row["top_name"], "score": row["top_score"]}],
+            "probabilities": row["probabilities"],
+        })
+    return [{"frame_index": index, "objects": objects} for index, objects in by_frame.items()]
 
 
 def observations(predictions, frames, class_names):
@@ -92,10 +118,17 @@ def tracking_observations(detections, action_frames, frame_indices, action_strid
     return output
 
 
+def tracker_missed_updates(settings, tracking_stride):
+    """Preserve the calibrated track lifetime independently of behaviour cadence."""
+    return math.ceil(int(settings.get("tracker_max_missed", 5)) * TRACKER_CALIBRATION_STRIDE / tracking_stride)
+
+
 def run_inference(video_path, output_dir, profile, report_progress):
-    """Reuse calibrated ChimpACT detector → IoU → frozen PriVi → MLP inference."""
+    """Track predictions from the selected detector and classify with PriVi."""
     detector_profile, classifier_profile = profile["detector"], profile["classifier"]
-    if detector_profile["adapter"] != "chimpact_pose" or classifier_profile["adapter"] != "privi_mean":
+    detector_kind = detector_profile["adapter"]
+    classifier_kind = classifier_profile["adapter"]
+    if not required_weights("detectors", detector_kind) or classifier_kind not in ("privi_mean", *V3_ADAPTERS):
         raise ValueError("This detector/classifier combination has no inference adapter yet.")
     # Script and uvicorn entrypoints may initially have only UI on sys.path.
     if str(PROJECT) not in sys.path:
@@ -106,7 +139,7 @@ def run_inference(video_path, output_dir, profile, report_progress):
     settings = detector_profile["settings"]
     classifier_settings = classifier_profile["settings"]
     metadata = pipeline._video_metadata(video_path)
-    stride = int(settings.get("frame_stride", 10))
+    stride = int(settings.get("frame_stride", 1))
     tracking_stride = int(settings.get("tracking_stride", 1))
     maximum = settings.get("max_samples")
     maximum = int(maximum) if maximum is not None else None
@@ -121,14 +154,20 @@ def run_inference(video_path, output_dir, profile, report_progress):
         range(frames[-1]+tracking_stride, sampled_end, tracking_stride)))
     class_names = tuple(classifier_profile.get("class_names") or ACTION_NAMES)
     weights = classifier_profile["weights"]
-    report_progress(5, "Checking calibrated baseline checkpoints")
-    thresholds = pipeline.load_action_thresholds(weights["thresholds"], expected_action_names=class_names)
-    head, head_metadata = pipeline.load_action_head(
-        weights["action_head"], expected_head=thresholds.head,
-        expected_class_names=class_names, device="cpu",
-    )
-    if int(head_metadata["embedding_dim"]) != 1024:
-        raise ValueError("The baseline mean-pooled PriVi adapter requires a 1,024-feature head.")
+    if classifier_kind in V3_ADAPTERS:
+        import v3_classifier
+
+        report_progress(5, "Checking the classifier v3 files")
+        v3_classifier.check_weights(classifier_kind, weights, class_names)
+    else:
+        report_progress(5, "Checking calibrated baseline checkpoints")
+        thresholds = pipeline.load_action_thresholds(weights["thresholds"], expected_action_names=class_names)
+        head, head_metadata = pipeline.load_action_head(
+            weights["action_head"], expected_head=thresholds.head,
+            expected_class_names=class_names, device="cpu",
+        )
+        if int(head_metadata["embedding_dim"]) != 1024:
+            raise ValueError("The baseline mean-pooled PriVi adapter requires a 1,024-feature head.")
     device = pipeline._resolve_device(settings.get("device", "auto"))
     if classifier_settings.get("device", "auto") not in ("auto", str(device)):
         raise ValueError("Select the same inference device for the baseline detector and classifier.")
@@ -138,16 +177,26 @@ def run_inference(video_path, output_dir, profile, report_progress):
         pipeline.torch.cuda.reset_peak_memory_stats(device)
 
     report_progress(15, f"Detecting and tracking {len(tracking_frames)} frames on {device}")
-    detector = pipeline._load_pose_model(Path(detector_profile["weights"]["detector"]), device)
+    checkpoint = Path(detector_profile["weights"]["detector"])
+    score_threshold = float(settings.get("score_threshold", .9))
+    if detector_kind == "chimpact_pose":
+        detector = pipeline._load_pose_model(checkpoint, device)
+        frame_device = device
+        nms_iou = float(settings.get("nms_iou", .4))
+    else:
+        detector = load_comparison_detector(detector_kind, checkpoint, device, score_threshold)
+        # The comparison models apply their own RGB preprocessing and box filtering.
+        frame_device = pipeline.torch.device("cpu")
+        nms_iou = 1.0
+
     try:
         detections = pipeline._detect_and_track(
-            Path(video_path), detector, device, tracking_frames,
-            score_threshold=float(settings.get("score_threshold", .9)),
-            nms_iou=float(settings.get("nms_iou", .4)),
+            Path(video_path), detector, frame_device, tracking_frames,
+            score_threshold=score_threshold, nms_iou=nms_iou,
             tracker_iou=float(settings.get("tracker_iou", .3)),
-            # Calibration counted missed action-sample updates. Preserve its
-            # approximate time allowance when updating the same IoU tracker more often.
-            tracker_max_missed=math.ceil(int(settings.get("tracker_max_missed", 5))*stride/tracking_stride),
+            # Keep the original stride-10 calibration budget when behaviour cadence changes.
+            # Missing detections keep an association alive; they never produce a displayed box.
+            tracker_max_missed=tracker_missed_updates(settings, tracking_stride),
             tracker_type="iou", tracker_center_distance=.5,
             tracker_high_threshold=.9, tracker_low_iou=.1,
         )
@@ -159,7 +208,20 @@ def run_inference(video_path, output_dir, profile, report_progress):
 
     rows = []
     action_detections = detections[detections["frame"].isin(frames)] if not detections.empty else detections
-    if not action_detections.empty:
+    if classifier_kind in V3_ADAPTERS:
+        if not action_detections.empty:
+            report_progress(45, f"Loading {classifier_profile.get('name', 'the classifier')}")
+            files = tuple((key, str(Path(weights[key])), Path(weights[key]).stat().st_size, Path(weights[key]).stat().st_mtime_ns)
+                          for key in V3_ADAPTERS[classifier_kind])
+            scorer = v3_scorer(classifier_kind, files, str(device))
+            rows = v3_classifier.classify_tracks(
+                Path(video_path), detections, frames, metadata, scorer,
+                progress=lambda done, total: report_progress(
+                    50 + int(45*done/total), f"Classifying chimp clip {done}/{total}"),
+            )
+            rows = v3_classifier.smooth_results(                       # anti-flicker, per tracked chimp
+                rows, metadata["fps"], float(classifier_settings.get("smoothing_seconds", 8.4)))
+    elif not action_detections.empty:
         report_progress(45, "Loading the frozen PriVi backbone")
         checkpoint = Path(weights["action_encoder"])
         stat = checkpoint.stat()
@@ -181,12 +243,15 @@ def run_inference(video_path, output_dir, profile, report_progress):
 
     limited = sampled_end < metadata["frame_count"]
     last_time = frames[-1] / metadata["fps"]
-    note = (f"Baseline tracked {len(tracking_frames)} video frames and classified {len(frames)} "
+    note = (f"Tracked {len(tracking_frames)} video frames and classified {len(frames)} "
             f"behaviour samples at stride {stride}; last behaviour sample {last_time:.2f}s. "
             + ("A sample limit is enabled; the rest of the video has not been analysed. " if limited
                else "Tracking spans the full video. ")
-            + "Boxes use frame-specific detections. Behaviour labels are retained between classifier updates for the same track.")
-    action_observations = observations(rows, frames, class_names)
+            + "Boxes use frame-specific detections. "
+            + ("Behaviour is classified on every detected frame." if stride == 1 else
+               "Behaviour labels are retained between classifier updates for the same track."))
+    action_observations = (v3_observations(rows, frames, class_names) if classifier_kind in V3_ADAPTERS
+                           else observations(rows, frames, class_names))
     return {
         "sample_step_seconds": stride / metadata["fps"],
         "frames": action_observations,
