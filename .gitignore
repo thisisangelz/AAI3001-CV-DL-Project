@@ -89,6 +89,21 @@ notebooks/chimp_rfdetr_merged_training_archive.ipynb
 /notebooks/work/mobilenet_augmentation_share_*.zip
 /notebooks/work/mobilenet_augmentation_feasibility/
 
+# Local environment settings and credentials (keep shareable templates)
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.sample
+/.aws/
+
+# Received training runs, prediction caches and local build output
+/notebooks/work2/
+/artifacts_build/
+
+# Local presentation decks, slide assets and build/QA output
+/docs/detector_presentation/
+
 
 
 

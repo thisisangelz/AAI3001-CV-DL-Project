@@ -1,0 +1,30 @@
+{
+  "local_gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8 GB",
+  "historical_epochs": 20,
+  "stable_epochs": 19,
+  "local_reference_resolution": 640,
+  "matching_recipe": {
+    "batch_size": 2,
+    "grad_accum_steps": 8,
+    "num_workers": 0,
+    "use_ema": true,
+    "compute_val_loss": true
+  },
+  "resolved_eval_base_model": false,
+  "resolved_amp": null,
+  "historical_train_draws": 11920,
+  "historical_val_frames": 1671,
+  "median_historical_train_seconds": 1127.630755399994,
+  "median_historical_val_seconds": 90.1750725999882,
+  "local_train_images_per_second": 10.5708361916501,
+  "local_val_images_per_second": 18.530619957606984,
+  "local_projected_train_minutes_per_epoch": 32.063057944371195,
+  "local_projected_val_minutes_per_epoch": 19.82664373024277,
+  "local_projected_total_minutes_per_epoch": 51.88970167461397,
+  "local_30_epoch_hours": 25.94485083730698,
+  "runpod_30_epoch_hours": 23.23938670631759,
+  "runpod_projection_speedup": 1.116417191433624,
+  "projected_hours_saved": 2.705464130989391,
+  "scope": "Current recipe at 640; training and validation; full frame preparation and final evaluation excluded",
+  "limitation": "Local projection uses the historical ChimpACT-only 640 run; cloud projection uses the v3 subset benchmark. This is not an identical-data head-to-head benchmark."
+}

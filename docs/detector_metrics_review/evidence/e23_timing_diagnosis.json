@@ -1,0 +1,49 @@
+{
+  "confirmed": "Fewer updates were real; an approximately fivefold execution slowdown across training, validation chunks and CPU post-inference work erased the intended wall-time saving.",
+  "trained_updates": {
+    "full_budget": 23850,
+    "random_budget": 17875,
+    "informed_budget": 17875
+  },
+  "informed_selection_total_seconds": 9.536508800461888,
+  "slowdown_ratios": {
+    "fast": {
+      "train_seconds": 272.586446599802,
+      "median_interior_256frame_seconds": 2.0120433568954468,
+      "CPU_post_inference_seconds": 11.64170742034912
+    },
+    "slow": {
+      "train_seconds": 1307.3929417000618,
+      "median_interior_256frame_seconds": 9.706709146499634,
+      "CPU_post_inference_seconds": 57.08562541007996
+    },
+    "slow_divided_by_fast": {
+      "train_seconds": 4.7962507234246745,
+      "median_interior_256frame_seconds": 4.8243041648351666,
+      "CPU_post_inference_seconds": 4.903544072091793
+    }
+  },
+  "CPU_exact_same_predictions_rescore_seconds": 9.89835670008324,
+  "current_matched_seconds_per_update": {
+    "budget_informed": 0.3718190833460539,
+    "budget_random": 0.37191873334813863,
+    "historical_control": 0.3734530666649031
+  },
+  "estimate_if_all_informed_epochs_had_late_run_speed_hours": 3.2766714812484374,
+  "recorded_informed_hours": 8.479231667444466,
+  "informed_uncommitted_overhead_hours": 0.19382514636109782,
+  "power_event_evidence": [
+    {
+      "time_utc": "2026-11-23T09:00:12.9996681Z",
+      "AcOnline": true
+    },
+    {
+      "time_utc": "2026-11-24T00:58:58.8275346Z",
+      "AcOnline": false
+    }
+  ],
+  "power_event_interpretation": "No AC-source change was logged during informed training; these are the immediately bracketing events from the approved System Kernel-Power 105 query.",
+  "user_report": "Screen stayed on; user does not remember debugger/profiler/performance-mode or competing-workload changes.",
+  "notebook_audit": "Scanned all MobileNet notebook code and detector_model_comparison plus helper runtime flag setters. Same native FP32/512/batch-2/effective-16 settings; no saved cells enable tracing, profiling, anomaly detection, compile or repeated extra training. The torch._dynamo import and scalar SGD probe do not run detector training.",
+  "unresolved": "The exact past trigger is not captured: CPU/GPU clocks, process tracing/QoS, memory pressure and competing load were not logged during those epochs. Do not assert battery, screen-off, thermal throttling or background load as the proven cause."
+}

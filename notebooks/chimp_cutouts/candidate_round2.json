@@ -1,0 +1,110 @@
+{
+  "pool_targets": 3631,
+  "new_candidates": 6,
+  "recording_counts": {
+    "('chimpact', 'chimpact/Azibo_ObsChimp_2015_11_26_a')": 1,
+    "('chimpact', 'chimpact/Azibo_ObsChimp_2017_06_22_c')": 1,
+    "('chimpact', 'chimpact/Azibo_ObsChimp_2016_08_02_c')": 1,
+    "('chimpact', 'chimpact/Azibo_ObsChimp_2017_09_07_a')": 1,
+    "('chimpact', 'chimpact/Azibo_ObsChimp_2016_08_04_a')": 1,
+    "('chimpact', 'chimpact/Azibo_ObsChimp_2016_10_27_c')": 1,
+    "('chimpact', 'chimpact/Azibo_ObsChimp_2017_02_27_a')": 1,
+    "('chimpact', 'chimpact/Azibo_ObsChimp_2018_06_26_a')": 2,
+    "('chimpact', 'chimpact/Azibo_ObsChimp_2016_08_15_b')": 2,
+    "('chimpact', 'chimpact/Azibo_ObsChimp_2018_08_06_a')": 2,
+    "('panaf500_chimp', 'panaf500_chimp/REVIEW-001')": 1,
+    "('panaf500_chimp', 'panaf500_chimp/AUTO-028')": 1,
+    "('chimpact', 'chimpact/Azibo_ObsChimp_2015_11_25_d')": 2,
+    "('panaf500_chimp', 'panaf500_chimp/AUTO-021')": 1,
+    "('panaf500_chimp', 'panaf500_chimp/SINGLE-010')": 1,
+    "('panaf500_chimp', 'panaf500_chimp/REVIEW-003')": 2,
+    "('panaf500_chimp', 'panaf500_chimp/SINGLE-002')": 1,
+    "('panaf500_chimp', 'panaf500_chimp/REVIEW-020')": 2
+  },
+  "rejections": [
+    {
+      "sample_id": "panaf500_chimp__348617b84da425875b0a448f",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__0561fa63c75036cd3d2bd838",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "chimpact__6a7eede54052a4d41c2a3e2b",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__5f3d0832ab6b8e2041551264",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__f1881a8ee74169fe4fa24760",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__69f00ace8ac947462844c702",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__6e7b82606b91101eaac83711",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__4aa5ff19417452fca6fda6d9",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__5629522396db8ead6c9d1ee7",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__b32ff8657cb06b8623f63996",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__a13b667237294bfaa1918ddd",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__9eae918d3ea4c12bfa05d08f",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__5f42af8eee09fdfbdb106d17",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__fbf3925006f18743767827d5",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__76f6d10a2a79e84204600b9c",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__ddb14e65e70d92b183a369cc",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__718affc63d1ae15283731a28",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__ee997fd31d98da32838e1f81",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__386b087bde785cdc5045dba6",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__5d619c93bbda3784b31a03ec",
+      "reason": "mask-size proxy"
+    },
+    {
+      "sample_id": "panaf500_chimp__708d882b27896e880cfa8654",
+      "reason": "mask-size proxy"
+    }
+  ]
+}

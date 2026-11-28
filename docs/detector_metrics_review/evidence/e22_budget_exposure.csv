@@ -1,0 +1,7 @@
+arm,source,pool_frames,seen_frames,unseen_frames,mean_frame_presentations,seen_recordings,seen_clips,mean_visual_groups_per_epoch,mean_unique_frames_per_epoch
+historical_control,chimpact,11362,11362,0,16.81526139764126,16,115,5005.4,5555.08
+historical_control,panaf500_chimp,8964,8964,0,21.25669344042838,121,249,3922.48,5128.72
+budget_random,chimpact,11362,11362,0,12.585812356979405,16,115,5151.4,5720.0
+budget_random,panaf500_chimp,8964,8964,0,15.952699687639447,121,249,4363.0,5720.0
+budget_informed,chimpact,11362,11360,2,12.585812356979405,16,115,5488.56,5720.0
+budget_informed,panaf500_chimp,8964,8964,0,15.952699687639447,121,249,4723.96,5720.0

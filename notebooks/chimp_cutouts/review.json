@@ -1,0 +1,869 @@
+[
+  {
+    "file": "cutout_000.png",
+    "sample_id": "chimpact__b8f78d79007b4e3643949a39",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2016_08_15_b",
+    "sha256": "f009cf2e495f05219e41f7d92d95987ecef2c862418623f0f34cbb13b1c9723b",
+    "approved": false
+  },
+  {
+    "file": "cutout_001.png",
+    "sample_id": "panaf500_chimp__7a1b8f02d53c6a8855ce5c88",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/AUTO-001",
+    "sha256": "9fd6778a678c6c92c36646d9bd4fc1d4cffa0490e548ac1c5ddd4332fe24ab40",
+    "approved": false
+  },
+  {
+    "file": "cutout_002.png",
+    "sample_id": "panaf500_chimp__5d87a4cf9df2ae934a07f66c",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/SINGLE-067",
+    "sha256": "37fd0165b4fd2ee427cc6df24cf3c70af442feecbea093d8e5a257a16dbacd39",
+    "approved": false,
+    "review_note": "User: reasonable rear-facing pose; attached leaves/ground need cleanup; not approved."
+  },
+  {
+    "file": "cutout_003.png",
+    "sample_id": "chimpact__39b79ebba236cb2a691d2fac",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2017_06_22_c",
+    "sha256": "4acf9b97c921537977ec297f3199a9b6f154724d5b631ca9df89f0952c2501fa",
+    "approved": true,
+    "reviewer": "user",
+    "review_note": "Approved by user."
+  },
+  {
+    "file": "cutout_004.png",
+    "sample_id": "panaf500_chimp__5fca2ab190364ebdc479652d",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/AUTO-028",
+    "sha256": "9b0a59120ef36176ff1fe2df63f976fdf572ae640030510442969849b373af7c",
+    "approved": false
+  },
+  {
+    "file": "cutout_005.png",
+    "sample_id": "chimpact__f717a9db775136bf6a2f1248",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2018_07_11_c",
+    "sha256": "a598c2ce3f78e92a5e62069ad2af0c70ff41602ec1432d1cf50644c5cc4673c6",
+    "approved": false
+  },
+  {
+    "file": "cutout_006.png",
+    "sample_id": "chimpact__bb583e78d77a4d84d4a3a5e8",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2017_02_27_a",
+    "sha256": "d39703e186146646225fbf0e46bba94e10aa4602a80c15dcaa226b1019bddda8",
+    "approved": false,
+    "reviewer": "user",
+    "review_note": "User: real log obscures outline. Reject as complete foreground donor; missing anatomy cannot be recovered by segmentation."
+  },
+  {
+    "file": "cutout_007.png",
+    "sample_id": "chimpact__b35658009e1c8aafb1fa6b45",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2016_08_15_b",
+    "sha256": "9b37967d6fa8b013af35b878c95b84601e06a148d05d8690c5372dd8a04668fd",
+    "approved": false
+  },
+  {
+    "file": "cutout_008.png",
+    "sample_id": "panaf500_chimp__d985ec791f714d1bdfc25c69",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/AUTO-001",
+    "sha256": "9682eb7100b56e627b51e60f1be3b765c3e37e1e9439b2aa968ba437fe31d16f",
+    "approved": false,
+    "reviewer": "user",
+    "review_note": "User: lower body physically hidden by log and washed-out image. Reject as complete foreground donor."
+  },
+  {
+    "file": "cutout_009.png",
+    "sample_id": "panaf500_chimp__addb7295fad184fab2ac72fd",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/AUTO-014",
+    "sha256": "73c95a0abc00066061c2424db78525a457ab91ad052b16a61c2e5822930a6d93",
+    "approved": false
+  },
+  {
+    "file": "cutout_010.png",
+    "sample_id": "panaf500_chimp__4f49836f94bdb6a69d2cf92d",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/REVIEW-018",
+    "sha256": "e00f7e1f505c2e0dc3f61d03e04c523f676a9cc76ba578a3f32c50de528462b6",
+    "approved": false
+  },
+  {
+    "file": "cutout_011.png",
+    "sample_id": "chimpact__63857e0e2d71a191016ba0b7",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2018_07_11_c",
+    "sha256": "8d97f1d627cd642bda823911f7d6e0a1b809ee0aa411000a6f6383c4f726b8c1",
+    "approved": false
+  },
+  {
+    "file": "cutout_012.png",
+    "sample_id": "panaf500_chimp__3014437bb07573c95a504ad5",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/AUTO-014",
+    "sha256": "a8af710568e70ec0bdf3314a85427fa21d3fcb432ce521e3ffb3870437b2df29",
+    "approved": false
+  },
+  {
+    "file": "cutout_013.png",
+    "sample_id": "panaf500_chimp__a5f920dcbe26ee75eaa4e8cf",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/SINGLE-215",
+    "sha256": "6d7b48751ac8dfd4b7681a69de3f744bea0be2d615f4b96f0d5459715bbcb29d",
+    "approved": false
+  },
+  {
+    "file": "cutout_014.png",
+    "sample_id": "chimpact__3b3897f85b5aa9eaf587d084",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2018_06_26_a",
+    "sha256": "20447cb55632abf9b8b83ef4cf876802e1a247a06cd480477ac5f3df44773018",
+    "approved": false
+  },
+  {
+    "file": "cutout_015.png",
+    "sample_id": "chimpact__913c338e48ef6a45399691a8",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2017_02_27_a",
+    "sha256": "28cc617e41a540dbe10ff2aea8300fb84fcc913c93362e734bc55c454423b39a",
+    "approved": false
+  },
+  {
+    "file": "cutout_016.png",
+    "sample_id": "panaf500_chimp__2fb7bb98163f70fdc30cd3eb",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/REVIEW-016",
+    "sha256": "501d22c662f4b1d276e7a5c943a928294fa5a89b38ef59fd8fc911b5752947e9",
+    "approved": true,
+    "reviewer": "user",
+    "review_note": "Approved by user: recognisable silhouette with little attached background."
+  },
+  {
+    "file": "cutout_017.png",
+    "sample_id": "chimpact__14c8aa66ca30acd0e7e2a543",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2016_08_02_c",
+    "sha256": "52905e7733c3fd0c42d7d056a73b4bdafb261c041fd0d8960ebf91a56994e24a",
+    "approved": false
+  },
+  {
+    "file": "cutout_018.png",
+    "sample_id": "chimpact__b9ffbf6a834872ceef733f70",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2016_08_02_c",
+    "sha256": "b30c844e17de3b705ff2649cad9d952c25e4932b09fe3c04dd92b0155b047e7c",
+    "approved": false
+  },
+  {
+    "file": "cutout_019.png",
+    "sample_id": "panaf500_chimp__70dce0e19a11dc07637ba23f",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/SINGLE-188",
+    "sha256": "3bd5879127b644c469531c80cff3f22b162a103ed4bb6b070813f041933884d4",
+    "approved": false
+  },
+  {
+    "file": "cutout_020.png",
+    "sample_id": "panaf500_chimp__1296a1023b065f4c2f8a0553",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/SINGLE-184",
+    "sha256": "99a0dd5aaa9e321b8d117edb41cf6b7766c0e722b5b19956eb30021f2fcd4954",
+    "approved": false
+  },
+  {
+    "file": "cutout_021.png",
+    "sample_id": "panaf500_chimp__cbac27e3acf57dd1260d0856",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/REVIEW-001",
+    "sha256": "32a51be137515f8a6d393f44a12ffd7d79d67063c18262bd6798c51d3b71cb08",
+    "approved": false
+  },
+  {
+    "file": "cutout_022.png",
+    "sample_id": "chimpact__bf7cefd0f3b5242d611e77a0",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2017_06_22_c",
+    "sha256": "8ff8454364252d85e9b36e5f9094c0381267ec7d4052610937a268d7edc11c26",
+    "approved": false
+  },
+  {
+    "file": "cutout_023.png",
+    "sample_id": "panaf500_chimp__2d27556b09fdbec332dd7626",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/REVIEW-005",
+    "sha256": "ea358b3064f2ed99f82b82f10fab3f3948708f0c4287f2eae59f7cd3e21fab4c",
+    "approved": false
+  },
+  {
+    "file": "cutout_024.png",
+    "sample_id": "panaf500_chimp__a7cbc0196d8691c9028e6d56",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/SINGLE-203",
+    "sha256": "96d2b8563ec97c6448c56f7b25c186a81069a5ae52792cd0a68c08f03c60ef63",
+    "approved": false
+  },
+  {
+    "file": "cutout_025.png",
+    "sample_id": "panaf500_chimp__ef6ad4f96ab629f0f61b72b2",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/SINGLE-215",
+    "sha256": "7f403c070804ccd4381101c1b0a2e092a89748ad6cea575f48df0b47d177133f",
+    "approved": false
+  },
+  {
+    "file": "cutout_026.png",
+    "sample_id": "panaf500_chimp__cad66e75ff171ff8e0f1e690",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/SINGLE-220",
+    "sha256": "4892d53902063bea92a74015ac2aa197122b07dd3f65a195255b29cbf3c16ed5",
+    "approved": false
+  },
+  {
+    "file": "cutout_027.png",
+    "sample_id": "panaf500_chimp__3b23c52360da10e20d1343db",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/REVIEW-001",
+    "sha256": "414f373a1a86814dbc4be6890fff21c2831eae02484ddd23736495d832e24918",
+    "approved": false,
+    "review_note": "User: reasonable seated pose; rough lower boundary needs cleanup; not approved."
+  },
+  {
+    "file": "cutout_028.png",
+    "sample_id": "panaf500_chimp__375e59d7bb25d9498138d4c4",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/AUTO-028",
+    "sha256": "acb0ab968c8119aca19e91eb06432accfccf955047e98361c3b21e0b2cc072ab",
+    "approved": false
+  },
+  {
+    "file": "cutout_029.png",
+    "sample_id": "panaf500_chimp__98083960c6427a7f1575de9c",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/REVIEW-007",
+    "sha256": "33d12ba94536d1e4fd932ac7fdec48587f1f1b84e7cc8859ee1840e9e823aea9",
+    "approved": false,
+    "review_note": "User: attached background between limbs/around lower body needs cleanup; not approved. Source also contains a crossing pipe."
+  },
+  {
+    "file": "cutout_030.png",
+    "sample_id": "panaf500_chimp__6bfc6dbffeb68bb2284db144",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/SINGLE-087",
+    "sha256": "8416861d8251a87cde4aa7ed255cde41247be7fcbc9d0afec8cfc304af2ee8ce",
+    "approved": false
+  },
+  {
+    "file": "cutout_031.png",
+    "sample_id": "panaf500_chimp__8fdc4a85b5669edc1622c901",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/SINGLE-203",
+    "sha256": "6d812da4d8a3cbe38d4a86e37ae2884d4e4baa4b1c5a32e391e6e87c7ffcfc9a",
+    "approved": false
+  },
+  {
+    "file": "cutout_032.png",
+    "sample_id": "chimpact__b4a2555dbfd3799d1fca9bc0",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2015_11_25_d",
+    "gt_index": 0,
+    "crop_xyxy": [
+      140,
+      105,
+      365,
+      329
+    ],
+    "timestamp_seconds": 24.4,
+    "video_id": "chimpact/Azibo_ObsChimp_2015_11_25_d_clip_8000_9000",
+    "sha256": "52ed1b629e94504c24cfdbac8ec65a0bf972b4765e8d0018a69a8f8991d1912f",
+    "source_image_sha256": "f11c00b98685392eaf710a032a2dafbc087b8338861f1dee3de53e73f3b09bf5",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 134.672896,
+    "sharpness_proxy": 435.5067971214412
+  },
+  {
+    "file": "cutout_033.png",
+    "sample_id": "panaf500_chimp__b888b9b979784914aa80bb49",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/REVIEW-020",
+    "gt_index": 0,
+    "crop_xyxy": [
+      61,
+      52,
+      310,
+      404
+    ],
+    "timestamp_seconds": 0.4166666666666667,
+    "video_id": "panaf500_chimp/AUzHHMMZtQ",
+    "sha256": "83111f199c3d53e94f43c5d3bcaf035161f29466291e1b571fdd92df530636b2",
+    "source_image_sha256": "2cee594112b2e2a97b1d51f7e5f107a764e16a2e9db54475f15897dbc055e2dd",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 135.82222222222222,
+    "sharpness_proxy": 355.1050219367754
+  },
+  {
+    "file": "cutout_034.png",
+    "sample_id": "chimpact__b3d213c2df9f1b07edd68293",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2018_08_06_a",
+    "gt_index": 0,
+    "crop_xyxy": [
+      635,
+      338,
+      1027,
+      646
+    ],
+    "timestamp_seconds": 7.2,
+    "video_id": "chimpact/Azibo_ObsChimp_2018_08_06_a_clip_7000_8000",
+    "sha256": "cd13d4ed787ca60aaf6a3f1fe4a0cc5cf6810d65c8100494d81d095db3d23c4b",
+    "source_image_sha256": "fcb2b7a2c5593c0e7e5992b16689e9904651c2e96036408f981ceaa46f1a1f87",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 131.00390399999998,
+    "sharpness_proxy": 927.7103092374737
+  },
+  {
+    "file": "cutout_035.png",
+    "sample_id": "chimpact__9aba2efc5f357c4a87cbcb17",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2016_08_15_b",
+    "gt_index": 0,
+    "crop_xyxy": [
+      55,
+      79,
+      362,
+      468
+    ],
+    "timestamp_seconds": 38.8,
+    "video_id": "chimpact/Azibo_ObsChimp_2016_08_15_b_clip_0_1000",
+    "sha256": "9e282c77cf5ece6f16d4587e81fdf00fa0be9d82d968c6ada671d688d495082e",
+    "source_image_sha256": "824f3a50a6a4bdc3c4a64df0eefc94554c28b71bd393ceb65f4ec8694abb6b6e",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 173.36627199999998,
+    "sharpness_proxy": 3786.883323386429
+  },
+  {
+    "file": "cutout_036.png",
+    "sample_id": "panaf500_chimp__60ea89e0b25e300a97e042f7",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/SINGLE-002",
+    "gt_index": 0,
+    "crop_xyxy": [
+      102,
+      132,
+      275,
+      300
+    ],
+    "timestamp_seconds": 2.5,
+    "video_id": "panaf500_chimp/03Ce8LdpHz",
+    "sha256": "57a5feb98a0a2757fb1fcfd8c1c4d60797d12c0a2b7b1ae76db43e395ab8254f",
+    "source_image_sha256": "7b5bc1912ceed7d2294ebdf001a9a1e8c6f5d5547f862a4cf81029013ecda508",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 103.1111111111111,
+    "sharpness_proxy": 3569.3638887816337
+  },
+  {
+    "file": "cutout_037.png",
+    "sample_id": "chimpact__ede12444ffad419037cf4718",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2018_06_26_a",
+    "gt_index": 0,
+    "crop_xyxy": [
+      436,
+      195,
+      935,
+      549
+    ],
+    "timestamp_seconds": 19.6,
+    "video_id": "chimpact/Azibo_ObsChimp_2018_06_26_a_clip_4000_5000",
+    "sha256": "8adf2218fec9a93e4db0f953dcf683e7dcee35f99b636147d9e56b2d8812a4ef",
+    "source_image_sha256": "aadc89fb136071402da2557a3c0a7f3a98553648a819aa95993e22af7ecd86a3",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 166.93299199999998,
+    "sharpness_proxy": 340.84407684171737
+  },
+  {
+    "file": "cutout_038.png",
+    "sample_id": "panaf500_chimp__e5d7c796deb5ed24cb588e30",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/REVIEW-003",
+    "gt_index": 1,
+    "crop_xyxy": [
+      481,
+      6,
+      720,
+      358
+    ],
+    "timestamp_seconds": 4.583333333333333,
+    "video_id": "panaf500_chimp/7yJ2tWkCD5",
+    "sha256": "75d8a84f67a22cdfa30c39fe6b73affef010882bd4452cb9185bdfe26de7badd",
+    "source_image_sha256": "cbff393627a835074ce20867c3e7f039f1090d5b260be73a7c1b6f593fb30f48",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 141.51111111111112,
+    "sharpness_proxy": 2830.3526472352723
+  },
+  {
+    "file": "cutout_039.png",
+    "sample_id": "chimpact__ca8652d1fb134d878193cc4c",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2017_02_27_a",
+    "gt_index": 0,
+    "crop_xyxy": [
+      103,
+      66,
+      453,
+      576
+    ],
+    "timestamp_seconds": 23.2,
+    "video_id": "chimpact/Azibo_ObsChimp_2017_02_27_a_clip_14000_15000",
+    "sha256": "af8238892663406d35b66e5bb492b4a25f8e869ff97ead35e5f5d62bc7572487",
+    "source_image_sha256": "22c2146640eb128c6cf5c4a68c001e99d2865a94b2e629168d714997884af0ec",
+    "approved": true,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 186.41920000000005,
+    "sharpness_proxy": 258.1399799189009,
+    "reviewer": "user",
+    "review_note": "Explicitly approved by user."
+  },
+  {
+    "file": "cutout_040.png",
+    "sample_id": "panaf500_chimp__7394f8c7df95212a45a0eb10",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/SINGLE-010",
+    "gt_index": 0,
+    "crop_xyxy": [
+      428,
+      236,
+      599,
+      400
+    ],
+    "timestamp_seconds": 2.5,
+    "video_id": "panaf500_chimp/2u4TltREdF",
+    "sha256": "d8aeae4aaeab4c307da2b35c3382c8c6578934c105c6c41ed97a770b9eba4c9d",
+    "source_image_sha256": "495564f437c00c8aeb55a47b6c8cc981a3742636cc2eb50d4cbdb73bec6212ce",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 101.9377777777778,
+    "sharpness_proxy": 109.3747639440038
+  },
+  {
+    "file": "cutout_041.png",
+    "sample_id": "chimpact__19089bc42b54a7e39627b76e",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2016_10_27_c",
+    "gt_index": 1,
+    "crop_xyxy": [
+      225,
+      4,
+      588,
+      359
+    ],
+    "timestamp_seconds": 15.2,
+    "video_id": "chimpact/Azibo_ObsChimp_2016_10_27_c_clip_0_1000",
+    "sha256": "e89d4e3594979105588f19442b8b94c78328eac0a6576fe2ae855227da0da2e6",
+    "source_image_sha256": "5be15f53d02ac9e77cca6e4febf734dfeea94678352dcfdca003934977e1f3fc",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 215.410688,
+    "sharpness_proxy": 3069.765731528916
+  },
+  {
+    "file": "cutout_042.png",
+    "sample_id": "panaf500_chimp__53519b131e3d0df0b263337f",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/AUTO-021",
+    "gt_index": 1,
+    "crop_xyxy": [
+      333,
+      251,
+      528,
+      404
+    ],
+    "timestamp_seconds": 0.0,
+    "video_id": "panaf500_chimp/DPw52gwsl1",
+    "sha256": "06bc5a81f04ad5458219433a18ff8b926e0982f2ec7851e2e15ee84f5925970d",
+    "source_image_sha256": "fe035cb834d4cc8536ea86ece62430e5f1ee0d066451aaefdf7d7288f720faa0",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 115.91111111111113,
+    "sharpness_proxy": 1433.5194151869694
+  },
+  {
+    "file": "cutout_043.png",
+    "sample_id": "chimpact__c311abb1aeadf9f01c0dd2f3",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2016_08_04_a",
+    "gt_index": 0,
+    "crop_xyxy": [
+      58,
+      117,
+      406,
+      538
+    ],
+    "timestamp_seconds": 18.0,
+    "video_id": "chimpact/Azibo_ObsChimp_2016_08_04_a_clip_12000_13000",
+    "sha256": "961fca3a5a5e579fa7114121c41f94f314cf4801553121ed6b3b6d7b72b7e7ba",
+    "source_image_sha256": "65347ab81b22ad2a6efd44e0d320333e5b07ef99f1f171c5d9273af8195ecb3a",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 197.83116800000005,
+    "sharpness_proxy": 13577.654955250217
+  },
+  {
+    "file": "cutout_044.png",
+    "sample_id": "chimpact__53c8dd3c42a98dfc5f438fc2",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2017_09_07_a",
+    "gt_index": 0,
+    "crop_xyxy": [
+      469,
+      317,
+      644,
+      469
+    ],
+    "timestamp_seconds": 8.4,
+    "video_id": "chimpact/Azibo_ObsChimp_2017_09_07_a_clip_10000_11000",
+    "sha256": "319faf46f0bc148a2dea8796970e3c8317d7959252750ee0d523d0fe9127403c",
+    "source_image_sha256": "93202cba9c9636628b78c5677f971ab00f1b8f9e18b75ee11340c90a78d15448",
+    "approved": true,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 104.12492800000001,
+    "sharpness_proxy": 451.1023710201256,
+    "reviewer": "user",
+    "review_note": "Explicitly approved by user."
+  },
+  {
+    "file": "cutout_045.png",
+    "sample_id": "chimpact__703ca3fb31730b07325996e5",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2016_08_02_c",
+    "gt_index": 2,
+    "crop_xyxy": [
+      300,
+      9,
+      720,
+      364
+    ],
+    "timestamp_seconds": 9.6,
+    "video_id": "chimpact/Azibo_ObsChimp_2016_08_02_c_clip_18000_19000",
+    "sha256": "beb30e41194cb0b19d862f2cc5655b053ddd89e459569c0cc82c319f871c7c53",
+    "source_image_sha256": "d73556c5d25b97124c7a785158e2b9085d18597e23d367583e9bfacb64e8f181",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 250.77606400000008,
+    "sharpness_proxy": 473.89695175528914
+  },
+  {
+    "file": "cutout_046.png",
+    "sample_id": "chimpact__4e1323d923fef7990d114127",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2017_06_22_c",
+    "gt_index": 0,
+    "crop_xyxy": [
+      175,
+      239,
+      491,
+      507
+    ],
+    "timestamp_seconds": 15.2,
+    "video_id": "chimpact/Azibo_ObsChimp_2017_06_22_c_clip_67000_68000",
+    "sha256": "33b7dd4ce920ec1040dbcd80c0d772385e43c9610a4ad7dbc285f80b583267fc",
+    "source_image_sha256": "24b17c08ddad08be4d7767993254eb44e67d073722b8e87ac6b3dba3f226d22c",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 187.84204799999998,
+    "sharpness_proxy": 299.28547390933966
+  },
+  {
+    "file": "cutout_047.png",
+    "sample_id": "panaf500_chimp__5a98d48c84f6f2ee3f3decd6",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/AUTO-028",
+    "gt_index": 0,
+    "crop_xyxy": [
+      0,
+      101,
+      316,
+      404
+    ],
+    "timestamp_seconds": 1.25,
+    "video_id": "panaf500_chimp/Jje56HoTu7",
+    "sha256": "f095c22af1cea6831d52ec8a115a7e5ca49a6679d66e4f3fa0feadf48559d1b9",
+    "source_image_sha256": "836d1d533a4947f2bcb02a7b1fb419272e4916268d4bcd94e4e8c37fb2db7f4a",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 196.9777777777778,
+    "sharpness_proxy": 5082.637540235176
+  },
+  {
+    "file": "cutout_048.png",
+    "sample_id": "chimpact__9b95f56ec362de0fedc4cc79",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2015_11_26_a",
+    "gt_index": 3,
+    "crop_xyxy": [
+      45,
+      79,
+      311,
+      385
+    ],
+    "timestamp_seconds": 31.2,
+    "video_id": "chimpact/Azibo_ObsChimp_2015_11_26_a_clip_1000_2000",
+    "sha256": "dd58857deb9af81aa322ce5c36910acb0d8791113428c0f2bb8a0ffd48e7d547",
+    "source_image_sha256": "3f5bd858e8e2d46f6a116ca15016204b132494759ac30db879ed4eb7b9d63e12",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 153.56774399999995,
+    "sharpness_proxy": 756.8975481465316
+  },
+  {
+    "file": "cutout_049.png",
+    "sample_id": "panaf500_chimp__2b98fdc1eb06f19e583c0150",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/REVIEW-001",
+    "gt_index": 0,
+    "crop_xyxy": [
+      126,
+      246,
+      253,
+      393
+    ],
+    "timestamp_seconds": 11.25,
+    "video_id": "panaf500_chimp/BJXSHmSqUV",
+    "sha256": "2cd65f38e9da632bde06a748eef83967321e6172f7379248020309acf46fc140",
+    "source_image_sha256": "79231e33b0d8754652387858a32a4529938de132f95b80b7ad09c648090d1b55",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 72.61866666666667,
+    "sharpness_proxy": 633.1826462166506
+  },
+  {
+    "file": "cutout_050.png",
+    "sample_id": "chimpact__fa53c9b1e2d43bf506422128",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2015_11_25_d",
+    "gt_index": 0,
+    "crop_xyxy": [
+      131,
+      125,
+      354,
+      350
+    ],
+    "timestamp_seconds": 22.4,
+    "video_id": "chimpact/Azibo_ObsChimp_2015_11_25_d_clip_8000_9000",
+    "sha256": "35471208d399db5d5ae9f7c0797449da84d9106904d73ea169b3b8eb8cf86e8f",
+    "source_image_sha256": "c5e3ca10e88372a88d81fb98cfe84e5e5e35dd1add8e5168704e10f94c340b50",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 133.16198400000002,
+    "sharpness_proxy": 392.09399071520727
+  },
+  {
+    "file": "cutout_051.png",
+    "sample_id": "panaf500_chimp__85e1b2d66a089e6a4ca451bc",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/REVIEW-020",
+    "gt_index": 0,
+    "crop_xyxy": [
+      51,
+      52,
+      311,
+      404
+    ],
+    "timestamp_seconds": 7.083333333333333,
+    "video_id": "panaf500_chimp/AUzHHMMZtQ",
+    "sha256": "e8d95494209f124c0c26f61e98162deb73596c399499ce991a06b739df30d62d",
+    "source_image_sha256": "a0c7b861f413baaf15d88e500df11860b4ad1fef94ba54ce23241c7cbc1ea5ea",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 142.22222222222223,
+    "sharpness_proxy": 427.3666718707975
+  },
+  {
+    "file": "cutout_052.png",
+    "sample_id": "chimpact__f8d63bc6568088bd96b0190c",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2018_08_06_a",
+    "gt_index": 1,
+    "crop_xyxy": [
+      69,
+      400,
+      425,
+      701
+    ],
+    "timestamp_seconds": 32.8,
+    "video_id": "chimpact/Azibo_ObsChimp_2018_08_06_a_clip_6000_7000",
+    "sha256": "218f1682240d7a04998c071181c6178bf56c09bcd05927e6155c949d44e1c859",
+    "source_image_sha256": "68344ad9ef2a48be9ff30c6a6060eaca28c76a4eb5d808284f685e39169e106b",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 119.237632,
+    "sharpness_proxy": 815.6079045868903
+  },
+  {
+    "file": "cutout_053.png",
+    "sample_id": "chimpact__8cdc680ce273652fa137fccd",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2016_08_15_b",
+    "gt_index": 0,
+    "crop_xyxy": [
+      109,
+      139,
+      404,
+      470
+    ],
+    "timestamp_seconds": 20.0,
+    "video_id": "chimpact/Azibo_ObsChimp_2016_08_15_b_clip_2000_3000",
+    "sha256": "eb1df1119ce3d2d0f06ef4b4cd8d4d4ef09337ad49a2c3811db8474cad1d22ad",
+    "source_image_sha256": "f8a86a551d3347378b0edc1f2389faacfdedb491ceaf33615aa397e37ebcc20f",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 171.82822399999998,
+    "sharpness_proxy": 3558.9663464122827
+  },
+  {
+    "file": "cutout_054.png",
+    "sample_id": "chimpact__ce0e46612104957ce22e002a",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2018_06_26_a",
+    "gt_index": 0,
+    "crop_xyxy": [
+      483,
+      198,
+      923,
+      542
+    ],
+    "timestamp_seconds": 17.6,
+    "video_id": "chimpact/Azibo_ObsChimp_2018_06_26_a_clip_4000_5000",
+    "sha256": "22c452696db4cafc7c07d20539d65dea0c90f8e3d6e05269349044693c203e37",
+    "source_image_sha256": "7650996f338f61a72c3ea8a0bf29b7590fd28e1defc2c7254c1bce6bec2102ba",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 147.441152,
+    "sharpness_proxy": 335.31436079877193
+  },
+  {
+    "file": "cutout_055.png",
+    "sample_id": "panaf500_chimp__30719cc2146bdb14f913c76a",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/REVIEW-003",
+    "gt_index": 0,
+    "crop_xyxy": [
+      302,
+      100,
+      486,
+      307
+    ],
+    "timestamp_seconds": 9.166666666666666,
+    "video_id": "panaf500_chimp/Idk6jms4gO",
+    "sha256": "3386f6359c58b3a300bdc5c57032867f973fce3c3820e9b5fdd1d0c2835b6b40",
+    "source_image_sha256": "f71da59acb93953d9f4cbf9b11fbef503642da910072ff27fb56a97075b3ebf3",
+    "approved": false,
+    "method": "isolated_train_target_grabcut_v2",
+    "detail_512": 106.66666666666669,
+    "sharpness_proxy": 4970.812265141656
+  },
+  {
+    "file": "cutout_052_refined_1.png",
+    "sample_id": "chimpact__f8d63bc6568088bd96b0190c",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2018_08_06_a",
+    "gt_index": 1,
+    "crop_xyxy": [
+      69,
+      400,
+      425,
+      701
+    ],
+    "timestamp_seconds": 32.8,
+    "video_id": "chimpact/Azibo_ObsChimp_2018_08_06_a_clip_6000_7000",
+    "sha256": "a21790a2e72b9f8245c9b94365d4e96e84b63935c329ea493a223fbd20e2f74c",
+    "source_image_sha256": "68344ad9ef2a48be9ff30c6a6060eaca28c76a4eb5d808284f685e39169e106b",
+    "approved": true,
+    "method": "source_RGB_preserved_alpha_annotation",
+    "detail_512": 119.237632,
+    "sharpness_proxy": 815.6079045868903,
+    "parent_cutout": "cutout_052.png",
+    "reviewer": "user",
+    "annotation_sha256": "372de23faef366e09091f0beee10dcf880b8b8a869e1e0a0e5082dea92242f47",
+    "refinement_script_sha256": "f063b016eadf26282704d94ca7b46d7b561ebe0f63664073cbad41984ed63b37",
+    "review_note": "Foreground mask reviewed against original TRAIN crop; RGB pixels unchanged."
+  },
+  {
+    "file": "cutout_046_refined_1.png",
+    "sample_id": "chimpact__4e1323d923fef7990d114127",
+    "source_id": "chimpact",
+    "component_uid": "chimpact/Azibo_ObsChimp_2017_06_22_c",
+    "gt_index": 0,
+    "crop_xyxy": [
+      175,
+      239,
+      491,
+      507
+    ],
+    "timestamp_seconds": 15.2,
+    "video_id": "chimpact/Azibo_ObsChimp_2017_06_22_c_clip_67000_68000",
+    "sha256": "ec31db9cec1cd7c39f9973e1c2fb3811bfb4ed6d8c7f7e59b6ab8491f8c9f593",
+    "source_image_sha256": "24b17c08ddad08be4d7767993254eb44e67d073722b8e87ac6b3dba3f226d22c",
+    "approved": true,
+    "method": "source_RGB_preserved_alpha_annotation",
+    "detail_512": 187.84204799999998,
+    "sharpness_proxy": 299.28547390933966,
+    "parent_cutout": "cutout_046.png",
+    "reviewer": "user",
+    "annotation_sha256": "372de23faef366e09091f0beee10dcf880b8b8a869e1e0a0e5082dea92242f47",
+    "refinement_script_sha256": "f063b016eadf26282704d94ca7b46d7b561ebe0f63664073cbad41984ed63b37",
+    "review_note": "Foreground mask reviewed against original TRAIN crop; RGB pixels unchanged."
+  },
+  {
+    "file": "cutout_002_refined_1.png",
+    "sample_id": "panaf500_chimp__5d87a4cf9df2ae934a07f66c",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/SINGLE-067",
+    "sha256": "944b3a6f32696d8e9cf8a9629b9bb54dfe19e9d22badfedec1b12f8c9a01eed2",
+    "approved": true,
+    "parent_cutout": "cutout_002.png",
+    "crop_xyxy": [
+      44,
+      191,
+      179,
+      378
+    ],
+    "method": "source_RGB_preserved_alpha_annotation",
+    "reviewer": "user",
+    "annotation_sha256": "372de23faef366e09091f0beee10dcf880b8b8a869e1e0a0e5082dea92242f47",
+    "refinement_script_sha256": "f063b016eadf26282704d94ca7b46d7b561ebe0f63664073cbad41984ed63b37",
+    "review_note": "Foreground mask reviewed against original TRAIN crop; RGB pixels unchanged."
+  },
+  {
+    "file": "cutout_027_refined_1.png",
+    "sample_id": "panaf500_chimp__3b23c52360da10e20d1343db",
+    "source_id": "panaf500_chimp",
+    "component_uid": "panaf500_chimp/REVIEW-001",
+    "sha256": "a475e1e381f2c720e724c527e76097ee8a73cc90a65c40b90bedc26b5e909091",
+    "approved": true,
+    "parent_cutout": "cutout_027.png",
+    "crop_xyxy": [
+      130,
+      246,
+      252,
+      392
+    ],
+    "method": "source_RGB_preserved_alpha_annotation",
+    "reviewer": "user",
+    "annotation_sha256": "372de23faef366e09091f0beee10dcf880b8b8a869e1e0a0e5082dea92242f47",
+    "refinement_script_sha256": "f063b016eadf26282704d94ca7b46d7b561ebe0f63664073cbad41984ed63b37",
+    "review_note": "Foreground mask reviewed against original TRAIN crop; RGB pixels unchanged."
+  }
+]
