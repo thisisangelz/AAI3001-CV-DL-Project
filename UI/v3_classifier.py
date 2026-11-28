@@ -350,3 +350,26 @@ def classify_tracks(video_path, detections, action_frames, metadata, scorer, pro
     if clips:
         flush()
     return sorted(results, key=lambda r: (r["frame"], r["track_id"]))
+
+def smooth_results(results, fps, window_seconds=8.4):                 # rows from classify_tracks; frames per second
+    """Average each tracked chimp's 16 probabilities over a centred time window, then retake the top label."""
+    if not results or window_seconds <= 0:                             # smoothing switched off
+        return results
+    half = (window_seconds - 0.4) / 2 + 1e-6                           # ±4.0 s, exactly as in the notebook
+    names = list(results[0]["probabilities"])                          # the 16 class names, in model order
+    by_track = {}                                                      # chimp ID -> its rows
+    for row in results:
+        by_track.setdefault(row["track_id"], []).append(row)          # group rows by chimp
+    for rows in by_track.values():                                     # one chimp at a time, never mixed
+        rows.sort(key=lambda r: r["frame"])                            # time order
+        times = np.array([r["frame"] / fps for r in rows])             # seconds
+        probs = np.array([[r["probabilities"][n] for n in names] for r in rows])  # (n, 16)
+        cumulative = np.vstack([np.zeros((1, len(names))), np.cumsum(probs, axis=0)])  # running totals
+        lo = np.searchsorted(times, times - half, side="left")         # first sample in the window
+        hi = np.searchsorted(times, times + half, side="right")        # one past the last sample
+        smoothed = (cumulative[hi] - cumulative[lo]) / (hi - lo)[:, None]  # window average, gaps respected
+        for row, p in zip(rows, smoothed):
+            top = int(p.argmax())                                      # top behaviour after smoothing
+            row["probabilities"] = {n: round(float(v), 6) for n, v in zip(names, p)}
+            row["top_id"], row["top_name"], row["top_score"] = top, names[top], float(p[top])
+    return results
