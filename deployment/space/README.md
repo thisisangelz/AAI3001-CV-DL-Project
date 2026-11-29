@@ -79,4 +79,4 @@ The Docker upload limit defaults to 100 MB; local app default is 500 MB. The que
 - `POST /api/runs`: `video_id`, `detector_id`, `classifier_id`.
 - Poll `GET /api/runs/{id}`; retrieve `GET /api/runs/{id}/result` and the export route.
 
-The staged app accepts `CANOPY_MODELS` or `CHIMPWATCH_MODELS` for another registry. Local-path assets resolve relative to staged `UI/`; Hub dictionaries use `repo_id`, `revision` and `filename`. New architectures need matching inference adapters and taxonomy. Check [requirements-serving.txt](requirements-serving.txt) against the actual build rather than assuming the research environment is identical.
+The staged app accepts `CANOPY_MODELS` or `CHIMPWATCH_MODELS` for another registry. Local-path assets resolve relative to staged `UI/`; Hub dictionaries use `repo_id`, `revision` and `filename`. New architectures need matching inference adapters and taxonomy. Staging copies the canonical root `requirements.txt` into the bundle, and Docker installs it after the selected PyTorch wheels. This includes training/notebook packages as well as serving dependencies. The consolidated Docker build has not been verified.

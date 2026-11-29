@@ -27,11 +27,11 @@ python -m venv .venv
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu118
-python -m pip install -r UI/requirements.txt
+python -m pip install -r requirements.txt
 python -B UI/app.py
 ```
 
-The CUDA line targets compatible NVIDIA systems. Use the CPU wheel index for CPU-only systems, including this CPU-oriented macOS path. Fresh-install compatibility is not verified here. Optional YOLO/RF-DETR profiles need additional [comparison dependencies](../requirements-detector-model-comparison.txt). Do not install every research requirement merely to inspect the dashboard.
+The CUDA line targets compatible NVIDIA systems. Use the CPU wheel index for CPU-only systems. All project Python packages are consolidated in the root [requirements.txt](../requirements.txt), including app, notebook, detector and evaluation dependencies. The main target is Python 3.12 on Windows/Linux x86-64. The dependency dry run used the existing `cvdl` environment; a clean install and macOS compatibility are not verified.
 
 The local adapter imports an absent helper. [Cloud staging](../deployment/space/stage.sh) retrieves it/supporting code from commit `e7083e68dc5aa9f5a80f2673e561964349e0839c`. `TODO_VERIFY_LOCAL_INFERENCE_HELPER`: restore the appropriate local dependency/imports during consolidation, then test it. This guide does not substitute fake predictions.
 

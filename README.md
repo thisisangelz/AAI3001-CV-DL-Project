@@ -1882,11 +1882,11 @@ python -m venv .venv
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu118
-python -m pip install -r UI/requirements.txt
+python -m pip install -r requirements.txt
 python -B UI/app.py
 ```
 
-The CUDA command targets compatible NVIDIA systems; choose the CPU wheel index for CPU-only use. Optional comparison detectors need their additional packages from [requirements-detector-model-comparison.txt](requirements-detector-model-comparison.txt). Fresh-install and current-inference limitations are stated below; specialist reproduction instructions are optional at the end of this section.
+The CUDA command targets compatible NVIDIA systems; choose the CPU wheel index for CPU-only use. The single root [requirements.txt](requirements.txt) covers the application and retained training/evaluation notebooks, including YOLO and RF-DETR. Dependency resolution was checked against the working `cvdl` environment; a clean installation and Docker rebuild have not been verified. Specialist reproduction instructions are optional at the end of this section.
 
 Open **http://127.0.0.1:8000**, upload a short MP4, select ready models and run analysis. No Node/npm build is needed. Readiness checks establish file presence, not complete compatibility/inference. Generated uploads/results go under `UI/runtime/`.
 

@@ -50,6 +50,7 @@ def main():
         include(build / relative, checksum)
     include(build / "checksums.json")
     include(ROOT / "data/chimp_merge_v3/CURRENT.json")
+    include(ROOT / "requirements.txt")
     for path in sorted((ROOT / "notebooks/video_pipeline").glob("*.py")):
         include(path, cfg["code"].get(path.stem))
     include(ROOT / "notebooks/chimp_rfdetr_merged_training.ipynb")

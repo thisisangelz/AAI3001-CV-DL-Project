@@ -112,7 +112,7 @@ class GroundingDinoObjects:
         try:
             from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
         except ImportError as exc:  # pragma: no cover
-            raise RuntimeError("object inference requires transformers; install requirements-e2e.txt") from exc
+            raise RuntimeError("object inference requires transformers; install requirements.txt") from exc
         self.processor = AutoProcessor.from_pretrained(model_id)
         self.model = AutoModelForZeroShotObjectDetection.from_pretrained(model_id).to(device).eval()
         self.device = device
@@ -336,7 +336,7 @@ def predict_video(
         import cv2
         import torch
     except ImportError as exc:  # pragma: no cover
-        raise RuntimeError("raw-video inference requires packages from requirements-e2e.txt") from exc
+        raise RuntimeError("raw-video inference requires packages from requirements.txt") from exc
 
     video_path, output_dir = Path(video_path), Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)

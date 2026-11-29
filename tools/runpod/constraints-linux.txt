@@ -1,4 +1,5 @@
-# Generated from cvdl; constraints do not install unrelated packages.
+# Historical cvdl transitive-version snapshot; setup now uses root requirements.txt.
+# This file is retained as experiment provenance, not an additional install list.
 # Windows-only packages excluded; OpenTelemetry API aligned to its SDK.
 accelerate==1.15.0
 aiohappyeyeballs==2.7.1

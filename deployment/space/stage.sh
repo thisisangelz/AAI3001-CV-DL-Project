@@ -14,7 +14,7 @@ if ! git -C "$repo" cat-file -e "$revision^{commit}" 2>/dev/null; then
 fi
 
 ui="$repo/UI"
-for file in app.py analysis.py model_adapter.py detector_runtime.py v3_classifier.py requirements.txt README.md test_dashboard.py; do
+for file in app.py analysis.py model_adapter.py detector_runtime.py v3_classifier.py README.md test_dashboard.py; do
     if [[ ! -f "$ui/$file" ]]; then
         echo "Missing UI/$file in the current checkout." >&2
         exit 1
@@ -24,7 +24,7 @@ done
 mkdir -p -- "$1"
 out="$(cd -- "$1" && pwd)"
 mkdir "$out/UI"
-cp "$ui"/{app.py,analysis.py,model_adapter.py,detector_runtime.py,v3_classifier.py,requirements.txt,README.md,test_dashboard.py} "$out/UI/"
+cp "$ui"/{app.py,analysis.py,model_adapter.py,detector_runtime.py,v3_classifier.py,README.md,test_dashboard.py} "$out/UI/"
 tar -C "$ui" --exclude='.DS_Store' -cf - static | tar -xf - -C "$out/UI"
 
 calibration=notebooks/work/privi_per_chimp_classifier_artifacts/selected_action_thresholds.csv
@@ -35,6 +35,7 @@ git -C "$repo" archive "$revision" notebooks/predict_privi_raw_video.py \
 
 mkdir "$out/calibration"
 mv "$out/$calibration" "$out/calibration/"
-cp "$here"/{Dockerfile,requirements-serving.txt,.dockerignore,README.md} "$out/"
+cp "$here"/{Dockerfile,.dockerignore,README.md} "$out/"
+cp "$repo/requirements.txt" "$out/requirements.txt"
 cp "$here"/{registry.py,models.json} "$out/UI/"
 patch --forward --fuzz=0 -d "$out" -p1 < "$here/ui.patch"

@@ -9,9 +9,9 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 RUN useradd --create-home --uid 1000 chimpwatch
 WORKDIR /app
-COPY requirements-serving.txt .
+COPY requirements.txt .
 RUN pip install --no-cache-dir --index-url "${TORCH_INDEX}" torch==2.5.1 torchvision==0.20.1 \
-    && pip install --no-cache-dir -r requirements-serving.txt
+    && pip install --no-cache-dir -r requirements.txt
 COPY --chown=1000:1000 UI UI
 COPY --chown=1000:1000 notebooks notebooks
 COPY --chown=1000:1000 calibration calibration
