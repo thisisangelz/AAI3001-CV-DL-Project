@@ -13,7 +13,7 @@ app_port: 7860
 
 ## Current source configuration
 
-[models.json](models.json) enables four detectors: augmented ChimpACT pose baseline, Faster R-CNN MobileNet, YOLO26n and RF-DETR Small. They use the shared IoU tracker. It enables PriVi/logreg, fine-tuned VideoMAE-B, their equal-weight probability average, and MobileNet/logreg classifiers. Local `UI/models.json` enables fewer detectors.
+[models.json](models.json) enables four detectors: Faster R-CNN ResNet-50 FPN (initial baseline), Faster R-CNN MobileNetV3-Large FPN (the overlap/appearance augmentation model), YOLO26n and RF-DETR Small. They use the shared IoU tracker. It enables PriVi/logreg, fine-tuned VideoMAE-B, their equal-weight probability average, and MobileNet/logreg classifiers. Local `UI/models.json` enables fewer detectors.
 
 Classifier v3 takes one tracked chimp's 16-frame/0.8-second crop, predicts 16 behaviours, then smooths probabilities within each ID before choosing a label. Default smoothing is approximately ±4 seconds. It reduces flicker but worsened main-model test macro-F1; see [evidence](../../docs/PROJECT_EVIDENCE.md). It is not the old 23-class PriVi/MLP or pose/object fusion classifier. The current v3 entries do not use the old per-action threshold CSV.
 

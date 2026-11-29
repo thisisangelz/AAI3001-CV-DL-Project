@@ -1,0 +1,56 @@
+combination,kept_label,windows,chimp_tracks
+resting + touching,touching,1373,41
+solitary object playing + touching,solitary object playing,734,26
+grooming + being groomed,(dropped),422,7
+solitary object playing + manipulating object,manipulating object,393,8
+sleeping + touching,touching,343,4
+sleeping + being groomed,being groomed,301,4
+nursing + touching,nursing,294,3
+solitary object playing + eating,eating,294,7
+resting + embracing,embracing,225,7
+grooming + nursing + touching,nursing,196,2
+moving + carrying,carrying,183,14
+grooming + nursing,nursing,147,3
+being groomed + being nursed,being nursed,147,3
+moving + touching,touching,136,23
+climbing + solitary object playing,solitary object playing,127,3
+eating + embracing,eating,120,3
+moving + solitary object playing,solitary object playing,110,8
+sleeping + being nursed,being nursed,98,1
+sleeping + embracing,embracing,98,1
+grooming + embracing + touching,grooming,98,1
+grooming + embracing,grooming,86,2
+being groomed + embracing,being groomed,86,2
+resting + carrying,carrying,65,3
+moving + manipulating object,manipulating object,64,8
+playing + touching,playing,58,3
+climbing + manipulating object,manipulating object,57,3
+climbing + touching,touching,49,10
+moving + eating,eating,44,4
+climbing + playing,playing,41,2
+climbing + carrying,carrying,39,5
+eating + touching,eating,34,3
+moving + being carried,being carried,33,2
+grooming + touching,grooming,32,2
+resting + eating,eating,31,2
+moving + playing,playing,20,9
+moving + embracing,embracing,18,4
+moving + carrying + touching,carrying,17,1
+resting + grooming,grooming,13,1
+climbing + solitary object playing + touching,solitary object playing,12,1
+climbing + eating,eating,11,4
+resting + eating + touching,eating,9,1
+being groomed + touching,being groomed,8,1
+solitary object playing + manipulating object + touching,manipulating object,7,1
+climbing + being carried,being carried,7,1
+climbing + embracing,embracing,7,2
+resting + being groomed,being groomed,6,1
+moving + being groomed,being groomed,5,1
+moving + solitary object playing + manipulating object,manipulating object,5,2
+moving + manipulating object + carrying,carrying,3,1
+climbing + eating + carrying,carrying,2,1
+climbing + solitary object playing + playing,playing,1,1
+embracing + playing,embracing,1,1
+moving + nursing,nursing,1,1
+manipulating object + playing,playing,1,1
+moving + resting,(dropped),1,1
