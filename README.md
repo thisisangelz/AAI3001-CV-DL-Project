@@ -2,9 +2,16 @@
 
 AAI3001 Computer Vision and Deep Learning team project.
 
-Canopy helps a reviewer locate chimpanzees in recorded zoo footage, follow anonymous tracks, inspect predicted behaviours and export summaries. We investigate three connected problems: missed or poorly fitted chimp boxes, unstable tracks, and behaviour recognition that changes substantially between recordings. The objective is to support video review; this research prototype is not an automated animal-welfare diagnosis.
+**Problem statement.** Zoo keepers need a consistent way to observe chimpanzee
+behaviour over time. Periodic observations give brief snapshots, and manually
+following each animal through recorded footage takes time. This makes it hard to
+summarise how each chimp spends its time and spot changes worth investigating.
 
-The application accepts a video and independently selected detector and classifier. It displays frame-aligned boxes and track IDs, a behaviour timeline, per-track statistics and CSV exports. Our experiments compare quality with computation cost and examine vegetation, posts, overlapping animals and low light.
+**Proposed solution.** Canopy detects and tracks chimps in recorded video,
+predicts their behaviours, and presents timelines and per-track activity
+summaries for keeper review. The original proposal also explored using sustained
+changes in activity to inform enrichment decisions.
+[See how the application works](#21-how-the-application-works).
 
 ![Configured pipeline: video, detection, IoU tracking, individual chimp clips, classification, within-track smoothing and review dashboard](docs/readme_assets/pipeline.svg)
 
