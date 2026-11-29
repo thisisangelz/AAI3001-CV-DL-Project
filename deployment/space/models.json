@@ -24,14 +24,14 @@
       }
     },
     {
-      "id": "fasterrcnn_mobile",
-      "name": "Faster R-CNN MobileNet",
-      "description": "Trained on the merged chimpanzee dataset at 512 pixels. Uses the shared IoU tracker.",
+      "id": "fasterrcnn_mobile_v2",
+      "name": "Faster R-CNN MobileNet 2",
+      "description": "Faster R-CNN trained with chimp-overlap augmentation.",
       "enabled": true,
       "adapter": "fasterrcnn_mobile",
       "weights": {
         "detector": {
-          "filename": "detectors/fasterrcnn_mobile_best.pt"
+          "filename": "detectors/fasterrcnn_mobilenet2.pt"
         }
       },
       "settings": {
