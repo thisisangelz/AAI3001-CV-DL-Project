@@ -72,11 +72,19 @@ changes in activity to inform enrichment decisions.
 3. Choose **Faster R-CNN ResNet-50 FPN (initial baseline)** as the detector and **Classifier v3 · PriVi + logistic regression** as the classifier, then click **Run analysis**. This pair demonstrates the project's initial detector and its primate-video behaviour classifier. You can change either model and rerun the same clip to compare results.
 4. Play or scrub the video, or click a marker in the **Activity timeline** to jump to its source frame. Use **Export CSV** to download the behaviour summary.
 
+![Canopy video workspace with model selectors, chimp detection boxes, and predicted behaviours](docs/readme_assets/demo/canopy-video-analysis.jpg)
+
+*The sample video in Canopy on Hugging Face at 00:13. The selected detector and classifier are above the player, and the current frame's predictions appear beside it.*
+
 ### 1.2 Read the results
 
 - **Boxes and track IDs.** A box marks a chimp detection in that frame. Track IDs follow detections within the clip and can change after a tracking break. A missing box indicates that the app has no detection to display at that frame.
 - **Behaviour labels and timeline.** Labels are model predictions for each tracked chimp. The timeline shows when those predictions were recorded. Gaps are unobserved.
 - **CSV summary.** Each row summarises one behaviour for one track and records the model choices, observation count and estimated duration in seconds.
+
+![Canopy behaviour insights for Chimp K, including the timeline, track summary, and Export CSV button](docs/readme_assets/demo/canopy-behaviour-insights.jpg)
+
+*The same run filtered to Chimp K. The timeline and track summary show the predicted behaviours and their estimated durations.*
 
 A keeper reviewing a long recording could jump to predicted grooming or feeding events, check the footage, and use the CSV to support observation notes.
 
