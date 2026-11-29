@@ -1560,7 +1560,7 @@ The attentive head helped the fine-contact behaviours, grooming **+6.4** and bei
 - **Clip:** 16 frames from 0.40 s before to 0.35 s after the labelled frame (nearest frame, ties to the earlier one), windows 0.4 s apart along each track.
 - **Crop:** one square crop for all 16 frames: the union of the chimp's boxes over the window, longest side × 1.3 (15% padding per side), resized to 224 × 224. A fixed crop keeps the chimp's own movement visible. A [crop-review page](tools/v3_alignment_review.py) checked the crops sit on the right chimp before any training.
 - **One label:** the priority rule and the 516 dropped training windows are described in [dataset preparation](#33-how-we-prepared-and-used-each-source). Labelling mutual grooming as "grooming" instead of dropping it changed validation macro-F1 by −1.2 to +0.3 and lowered "being groomed" for VideoMAE-B (20.6 → 12.7), so it stays dropped ([comparison](docs/classifier_review/evidence/c02_mutual_grooming_comparison.csv)).
-- **The app matches training:** `UI/v3_classifier.py` picks the same 16 frames as all 46,978 v3 windows and its smoothing matches the smoothing study ([test](tests/test_v3_classifier_app.py)). During integration, app-cut clips gave PriVi features within a median 0.05% of the stored training features (same top class on 24 of 24 windows checked); that one-off check was not saved.
+- **The app matches training:** `UI/v3_classifier.py` picks the same 16 frames as all 46,978 v3 windows and its smoothing matches the smoothing study ([classifier input-parity test](tests/test_v3_classifier_app.py)). Run it from the repository root with `python -m unittest discover -s tests -p test_v3_classifier_app.py`. During integration, app-cut clips gave PriVi features within a median 0.05% of the stored training features (same top class on 24 of 24 windows checked); that one-off check was not saved.
 
 ![Six of the 16 frames of three validation clips (moving, grooming, eating), each with one fixed square crop](docs/readme_assets/classifier/cls_clip_frames.png)
 
@@ -1936,8 +1936,8 @@ notebooks/exploration/     Early joint feasibility work
 notebooks/                 Focused detector/classifier experiment notebooks
 notebooks/video_pipeline/  Reusable data, model, audit and evaluation helpers
 docs/                      Reports, protocols, evidence and usage guides
-tests/                     Data/pipeline/experiment contract checks
-tools/                     Analysis, verification and notebook-generation tools
+tests/                     Classifier input, crop and smoothing parity check
+tools/                     Analysis, evidence preparation and verification tools
 ```
 
 </details>

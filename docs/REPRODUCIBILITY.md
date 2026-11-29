@@ -1,6 +1,6 @@
 # Running and reproducing Canopy
 
-[README](../README.md) · [UI guide](../UI/README.md) · [Cloud guide](../deployment/space/README.md) · [Evidence guide](PROJECT_EVIDENCE.md)
+[README and project evidence](../README.md) · [UI guide](../UI/README.md) · [Cloud guide](../deployment/space/README.md)
 
 Use the application to review video; use the focused notebooks to reproduce evaluations or training. Large weights, media, features and prediction caches are not a complete part of the Git checkout.
 
@@ -74,7 +74,7 @@ Contract tests do not replace a real model smoke run. UI inference jobs are not 
 | Question | Notebook/prerequisites |
 | --- | --- |
 | Original detector/tracker baseline and choice | [E04](../notebooks/chimp_detector_tracker_baseline.ipynb), [comparison](../notebooks/chimp_detector_tracker_comparison.ipynb). Historical splits differ from v3. |
-| Seven detectors | [Notebook](../notebooks/detector_model_comparison.ipynb), [guide](detector_model_comparison.md). Requires pinned v3 export/JPEG ledger and checkpoints. |
+| Seven detectors | [Notebook](../notebooks/detector_model_comparison.ipynb). Requires pinned v3 export/JPEG ledger and checkpoints. |
 | External/gap check | [Notebook](../notebooks/mobilenet_external_evaluation.ipynb). Needs collaborator exports and verified complete-scene labels; inspected external data is development evidence. |
 | Augmentation | [Comparison](../notebooks/mobilenet_augmentation_comparison.ipynb). Requires run bundles/control and pinned caches; received friend roots were under `notebooks/work2/chimp_aug/`. Update configuration after moving. Small reports are retained in `docs/detector_metrics_review/evidence/`. |
 | Classifier backbones on the validation split | Heads [set 1](../notebooks/classifier_v3_phase_a_heads_set1.ipynb), [set 2](../notebooks/classifier_v3_phase_a_heads_set2.ipynb). CPU; reads the saved features. Superseded for decisions by recording CV. |

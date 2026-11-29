@@ -1,6 +1,6 @@
 # Early joint feasibility work
 
-[Project overview](../README.md) · [Current application](../UI/README.md) · [Evidence boundaries](PROJECT_EVIDENCE.md)
+[Project overview and evidence boundaries](../README.md) · [Current application](../UI/README.md)
 
 `notebooks/exploration/` records joint work before responsibilities and evaluation protocols were settled: data/model compatibility, prompted detection, pose-trained detection, fusion features and video statistics. This index does not infer individual ownership, completion or quality from filenames.
 

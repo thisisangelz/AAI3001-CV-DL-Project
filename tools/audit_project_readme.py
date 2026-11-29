@@ -14,8 +14,8 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/readme_support"
 OUT.mkdir(parents=True, exist_ok=True)
-DOCS = ["README.md", "docs/EXPLORATION_INDEX.md", "docs/PROJECT_EVIDENCE.md",
-        "docs/REPRODUCIBILITY.md", "docs/SUBMISSION_CHECKLIST.md",
+DOCS = ["README.md", "docs/EXPLORATION_INDEX.md",
+        "docs/REPRODUCIBILITY.md",
         "deployment/space/README.md", "UI/README.md"]
 PATTERNS = {
     "github_token": r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})",
