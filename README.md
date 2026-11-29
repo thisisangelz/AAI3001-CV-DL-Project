@@ -15,8 +15,6 @@ changes in activity to inform enrichment decisions.
 
 ![Configured pipeline: video, detection, IoU tracking, individual chimp clips, classification, within-track smoothing and review dashboard](docs/readme_assets/pipeline.svg)
 
-**Draft status, 29 November 2026:** content is being consolidated before repository reorganisation. `TODO_VERIFY` marks information still requiring confirmation. The live URL and model names are checked below; exact checkpoint hashes, local integration and contributor names still need consolidation. Outstanding setup, asset, checkpoint-identity and contributor checks are stated in this README.
-
 ## Contents
 
 - [1. Access the application](#1-access-the-application)
@@ -143,7 +141,7 @@ The following lineup is used for both local and cloud operation. Display names f
 
 | Task | Available models |
 | --- | --- |
-| Chimp detection | **Faster R-CNN Fast**, **Faster R-CNN MobileNet 2**, **YOLO26n** and **RF-DETR Small**. The team identifies MobileNet 2 as the appearance-plus-overlap augmentation variant. |
+| Chimp detection | **Faster R-CNN ResNet-50 FPN (initial baseline)**, **Faster R-CNN MobileNetV3-Large FPN (appearance-plus-overlap augmentation)**, **YOLO26n** and **RF-DETR Small**. |
 | Behaviour classification | Frozen **PriVi + logistic regression**; **fine-tuned VideoMAE-B**; an equal-weight average of **PriVi and VideoMAE-B** probabilities; and frozen **MobileNetV3-Large + logistic regression**. The MobileNet classifier and MobileNet detector are separate models. |
 | Tracking | A shared **IoU tracker** across detector choices. ByteTrack and OC-SORT were evaluated in experiments but are not enabled by this application adapter. |
 
@@ -154,7 +152,7 @@ The MobileNet augmentation lineage is team-confirmed; exact deployed checkpoint 
 <details>
 <summary>Model lineage and checkpoint checks</summary>
 
-**Model provenance:** Grounding DINO belongs to early exploration and is not deployed. MobileNet 2's augmentation lineage is team-confirmed; checkpoint hashes have not been independently verified. The Fast entry's exact mapping to the E04 checkpoint and the deployed RF-DETR training recipe still need recording. E04 remains the report's detector evaluation baseline regardless of dropdown naming.
+**Model provenance:** Grounding DINO belongs to early exploration and is not deployed. The deployed MobileNet detector's appearance-plus-overlap augmentation lineage is team-confirmed; checkpoint hashes have not been independently verified. The deployed baseline's exact checkpoint identity and the deployed RF-DETR training recipe still need recording. The initial Faster R-CNN ResNet-50 FPN remains the report's detector evaluation baseline.
 
 </details>
 
@@ -259,8 +257,8 @@ labels are `sitting` or `walking`, with one action per animal/frame.
 are clearly visible beside concrete walls, ropes and climbing structures, but
 only the larger focal chimp has a native box and `sitting` label. The smaller
 chimp beside it is visible but unlabelled in the original annotations. We chose
-`Benga2_2275_2477`, zero-based frame 101, because Friend 2 added the missing box
-during review; **the friend's added box is not shown here**. This illustrates why
+`Benga2_2275_2477`, zero-based frame 101, because a team member added the missing box
+during review; **the team member's added box is not shown here**. This illustrates why
 native focal annotations cannot be treated as complete-scene detector labels.
 
 ![ChimpBehave indoor frame with two visible chimps but only the focal chimp boxed in the original annotations](docs/readme_assets/datasets/chimpbehave_native.png)
@@ -406,8 +404,8 @@ before using the reviewed annotations for external detector evaluation. The nati
 focal boxes came from a
 [model-assisted tracking and manual-refinement workflow](https://arxiv.org/html/2405.20025v1).
 
-**Friend 1 delivered 3,950 patches across 70 clips** (3,437 additions, 366 updates
-and 147 coverage declarations); **Friend 2 delivered 40 unique reviewed clips**
+**One team member delivered 3,950 patches across 70 clips** (3,437 additions, 366 updates
+and 147 coverage declarations); **another team member delivered 40 unique reviewed clips**
 with 100 rectangle tracks. Duplicate tasks in successive exports were removed
 before counting. These are annotation operations/tracks, not accuracy scores or
 counts of individually hand-drawn dense boxes.
@@ -435,7 +433,7 @@ The reusable process is:
    keyframe visibility/interpolation.
 3. Check geometry, frame indexing, IDs and stale/conflicting edits; inspect decoded
    overlays. The audit identified and corrected the Label Studio delivery's
-   one-based frame offset. **All 70 Friend 1 patch sets replayed without conflicts**;
+   one-based frame offset. **All 70 patch sets from the first team member replayed without conflicts**;
    spot-check overlays support alignment but do not prove every annotation correct.
 4. Record **alignment and full-scene completeness at the reviewed scope**. Version
    the accepted input and repeat the checks; preserve split assignments.
@@ -443,7 +441,7 @@ The reusable process is:
 </details>
 
 The original exports did not consistently record full-scene approval. The later
-external-evaluation manifest explicitly records the owner's confirmation that
+external-evaluation manifest explicitly records a team member's confirmation that
 every visible chimp was checked in the intended scope. After removing repeated
 parent-frame endpoints, that scope contains **46,604 frames / 80,202 boxes**.
 The reviewed submissions remain separate from the frozen v3 training build;
@@ -875,11 +873,27 @@ loss cannot rescue a tight box that never existed.
 
 The same frozen MobileNet checkpoint had mean-recording train/validation AP gaps
 of **40.57 pp on ChimpACT / 19.45 pp on PanAf**, using 512 frames per source/split
-with recording coverage. Reviewed external ChimpBehave evaluation gave pooled
-AP **28.12** on 46,604 frames. These support generalisation difficulty, not proof
-that late training epochs caused overfitting. Original per-epoch validation loss
-was not saved, and the original validation AP curve did not show a clear late
-collapse. External and source-macro AP also describe different populations.
+with recording coverage. Original per-epoch validation loss was not saved, and
+the original validation AP curve did not show a clear late collapse.
+
+**External unseen dataset check.** We tested the frozen MobileNet control on ChimpBehave,
+excluded from its training. Our group added missing boxes and reviewed all
+visible chimps in the evaluation scope; native labels cover only the focal chimp.
+
+| Evaluation source | Frames | AP50:95 | AP75 | Recall | Precision |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ChimpACT validation | 1,900 | 38.55 | 35.56 | 64.88 | 74.25 |
+| PanAf validation | 20,144 | 53.66 | 57.82 | 80.91 | 89.52 |
+| Reviewed ChimpBehave external | 46,604 | **28.12** | 19.40 | 54.75 | 65.15 |
+
+*Same checkpoint; source-pooled AP, with operating recall/precision at confidence
+≥0.50 and match IoU ≥0.50. Results from the
+[external-evaluation notebook](notebooks/mobilenet_external_evaluation.ipynb).*
+
+**Takeaway:** Performance transferred less well to this indoor zoo source. This
+supports a generalisation limitation, not proof of overfitting: scene and
+annotation differences also matter. After inspection informed later development,
+this set became external development evidence rather than an untouched final test.
 
 We tested whether recordings contributing many frames dominated learning.
 Keeping equal source exposure but sampling recordings uniformly reduced
@@ -1313,8 +1327,8 @@ are not representative population effect sizes. Changes are calculated from
 unrounded scores, so rounded table entries may differ by 0.01 pp.
 
 **Decision:** Do not claim augmentation solved generalisation or that all three
-arms improved the model. The team deployed the overlap/appearance variant as
-MobileNet 2. Its ChimpACT point gain offers a **retrospective, conditional
+arms improved the model. The team deployed the MobileNet overlap/appearance
+augmentation variant. Its ChimpACT point gain offers a **retrospective, conditional
 rationale** for zoo use, with a PanAf trade-off; RF-DETR remains the stronger AP
 alternative. Deployment is not proof that the small gain is reliable.
 
@@ -1442,52 +1456,25 @@ deployed pipeline.
 
 ### 4.11 Extensions and future work
 
-The remaining work follows from **missing accurate candidates, limited ranking
-coverage, weak transfer to real difficult cases and uncertain practical cost**.
-The table distinguishes completed diagnostics/prototypes from follow-ups that
-have not demonstrated an improvement. Several directions reuse the existing
-training data; they do not depend on simply collecting more frames or increasing
-the epoch count.
+These proposed follow-ups address the remaining detector weaknesses and related
+system limitations. They have not yet demonstrated improvements; expanding
+behaviour coverage is a classifier extension.
 
 | Limitation found | Why it remains open | Next step | Cost / scalability |
 | --- | --- | --- | --- |
-| **Some animals have no accurate box before final selection.** Ranking cannot promote a missing candidate. | Tracing located the failure; no controlled proposal/refinement training intervention followed. | Separate proposal coverage from refinement failure by size/overlap. Test the implicated stage, such as proposal matching/coverage or box-regression supervision, one change at a time. Check pre-NMS IoU-0.75 opportunity, AP75, recall and FPs. | Reuse cached traces to shortlist a change before training. More proposals or extra refinement can increase memory and inference work. |
-| **Ranking gates covered only 20/42 audited targets losing accurate boxes; ordering did not consistently improve.** | This was one conservative same-animal ranking design, not a completed search over quality objectives. | Audit actual training-pair coverage first. Test assignment-aware supervision that includes relevant excluded competitors while protecting genuine neighbouring chimps. Preserve native foreground learning; require ordering improvement before a full run. | Cap pairs per animal/image to bound cost. Broader supervision risks harmful gradients; a larger weight alone is not justified. |
-| **Synthetic gains transferred weakly to real obstruction/overlap.** Real overlap recall at IoU 0.75 stayed **4/31 → 4/31**. | No severity ablation established the right augmentation strength; only eight reviewed paste cutouts were used, and paste/appearance were bundled. | Test more varied **training-derived** occluders/cutouts and controlled strengths with label/visibility checks. Separate paste from appearance, and score original animals separately from donors. Include ordinary-case controls. | Mainly asset review and CPU augmentation cost; no extra inference network. Stronger occlusion can make labels ambiguous or damage ordinary cases. |
-| **Informed selection recovered performance but missed the ChimpACT safeguard and did not demonstrate wall-time savings.** | A sampler prototype exists; its timing was affected by a broad slowdown, and fewer updates also changed exposure before the epoch-based learning-rate drop. | Rebenchmark controlled runtime, then test a less aggressive reduction or revised diversity quotas. Examine learning-rate milestones in update counts as a separate ablation. Require retained ChimpACT AP and total measured time. | Cached inventory can be reused. Selection is cheap, but preparation and unchanged validation cost must be included. |
-| **The app processes every frame; detector benchmarks are not end-to-end speed measurements.** | The comparison adapter currently loops over frames individually; batching/precision/cadence changes were not evaluated through the full app. | Test batched inference and reduced precision with output/quality checks. Only test lower detection cadence with explicit tracking/crop handling between detections. Measure total video time, misses, FPs, ID errors and downstream behaviour quality. | Batching uses more memory; reduced cadence can save work but creates tracking/crop gaps unless the pipeline is adapted. |
-| **The stronger RF-DETR reference is more accurate than the compact experimental detector.** | Teacher–student distillation is a possible additional extension, not an implemented or evaluated detector experiment. | Test whether RF-DETR features or soft predictions can supervise a compact student alongside ground truth, using **training frames only**. Compare against the same student trained without distillation. | Extra teacher/cache cost during training; an unchanged student architecture need not add inference work. Teacher mistakes may transfer. |
-| **Small gains are uncertain across recordings and real difficulties.** ChimpACT validation has only three recording components. | Reviewed panels illustrate mechanisms; they are not representative difficulty cohorts or independent final tests. | Build a fixed, reviewed cohort from existing development frames, including ordinary cases. Use paired recording-level uncertainty and repeat seeds for finalists. Reserve new independent recordings, if available, for a frozen final assessment. | Reviewing/caching can precede retraining. Repeated seeds multiply training cost; new-site annotation is a separate longer-term requirement. |
+| **Some chimps have no sufficiently accurate candidate box.** | Tracing identified missing accurate candidates, but no controlled proposal/refinement intervention followed. | Separate proposal-coverage failures from refinement failures. Test the implicated stage; measure candidate coverage at IoU 0.75, AP75, recall and FPs. | Reuse cached traces before training. More proposals or refinement may increase memory and inference time. |
+| **Real overlap and obstruction remain difficult.** | Synthetic augmentation did not establish reliable overall gains; tight-box recall on reviewed overlap targets remained **4/31 → 4/31**. | Separate chimp overlap from environmental obstruction and review severity. Test more realistic augmentation; gather targeted examples where coverage is insufficient. Retain ordinary-case controls. | Asset review and annotation take time. Sample varied recordings rather than many adjacent frames; augmentation adds mainly training cost. |
+| **Ranking supervision missed relevant competitors.** | Only **20/42 audited targets** met reconstructed eligibility rules; ordering did not consistently improve even on training examples. | Audit actual training-pair coverage, then test broader, assignment-aware supervision that protects neighbouring chimps. Check ordering before committing to full training. | Cap pairs per image to limit computation. Broader supervision may introduce harmful gradients. |
+| **False-positive totals do not explain the errors.** | Soft-NMS increased unmatched predictions substantially, but their causes were not systematically categorised. | Review a recording-stratified sample, separating duplicates, background detections and localisation errors. Use the dominant error type to guide intervention. | Primarily review effort using saved predictions; useful before another expensive training run. |
+| **Reduced-budget training did not establish equivalent accuracy and runtime savings.** | Informed selection partly recovered performance but missed the ChimpACT safeguard; historical runtime was affected by a broad slowdown. | Test a less aggressive reduction or revised selection quotas under controlled conditions. Compare source-specific AP, update counts and total runtime. | Reuse the inventory. Include selection, preparation and validation time when assessing savings. |
+| **The classifier covers 16 of ChimpACT’s 23 native behaviours.** | The seven excluded behaviours need a review of annotation support and compatibility with the current single-label task. | Establish what each behaviour needs; collect or annotate examples across recordings and reconsider label rules where actions co-occur. | Requires annotation and classifier retraining. Additional outputs alone do not provide reliable coverage. |
+| **External ChimpBehave evaluation exposed limited generalisation.** | **AP50:95 = 28.12** does not isolate environmental differences, annotation conventions or particular visual difficulties. | Audit annotation consistency and compare matched conditions across datasets. Target the identified weaknesses, then assess transfer on independent recordings. | Initial analysis can reuse predictions. Targeted annotation or retraining may follow; the inspected ChimpBehave set is now development evidence. |
 
-**Priority:** use the existing traces and reviewed real cases to choose between
-candidate/refinement work and a better-targeted augmentation test. Check ranking
-eligibility before proposing another ranking run. Keep the tested Soft-NMS result
-as a decision to retain hard NMS, rather than a required unfinished experiment.
-
-Zoo-relevant augmentation is legitimate when assets come from training data and
-settings are chosen on development data; it does not demonstrate generalisation
-by itself. Both sources and ordinary cases must still be checked. The inspected
-ChimpBehave external set has already informed development, so it cannot serve as
-a fresh untouched final test.
-
-
-<details>
-<summary>What the evidence does not yet establish—and which measurements matter next</summary>
-
-| Remaining question | Existing evidence / missing check | Why it matters |
-| --- | --- | --- |
-| What are the additional false positives? | Totals are available; a recording-stratified classification of extras into duplicates, background and localization errors is missing. | Different FP causes need different interventions; a count alone cannot explain the mechanism. |
-| Did small AP differences reliably improve real difficulties? | Selected real/synthetic panels and some recording-bootstrap recall intervals exist; representative reviewed difficulty cohorts, a completed paired AP bootstrap and repeated training seeds are missing. | The 0.03–0.07 pp macro changes cannot support a significance or robust-improvement claim. |
-| Does informed selection save practical time? | Update savings, logged work and short matched probes exist; a controlled complete runtime rerun is missing. | Include preparation/selection and unchanged validation cost before claiming an end-to-end speedup. |
-| Can historical loss/AP curves be reconstructed? | Initial baseline AP50:95 and original MobileNet epoch-wise validation loss were not saved. | A new evaluation could score a checkpoint today; it cannot recreate an unrecorded historical progression. |
-
-These are bounded follow-up checks, not reasons to repeat every completed run.
-The established contribution is the controlled comparisons and mechanism-driven
-diagnosis—including conditional benefits and unsuccessful interventions—rather
-than a claim that every stage raised accuracy. The inspected ChimpBehave external
-set informed later development, so it is no longer an untouched final holdout.
-
-</details>
+**Longer-term extension — joint detection and behaviour classification:** Explore
+a shared visual backbone for localisation and temporal behaviour recognition.
+This might reduce duplicated computation and improve shared features, but remains
+untested. It requires compatible annotations, balanced losses and comparison
+against the separate pipeline; accuracy and efficiency gains are not guaranteed.
 
 [↑ Back to contents](#contents)
 
@@ -1893,7 +1880,7 @@ Open **http://127.0.0.1:8000**, upload a short MP4, select ready models and run 
 <details>
 <summary>Setup: required assets and file placement</summary>
 
-Obtain authorised weights from **`TODO_VERIFY_ASSET_DOWNLOAD_LOCATION`**, then place them as the local registry expects:
+Model weights are not bundled with the repository, and no shared download location is provided here. Local inference requires the corresponding model files at the paths below. Use the [cloud demo](https://yanggss-cvdl.hf.space/) to try the application without setting up these assets.
 
 | Asset | Path from repository root |
 | --- | --- |
@@ -1905,7 +1892,7 @@ Obtain authorised weights from **`TODO_VERIFY_ASSET_DOWNLOAD_LOCATION`**, then p
 
 </details>
 
-**`TODO_VERIFY_LOCAL_INFERENCE_HELPER`:** the adapter imports `notebooks/predict_privi_raw_video.py`, absent from this checkout. Cloud staging retrieves it from a pinned historical commit. Restore/update the local dependency and test it during consolidation. Required detector/final-head assets are also missing here. The application-verification summary below distinguishes actual checks from an assumed successful inference run.
+**Local inference limitation:** the adapter imports `notebooks/predict_privi_raw_video.py`, which is absent from this checkout. The [cloud staging script](deployment/space/stage.sh) retrieves it and supporting code from a pinned historical commit. Local inference requires that dependency and the model assets; the setup commands above are not a complete, verified inference setup for this checkout.
 
 Cloud assets use different filenames in the [cloud registry](deployment/space/models.json). Large weights, source videos and caches are not included in Git; some pretrained configuration/weights download on first use.
 
@@ -1982,34 +1969,10 @@ Training scripts, completed evaluations and deployed functionality are recorded 
 
 [↑ Back to contents](#contents)
 
-## 8. Limitations and future work
-
-<details>
-<summary>Future work: observed bottlenecks and proposed tests</summary>
-
-| Observed bottleneck | Justified next step; not completed here |
-| --- | --- |
-| Missing accurate candidates, ordering mistakes and crowded suppression coexist | Test candidate/refinement robustness separately from ranking; assess any new selection policy using false positives and downstream false tracks as well as AP. |
-| Selected augmentation gains did not establish overall robustness | Use a larger fixed real-difficulty cohort with ordinary-case safeguards and new recordings; separate donor recognition from host recovery. |
-| Smoothing reduced flicker but hurt main-model test F1 | Evaluate shorter/adaptive or causal smoothing on development data, including short-action recall and gap/ID sensitivity; do not tune on the displayed test. |
-| Strong recording effects and rare behaviours | Keep recording-based evaluation and per-class support; obtain an independently collected holdout before stronger generalisation claims. |
-| Expensive every-frame inference and variable historical runtime | Benchmark cadence/batching with controlled hardware and end-to-end quality; reduced-update sampling remains a partial result. |
-| Single in-process queue; potentially ephemeral cloud storage | Durable jobs, persistent storage and access controls are needed for a larger shared service. Model adapters are an extension point, not demonstrated multi-user scalability. |
-
-Detector-specific proposals, evidence gaps and computational trade-offs are in [detector extensions and future work](#411-extensions-and-future-work).
-
-Classifier-specific extensions, with why each was not done and how it scales, are in [classifier extensions and future work](#510-extensions-and-future-work).
-
-</details>
-
-Detector misses, fragmentation and identity swaps propagate into clips and behaviour summaries. Outputs do not establish biological identity, welfare state or verified interaction partners. Predicted labels and estimated durations require human review.
-
-[↑ Back to contents](#contents)
-
-## 9. Credits
+## 8. Credits
 
 Foundations include [PriVi](https://github.com/ecker-lab/privi), [V-JEPA](https://github.com/facebookresearch/jepa), [VideoMAE](https://github.com/MCG-NJU/VideoMAE), [TorchVision](https://github.com/pytorch/vision), [RF-DETR](https://github.com/roboflow/rf-detr), [Ultralytics](https://github.com/ultralytics/ultralytics) and [Grounding DINO](https://github.com/IDEA-Research/GroundingDINO), plus the tracking/evaluation libraries recorded with experiments. ChimpACT, PanAf500 and ChimpBehave retain source attribution/terms; see the official sources in [the dataset section](#31-sources-and-what-we-received).
 
-`TODO_VERIFY` final bibliography, data/weight access links and project licence before publication. Credentials belong in environment/hosting secrets, never committed cells or this README.
+No project-wide licence file is included in this checkout. Dataset and third-party model terms still apply. Credentials belong in environment/hosting secrets, never committed cells or this README.
 
 [↑ Back to contents](#contents)
