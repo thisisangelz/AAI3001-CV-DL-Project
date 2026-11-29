@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-29",
+  "scope": "Replaced data section and new dataset review only",
+  "unrelated_readme_content_byte_identical": true,
+  "broken_local_links": [],
+  "native_inputs_match_frozen_manifest": true,
+  "figures": 3,
+  "figure_source_and_output_hashes_match": true,
+  "data_section_words": 1972,
+  "model_training_or_inference": false,
+  "media_check": "MP4 sample-table headers; selected annotation figures decoded and visually inspected; not all video pixels decoded"
+}

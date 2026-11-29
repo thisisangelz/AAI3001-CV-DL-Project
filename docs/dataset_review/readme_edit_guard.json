@@ -1,0 +1,6 @@
+{
+  "original_sha256": "7b186a6f8bd0eab13bdaf8cd160c39d825965eb072e4d7b9db896f09ea2e6b7e",
+  "prefix_sha256": "a9b7242b3d538f94d196557f33fe57518ea3b56c8af5f43721dabd737951320e",
+  "suffix_sha256": "a7346fe257fa33f288332f947535d909f47143a48d09b4ea0e5ae069c552d9a4",
+  "scope": "Replace data section only; all other bytes preserved"
+}

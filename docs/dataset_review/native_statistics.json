@@ -1,0 +1,275 @@
+{
+  "date": "2026-11-29",
+  "scope": "Fresh native annotation parsing and MP4 sample-table headers; no full-video decoding or inference",
+  "frozen_build": "c94a42ccc5d176c515e19327656287bc67e18b180f907108293194b1188efa6d",
+  "sources": {
+    "chimpact": {
+      "multilabel_instances": 7610,
+      "instances_without_action": 4,
+      "keypoint_instances": 56324,
+      "visibility_instances": 56324,
+      "out_of_bounds_boxes": 0,
+      "videos": 163,
+      "video_frames": 161980,
+      "explicit_annotation_frames": 16052,
+      "box_observations": 56324,
+      "explicit_empty_frames": 24,
+      "frames_with_multiple_boxes": 15086,
+      "missing_expected_keyframes": 148,
+      "shorter_than_0_8s": 0,
+      "shorter_than_2_5s": 0,
+      "mean_seconds": 35.45521472392638,
+      "median_seconds": 40.0,
+      "min_seconds": 20.0,
+      "max_seconds": 40.0,
+      "total_seconds": 5779.2,
+      "fps_counts": {
+        "25.0": 128,
+        "50.0": 35
+      },
+      "resolution_counts": {
+        "720x576": 136,
+        "1280x720": 27
+      },
+      "identifiable_parent_count": 23,
+      "native_class_count": 23,
+      "labels": [
+        "moving",
+        "climbing",
+        "resting",
+        "sleeping",
+        "solitary object playing",
+        "eating",
+        "manipulating object",
+        "grooming",
+        "being groomed",
+        "aggressing",
+        "embracing",
+        "begging",
+        "being begged from",
+        "taking object",
+        "losing object",
+        "carrying",
+        "being carried",
+        "nursing",
+        "being nursed",
+        "playing",
+        "touching",
+        "erection",
+        "displaying"
+      ],
+      "label_box_observation_counts": {
+        "solitary object playing": 9107,
+        "resting": 19581,
+        "manipulating object": 664,
+        "moving": 3415,
+        "sleeping": 4726,
+        "climbing": 1213,
+        "touching": 4848,
+        "erection": 1,
+        "embracing": 4239,
+        "grooming": 3504,
+        "being groomed": 3186,
+        "eating": 3195,
+        "nursing": 996,
+        "playing": 3918,
+        "aggressing": 40,
+        "taking object": 14,
+        "losing object": 14,
+        "being carried": 229,
+        "carrying": 405,
+        "being nursed": 808,
+        "being begged from": 48,
+        "begging": 45,
+        "displaying": 93
+      }
+    },
+    "chimpbehave": {
+      "multilabel_instances": 0,
+      "instances_without_action": 0,
+      "keypoint_instances": 0,
+      "visibility_instances": 0,
+      "out_of_bounds_boxes": 1693,
+      "videos": 1021,
+      "video_frames": 193372,
+      "explicit_annotation_frames": 193372,
+      "box_observations": 193372,
+      "explicit_empty_frames": 0,
+      "frames_with_multiple_boxes": 0,
+      "missing_expected_keyframes": 0,
+      "shorter_than_0_8s": 126,
+      "shorter_than_2_5s": 502,
+      "mean_seconds": 7.5757884427032325,
+      "median_seconds": 2.56,
+      "min_seconds": 0.08,
+      "max_seconds": 284.68,
+      "total_seconds": 7734.88,
+      "fps_counts": {
+        "25.0": 1021
+      },
+      "resolution_counts": {
+        "1920x1080": 1021
+      },
+      "identifiable_parent_count": 50,
+      "native_class_count": 7,
+      "labels": [
+        "sitting",
+        "standing",
+        "walking",
+        "running",
+        "climbing_up",
+        "climbing_down",
+        "hanging"
+      ],
+      "label_box_observation_counts": {
+        "sitting": 145923,
+        "walking": 21317,
+        "standing": 21367,
+        "running": 608,
+        "climbing_down": 707,
+        "hanging": 2215,
+        "climbing_up": 1235
+      }
+    },
+    "panaf500_chimp": {
+      "multilabel_instances": 0,
+      "instances_without_action": 0,
+      "keypoint_instances": 0,
+      "visibility_instances": 0,
+      "out_of_bounds_boxes": 225,
+      "videos": 359,
+      "video_frames": 129203,
+      "explicit_annotation_frames": 129203,
+      "box_observations": 140629,
+      "explicit_empty_frames": 25481,
+      "frames_with_multiple_boxes": 25440,
+      "missing_expected_keyframes": 0,
+      "shorter_than_0_8s": 0,
+      "shorter_than_2_5s": 0,
+      "mean_seconds": 14.995705663881152,
+      "median_seconds": 15.0,
+      "min_seconds": 14.625,
+      "max_seconds": 15.0,
+      "total_seconds": 5383.458333333333,
+      "fps_counts": {
+        "24.0": 359
+      },
+      "resolution_counts": {
+        "720x404": 317,
+        "720x540": 7,
+        "960x540": 7,
+        "720x480": 28
+      },
+      "identifiable_parent_count": 359,
+      "native_class_count": 9,
+      "labels": [
+        "sitting",
+        "standing",
+        "walking",
+        "running",
+        "climbing_up",
+        "climbing_down",
+        "hanging",
+        "sitting_on_back",
+        "camera_interaction"
+      ],
+      "label_box_observation_counts": {
+        "climbing_up": 3805,
+        "hanging": 8546,
+        "walking": 45221,
+        "standing": 27249,
+        "sitting": 49780,
+        "sitting_on_back": 2048,
+        "climbing_down": 1324,
+        "running": 1778,
+        "camera_interaction": 878
+      }
+    }
+  },
+  "annotation_or_header_changes_from_frozen_build": [],
+  "duplicate_identical_cb_label_rows": 2,
+  "project_splits": [
+    {
+      "source_id": "chimpact",
+      "split": "test",
+      "clips": 29,
+      "components": 4
+    },
+    {
+      "source_id": "chimpact",
+      "split": "train",
+      "clips": 115,
+      "components": 16
+    },
+    {
+      "source_id": "chimpact",
+      "split": "validation",
+      "clips": 19,
+      "components": 3
+    },
+    {
+      "source_id": "chimpbehave",
+      "split": "test",
+      "clips": 157,
+      "components": 8
+    },
+    {
+      "source_id": "chimpbehave",
+      "split": "train",
+      "clips": 715,
+      "components": 35
+    },
+    {
+      "source_id": "chimpbehave",
+      "split": "validation",
+      "clips": 149,
+      "components": 7
+    },
+    {
+      "source_id": "panaf500_chimp",
+      "split": "holdout",
+      "clips": 1,
+      "components": 1
+    },
+    {
+      "source_id": "panaf500_chimp",
+      "split": "test",
+      "clips": 53,
+      "components": 26
+    },
+    {
+      "source_id": "panaf500_chimp",
+      "split": "train",
+      "clips": 249,
+      "components": 121
+    },
+    {
+      "source_id": "panaf500_chimp",
+      "split": "validation",
+      "clips": 56,
+      "components": 26
+    }
+  ],
+  "native_parent_split_overlaps": {
+    "chimpact": [],
+    "panaf500_chimp": []
+  },
+  "manual": {
+    "friend1_patch_count": 3950,
+    "friend1_operations": {
+      "add_instance": 3437,
+      "set_frame_coverage": 147,
+      "update_instance": 366
+    },
+    "friend1_clips": 70,
+    "friend1_replayed_without_error": 70,
+    "friend1_explicit_review_frames": 147,
+    "friend2_unique_clips": 40,
+    "friend2_repeated_tasks": 20,
+    "friend2_conflicts": [],
+    "friend2_rectangle_regions": 100,
+    "frozen_v3_active_patch_count": 0,
+    "v4_is_built_release": false,
+    "scope_note": "Submissions remain separate from frozen v3. External evaluation uses its own reviewer-confirmed manifest; not every submitted/keyframe count is an independent human-drawn box."
+  }
+}

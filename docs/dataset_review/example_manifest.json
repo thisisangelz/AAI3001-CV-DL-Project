@@ -1,0 +1,160 @@
+{
+  "selection": "Illustrations selected to contrast outdoor zoo, forest and indoor zoo environments. ChimpACT and ChimpBehave are master-train clips; PanAf is a previously inspected validation recording. Friend 2's extra box identifies the ChimpBehave example, but only original native focal annotations are rendered. No predictions or new accuracy measurements; not population performance evidence.",
+  "display": "Same decoded pixels on both sides, equally resized. Native action labels beside boxes; no confidence scores, predictions or pose overlay. Short leaders connect displaced tags to their boxes.",
+  "examples": [
+    {
+      "source": "chimpact",
+      "candidate": 0,
+      "video_uid": "chimpact/Azibo_ObsNatascha_2018_06_29_a_clip_14000_15000",
+      "split": "train",
+      "relative_video": "data/ChimpACT_release_v1/videos_full/Azibo_ObsNatascha_2018_06_29_a_clip_14000_15000.mp4",
+      "frame_index_zero_based": 870,
+      "annotation": "data/ChimpACT_release_v1/labels/Azibo_ObsNatascha_2018_06_29_a_clip_14000_15000.json",
+      "annotation_sha256": "85b187fd942628a485b0dc39f47b8c081eed52f63e6ad25d4ba81b6d2031c413",
+      "instances": [
+        {
+          "bbox_xyxy": [
+            479.80032,
+            237.8088,
+            998.0352,
+            653.13504
+          ],
+          "native_labels": [
+            "resting",
+            "touching"
+          ]
+        },
+        {
+          "bbox_xyxy": [
+            418.58944,
+            234.1332,
+            891.0425600000001,
+            519.01704
+          ],
+          "native_labels": [
+            "nursing",
+            "touching"
+          ]
+        },
+        {
+          "bbox_xyxy": [
+            584.69248,
+            367.4952,
+            760.2777600000001,
+            506.48832
+          ],
+          "native_labels": [
+            "being nursed"
+          ]
+        },
+        {
+          "bbox_xyxy": [
+            560.49792,
+            266.16528,
+            744.58624,
+            481.95863999999995
+          ],
+          "native_labels": [
+            "touching"
+          ]
+        }
+      ],
+      "review_inputs": {},
+      "review_inputs_role": null,
+      "annotation_scope": "native annotations",
+      "figure": "docs/readme_assets/datasets/chimpact_native.png",
+      "figure_sha256": "32fafc770f4ff4407c666d662b138461840105914aca7caf229f13f8014d3725"
+    },
+    {
+      "source": "chimpbehave",
+      "candidate": 1,
+      "video_uid": "chimpbehave/Benga2_2275_2477",
+      "split": "train",
+      "relative_video": "data/chimpbehave/original/Benga2_2275_2477.mp4",
+      "frame_index_zero_based": 101,
+      "annotation": "data/chimpbehave/bboxes/Benga2_2275_2477_bboxes.json",
+      "annotation_sha256": "535cbbfd85c827c13be37f666b1f5ed930acef57d0f17d27d98bd3d370f3fde4",
+      "instances": [
+        {
+          "bbox_xyxy": [
+            480.4704895019531,
+            343.5255126953125,
+            766.9049682617188,
+            658.77294921875
+          ],
+          "native_labels": [
+            "sitting"
+          ]
+        }
+      ],
+      "review_inputs": {
+        "data/chimp_merge_v4/friend2_batch_016_reviewed.json": "3e642c21247f2d39fd75fa6d5470ada6902b0bad5d12c7782a69f140f19645b6"
+      },
+      "review_inputs_role": "Frame selection only; not rendered",
+      "annotation_scope": "native annotations",
+      "figure": "docs/readme_assets/datasets/chimpbehave_native.png",
+      "figure_sha256": "8683fdd362925e665d6afbecfbde7c26ce87dcd7a40302c9483fbea152288abd"
+    },
+    {
+      "source": "panaf500_chimp",
+      "candidate": 2,
+      "video_uid": "panaf500_chimp/pbMMPocj0m",
+      "split": "validation",
+      "relative_video": "data/PanAf500_chimp/videos/pbMMPocj0m.mp4",
+      "frame_index_zero_based": 0,
+      "annotation": "data/PanAf500_chimp/annotations/validation/pbMMPocj0m.json",
+      "annotation_sha256": "d06664490e2a986a6a2cdd1866c1fc3d9623e11d03824d222920c65ce932ddd9",
+      "instances": [
+        {
+          "bbox_xyxy": [
+            200.0,
+            205.0,
+            260.0,
+            276.0
+          ],
+          "native_labels": [
+            "sitting"
+          ]
+        },
+        {
+          "bbox_xyxy": [
+            201.0,
+            185.0,
+            231.0,
+            225.0
+          ],
+          "native_labels": [
+            "walking"
+          ]
+        },
+        {
+          "bbox_xyxy": [
+            243.0,
+            171.0,
+            298.0,
+            220.0
+          ],
+          "native_labels": [
+            "walking"
+          ]
+        },
+        {
+          "bbox_xyxy": [
+            440.0,
+            114.0,
+            483.0,
+            164.0
+          ],
+          "native_labels": [
+            "sitting"
+          ]
+        }
+      ],
+      "review_inputs": {},
+      "review_inputs_role": null,
+      "annotation_scope": "native annotations",
+      "figure": "docs/readme_assets/datasets/panaf500_chimp_native.png",
+      "figure_sha256": "bf34e6facbe8a68228db37d2df123a325b16251fa9b20a12b452af51d07d1e79"
+    }
+  ]
+}
