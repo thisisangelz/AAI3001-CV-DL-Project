@@ -59,7 +59,7 @@ def targets_array(windows: pd.DataFrame) -> np.ndarray:
     return np.asarray(windows["target"].tolist(), dtype=np.float32)
 
 
-# Single-label rule agreed for phase A (docs/v3_single_label_rule.md). When a window has
+# Single-label rule agreed for phase A (README: Classifier v3 / dataset preparation). When a window has
 # several action16 labels, the label with the best (lowest) rank wins. Paired roles share a
 # rank: they never co-occur on one chimp except mutual grooming, handled separately.
 SINGLE_LABEL_RANK = {

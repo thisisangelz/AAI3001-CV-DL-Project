@@ -1,0 +1,9 @@
+backbone,difference,interval,share better,verdict
+mobilenet_v3_large,-0.008394429013256599,"[-0.031, 0.012]",0.2395,not different
+r2plus1d_18,-0.007676704000142476,"[-0.019, -0.000]",0.0225,second better
+mvit_v2_s,-0.01156444704476478,"[-0.024, -0.001]",0.0175,second better
+privi,-0.011144464844604296,"[-0.035, 0.022]",0.2945,not different
+videomae_b,0.0043508973224754555,"[-0.007, 0.013]",0.793,not different
+dinov2_vitb14,-0.013414912806294588,"[-0.024, 0.002]",0.0505,not different
+x3d_m,-0.009131255424862345,"[-0.027, 0.009]",0.183,not different
+vjepa_vitl,-0.003466380503166916,"[-0.019, 0.012]",0.3315,not different

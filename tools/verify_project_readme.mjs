@@ -15,7 +15,7 @@ try{
  const page=await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1});
  await page.goto(pathToFileURL(path.join(out,'readme_preview.html')).href);
  await page.screenshot({path:path.join(out,'overview.png')});
- for(const id of ['system-and-model-choices','domain-augmentation-targeted-benefits-without-a-general-win','smoother-labels-are-not-necessarily-more-accurate']){
+ for(const id of ['2-system-and-model-choices','46-domain-augmentation-targeted-benefits-without-a-general-win','58-smoothing-steadier-labels-lower-test-accuracy']){
    await page.locator(`#${id}`).evaluate(el=>el.scrollIntoView({block:'start'}));
    await page.screenshot({path:path.join(out,`${id}.png`)});
  }

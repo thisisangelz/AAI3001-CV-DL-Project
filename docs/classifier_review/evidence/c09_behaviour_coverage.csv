@@ -1,0 +1,17 @@
+behaviour,best_clip,best_clip_recall,windows_in_that_clip,has_clip_with_recall_ge_60pct
+moving,Azibo_ObsChimp_2015_11_26_a_clip_3000_4000.mp4,1.0,8,True
+climbing,Azibo_ObsChimp_2016_08_04_a_clip_10000_11000.mp4,1.0,6,True
+resting,Azibo_ObsChimp_2015_11_25_d_clip_21000_22000.mp4,1.0,51,True
+sleeping,Azibo_ObsChimp_2017_06_22_c_clip_64000_65000.mp4,1.0,48,True
+solitary object playing,Azibo_ObsChimp_2015_11_26_a_clip_1000_2000.mp4,1.0,59,True
+eating,Azibo_ObsChimp_2016_08_04_a_clip_2000_3000.mp4,1.0,89,True
+manipulating object,Azibo_ObsChimp_2015_11_25_d_clip_1000_2000.mp4,0.0,13,False
+grooming,Azibo_ObsChimp_2016_08_02_c_clip_33000_34000.mp4,1.0,88,True
+being groomed,Azibo_ObsChimp_2018_07_11_c_clip_6000_7000.mp4,0.7397,73,True
+embracing,Azibo_ObsChimp_2016_08_15_b_clip_0_1000.mp4,1.0,26,True
+carrying,Azibo_ObsChimp_2017_05_27_b_clip_10000_11000.mp4,1.0,9,True
+being carried,Azibo_ObsChimp_2016_08_04_a_clip_2000_3000.mp4,1.0,6,True
+nursing,Azibo_ObsNatascha_2018_06_29_a_clip_15000_16000.mp4,0.1122,98,False
+being nursed,Azibo_ObsNatascha_2018_07_16_c_clip_1000_2000.mp4,0.949,98,True
+playing,Azibo_ObsChimp_2016_05_29_d_clip_9000_10000.mp4,1.0,24,True
+touching,Azibo_ObsChimp_2017_09_13_b_clip_22000_23000.mp4,1.0,28,True

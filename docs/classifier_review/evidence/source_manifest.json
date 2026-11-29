@@ -1,0 +1,114 @@
+{
+  "c02_validation_backbones.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/heads_set2/backbone_comparison.csv",
+    "sha256": "7cc94fbd556e1a209238deba27d44033b85faf39c8450961aa55e79326a1b7b1"
+  },
+  "c02_validation_results.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/heads_set2/validation_results.csv",
+    "sha256": "5b3c8c111921f3f7681faf4c420466430a3782f23a422f3797778cde4cee442d"
+  },
+  "c02_validation_chosen_on_test.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/heads_set2/test_results.csv",
+    "sha256": "b318b4ddfd9ea055eb0d3b6b27fbdd67d5b0acc7b9296287032f5ff6e827dbcd"
+  },
+  "c02_head_comparison.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/heads_set2/head_comparison.csv",
+    "sha256": "091f908d2120599199aa98ebb675c9e969e00730b8234fe7f722c062aad0064f"
+  },
+  "c02_pooling_comparison.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/heads_set2/pooling_comparison.csv",
+    "sha256": "e78491e49a9acedaaed6ad51a8a3e1b10ef5eb30c4f06eda5c697db73708ad3e"
+  },
+  "c02_mutual_grooming_comparison.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/heads_set2/mutual_grooming_comparison.csv",
+    "sha256": "6a7d756e871a6c7c5b31d21607f714c9dfcfa3b441c69e6129e414215e366652"
+  },
+  "c02_class_support.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/heads_set2/class_support.csv",
+    "sha256": "e5a181680e069bec541c6ef63503e60ada2b8483316c9dba182417a9cd9c2b8a"
+  },
+  "c02_timing_set1.json": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/timing.json",
+    "sha256": "36072c1832d362cd1bd059913e41f1b1af3088a3bca3881c1ba53e66520e60d9"
+  },
+  "c02_timing_set2.json": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/timing_set2.json",
+    "sha256": "b11f5ab81bbf60de8d5311c6ab797c73d55c964b0ea273f759c1b862e7ba128a"
+  },
+  "c03_cv_config.json": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/cv_recordings/cv_config.json",
+    "sha256": "a5e1c873ce4486f928bb5c58c6dbb1911cf74d524549ddca5b638a4b36782621"
+  },
+  "c03_cv_partitions.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/cv_recordings/cv_partitions.csv",
+    "sha256": "161b97619db83ad529fe4fae54ab192aa2ab749460af677b9ca453fed628b087"
+  },
+  "c03_cv_results.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/cv_recordings/cv_results.csv",
+    "sha256": "121157f8b2b01662e8ae58a2a6189e36b5b7d4d87649f511dc10792bd71dec93"
+  },
+  "c03_cv_fold_scores.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/cv_recordings/cv_fold_scores.csv",
+    "sha256": "ed91d11735d4581a105c621fda6a591b246bdaa20ffafd342babb28db374a2c3"
+  },
+  "c03_cv_pairs.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/cv_recordings/cv_pairs.csv",
+    "sha256": "348159cb56228708d53922d2737e1b6b8ae8d5ce61d886b7f472f8bcc2d11004"
+  },
+  "c03_cv_shortlist.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/cv_recordings/cv_shortlist.csv",
+    "sha256": "bd8abb96bd9df7611a81a8552cc2b2e5c6e7c2a9f68db64f3feb39568d3e4b0c"
+  },
+  "c03_cv_vs_single_split.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/cv_recordings/cv_vs_single_split.csv",
+    "sha256": "0a3b023b7a4bad46815d3dcb0b96ac90fd3f0bfbf30556ad190100b56920d9bc"
+  },
+  "c03_cv_per_class_f1.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/cv_recordings/cv_per_class_f1.csv",
+    "sha256": "690944f95283285715911af56ad8707799d17245864ecd30e2b55b652a27e2ca"
+  },
+  "c04_mlp_vs_logreg.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/cv_recordings/cv_mlp_vs_logreg.csv",
+    "sha256": "1504f20295b77624824f5bcec813d69bd1e5fa80ef55427ad1efa909cc3f4a09"
+  },
+  "c04_temporal_heads.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/temporal_heads/temporal_results.csv",
+    "sha256": "d50647068b4af3ab885739867fabba5600b410991dc72f5ea5baeda0c1494662"
+  },
+  "c05_finetune_summary.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/finetune/finetune_summary.csv",
+    "sha256": "91e048254d9d7349addb817b50eede8f553c31cb940f4647dfc91d86a5eb67f4"
+  },
+  "c05_combination_results.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/finetune/combination_results.csv",
+    "sha256": "a14888523a4939c3ce9bef0c211ba7574a1442cd220aaaff4844ababb97268d0"
+  },
+  "c05_combination_comparisons.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/finetune/combination_comparisons.csv",
+    "sha256": "b1a151fa975b5b7a338c33e3b51e261069a1598a8ffb2c4711fc6a4ea8e18134"
+  },
+  "c05_combination_per_fold.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/finetune/combination_per_fold.csv",
+    "sha256": "ddf50693b8ba4a3b18bd97dce4951a931a14dc831e1e7999a42220c4869d3a55"
+  },
+  "c05_combination_per_class_f1.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/finetune/combination_per_class_f1.csv",
+    "sha256": "0ffe389dfe2c9a9919180dfa014efb9cffb0116c8ae26bf5ca1e6d6ada4fcb69"
+  },
+  "c05_fold_models_on_test.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/finetune/test_results.csv",
+    "sha256": "3a01283068f12f0a4a4b482f29ba2c9f6a4aa020cdcb59c77128a31bcb579754"
+  },
+  "c06_final_models_index.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/final_models/index.csv",
+    "sha256": "dcc04bdd21039577400ba142f9ef7cf56f556264ca79ef01a7cbd90350f6eef5"
+  },
+  "c07_final_test_results.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/final_test/final_test_results.csv",
+    "sha256": "116ba58e8cf10f53518fa2dca61f90126d2c273d80b806d570f08cdf1f9fffc2"
+  },
+  "c07_final_test_per_class.csv": {
+    "source": "ChimpACT_release_v1/classifier_v3_phase_a/full/final_test/final_test_per_class.csv",
+    "sha256": "000009c8d16601e53ade2719e4ce43d28b6993e8cd6229b68bed33369de0370c"
+  }
+}

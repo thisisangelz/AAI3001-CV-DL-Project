@@ -28,7 +28,7 @@ This record is optional maintenance evidence and is not linked as required readi
 | Annotation contribution | Recorded nine-clip/245-frame pilot flagged 135 suspicion frames; proposals are not GT, accuracy or full-source coverage. | Missing-detection validation record. |
 | Detector progression | Frozen quality head, quality-target replacement, recording balancing and promotion-only ranking have distinct changes, outcomes and trade-offs. | Saved full-validation/latency tables and experimental notebooks. |
 | Diagnostic decisions | Matched-source gap persists; ranking activity did not establish learned ordering; pair gates miss relevant competitors and some accurate candidates are absent. | Conditional source/matched-target reports, not population AP or historical training replay. |
-| Classifier choice | Architecture-matched PriVi/V-JEPA advantage, lack of reliable MLP gain, qualitative per-class weaknesses and incomplete temporal-CNN evaluation. | Saved recording-CV outputs (including cell 19), retained classifier report and execution-status checks. Exact per-class figures were not newly promoted without their primary table. |
+| Classifier choice | Architecture-matched PriVi/V-JEPA advantage, lack of reliable MLP gain, per-class weaknesses and the temporal-CNN/shuffled control (run table recovered from the team Drive). | Saved recording-CV outputs (including cell 19), the classifier evidence tables in `docs/classifier_review/evidence/` and execution-status checks. Exact per-class figures were not newly promoted without their primary table. |
 | Early work | Joint prompted detection, pose/object/count/proximity fusion, whole-video/per-chimp RGB progression; old pacing/partner assumptions are not deployed claims. | Surviving early scripts/index; unhydrated/unverified outputs were not promoted. |
 | Augmentation meaning and deployment trade-off | Synthetic occluders, shadow/gamma changes, eight reviewed train donors, actual exposure, equal update budgets and paired recall/precision/TP/FP for the chosen variant. | Augmentation implementation plus retained exposure/count/uncertainty CSVs. |
 
@@ -52,7 +52,7 @@ metric, threshold and uncertainty qualifications kept alongside them.
 | `data/chimp_merge_v3/VALIDATION.md` | Keep reproducibility contract | Root includes split rationale/counts, 16-class coverage, candidate-vs-approval caveat, immutable sources and independent build checks. Exact schemas/checks remain reproducible. |
 | `deployment/space/README.md` | Keep technical instructions | Root README covers grading-level behaviour; exact operations/reproduction remain optional. Only the latter two are linked from the root. |
 | `docs/BOX_QUALITY_HEAD.md` | Keep experiment/recovery protocol | Root now distinguishes interventions and their findings. Switches/cache layouts/exact recovery rules stay available without being mandatory reading. |
-| `docs/CLASSIFIER_V3.md` | Keep supporting result report | Root includes main comparisons, PriVi/V-JEPA evidence, head choice, per-class examples and smoothing trade-off. Tightened an overconfident ensemble interpretation. |
+| `docs/CLASSIFIER_V3.md` | Retired (29 Nov) | All content moved into the root README's classifier section, with its tables in `docs/classifier_review/evidence/`. |
 | `docs/Colab_Guide_Evaluation_and_Prediction.md` | Retired | Obsolete setup/demo narrative; important scope/contribution moved into the README and primary code retained. |
 | `docs/DOCUMENTATION_MAP.md` | Retired | Superseded by this all-Markdown audit. |
 | `docs/END_TO_END_VIDEO.md` | Retired | Obsolete setup/demo narrative; important scope/contribution moved into the README and primary code retained. |
@@ -86,7 +86,7 @@ metric, threshold and uncertainty qualifications kept alongside them.
 | `docs/rfdetr_merged_training_audit/experiment_plan_intro.md` | Keep generator input | Duplicates the plan introduction but is actively read by build_experiment_plan.py; not an extra project chapter. |
 | `docs/rfdetr_merged_training_audit/notebook_source.md` | Keep code evidence snapshot | Embedded code is an inspectable historical snapshot, not a completed experiment or material to copy into the root. |
 | `docs/rfdetr_merged_training_audit/ranked_experiments.md` | Keep dated audit/proposals | Root retains actual crop/schedule/quality findings and justified future work; per-code alternatives are hypotheses, not completed runs. |
-| `docs/v3_single_label_rule.md` | Keep exact label specification | Priority order, motivation, 516 training exclusions and untouched val/test were promoted into the root. |
+| `docs/v3_single_label_rule.md` | Retired (29 Nov) | Priority order, motivation, 516 training exclusions, class counts and untouched val/test are in the root README; the rule itself is `single_label_targets()` in `notebooks/video_pipeline/v3_windows.py`. |
 | `notebooks/privi-main/README.md` | Keep upstream reference | Attribution/reference only; preserved unchanged, not project commands or project results. |
 | `notebooks/privi-main/docs/EVAL_DATASETS.md` | Keep upstream reference | Attribution/reference only; preserved unchanged, not project commands or project results. |
 

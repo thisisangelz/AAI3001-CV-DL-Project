@@ -1,0 +1,3 @@
+backbone,folds,windows,recordings,fine-tuned macro-F1,frozen PriVi macro-F1,"fine-tuned minus frozen PriVi [95%, recordings]",frozen same backbone macro-F1,"fine-tuned minus frozen same backbone [95%, recordings]"
+mvit_v2_s,1,9859,7,0.15116636064248967,0.15225242090607488,"-0.001 [-0.026, +0.026]",0.1426145565559449,"+0.009 [-0.040, +0.046]"
+videomae_b,"1, 2, 3, 4",39395,19,0.2397520236611804,0.25471656151440936,"-0.015 [-0.043, +0.029]",0.19293575094467508,"+0.047 [+0.021, +0.080]"
