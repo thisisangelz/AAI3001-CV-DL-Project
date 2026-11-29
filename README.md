@@ -131,6 +131,21 @@ Native ChimpBehave boxes do not cover every visible chimp. The reviewed addition
 
 </details>
 
+#### Native behaviour classes
+
+The table lists the original classes in the releases used in this project.
+ChimpACT labels appear in raw ID order (0 to 22). Raw ID 0 is `moving`.
+The final 16-class ChimpACT classifier vocabulary is described in the
+[dataset preparation section](#how-we-prepared-and-used-each-source).
+
+| Dataset | Native behaviour classes |
+| --- | --- |
+| ChimpACT (23, multi-label) | moving, climbing, resting, sleeping, solitary object playing, eating, manipulating object, grooming, being groomed, aggressing, embracing, begging, being begged from, taking object, losing object, carrying, being carried, nursing, being nursed, playing, touching, erection, displaying |
+| PanAf500 chimp subset (9, single-label per animal/frame) | `sitting`, `standing`, `walking`, `running`, `climbing_up`, `climbing_down`, `hanging`, `sitting_on_back`, `camera_interaction` |
+| ChimpBehave local release (7, one focal label per segment) | `sitting`, `standing`, `walking`, `running`, `climbing_up`, `climbing_down`, `hanging` |
+
+[Native label statistics](docs/dataset_review/native_statistics.json)
+
 ### How much usable data is there?
 
 These are **local native-file counts**, before task filtering, sampling or manual
@@ -211,7 +226,30 @@ See the [per-video inventory](docs/dataset_review/native_video_inventory.csv),
 
 ### How we prepared and used each source
 
-The shared builder preserves original annotations and provenance while standardising frame references and box coordinates. Detector training combines ChimpACT and chimp-only PanAf; the final behaviour classifier uses ChimpACT with the documented 16-class single-label rule. Missing annotations remain unknown rather than invented negatives.
+The [Chimp Merge v3 protocol](data/chimp_merge_v3/PROTOCOL.md) brings the
+three sources into a shared index by standardising frame references and
+bounding-box coordinates. The build preserves native labels and provenance and
+provides separate views for detection, tracking and behaviour. Detector training
+combines ChimpACT and chimp-only PanAf500. The final behaviour classifier uses
+ChimpACT with the 16-class single-label rule. Team-reviewed ChimpBehave frames
+serve as external detector evaluation.
+
+<details>
+<summary>Cross-dataset behaviour mapping review</summary>
+
+We reviewed 16 PanAf500 and ChimpBehave label relationships against the ChimpACT
+ethogram to assess which actions could share supervision. In both sources,
+`walking` and `running` map to `moving`, `sitting` and `standing` to `resting`,
+and `climbing_up` and `climbing_down` to `climbing`. The review leaves `hanging`
+unmapped. PanAf500's `sitting_on_back` maps to `being carried` only for the
+passenger when the carrier transports it for more than two steps. The proposed
+harmonised behaviour task excludes `camera_interaction` because the source class
+also includes approaching or staring at the camera without contact.
+
+A mapped positive establishes supervision for its target only. Unavailable
+classes remain unknown. The mapping review informs cross-source task design.
+
+</details>
 
 <details>
 <summary>Why the first dataset merge needed redesign</summary>
@@ -288,12 +326,16 @@ The original multilabel annotations remain preserved.
 
 </details>
 
-### What we changed manually, and how it was checked
+### ChimpBehave annotation review in Label Studio
 
-The team reviewed ChimpBehave to add missing non-focal chimps and correct boxes.
-The native focal boxes already came from a
-[model-assisted tracking and manual-refinement workflow](https://arxiv.org/html/2405.20025v1);
-our additional review addresses scene completeness for detection.
+ChimpBehave's native boxes follow a focal chimp. When other visible chimps lack
+boxes, a valid detection can be counted as a false positive. We used Label Studio
+and a patch-based review workflow on selected clips to add missing chimp boxes and
+correct existing ones. We checked frame alignment, box geometry and track IDs
+before using the reviewed annotations for external detector evaluation. The native
+focal boxes came from a
+[model-assisted tracking and manual-refinement workflow](https://arxiv.org/html/2405.20025v1).
+
 **Friend 1 delivered 3,950 patches across 70 clips** (3,437 additions, 366 updates
 and 147 coverage declarations); **Friend 2 delivered 40 unique reviewed clips**
 with 100 rectangle tracks. Duplicate tasks in successive exports were removed
@@ -341,6 +383,21 @@ the local `chimp_merge_v4` folder is not a completed merged release. See the
 [review viewer](notebooks/video_viewer.ipynb) and
 [correction implementation](data/chimp_merge_v3/merge_core.py).
 
+### Cleanlab label-quality audit
+
+We used Cleanlab to flag possible behaviour-label errors in ChimpACT and
+chimp-only PanAf500. We generated out-of-fold predictions on the respective
+training populations. The classifier producing each prediction was fitted
+without that example's group. We grouped ChimpACT by parent recording and PanAf500
+by source video, keeping exact duplicates together.
+
+In a blinded ChimpACT pilot, our manual reviews confirmed **2 of 29 adjudicable flags**
+and found one additional case ambiguous. In a separate 27-case PanAf500 pilot,
+manual review confirmed **2 flags**, rejected **20**, and left **5 unresolved**
+(two ambiguous and three with insufficient evidence). These figures describe
+selected review batches. We used Cleanlab to propose examples for human review
+and made no automatic label corrections.
+
 ### Splits, leakage precautions and evaluation roles
 
 We created a **joint 70/15/15 train/validation/test protocol by independent
@@ -352,6 +409,13 @@ duplicate-video hashes also join split components. The local ChimpACT source
 split already has no detected parent crossing: we are **not claiming its official
 split was leaky**. Our custom counts are not directly comparable with published
 official-split benchmarks.
+
+For example, PanAf500 clips `9Jb6Sv1nJ9` and `J2KVZ7coKE` originally belonged
+to test and train, respectively. Side-by-side review identified the same camera
+view. The [reviewed PanAf grouping](data/chimp_merge_v3/inputs/panaf_recording_groups.csv)
+places them in the same split block. Keeping known views together reduces the
+chance that a model benefits from seeing the same background during training and
+evaluation.
 
 | Source | Train: clips / components | Validation: clips / components | Test: clips / components |
 | --- | ---: | ---: | ---: |
