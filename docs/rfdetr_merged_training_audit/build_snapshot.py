@@ -102,7 +102,7 @@ def build() -> None:
             line = found[0]
             label = f"{path.name}:{line}"
         return f"[{label}](<{path.as_posix()}:{line}>)"
-    for report in (DEST / "README.md", DEST / "decision_register.md"):
+    for report in (DEST / "decision_audit.md", DEST / "decision_register.md"):
         if report.exists():
             source = report.read_text(encoding="utf-8")
             report.write_text(re.sub(r"\[\[(.+?)\]\]", link, source), encoding="utf-8")

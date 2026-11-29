@@ -1,5 +1,7 @@
 # MobileNet recording-balanced training
 
+> **Scope:** Historical experiment/recovery guide. The fixed-epoch-12 comparison and postmortem were completed; the resume instructions describe that workflow, not a requirement to start new training.
+
 Open `notebooks/mobilenet_experiment_sampling.ipynb` in **cvdl**. It tests whether
 redistributing exposure to existing recording components improves held-out
 ChimpACT/PanAf detection. Setup never starts experiment training automatically.

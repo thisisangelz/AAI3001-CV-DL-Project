@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-29",
+  "source_commit_at_start": "6ea582e",
+  "checked_documents": [
+    "README.md",
+    "docs/EXPLORATION_INDEX.md",
+    "docs/PROJECT_EVIDENCE.md",
+    "docs/REPRODUCIBILITY.md",
+    "docs/SUBMISSION_CHECKLIST.md",
+    "deployment/space/README.md",
+    "UI/README.md"
+  ],
+  "broken_local_links": [],
+  "source_hashes": "source_hashes.json",
+  "model_training_or_inference_run": false,
+  "credential_scan": {
+    "scope": "tracked text and new documentation; known token/key patterns only; no history or unhydrated LFS object scan",
+    "files_scanned": 605,
+    "locations_no_secret_values": []
+  },
+  "full_local_inference": {
+    "verified": false,
+    "missing_helper": "notebooks/predict_privi_raw_video.py",
+    "missing_detector_and_final_heads": true
+  },
+  "fresh_install": {
+    "verified": false
+  },
+  "live_cloud": {
+    "access_verified": true,
+    "inference_verified": false,
+    "url": "https://yanggss-cvdl.hf.space/",
+    "record": "cloud_status.json"
+  },
+  "readme_words": 4060,
+  "illustration": {
+    "unchanged_copy": true
+  },
+  "application_checks": {
+    "python": "3.12.14",
+    "dependency_source": "existing .venv/viewer_check_deps/imageio_ffmpeg; loaded only this real package, not its unrelated packages",
+    "tests": 25,
+    "failures": 0,
+    "errors": 0,
+    "configuration_handler": {
+      "detector_entries": 3,
+      "classifier_entries": 4,
+      "scope": "direct configuration handler invocation, not HTTP/ASGI server"
+    },
+    "actual_tcp_server_or_browser_upload_verified": false,
+    "real_model_inference_verified": false,
+    "fresh_dependency_install_verified": false,
+    "asgi_testclient_attempt": "did not complete in this mixed development environment; interrupted; no successful HTTP claim"
+  },
+  "visual_preview": {
+    "headingCount": 11,
+    "tableCount": 13,
+    "failedImages": [],
+    "brokenAnchors": [],
+    "horizontalOverflow": false,
+    "narrowHorizontalOverflow": false
+  }
+}

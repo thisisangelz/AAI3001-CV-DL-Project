@@ -1,8 +1,9 @@
 """Fine-tune a 16-keypoint Keypoint R-CNN detector on ChimpACT.
 
 The dataset reads annotated frames directly from the original MP4 files, so no
-JPEG extraction step is required.  Run this in the Python 3.12 end-to-end
-environment described in docs/END_TO_END_VIDEO.md.
+JPEG extraction step is required. This is a historical trainer; the former
+raw-video guide was retired. See README.md and docs/REPRODUCIBILITY.md for the
+current environment and verification boundaries.
 """
 
 from __future__ import annotations

@@ -1,0 +1,3 @@
+source,train_mean_recording_AP,val_mean_recording_AP,gap_pp,gap_95_low_pp,gap_95_high_pp,train_components,val_components,caveat
+chimpact,79.15574994564113,38.5815383210115,40.57421162462963,35.07843381852864,46.42516246490578,16,3,Few validation components; interval is exploratory
+panaf500_chimp,71.70937601723305,52.25512509306722,19.454250924165834,10.044975863743808,29.39099140419969,116,26,Conditional on this sample and checkpoint

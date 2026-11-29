@@ -1,0 +1,351 @@
+{
+  "review_date": "2026-11-28",
+  "scope": "E04-E25 detector experiments",
+  "notebooks_reviewed": 14,
+  "experiments_reviewed": 22,
+  "inference_or_training_run_for_review": false,
+  "sources": {
+    "chimp_detector_tracker_baseline": {
+      "path": "notebooks/chimp_detector_tracker_baseline.ipynb",
+      "sha256": "242611dd71fe5ed07d4d72abbb2a27a7257fa51839b3bab66aea861e2149bb7e",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "chimp_detector_tracker_comparison": {
+      "path": "notebooks/chimp_detector_tracker_comparison.ipynb",
+      "sha256": "0a940ba2d29caa9801b962a73daa929d77f0b1a79c300005e52a093c49285bcc",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "chimp_rfdetr_tuning": {
+      "path": "notebooks/chimp_rfdetr_tuning.ipynb",
+      "sha256": "110a7ac5672514bb2aa8bdba64e2f6be3887612993e4295c6a4e7fc9a2e57b3e",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "chimp_rfdetr_merged_training": {
+      "path": "notebooks/chimp_rfdetr_merged_training.ipynb",
+      "sha256": "4f5a081de133784347d4cd12aeecb5b6789209d70cb909c177666965b7f1882f",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "detector_model_comparison": {
+      "path": "notebooks/detector_model_comparison.ipynb",
+      "sha256": "e3f4cdf671e3ec9d27c665a6aa35be184969ea1ca7a69370c0bab8281478a55d",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "detector_box_quality_head": {
+      "path": "notebooks/detector_box_quality_head.ipynb",
+      "sha256": "ae673bce712ddac28ba8706ea4b9db8c0c90b276a73a63870d8ecab50c4f1636",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "mobilenet_boxquality": {
+      "path": "notebooks/mobilenet_boxquality.ipynb",
+      "sha256": "8aacf7cce72963a8246b46cb3d2ea63bdd70b829bf286d50580653415afd89f8",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "mobilenet_external_evaluation": {
+      "path": "notebooks/mobilenet_external_evaluation.ipynb",
+      "sha256": "61e7cef90c21874d03d19cd840e35c24e0bbef69077216c6d304c5196f86e115",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "mobilenet_experiment_sampling": {
+      "path": "notebooks/mobilenet_experiment_sampling.ipynb",
+      "sha256": "88477de581bdcd420fabef0fe28aa3e3fdba92838827fff7eff9cbac82600066",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "mobilenet_experiment_rankingloss": {
+      "path": "notebooks/mobilenet_experiment_rankingloss.ipynb",
+      "sha256": "4c5af0e0a8aaf169d14f54ae354e3f41b5e685ec894f16c525697c978d270954",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "mobilenet_training_redundancy_inventory": {
+      "path": "notebooks/mobilenet_training_redundancy_inventory.ipynb",
+      "sha256": "b0867a9f21cd1d8ef323bd55186c6c875c7aabcc2352004a9e2540a4a10085c9",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "mobilenet_experiment_budget": {
+      "path": "notebooks/mobilenet_experiment_budget.ipynb",
+      "sha256": "9ac88c160318260bc3e42977136373a6987ca2b8af47d05222bbdca3a32c6d35",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "mobilenet_augmentation": {
+      "path": "notebooks/mobilenet_augmentation.ipynb",
+      "sha256": "604a405970c251c518cf0a5508a03038d0d953a6ec86f3b983336859c9345d44",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "mobilenet_augmentation_comparison": {
+      "path": "notebooks/mobilenet_augmentation_comparison.ipynb",
+      "sha256": "3991ad6a324bea8282367825b16b6fcc3eed595613e987c894299d3c7f1a4baa",
+      "detail": "Current notebook including saved outputs",
+      "snapshot": null
+    },
+    "e05_tracking": {
+      "path": "notebooks/work/chimp_detector_tracker_comparison_artifacts/pilot_10ep/metrics/validation_nine_combinations.csv",
+      "sha256": "573a3d60daf9a8ed8e015db18497d7936b9228c7ba7990bc249aa8e79403af37",
+      "detail": "",
+      "snapshot": "evidence/e05_tracking.csv"
+    },
+    "e06_full_training": {
+      "path": "notebooks/work/chimp_rfdetr_tuning_artifacts/full_baseline_v1/metrics/full_validation_detector_comparison.csv",
+      "sha256": "f632f5eaa1bcdac6638897e29756d8eec970e6d8a93480beaabe23e4641c096f",
+      "detail": "",
+      "snapshot": "evidence/e06_full_training.csv"
+    },
+    "e07_resolution": {
+      "path": "notebooks/work/chimp_rfdetr_tuning_artifacts/resolution640_v1/metrics/resolution_comparison.csv",
+      "sha256": "0d4055fcd3bc0fe8588670f0595b1321886e9cfd7219afc8f0165c797853ce5a",
+      "detail": "",
+      "snapshot": "evidence/e07_resolution.csv"
+    },
+    "e08_v3_dataset": {
+      "path": "data/chimp_merge_v3/README.md",
+      "sha256": "c188c26c6938deebc102cf4785811606d4fa5707c336ff39484ca3cb8e673dbf",
+      "detail": "",
+      "snapshot": "evidence/e08_v3_dataset.md"
+    },
+    "e08_merge_design": {
+      "path": "docs/primate_merge_design/README.md",
+      "sha256": "54d5d377cba3659118cc56b1ff33752b63a584d4f96c6057b98e474f455b2726",
+      "detail": "",
+      "snapshot": "evidence/e08_merge_design.md"
+    },
+    "e09_merged_rf": {
+      "path": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/metrics/validation_detectors.csv",
+      "sha256": "3459120d0ad01af78d0a4a545242ab2f2794c6b5cd512b2ca4ef46e0cd28a4d0",
+      "detail": "",
+      "snapshot": "evidence/e09_merged_rf.csv"
+    },
+    "e09_rf_gap": {
+      "path": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/diagnostics/fit_gap/0bc45b1a73015ece/gaps.csv",
+      "sha256": "fdd39b826498192895361b3e0a468f7d53a71b1b9ff14d87f8489dafc3a089a8",
+      "detail": "",
+      "snapshot": "evidence/e09_rf_gap.csv"
+    },
+    "e10_batch_probe": {
+      "path": "notebooks/work/chimp_rfdetr_merged_training_artifacts/local_batch_probe_v2/report.json",
+      "sha256": "ac9e6b187587f704cc48d86a3ac89fd62d288366b4c6fd59e284fcb31b190ca4",
+      "detail": "",
+      "snapshot": "evidence/e10_batch_probe.json"
+    },
+    "e10_freezing": {
+      "path": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/diagnostics/freeze_speed/1606b91073d99efb/trial_summary.csv",
+      "sha256": "979c594bf748f84ff43f520f130d607b8c07fd722ed13b70abdadcbe00dec3e6",
+      "detail": "",
+      "snapshot": "evidence/e10_freezing.csv"
+    },
+    "e10_cloud_projection": {
+      "path": "notebooks/work/chimp_rfdetr_merged_training_artifacts/runpod_downloads/local_vs_runpod_estimate.json",
+      "sha256": "8bc4aa5541330a77ecf6c6befecc1ae99784370b399f2ad2fd205a04f5fa36ec",
+      "detail": "",
+      "snapshot": "evidence/e10_cloud_projection.json"
+    },
+    "e10_cloud_verification": {
+      "path": "notebooks/work/chimp_rfdetr_merged_training_artifacts/runpod_downloads/smoke_speed_backup_verification.json",
+      "sha256": "1aea2ea6b67e77994cc572f906d57df797fc549bdc0cdeac541c12d3f0ab87e0",
+      "detail": "",
+      "snapshot": "evidence/e10_cloud_verification.json"
+    },
+    "e11_context_crop": {
+      "path": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_contextcrop20_v1/metrics/validation_detectors.csv",
+      "sha256": "526b2b2af5d58e60f7fb2385742ef0c38ac681ecb2ba8e82c8bd13e9e8de84f0",
+      "detail": "",
+      "snapshot": "evidence/e11_context_crop.csv"
+    },
+    "e12_seven_detectors": {
+      "path": "notebooks/work/detector_model_comparison_artifacts/seven_models_512_v1/compatible_analysis_v1/78fe7681766b/comparison.csv",
+      "sha256": "7a7805cf954c98db52ce6fbab384183529cbed1a54471e22f3f82dab918e4c8a",
+      "detail": "",
+      "snapshot": "evidence/e12_seven_detectors.csv"
+    },
+    "e12_operating_points": {
+      "path": "notebooks/work/detector_model_comparison_artifacts/seven_models_512_v1/compatible_analysis_v1/78fe7681766b/operating_points.csv",
+      "sha256": "427099cb712289acfe4e83e790546394abe8c7e54a9ef962d61d520951d0f012",
+      "detail": "",
+      "snapshot": "evidence/e12_operating_points.csv"
+    },
+    "e14_e15_full_validation": {
+      "path": "notebooks/work/detector_box_quality_head_artifacts/frozen_mobile_quality_v1/runs/873efbdbe52c5688/evaluation/full_validation_e116f4838cc9/comparison.csv",
+      "sha256": "18f2fa4f048d729a3554081d8a031ed996d4acff659bf630ad1e8469a04965aa",
+      "detail": "",
+      "snapshot": "evidence/e14_e15_full_validation.csv"
+    },
+    "e14_confidence_sweep": {
+      "path": "notebooks/work/detector_box_quality_head_artifacts/frozen_mobile_quality_v1/runs/873efbdbe52c5688/evaluation/full_validation_e116f4838cc9/confidence_sweep_by_source.csv",
+      "sha256": "b28c28b875ab46e8894ac8ff7cbcd352062f9cff1212fd3c0aecc84734f6549e",
+      "detail": "",
+      "snapshot": "evidence/e14_confidence_sweep.csv"
+    },
+    "e15_matched_fp": {
+      "path": "notebooks/work/detector_box_quality_head_artifacts/frozen_mobile_quality_v1/runs/873efbdbe52c5688/evaluation/full_validation_e116f4838cc9/matched_FP_operating_points.csv",
+      "sha256": "02d92e79a0c4bd8ff1a4467e0e8e9e0aa07ad5629d46de737b7ac0ef8425fb22",
+      "detail": "",
+      "snapshot": "evidence/e15_matched_fp.csv"
+    },
+    "e15_head_latency": {
+      "path": "notebooks/work/detector_box_quality_head_artifacts/frozen_mobile_quality_v1/runs/873efbdbe52c5688/latency/c5f2fb6f6ea2/summary.csv",
+      "sha256": "f0bee4f942e289c6cea8d54d8afbd79c23b0e9d275e69dfe5ea6bb2329b3f551",
+      "detail": "",
+      "snapshot": "evidence/e15_head_latency.csv"
+    },
+    "e15_postprocessing_code": {
+      "path": "notebooks/video_pipeline/box_quality_evaluation.py",
+      "sha256": "198edb513cb63c526417c14bdb0ce441001605dd20915c8be1f90760ec343355",
+      "detail": "",
+      "snapshot": null
+    },
+    "e14_soft_nms_code": {
+      "path": "notebooks/video_pipeline/detector_soft_nms.py",
+      "sha256": "0f4013b494bf9f3152b878fa20c6b4b57ac4c5a8c026ea93be39f08a5d02e85e",
+      "detail": "",
+      "snapshot": null
+    },
+    "e12_control_provenance": {
+      "path": "notebooks/work/detector_box_quality_head_artifacts/frozen_mobile_quality_v1/runs/873efbdbe52c5688/provenance.json",
+      "sha256": "afa1353b18a6c3dd58d30b3715c953c7152aa72d21173378d0786de45911f804",
+      "detail": "",
+      "snapshot": "evidence/e12_control_provenance.json"
+    },
+    "e16_quality_ce": {
+      "path": "notebooks/work/mobilenet_boxquality_artifacts/quality_loss_epoch0_seed42_v1/runs/850a0270ef9e423c/ranking_investigation/615f6ba6f2b45424/full_validation_AP.csv",
+      "sha256": "10b38cf3be505e846c6fd267348c11da1f0ab3f73727cbf1747f106809510034",
+      "detail": "",
+      "snapshot": "evidence/e16_quality_ce.csv"
+    },
+    "e17_recording_gaps": {
+      "path": "notebooks/work/mobilenet_external_evaluation_artifacts/control_epoch20_reviewed_v1/runs/ee1710cbcf7ce1f1/recording_gap_check/21a6694df68454a3/gaps.csv",
+      "sha256": "c8eb506001483edeffe16e5767c12e81a6fa7bbcb3ffaa154954edfb74ccb03e",
+      "detail": "",
+      "snapshot": "evidence/e17_recording_gaps.csv"
+    },
+    "e18_sampling_oracle": {
+      "path": "notebooks/work/mobilenet_experiment_sampling_artifacts/recording_balance_seed42_v1/pilot/runs/9aff61c73fec5e73/sampling_postmortem/9db552e55f40b1eb/oracle_nms_summary.csv",
+      "sha256": "2fc21435d7a8b0eea2d4da81fab890b4736e151dc946496f984f86f91422a583",
+      "detail": "",
+      "snapshot": "evidence/e18_sampling_oracle.csv"
+    },
+    "e19_ranking": {
+      "path": "notebooks/work/mobilenet_experiment_rankingloss_artifacts/ranking_seed42_v1/runs/8d5fedbadbdcd1ae/reports/full_validation/comparison.csv",
+      "sha256": "a29230528c836790a6a2493a34d69cf41e3259678b4cf3aea11cee29ff016c6a",
+      "detail": "",
+      "snapshot": "evidence/e19_ranking.csv"
+    },
+    "e20_postprocessing_replay": {
+      "path": "notebooks/work/mobilenet_experiment_rankingloss_artifacts/ranking_seed42_v1/runs/8d5fedbadbdcd1ae/reports/ranking_pipeline_audit/3cd4f3993d6172ea/postprocessing_replay.csv",
+      "sha256": "4a6aa6a2a5889bf9b6142282e3cc7ef5ee12a69839072530f09e85647a03b22b",
+      "detail": "",
+      "snapshot": "evidence/e20_postprocessing_replay.csv"
+    },
+    "e20_condition_metrics": {
+      "path": "notebooks/work/mobilenet_experiment_rankingloss_artifacts/ranking_seed42_v1/runs/8d5fedbadbdcd1ae/reports/condition_comparison/c3109afc1744eff9/metrics.csv",
+      "sha256": "483bb2354dab033ef1ef2a001dfae3e45461cbfd22b4f50ee374606d7d646b9f",
+      "detail": "",
+      "snapshot": "evidence/e20_condition_metrics.csv"
+    },
+    "e20_matching_sensitivity": {
+      "path": "notebooks/work/mobilenet_experiment_rankingloss_artifacts/ranking_seed42_v1/runs/8d5fedbadbdcd1ae/reports/condition_comparison/c3109afc1744eff9/matching_sensitivity.csv",
+      "sha256": "5f767a826c2cb167341973ee8a05cf6e3b1822d1b80049aca9007b410e2fbaac",
+      "detail": "",
+      "snapshot": "evidence/e20_matching_sensitivity.csv"
+    },
+    "e21_inventory_decision": {
+      "path": "notebooks/video_pipeline/mobilenet_redundancy_decision.json",
+      "sha256": "ee665c099c78460a61022517158518a5387439b1c74c268104588804719e7ebf",
+      "detail": "",
+      "snapshot": "evidence/e21_inventory_decision.json"
+    },
+    "e22_budget_accuracy": {
+      "path": "notebooks/work/mobilenet_experiment_budget_artifacts/budget75_seed42_v1/runs/51632351877d7e70/reports/completed_budget_analysis/3cbde4459ef7a6fb/selected_checkpoint_metrics.csv",
+      "sha256": "67657b75f031c4586a2cdf6f70183916148e9c6f3bfd8b3d3e306c144f65a55f",
+      "detail": "",
+      "snapshot": "evidence/e22_budget_accuracy.csv"
+    },
+    "e22_budget_exposure": {
+      "path": "notebooks/work/mobilenet_experiment_budget_artifacts/budget75_seed42_v1/runs/51632351877d7e70/reports/completed_budget_analysis/3cbde4459ef7a6fb/exposure_summary.csv",
+      "sha256": "8069b0287fa7d816097f5189893a7e684abf4d4c6f03ed70f912f3e64069df2f",
+      "detail": "",
+      "snapshot": "evidence/e22_budget_exposure.csv"
+    },
+    "e23_budget_runtime": {
+      "path": "notebooks/work/mobilenet_experiment_budget_artifacts/budget75_seed42_v1/runs/51632351877d7e70/reports/completed_budget_analysis/3cbde4459ef7a6fb/actual_runtime.csv",
+      "sha256": "d030c502ec5bc01b6c5814d99267f423b62a08d9c250ebfadb7f58d6a14f3163",
+      "detail": "",
+      "snapshot": "evidence/e23_budget_runtime.csv"
+    },
+    "e23_timing_diagnosis": {
+      "path": "notebooks/work/mobilenet_experiment_budget_artifacts/budget75_seed42_v1/runs/51632351877d7e70/reports/timing_diagnosis/b97e259785dd83c7/conclusions.json",
+      "sha256": "598fa8d8518030229ccb2939d36142fade3d52aebfebc6492eb3a3cdebaaa699",
+      "detail": "",
+      "snapshot": "evidence/e23_timing_diagnosis.json"
+    },
+    "e24_augmentation_ap": {
+      "path": "notebooks/work2/aug_compare/9bb01cde4d41/overall_metrics.csv",
+      "sha256": "e62c2e515fd878958b746f8968877e1d214140f1be4919b1f6880d7164b7ff15",
+      "detail": "",
+      "snapshot": "evidence/e24_augmentation_ap.csv"
+    },
+    "e24_run_audit": {
+      "path": "notebooks/work2/aug_compare/9bb01cde4d41/run_audit.csv",
+      "sha256": "94f475971b6547e3c5f25acb729971befaab079000d6cd012ce16fd27a564c33",
+      "detail": "",
+      "snapshot": "evidence/e24_run_audit.csv"
+    },
+    "e24_actual_augmentation": {
+      "path": "notebooks/work2/aug_compare/9bb01cde4d41/augmentation_exposure.csv",
+      "sha256": "25bfe70b1c13305538659296a1aa66fc35d5c63b3386905e44929e5c19e8a15b",
+      "detail": "",
+      "snapshot": "evidence/e24_actual_augmentation.csv"
+    },
+    "e24_lighting_proxy": {
+      "path": "notebooks/work2/aug_compare/9bb01cde4d41/lighting_proxy_metrics.csv",
+      "sha256": "1d61f077fa14eb112cc0fc04d40ab2e531c8ece8990842365d55fd3cb0f5f187",
+      "detail": "",
+      "snapshot": "evidence/e24_lighting_proxy.csv"
+    },
+    "e24_recall_uncertainty": {
+      "path": "notebooks/work2/aug_compare/9bb01cde4d41/target_recall.csv",
+      "sha256": "964bae813f36ac49bcf92bab8f43e876a265a9f16e791ae27453ab3d66ff1add",
+      "detail": "",
+      "snapshot": "evidence/e24_recall_uncertainty.csv"
+    },
+    "e24_training_times": {
+      "path": "notebooks/work2/aug_compare/9bb01cde4d41/timing.csv",
+      "sha256": "b222509a6ca406e2da7c2c7a06f252cf09b1dbff404839ba8a2cfb2837343135",
+      "detail": "",
+      "snapshot": "evidence/e24_training_times.csv"
+    },
+    "e24_derived_counts": {
+      "path": "docs/detector_metrics_review/augmentation_operating_points.csv",
+      "sha256": "a0c97eca4667870014429d1dd70c51c7c9cadf5c2a7a6f3830e45a904fc89564",
+      "detail": "Derived from frame_detection_counts.csv: retain target=all once per method/sample_id; sum hit50 and unmatched_predictions",
+      "snapshot": "evidence/e24_derived_counts.csv"
+    },
+    "e25_real_synthetic": {
+      "path": "notebooks/work2/aug_test/aba6c64a63/requested_table.csv",
+      "sha256": "352ea2c6e3e599550dd35019f4ab03e15f6c847959cc7795be6cc96e8a4a13b4",
+      "detail": "",
+      "snapshot": "evidence/e25_real_synthetic.csv"
+    },
+    "e25_visual_examples": {
+      "path": "notebooks/work2/aug_test/aba6c64a63/documentation/compact_real_case_evidence.png",
+      "sha256": "0f2ca7d2a7d2ae783dae16bb3ba3b8f5f7e6e8ad1d01fc46cdb2676984b8c72b",
+      "detail": "",
+      "snapshot": "evidence/e25_visual_examples.png"
+    }
+  },
+  "derived_augmentation_counts": {
+    "original": "notebooks/work2/aug_compare/9bb01cde4d41/frame_detection_counts.csv",
+    "original_sha256": "c78b0f78c422f2b01cef8fdd4cc2647bf892e034df191e8242e9f366c95d0c40",
+    "filter": "target == all; exactly one row per method/sample_id",
+    "aggregation": "TP=sum(hit50); TP75=sum(hit75); FP=sum(unmatched_predictions); FN=sum(GT)-TP"
+  }
+}

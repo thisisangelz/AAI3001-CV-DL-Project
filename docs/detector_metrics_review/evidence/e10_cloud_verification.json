@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "9f11e85ff891ba3a81f233bcbe9d49deea824754273676b19514be329eaebb0e",
+  "smoke_passed": true,
+  "actual_resume_passed": true,
+  "benchmark_epochs": 2,
+  "benchmark_optimizer_steps": 128,
+  "full_run_started": false,
+  "estimated_30_epoch_hours": 23.23938670631759,
+  "local_checkpoints": [
+    "notebooks\\work\\chimp_rfdetr_merged_training_artifacts\\merged640_v3_runpod_v1_smoke\\models\\rfdetr_small\\last.ckpt",
+    "notebooks\\work\\chimp_rfdetr_merged_training_artifacts\\merged640_v3_runpod_v1_speed_v1\\models\\rfdetr_small\\last.ckpt"
+  ],
+  "local_speed_report": "C:\\Users\\tzhik\\OneDrive\\Documents\\SIT\\Y2T1\\AAI3001 Computer Vision and Deep Learning\\CVDL_Assignment\\AAI3001-CV-DL-Project\\notebooks\\work\\chimp_rfdetr_merged_training_artifacts\\runpod_downloads\\notebooks\\work\\chimp_rfdetr_merged_training_artifacts\\merged640_v3_runpod_v1_speed_v1\\speed_report.json"
+}

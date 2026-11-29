@@ -1,0 +1,148 @@
+{
+  "source_checkpoint": "C:\\Users\\tzhik\\OneDrive\\Documents\\SIT\\Y2T1\\AAI3001 Computer Vision and Deep Learning\\CVDL_Assignment\\AAI3001-CV-DL-Project\\notebooks\\work\\detector_model_comparison_artifacts\\seven_models_512_v1\\continuations\\mobile_gpu_v1\\models\\fasterrcnn_mobile\\best.pt",
+  "audit": {
+    "model": "fasterrcnn_mobile",
+    "source": "C:\\Users\\tzhik\\OneDrive\\Documents\\SIT\\Y2T1\\AAI3001 Computer Vision and Deep Learning\\CVDL_Assignment\\AAI3001-CV-DL-Project\\notebooks\\work\\detector_model_comparison_artifacts\\seven_models_512_v1\\continuations\\mobile_gpu_v1\\models\\fasterrcnn_mobile",
+    "signature": "a763a26417e8b6cd2e25b8cc2d4dbba73af0ba44fcbcbe7565ae6993f3422e81",
+    "code_checks": {
+      "detector_benchmark": "exact",
+      "comparison": "exact",
+      "detection": "exact",
+      "pilot": "exact",
+      "rfdetr_baseline": "exact",
+      "rfdetr_merged_data": "exact"
+    },
+    "training_stages": [
+      {
+        "start_epoch": 1,
+        "end_epoch": 15,
+        "runtime": {
+          "packages": {
+            "torch": "2.5.1+cu118",
+            "torchvision": "0.20.1+cu118",
+            "rfdetr": "1.11.2",
+            "ultralytics": "8.4.63",
+            "av": "18.1.0",
+            "Pillow": "13.0.0",
+            "numpy": "2.3.2",
+            "pandas": "3.0.6",
+            "pycocotools": "2.0.11"
+          },
+          "cuda": "11.8",
+          "device": "NVIDIA GeForce RTX 3060",
+          "gpu_bytes": 12884377600
+        }
+      },
+      {
+        "start_epoch": 16,
+        "end_epoch": 25,
+        "runtime": {
+          "packages": {
+            "torch": "2.5.1+cu118",
+            "torchvision": "0.20.1+cu118",
+            "rfdetr": "1.11.2",
+            "ultralytics": "8.4.63",
+            "av": "18.1.0",
+            "Pillow": "13.0.0",
+            "numpy": "2.3.2",
+            "pandas": "3.0.6",
+            "pycocotools": "2.0.11"
+          },
+          "cuda": "11.8",
+          "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "gpu_bytes": 8585216000
+        }
+      }
+    ],
+    "completed_epochs": 25,
+    "status": "finished",
+    "best_epoch": 20,
+    "best_sha256": "17853bd501c45ffeb950f01ca2bd3bd43efc6f0b7156ab34165e38942b9b876d",
+    "config_sha256": "b943dd957f78ac3ef8566750b9dca90e44481048d3aaae1da69e459885c08a43",
+    "source_training_runtime": {
+      "packages": {
+        "torch": "2.5.1+cu118",
+        "torchvision": "0.20.1+cu118",
+        "rfdetr": "1.11.2",
+        "ultralytics": "8.4.63",
+        "av": "18.1.0",
+        "Pillow": "13.0.0",
+        "numpy": "2.3.2",
+        "pandas": "3.0.6",
+        "pycocotools": "2.0.11"
+      },
+      "cuda": "11.8",
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "gpu_bytes": 8585216000
+    },
+    "current_runtime": {
+      "packages": {
+        "torch": "2.5.1+cu118",
+        "torchvision": "0.20.1+cu118",
+        "rfdetr": "1.11.2",
+        "ultralytics": "8.4.63",
+        "av": "18.1.0",
+        "Pillow": "13.0.0",
+        "numpy": "2.3.2",
+        "pandas": "3.0.6",
+        "pycocotools": "2.0.11"
+      },
+      "cuda": "11.8",
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "gpu_bytes": 8585216000
+    },
+    "equivalent_task_pool": true,
+    "full_master_identity_equal": true,
+    "training_corrections": {
+      "schema": 1,
+      "correction": "mobilenet_empty_roi_loss_v1",
+      "sessions": [
+        {
+          "start_completed_epoch": 15,
+          "helper_sha256": "6fa77514fb19e642e77899920616a40966fa5cf9517b116360569447662d57d4",
+          "empty_roi_batches": 2,
+          "outcome": "finished",
+          "end_completed_epoch": 25
+        }
+      ]
+    },
+    "compatibility_helper_sha256": "fb1cb9c7685e5fb58aa3f2a72858ba85dc437b0171ea176bfab0e16d07cfbdc5"
+  },
+  "dataset_pin": {
+    "reference": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged640_v3_v1",
+    "build": "data/chimp_merge_v3/builds/c94a42ccc5d176c515e19327656287bc67e18b180f907108293194b1188efa6d",
+    "dataset": {
+      "build_id": "c94a42ccc5d176c515e19327656287bc67e18b180f907108293194b1188efa6d",
+      "schema_version": 3,
+      "protocol_name": "chimp_merge_v3_recording_holdout_action16_background_v2",
+      "master_sha256": "122d503a2fb7755232c4c49920d4c0bf090b903a30def8f61ca3219daa534f09",
+      "split_sha256": "15bd61013c048b3f15001cf5a98d91118a3daa1a9007c1e8932916f3274e1fc6",
+      "summary_sha256": "bf6f563c6533660134598c9f3093124c50d23517a93610d39f2d68a7f9d0df71",
+      "sources": [
+        "chimpact",
+        "panaf500_chimp"
+      ],
+      "annotation_policy": "native_benchmark",
+      "recording_unit": "split_assignments.component_uid",
+      "panaf_train_gap_seconds": 0.4,
+      "selected_frames_sha256": "45031b08df5775664bc8caa744767d91beeeea05b9422de775b2d54f3098f2ac",
+      "validation": "all eligible native validation frames; no temporal thinning",
+      "available_counts": {
+        "chimpact/train": 11362,
+        "chimpact/val": 1900,
+        "panaf500_chimp/train": 89628,
+        "panaf500_chimp/val": 20144
+      },
+      "dataset_signature": "c01eaf04fd298cf20adf3f74a1c829e1a4d04f72aed662a428f63c7a0a4296f9"
+    },
+    "manifest_sha256": "33e7ba8a6b0f4e5777752717570010242fa73e3b433bf46fcac47309440d6665",
+    "reference_config_sha256": "e66f77654bdb5a6222a87ad380b310a5d12c985d18d228b5e863733601803882"
+  },
+  "suite_root": "C:\\Users\\tzhik\\OneDrive\\Documents\\SIT\\Y2T1\\AAI3001 Computer Vision and Deep Learning\\CVDL_Assignment\\AAI3001-CV-DL-Project\\notebooks\\work\\detector_model_comparison_artifacts\\seven_models_512_v1",
+  "feature_root": "C:\\Users\\tzhik\\OneDrive\\Documents\\SIT\\Y2T1\\AAI3001 Computer Vision and Deep Learning\\CVDL_Assignment\\AAI3001-CV-DL-Project\\notebooks\\work\\detector_box_quality_head_artifacts\\frozen_mobile_quality_v1\\features\\68d3eb1928748a58",
+  "pools": {
+    "train": "C:\\Users\\tzhik\\OneDrive\\Documents\\SIT\\Y2T1\\AAI3001 Computer Vision and Deep Learning\\CVDL_Assignment\\AAI3001-CV-DL-Project\\notebooks\\work\\detector_box_quality_head_artifacts\\frozen_mobile_quality_v1\\features\\68d3eb1928748a58\\train_fe7836c74933",
+    "monitor": "C:\\Users\\tzhik\\OneDrive\\Documents\\SIT\\Y2T1\\AAI3001 Computer Vision and Deep Learning\\CVDL_Assignment\\AAI3001-CV-DL-Project\\notebooks\\work\\detector_box_quality_head_artifacts\\frozen_mobile_quality_v1\\features\\68d3eb1928748a58\\monitor_58a024a0657d",
+    "review": "C:\\Users\\tzhik\\OneDrive\\Documents\\SIT\\Y2T1\\AAI3001 Computer Vision and Deep Learning\\CVDL_Assignment\\AAI3001-CV-DL-Project\\notebooks\\work\\detector_box_quality_head_artifacts\\frozen_mobile_quality_v1\\features\\68d3eb1928748a58\\review_08b903c92d91"
+  }
+}

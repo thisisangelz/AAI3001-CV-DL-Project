@@ -26,7 +26,12 @@ from .pilot import atomic_json, atomic_save, atomic_write, cpu_state, rng_state,
 ARMS = ('obstruction', 'chimp_overlap', 'lighting', 'control')
 EXPECTED_INITIAL = '360172b6a884344624a7aae6f60c0c715cdd7af19962c759944b335d0d606790'
 DEFAULTS = dict(probability=.30, overlap_probability=.25, min_box_side=48,
-    max_covered_box_fraction=.25, seed=42)
+    max_covered_box_fraction=.25, seed=42,
+    donor_hflip_probability=.50, donor_scale_min=.35, donor_scale_max=.60,
+    donor_max_upscale=1.5, overlap_photo_probability=.30,
+    overlap_brightness_min=.90, overlap_brightness_max=1.10,
+    overlap_contrast_min=.90, overlap_contrast_max=1.10,
+    overlap_gamma_min=.95, overlap_gamma_max=1.05)
 RUNTIME = {**lean.RUNTIME, 'checkpoint_updates':25}
 read = lean.read
 
@@ -192,6 +197,12 @@ def prepare(shared, image_root, output, *, arm='obstruction', assets=None, setti
     bench.require(0<=settings['probability']<=1 and 0<=settings['overlap_probability']<=1
         and 0<settings['max_covered_box_fraction']<=.3, 'Invalid augmentation bounds')
     bench.require(settings['seed']==config['seed']==42, 'Preserve the original seed')
+    bench.require(0<=settings['donor_hflip_probability']<=1 and 0<=settings['overlap_photo_probability']<=1
+        and 0<settings['donor_scale_min']<=settings['donor_scale_max']<=.60
+        and 0<settings['donor_max_upscale']<=2., 'Invalid overlap diversity settings')
+    for name in ('brightness','contrast','gamma'):
+        bench.require(0<settings['overlap_'+name+'_min']<=settings['overlap_'+name+'_max']<=2.,
+            'Invalid overlap photometric range: '+name)
     bench.require(execution['workers']>=0 and execution['validation_batch']==4 and execution['checkpoint_updates']>0
         and execution['prediction_shard_frames']%4==0, 'Invalid runtime settings')
     splits={s:bench.data.load_manifest(shared/f'{s}.csv') for s in ('train','val')}
@@ -260,7 +271,7 @@ def build_adapter(context, state=None):
     adapter.model.load_state_dict(state,strict=True); return adapter
 
 
-def augment(image, boxes, *, arm, settings, rng, donors=(), sample_id=''):
+def _augment_geometry(image, boxes, *, arm, settings, rng, donors=(), sample_id=''):
     """CPU uint8 transform; original bbox extrema must remain untouched by opaque masks.
 
     Existing visibility is unknown; box coverage is not visible-body coverage.
@@ -319,7 +330,15 @@ def augment(image, boxes, *, arm, settings, rng, donors=(), sample_id=''):
         if not options: return arr,boxes,info
         record, donor=rng.choice(options)
         # Complete donor silhouette stays inside the host's extent: no guessed hidden-body boxes.
-        donor=donor.copy(); donor.thumbnail((max(16,int(.60*bw)),max(16,int(.60*bh))),Image.Resampling.LANCZOS)
+        donor=donor.copy()
+        donor_hflip=rng.random()<settings['donor_hflip_probability']
+        if donor_hflip: donor=donor.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        donor_scale=rng.uniform(settings['donor_scale_min'],settings['donor_scale_max'])
+        fit=min(donor_scale*bw/donor.width,donor_scale*bh/donor.height,settings['donor_max_upscale'])
+        size=(max(1,round(donor.width*fit)),max(1,round(donor.height*fit)))
+        if min(size)<12: return arr,boxes,info
+        # RGBA resize/flip transform the colour image and its alpha together.
+        donor=donor.resize(size,Image.Resampling.LANCZOS)
         dw,dh=donor.size
         if dw>interior[2]-interior[0] or dh>interior[3]-interior[1]: return arr,boxes,info
         left=rng.randint(interior[0],interior[2]-dw); top=rng.randint(interior[1],interior[3]-dh)
@@ -337,7 +356,39 @@ def augment(image, boxes, *, arm, settings, rng, donors=(), sample_id=''):
         if not len(xx): return arr,boxes,info
         arr[mask]=layer[mask]
         boxes=np.vstack([boxes,[xx.min(),yy.min(),xx.max()+1,yy.max()+1]])
-    return arr,boxes,dict(applied=True,kind=kind,coverage=float(mask.sum()/(bw*bh)),added=int(arm=='chimp_overlap'))
+    info=dict(applied=True,kind=kind,coverage=float(mask.sum()/(bw*bh)),added=int(arm=='chimp_overlap'))
+    if arm=='chimp_overlap':
+        info.update(donor_file=record.get('file',''),donor_hflip=donor_hflip,
+            donor_scale_fraction=donor_scale,donor_width=dw,donor_height=dh,paste_left=left,paste_top=top)
+    return arr,boxes,info
+
+
+def augment(image, boxes, *, arm, settings, rng, donors=(), sample_id=''):
+    """Overlap + independent donor geometry + occasional shared scene appearance.
+
+    Photometric RNG is separate from placement/rejection decisions. Consequently
+    ordinary frames, empty frames and rejected pastes can still receive the mild
+    whole-image transform. Other experiment modes keep their existing behaviour.
+    """
+    if arm!='chimp_overlap':
+        return _augment_geometry(image,boxes,arm=arm,settings=settings,rng=rng,donors=donors,sample_id=sample_id)
+    photo_rng=random.Random(rng.getrandbits(64))
+    use_photo=photo_rng.random()<settings['overlap_photo_probability']
+    arr,gt,info=_augment_geometry(image,boxes,arm=arm,settings=settings,rng=rng,donors=donors,sample_id=sample_id)
+    info={**info,'photometric_applied':use_photo}
+    if use_photo:
+        brightness=photo_rng.uniform(settings['overlap_brightness_min'],settings['overlap_brightness_max'])
+        contrast=photo_rng.uniform(settings['overlap_contrast_min'],settings['overlap_contrast_max'])
+        gamma=photo_rng.uniform(settings['overlap_gamma_min'],settings['overlap_gamma_max'])
+        # One cheap 256-entry LUT is shared by all RGB channels and all scene
+        # pixels, including the donor; never changes alpha, boxes or validation.
+        values=np.arange(256,dtype=np.float32)/255
+        values=np.clip((values-.5)*contrast+.5,0,1)
+        lut=np.uint8(np.clip((values**gamma)*brightness*255,0,255).round())
+        arr=lut[arr]
+        info.update(applied=True,kind='chimp_overlap+photometric' if info['added'] else 'photometric',
+            brightness=brightness,contrast=contrast,gamma=gamma)
+    return arr,gt,info
 
 
 class AugmentedFrames(lean.VerifiedFrames):
@@ -354,8 +405,14 @@ class AugmentedFrames(lean.VerifiedFrames):
         image,boxes,row=super().__getitem__((item,draw,epoch))
         rng=random.Random(42+982451653*(epoch+1)+draw*1000003)
         state=rng.getstate()
-        probability=self.settings['overlap_probability'] if self.arm=='chimp_overlap' else self.settings['probability']
-        if self.arm=='control' or rng.random()>=probability:
+        if self.arm=='chimp_overlap':
+            photo_rng=random.Random(rng.getrandbits(64))
+            use_photo=photo_rng.random()<self.settings['overlap_photo_probability']
+            use_paste=rng.random()<self.settings['overlap_probability']
+            skip=not (use_photo or use_paste)
+        else:
+            skip=self.arm=='control' or rng.random()>=self.settings['probability']
+        if skip:
             return image,boxes,{**row,'augmentation':dict(applied=False,kind='unchanged',coverage=0.,added=0)}
         rng.setstate(state)
         arr=np.uint8(np.rint(image.permute(1,2,0).numpy()*255))
@@ -378,7 +435,12 @@ def preview(context, count=12, force=True):
         for col,(im,boxes,row) in enumerate((original,transformed)):
             ax=axes[i,col]; ax.imshow(im.permute(1,2,0)); ax.axis('off')
             for k,b in enumerate(boxes.numpy()): ax.add_patch(Rectangle(b[:2],b[2]-b[0],b[3]-b[1],fill=False,edgecolor='cyan' if k<len(original[1]) else 'yellow'))
-            ax.set_title(('Original + shared flip' if col==0 else str(row['augmentation']))+'\n'+rows.iloc[i].source_id,fontsize=8)
+            if col==0: title='Original + shared flip'
+            else:
+                info=row['augmentation']; title=f"{info['kind']} | box coverage {info['coverage']:.0%}"
+                if info['added']:
+                    title+=f"\n{info.get('donor_file','')} | flip {info.get('donor_hflip')} | scale {info.get('donor_scale_fraction',0):.2f}"
+            ax.set_title(title+'\n'+rows.iloc[i].source_id,fontsize=8)
     fig.tight_layout(); fig.savefig(context['run_dir']/'augmentation_preview.png',dpi=100)
     _csv(pd.DataFrame(meta),context['run_dir']/'preview_metadata.csv')
     return fig,pd.DataFrame(meta)
@@ -495,8 +557,8 @@ def predict(context, arm, epoch, *, adapter=None, state=None, max_new_shards=Non
 def _progress():
     return dict(completed_epochs=0, next_draw=0, pending_epoch=None, pending_hash=None, history=[],
         loss_sum=0., batches=0, train_seconds=0., validation_seconds=0., selection_seconds=0.,
-        augmented_images=0, presented_images=0, added_chimps=0,
-        source_exposure={s:dict(presented=0,augmented=0,added=0) for s in ('chimpact','panaf500_chimp')},
+        augmented_images=0, presented_images=0, added_chimps=0, photometric_images=0,
+        source_exposure={s:dict(presented=0,augmented=0,added=0,photometric=0) for s in ('chimpact','panaf500_chimp')},
         finished=False, stop_reason="not_started", best_epoch=None, best_macro=-1.)
 
 
@@ -608,11 +670,13 @@ def _train_locked(context, arm, to_epoch, session_minutes, stop_after_updates, m
                         progress['presented_images'] += len(batch_rows)
                         progress['augmented_images'] += sum(r['augmentation']['applied'] for r in batch_rows)
                         progress['added_chimps'] += sum(r['augmentation']['added'] for r in batch_rows)
+                        progress['photometric_images'] += sum(r['augmentation'].get('photometric_applied',False) for r in batch_rows)
                         for r in batch_rows:
                             exposure=progress['source_exposure'][r['source_id']]
                             exposure['presented']+=1
                             exposure['augmented']+=int(r['augmentation']['applied'])
                             exposure['added']+=int(r['augmentation']['added'])
+                            exposure['photometric']+=int(r['augmentation'].get('photometric_applied',False))
                         loss = lean._loss(adapter, images, boxes)
                         (loss/accumulation).backward()
                         running += loss.detach().double(); update_loss += loss.detach(); progress["batches"] += 1
@@ -647,7 +711,7 @@ def _train_locked(context, arm, to_epoch, session_minutes, stop_after_updates, m
                 metrics = result["metrics"]
                 macro = float(metrics.set_index("source").loc["source_macro", "AP50_95"])/100
                 if macro > progress["best_macro"]: progress["best_macro"], progress["best_epoch"] = macro, epoch
-                row = dict(augmented_images=progress['augmented_images'], presented_images=progress['presented_images'],
+                row = dict(photometric_images=progress['photometric_images'],augmented_images=progress['augmented_images'], presented_images=progress['presented_images'],
                     added_chimps=progress['added_chimps'], epoch=epoch, train_loss=progress["loss_sum"]/progress["batches"],
                     lr=optimizer.param_groups[0]["lr"], train_seconds=progress["train_seconds"],
                     selection_seconds=progress["selection_seconds"], val_seconds=progress["validation_seconds"],
@@ -668,8 +732,8 @@ def _train_locked(context, arm, to_epoch, session_minutes, stop_after_updates, m
                 progress["history"].append(row); scheduler.step()
                 progress.update(completed_epochs=epoch, next_draw=0, pending_epoch=None, pending_hash=None,
                     loss_sum=0., batches=0, train_seconds=0., validation_seconds=0., selection_seconds=0.,
-                    augmented_images=0, presented_images=0, added_chimps=0,
-                    source_exposure={s:dict(presented=0,augmented=0,added=0) for s in ('chimpact','panaf500_chimp')},
+                    augmented_images=0, presented_images=0, added_chimps=0, photometric_images=0,
+                    source_exposure={s:dict(presented=0,augmented=0,added=0,photometric=0) for s in ('chimpact','panaf500_chimp')},
                     finished=epoch == config["max_epochs"],
                     stop_reason="fixed_budget_complete" if epoch == config["max_epochs"] else "session_target_reached")
                 commit()

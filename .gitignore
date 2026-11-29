@@ -41,7 +41,13 @@ notebooks/exploration/grounding_dino/output_detections
 notebooks/work/privi_classifier_artifacts/privi_original_with_epoch.pth
 
 # Keep empty data folders
+!data/raw/
+data/raw/*
+!data/raw/yt/
+data/raw/yt/*
 !data/raw/yt/.gitkeep
+!data/snippets/
+data/snippets/*
 !data/snippets/.gitkeep
 notebooks/work/privi_per_chimp_classifier_artifacts/privi_original_with_epoch.pth
 notebooks/work/privi_whole_video_baseline_artifacts/privi_original_with_epoch.pth
@@ -50,7 +56,10 @@ notebooks/work/shared_privi/privi_original_with_epoch.pth
 /notebooks/work/chimp_detector_tracker_comparison_artifacts/
 /notebooks/work/chimp_rfdetr_tuning_artifacts/
 /notebooks/work/chimp_rfdetr_merged_training_artifacts/
+# Working directories stay local; compact classifier reports are allowed below.
+# Curate detector result tables into docs/detector_metrics_review/evidence/.
 /notebooks/work/*_artifacts/
+/notebooks/work/_*_verification/
 /notebooks/work/video_viewer_review_verification/
 notebooks/chimp_rfdetr_tuning_archive.ipynb
 /merged_chimpwatch_seed42_v1
@@ -89,8 +98,65 @@ notebooks/chimp_rfdetr_merged_training_archive.ipynb
 /notebooks/work/mobilenet_augmentation_share_*.zip
 /notebooks/work/mobilenet_augmentation_feasibility/
 
+# Local environment settings and credentials (keep shareable templates)
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.sample
+/.aws/
+
+# Received training runs, prediction caches and local build output
+/notebooks/work2/
+/artifacts_build/
+
+# Local presentation decks, slide assets and build/QA output
+/docs/detector_presentation/
+
 # ---- Classifier v3 (privi-v3-phase-a) ----
 .DS_Store
+
+# These notebooks separate report files at the top level from features/runs.
+# Reopen only these report directories, then keep other contents excluded.
+# Do not apply CSV/JSON/PNG exceptions to every artifact directory: those
+# formats also contain large manifests, prediction caches and extracted frames.
+!/notebooks/work/privi_baseline_attentive_head_v2_artifacts/
+/notebooks/work/privi_baseline_attentive_head_v2_artifacts/*
+!/notebooks/work/privi_baseline_attentive_head_v2_artifacts/*.csv
+!/notebooks/work/privi_baseline_attentive_head_v2_artifacts/experiment_config.json
+
+!/notebooks/work/privi_classifier_comparison_phase_[ab]_artifacts/
+/notebooks/work/privi_classifier_comparison_phase_[ab]_artifacts/*
+!/notebooks/work/privi_classifier_comparison_phase_[ab]_artifacts/*.csv
+!/notebooks/work/privi_classifier_comparison_phase_[ab]_artifacts/experiment_config.json
+!/notebooks/work/privi_classifier_comparison_phase_[ab]_artifacts/*.png
+
+!/notebooks/work/privi_local_global_context_artifacts/
+/notebooks/work/privi_local_global_context_artifacts/*
+!/notebooks/work/privi_local_global_context_artifacts/*.csv
+
+!/notebooks/work/v3_phase_a_heads_artifacts/
+/notebooks/work/v3_phase_a_heads_artifacts/*
+!/notebooks/work/v3_phase_a_heads_artifacts/*.csv
+!/notebooks/work/v3_phase_a_heads_artifacts/experiment_config.json
+!/notebooks/work/v3_phase_a_heads_artifacts/selection_grids.json
+!/notebooks/work/v3_phase_a_heads_artifacts/*.png
+
+!/notebooks/work/v3_phase_a_heads_set2_artifacts/
+/notebooks/work/v3_phase_a_heads_set2_artifacts/*
+!/notebooks/work/v3_phase_a_heads_set2_artifacts/*.csv
+!/notebooks/work/v3_phase_a_heads_set2_artifacts/experiment_config.json
+!/notebooks/work/v3_phase_a_heads_set2_artifacts/selection_grids.json
+!/notebooks/work/v3_phase_a_heads_set2_artifacts/*.png
+
+# This compact, versioned split manifest is needed to reproduce feature order.
+!/notebooks/work/privi_v3_phase_a_artifacts/
+/notebooks/work/privi_v3_phase_a_artifacts/*
+!/notebooks/work/privi_v3_phase_a_artifacts/manifest/
+/notebooks/work/privi_v3_phase_a_artifacts/manifest/*
+!/notebooks/work/privi_v3_phase_a_artifacts/manifest/meta.json
+!/notebooks/work/privi_v3_phase_a_artifacts/manifest/videos.json.gz
+!/notebooks/work/privi_v3_phase_a_artifacts/manifest/windows.csv.gz
 
 # Large outputs of privi_baseline_attentive_head_v2.ipynb (CSV/JSON summaries are committed)
 notebooks/work/privi_baseline_attentive_head_v2_artifacts/runs*/

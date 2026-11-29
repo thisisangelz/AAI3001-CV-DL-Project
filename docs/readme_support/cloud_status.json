@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-29",
+  "url": "https://yanggss-cvdl.hf.space/",
+  "method": "read-only HTTPS GET",
+  "homepage_status": 200,
+  "health_status": 200,
+  "health_payload": {
+    "status": "ok"
+  },
+  "config_status": 200,
+  "inference_run": false,
+  "detectors": [
+    {
+      "id": "fasterrcnn_fast",
+      "name": "Faster R-CNN Fast",
+      "ready": true
+    },
+    {
+      "id": "fasterrcnn_mobile_v2",
+      "name": "Faster R-CNN MobileNet 2",
+      "ready": true
+    },
+    {
+      "id": "yolo26n",
+      "name": "YOLO26n",
+      "ready": true
+    },
+    {
+      "id": "rfdetr_small",
+      "name": "RF-DETR Small",
+      "ready": true
+    }
+  ],
+  "classifiers": [
+    {
+      "id": "v3_privi_logreg",
+      "ready": true
+    },
+    {
+      "id": "v3_videomae_finetuned",
+      "ready": true
+    },
+    {
+      "id": "v3_privi_videomae",
+      "ready": true
+    },
+    {
+      "id": "v3_mobilenet_logreg",
+      "ready": true
+    }
+  ],
+  "team_confirmation": {
+    "mobilenet_variant": "appearance-plus-overlap augmentation",
+    "grounding_dino_deployed": false,
+    "report_detector_baseline": "E04"
+  },
+  "checkpoint_hashes_independently_verified": false
+}

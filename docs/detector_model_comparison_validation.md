@@ -1,5 +1,7 @@
 # Detector comparison validation — 13 November 2026
 
+> **Scope:** Dated initial preflight only. The not-started dashboard below describes 13 November setup, not the later completed seven-detector evaluation. Interface checks are not comparative accuracy evidence.
+
 - Notebook: 27 cells, including 13 executable cells. All 13 executed in a fresh
   cvdl namespace against the real frozen v3 pool; no saved error outputs.
 - Data: 20,326 training images and 22,044 validation images. All **42,370 JPEGs**

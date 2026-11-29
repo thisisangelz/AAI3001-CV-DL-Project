@@ -1,0 +1,631 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chimpanzee detector development journey</title><style>body{font:17px/1.6 system-ui,sans-serif;color:#19252a;background:#f5f7f7;margin:0}main{max-width:1100px;margin:auto;padding:48px;background:white}h1{margin-top:2.2em;padding-top:.5em;border-top:2px solid #15766f;font-size:1.7em}h2{font-size:1.25em;color:#155b56;margin-top:2em}table{border-collapse:collapse;width:100%;font-size:.88em;margin:22px 0}th,td{border:1px solid #c8d5d4;padding:10px;vertical-align:top;text-align:left}th{background:#e7f1ef}a{color:#076a74;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#f0f4f4;padding:18px;font-size:.8em}code{font-size:.9em}@media print{body{background:white}main{padding:0}h1,h2{break-after:avoid}tr{break-inside:avoid}a{color:inherit}}</style></head><body><main><h1>Chimpanzee detector development journey</h1><p><strong>Research record and presentation notes · 7 October–25 November 2026.</strong> The central contribution is a measured detector-development process: establish individual-animal inputs, compare candidates fairly, diagnose the pipeline, test specific interventions, and distinguish accuracy, generalisation and execution cost. The record includes completed negative and partial results as well as improvements.</p>
+<h1>Presentation storyline</h1>
+<p>Start with the system need: zoo footage contains several chimps, but useful per-animal behaviour analysis needs accurate boxes and coherent anonymous tracks. The project therefore progressed from feasibility demonstrations to controlled detector experiments. It became several connected research branches rather than one uninterrupted sequence of successful changes.</p>
+<table>
+<thead>
+<tr>
+<th>Presentation beat</th>
+<th>What to explain</th>
+<th>Strongest evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Establish the inputs</td>
+<td>Grounding DINO demonstrated object discovery; whole-video Privi could not attribute behaviour to an individual. Per-chimp crops exposed the need for reliable localisation/tracking.</td>
+<td>E01–E04: annotated outputs, crop examples and GT-box versus detector-box tracking.</td>
+</tr>
+<tr>
+<td>2. Choose and develop a detector</td>
+<td>The three-detector/nine-pipeline pilot favoured RF-DETR Small; full-data and 640-resolution experiments tested whether that advantage scaled.</td>
+<td>E05–E07: RF-DETR pilot AP 54.94%; matched 512→640 AP 45.11→47.09%.</td>
+</tr>
+<tr>
+<td>3. Make the data and benchmark defensible</td>
+<td>Build task-specific views and recording components, then compare seven usable detector recipes and common-machine latency.</td>
+<td>E08–E12: data-scope safeguards and the seven-model accuracy/latency table below.</td>
+</tr>
+<tr>
+<td>4. Explain MobileNet's errors</td>
+<td>Trace proposals, refinement, confidence and suppression. Some accurate boxes were lost; other animals had no accurate candidate.</td>
+<td>E13–E16: stage traces; full-validation Soft-NMS +0.97 AP points; quality-head cost/result.</td>
+</tr>
+<tr>
+<td>5. Test causes rather than assume overfitting</td>
+<td>Evaluate new footage, verify a recording-level gap, and test exposure balancing and ranking supervision.</td>
+<td>E17–E20: external AP 28.12%; balancing regressed; ranking was essentially unchanged; mechanism audit.</td>
+</tr>
+<tr>
+<td>6. Test efficiency and domain robustness</td>
+<td>Compare reduced random/informed budgets, audit anomalous runtime, then run three shared augmentation arms and separate real from synthetic benefits.</td>
+<td>E21–E25: informed +1.36 points over reduced random; no broad augmentation gain; small real-case benefits and donor caveat.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Suggested opening.</strong> “My contribution was to build and evaluate the detector-development pipeline for individual-chimp analysis. I began with pretrained-model feasibility, compared detection and tracking alternatives, developed RF-DETR baselines, and then investigated a fast MobileNet detector. Rather than relying on overall scores alone, I traced where detections were lost and tested sampling, quality supervision, reduced-budget training and domain-specific augmentation. The outcomes include useful improvements, partial successes and rejected hypotheses, with clear limits on what they establish.”</p>
+<p><strong>Two points that should stay visible in the presentation.</strong> RF-DETR remained much more accurate than MobileNet in the seven-model comparison; MobileNet was the fastest measured development path, not the accuracy winner. A train–validation gap was demonstrated, but no experiment established that general overfitting was its sole cause or that the gap was fixed. Resolution and Soft-NMS did produce useful measured gains, so the journey is not accurately described as every experiment failing.</p>
+<h1>How the branches connect</h1>
+<p>The following links explain motivation and later reuse. They do not imply that each experiment immediately or uniquely caused the next decision.</p>
+<pre><code class="language-mermaid">flowchart TD
+  A[Grounding DINO feasibility] -. enrichment future work .-&gt; Z[Object and interaction context]
+  B[Whole-video Privi] --&gt; C[Per-chimp GT crops]
+  C --&gt; D[Detection versus tracking baseline]
+  D --&gt; E[Three detectors and nine tracking pipelines]
+  E --&gt; F[RF-DETR full data and resolution]
+  G[Dataset audits and frozen v3 task views] --&gt; H[Merged RF-DETR and context crops]
+  F --&gt; H
+  H --&gt; I[Seven-detector accuracy and latency benchmark]
+  I --&gt; J[MobileNet development branch]
+  J --&gt; K[Stage traces and generalisation checks]
+  K --&gt; L[Soft-NMS and quality supervision]
+  K --&gt; M[Recording-balanced sampling]
+  L --&gt; N[Promotion ranking and mechanism audit]
+  M --&gt; N
+  N --&gt; O[Redundancy inventory and budget selection]
+  N --&gt; P[Domain augmentation and real versus synthetic tests]
+  E -. integration still required .-&gt; Q[Detector to tracker to behaviour assessment]
+</code></pre>
+<p>The MobileNet intervention order overlaps: the quality-head/soft-target branch predates the sampling postmortem, and the postmortem later reused it to motivate additive ranking. Budget selection and augmentation test different aims—efficiency and robustness—and should not be described as consecutive attempts at one identical hypothesis.</p>
+<h1>Quantitative milestones</h1>
+<p>AP values below are percentages; a difference is in percentage points. Compare numbers only within each stated population and protocol. Behaviour AP, detector AP, tracking HOTA, target recall and candidate opportunity are different measures.</p>
+<table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Primary result</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial IoU tracker, validation</td>
+<td>GT-box coverage 100%; detector-box coverage 56.10%</td>
+<td>Detection errors materially degraded the early tracking pipeline. Custom early tracking definitions apply.</td>
+</tr>
+<tr>
+<td>Three-detector pilot, 579 validation frames</td>
+<td>RF-DETR 54.94 AP50:95; Faster R-CNN 28.52; YOLO26m 23.92</td>
+<td>Supported provisional RF-DETR selection under the tested pilot recipes.</td>
+</tr>
+<tr>
+<td>Full ChimpACT, same 1,671 validation frames</td>
+<td>Pilot 44.82 → full-data 512 model 45.11 AP50:95</td>
+<td>Broader data/schedule brought only +0.29 points. The pilot's 54.94 subset score is not the comparison baseline here.</td>
+</tr>
+<tr>
+<td>RF-DETR 512 → 640, same full ChimpACT validation</td>
+<td>45.11 → 47.09 AP50:95</td>
+<td>+1.97 points, with more false positives and higher mean call time.</td>
+</tr>
+<tr>
+<td>V3 RF-DETR baseline → targeted crops, original matched evaluator</td>
+<td>68.76 → 69.04 source-mean AP50:95</td>
+<td>+0.28 overall, with ChimpACT −0.50 and PanAf +1.05 points. Different split/protocol from the earlier ChimpACT results.</td>
+</tr>
+<tr>
+<td>Frozen MobileNet, reviewed external frames</td>
+<td>28.12 pooled AP50:95 on 46,604 frames</td>
+<td>Transfer limitation on this external collection; not directly interchangeable with equal-source validation AP.</td>
+</tr>
+<tr>
+<td>MobileNet native → linear Soft-NMS, full original validation</td>
+<td>46.11 → 47.07 source-mean AP50:95</td>
+<td>+0.97 points without retraining; AP50 and operating-point trade-offs remain.</td>
+</tr>
+<tr>
+<td>MobileNet recording balancing, matched epoch 12</td>
+<td>45.24 → 42.07 source-mean AP50:95</td>
+<td>This exposure-balancing intervention regressed, especially on ChimpACT.</td>
+</tr>
+<tr>
+<td>Native → promotion ranking, selected checkpoints</td>
+<td>46.11 → 46.16 source-mean AP50:95</td>
+<td>Essentially unchanged in this single-seed comparison.</td>
+</tr>
+<tr>
+<td>Full / reduced random / reduced informed</td>
+<td>46.11 / 44.40 / 45.76 source-mean AP50:95</td>
+<td>Informed recovered much of the reduced-budget loss, but failed the declared ChimpACT safeguard.</td>
+</tr>
+<tr>
+<td>Control / obstruction / lighting / overlap + appearance</td>
+<td>46.11 / 45.61 / 46.14 / 46.18 source-mean AP50:95</td>
+<td>No convincing overall augmentation improvement; targeted diagnostics are a separate finding.</td>
+</tr>
+</tbody>
+</table>
+<h2>The seven-model pivot</h2>
+<table>
+<thead>
+<tr>
+<th>Detector</th>
+<th style="text-align:right">ChimpACT AP50:95</th>
+<th style="text-align:right">PanAf AP50:95</th>
+<th style="text-align:right">Equal-source mean</th>
+<th style="text-align:right">Median latency (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YOLO26n</td>
+<td style="text-align:right">34.59</td>
+<td style="text-align:right">56.03</td>
+<td style="text-align:right">45.31</td>
+<td style="text-align:right">22.24</td>
+</tr>
+<tr>
+<td>YOLO26s</td>
+<td style="text-align:right">34.78</td>
+<td style="text-align:right">53.29</td>
+<td style="text-align:right">44.03</td>
+<td style="text-align:right">22.01</td>
+</tr>
+<tr>
+<td>YOLO26m</td>
+<td style="text-align:right">29.50</td>
+<td style="text-align:right">47.55</td>
+<td style="text-align:right">38.53</td>
+<td style="text-align:right">25.05</td>
+</tr>
+<tr>
+<td>Faster R-CNN MobileNet</td>
+<td style="text-align:right">38.55</td>
+<td style="text-align:right">53.66</td>
+<td style="text-align:right">46.11</td>
+<td style="text-align:right">20.07</td>
+</tr>
+<tr>
+<td>Faster R-CNN ResNet</td>
+<td style="text-align:right">50.88</td>
+<td style="text-align:right">61.58</td>
+<td style="text-align:right">56.23</td>
+<td style="text-align:right">76.29</td>
+</tr>
+<tr>
+<td>RF-DETR Nano</td>
+<td style="text-align:right">64.31</td>
+<td style="text-align:right">69.42</td>
+<td style="text-align:right">66.86</td>
+<td style="text-align:right">24.69</td>
+</tr>
+<tr>
+<td>RF-DETR Small*</td>
+<td style="text-align:right">67.73</td>
+<td style="text-align:right">70.55</td>
+<td style="text-align:right">69.14</td>
+<td style="text-align:right">26.09</td>
+</tr>
+</tbody>
+</table>
+<p>*Small is the existing native augmentation/EMA/context-crop recipe; the other six belong to the controlled comparison suite. Latency is common-machine FP32 batch-1 detector-path latency, not end-to-end video FPS. Training times came from different GPUs. This table does not establish that MobileNet is the best final deployment choice. Source: <a href="../../notebooks/work/detector_model_comparison_artifacts/seven_models_512_v1/compatible_analysis_v1/78fe7681766b/comparison.csv">saved seven-model comparison</a>.</p>
+<h1>Experiment records</h1>
+<p>Each record separates the problem, hypothesis, actual experiment, measured finding and resulting decision. “Decision” sometimes states the conservative interpretation supported by the result rather than a recovered contemporaneous decision. Status distinguishes trained experiments, inference diagnostics and engineering screens. Dates are project milestones from Git and saved run records; a commit date is not necessarily the training date.</p>
+<h1>October: feasibility and individual-animal inputs</h1>
+<h2>E01. Grounding DINO for chimp and enrichment-object discovery</h2>
+<p><strong>Status:</strong> Completed exploratory inference.</p>
+<p><strong>Problem.</strong> Establish whether existing vision models could locate chimps and useful enclosure objects in zoo footage before committing to supervised detector development.</p>
+<p><strong>Hypothesis.</strong> Text-prompted, open-vocabulary detection could provide useful boxes and an inventory of enrichment objects without collecting a new object-training set.</p>
+<p><strong>Experiment.</strong> Ran Grounding DINO Tiny with prompts for chimpanzees, sacks, rope, feeder tubes and balls. Sampled every 15th video frame, produced annotated videos and timestamped detections, then compiled an inventory across 155 videos.</p>
+<p><strong>Findings.</strong> The notebook saved structured inventories, candidate annotation keyframes and repeated enrichment detections, including 1,052 puzzle-feeder detections. These are sampled detection occurrences, not unique objects, ground-truth counts or an accuracy evaluation. No supervised chimp AP benchmark is saved here.</p>
+<p><strong>Decision.</strong> Retain this as feasibility work and a possible enrichment-context branch. Later supervised chimp detection addresses a different, explicitly evaluated task; the evidence does not show that a measured Grounding DINO failure directly caused that move.</p>
+<p><strong>Later connection.</strong> The reusable pattern of decoding footage, retaining timestamps and inspecting annotated outputs carried into later detector evaluation and viewers.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/exploration/grounding_dino/grounding_dino_chimpact.ipynb">grounding_dino_chimpact.ipynb</a> — cells 3–7 and 13–15; Git milestone 7 October.</p>
+<h2>E02. Whole-video Privi behaviour baseline</h2>
+<p><strong>Status:</strong> Completed pipeline baseline; historical label limitation.</p>
+<p><strong>Problem.</strong> Verify local video loading, pretrained Privi inference, behaviour-target extraction and inexpensive head training.</p>
+<p><strong>Hypothesis.</strong> Frozen primate-video features plus a small classifier could establish an initial behaviour-recognition pipeline with modest training cost.</p>
+<p><strong>Experiment.</strong> Uniformly sampled 16 full RGB frames per video, resized to 224, extracted cached 1,024-dimensional frozen Privi features and trained a multilabel MLP. The saved split contains 114 training, 24 validation and 25 test clips.</p>
+<p><strong>Findings.</strong> The feature-cache and classifier pipeline worked, but one label vector for an entire video cannot say which chimp performed an action or when. The early split is by clip rather than the later recording-component protocol. The current code also ignores raw behaviour 0 and maps remaining raw values directly to one-based names, conflicting with the corrected zero-based annotation convention used later. Its historical 62.11% test macro AP should therefore not be presented as a verified canonical-label result.</p>
+<p><strong>Decision.</strong> Treat this as an engineering and feasibility baseline; move toward individual-animal clips. A corrected-label rerun is needed only if these historical behaviour scores are to be used as performance evidence.</p>
+<p><strong>Later connection.</strong> Whole-scene ambiguity motivates per-chimp crops; successful caching motivates reusing expensive backbone features while comparing lightweight heads.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/privi_whole_video_baseline.ipynb">privi_whole_video_baseline.ipynb</a> — sections 6, 8–13; raw-ID code in cells 17–18; <a href="../../docs/primate_merge_design/README.md">README.md</a> — correct native behaviour-ID convention.</p>
+<h2>E03. Per-chimp Privi classification and crop limitations</h2>
+<p><strong>Status:</strong> Completed; corrected-format cache and head provenance verified.</p>
+<p><strong>Problem.</strong> Whole-video predictions do not attribute behaviour to a particular individual, and full frames contain substantial background and other chimps.</p>
+<p><strong>Hypothesis.</strong> Short clips centred on annotated individual chimps should produce more relevant behaviour inputs; cached features permit cheap linear-versus-MLP comparisons.</p>
+<p><strong>Experiment.</strong> Built a per-chimp manifest and a fast subset of 4,633 training, 718 validation and 697 test clips. Enlarged the centre-frame GT box by 1.4×, held it fixed across a 64-frame window, sampled 16 frames and compared two heads over frozen Privi embeddings.</p>
+<p><strong>Findings.</strong> The MLP reached 27.92% validation macro AP and 28.06% test macro AP, versus the linear head's 25.95%/25.22%; MLP test micro F1 at .5 was lower (29.18% versus 32.84%). Although the conclusion text still requests a corrected-label rerun, both saved heads carry corrected manifest format 2, and all three cached target tensors exactly match the current manifest. Fixed centre boxes can fail to follow movement, rare behaviours have weak support, and the reproduced official clip split permits related recording exposure.</p>
+<p><strong>Decision.</strong> Use these as limited GT-crop subset results, with the MLP preferred by validation AP, rather than an end-to-end or new-recording benchmark. Reliable localisation and anonymous tracking became necessary inputs for an eventual per-animal system; the stale rerun note should not erase the corrected-format artifact evidence.</p>
+<p><strong>Later connection.</strong> This provides the system-level reason for investigating detection and tracking, even though later detector AP is not itself a behaviour-classification result.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/privi_per_chimp_classifer.ipynb">privi_per_chimp_classifer.ipynb</a> — sections 3–9, especially the corrected-label rerun warning; <a href="../../notebooks/work/privi_per_chimp_classifier_artifacts/full_per_chimp_manifest.csv.meta.json">full_per_chimp_manifest.csv.meta.json</a> — corrected manifest encoding metadata.</p>
+<h1>October: detector and tracker selection</h1>
+<h2>E04. Separate detector errors from tracker association errors</h2>
+<p><strong>Status:</strong> Completed fast baseline.</p>
+<p><strong>Problem.</strong> A poor crop sequence might arise because an animal was missed, because its box was inaccurate, or because track association failed.</p>
+<p><strong>Hypothesis.</strong> Running the same tracker with GT boxes and learned detector boxes can separate association limitations from detection limitations.</p>
+<p><strong>Experiment.</strong> Fine-tuned a COCO-pretrained Faster R-CNN ResNet-50/FPN detector on a 2,000-frame fast subset and evaluated a simple IoU tracker. Used recording-group splits, 372 validation frames and 400 test frames; selected the detector operating threshold on validation.</p>
+<p><strong>Findings.</strong> On validation, GT boxes gave 100% track coverage and 7 custom-counted ID switches; detector boxes gave 56.10% coverage, 24 switches and 51 never-matched tracks. The validation-selected confidence was 0.85. These early switch/fragmentation definitions differ from later TrackEval metrics.</p>
+<p><strong>Decision.</strong> Investigate stronger detectors and trackers together, while retaining a perfect-box tracker diagnostic. Tracker tuning alone cannot supply animals the detector never outputs.</p>
+<p><strong>Later connection.</strong> The separation of detection, association and full-pipeline effects became a recurring design principle in later comparisons and stage diagnostics.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_detector_tracker_baseline.ipynb">chimp_detector_tracker_baseline.ipynb</a> — sections 7–10 and scientific boundary.</p>
+<h2>E05. Three detectors × three trackers</h2>
+<p><strong>Status:</strong> Completed ten-epoch pilot comparison.</p>
+<p><strong>Problem.</strong> The first detector and overlap-only association produced misses, false tracks and fragmented identities.</p>
+<p><strong>Hypothesis.</strong> A stronger detector and motion/low-confidence association could improve the box-and-track inputs for later behaviour processing.</p>
+<p><strong>Experiment.</strong> Compared Faster R-CNN ResNet, YOLO26m and RF-DETR Small, each with IoU tracking, ByteTrack and OC-SORT. Used shared cached frames, recording-disjoint splits, common COCO detection scoring and standard TrackEval metrics. Kept true test evaluation disabled in this comparison.</p>
+<p><strong>Findings.</strong> On the 579-frame pilot validation pool, AP50:95 was 28.52% for Faster R-CNN, 23.92% for YOLO26m and 54.94% for RF-DETR Small. RF-DETR + ByteTrack had the highest HOTA, 52.49%, and IDF1 58.88%. For RF-DETR, ByteTrack reduced ID switches from 81 with IoU tracking to 28, while GT-box experiments also exposed tracker confirmation/lifecycle effects.</p>
+<p><strong>Decision.</strong> Select RF-DETR Small as the provisional detector for further development; retain ByteTrack as the strongest measured association candidate. Ten-epoch recipes and sparse labelled-frame tracking do not establish an architecture's optimum or full-rate deployment continuity.</p>
+<p><strong>Later connection.</strong> The detector choice leads directly to full-data RF-DETR training. Full detector/tracker/classifier integration remains a later evaluation task.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_detector_tracker_comparison.ipynb">chimp_detector_tracker_comparison.ipynb</a> — sections 10–14; <a href="../../notebooks/work/chimp_detector_tracker_comparison_artifacts/pilot_10ep/metrics/validation_nine_combinations.csv">validation_nine_combinations.csv</a> — all nine standard tracking results.</p>
+<h1>Late October–November: RF-DETR development and data</h1>
+<h2>E06. RF-DETR Small with the full ChimpACT training pool</h2>
+<p><strong>Status:</strong> Completed; selected epoch 5 of 20 completed.</p>
+<p><strong>Problem.</strong> The pilot used few training frames and a small validation subset, so its apparent advantage needed a broader assessment.</p>
+<p><strong>Hypothesis.</strong> More eligible training frames and a longer schedule could improve detection and the quality of individual-animal crops.</p>
+<p><strong>Experiment.</strong> Trained RF-DETR Small at 512 on the full eligible ChimpACT training selection, using a maximum of 30 epochs and full-state recovery. Re-evaluated the learned pilot on the same 1,671 validation frames and retained fixed tracker settings.</p>
+<p><strong>Findings.</strong> On the common full validation pool, pilot AP50:95 was 44.82% and the full-data model reached 45.11%, a +0.29-point change. Recall at score 0.5 improved from 63.29% to 68.95%, while AP75 moved from 43.93% to 43.08%. ByteTrack remained the highest-HOTA fixed tracker at 50.18% with this detector.</p>
+<p><strong>Decision.</strong> More training exposure was not a large AP improvement by itself. Inspect localisation, overlap and missed individuals before spending another large budget. Data quantity and schedule both changed, so this does not isolate the effect of more data.</p>
+<p><strong>Later connection.</strong> The same-frame comparison prevents the pilot's 54.94% subset score being mistaken for a regression to 45.11%; these are different evaluation populations.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_rfdetr_tuning.ipynb">chimp_rfdetr_tuning.ipynb</a> — sections 5–10; <a href="../../notebooks/work/chimp_rfdetr_tuning_artifacts/full_baseline_v1/metrics/full_validation_detector_comparison.csv">full_validation_detector_comparison.csv</a> — matched full-validation comparison.</p>
+<h2>E07. RF-DETR resolution: 512 → 640</h2>
+<p><strong>Status:</strong> Completed; selected epoch 11 of 20 completed.</p>
+<p><strong>Problem.</strong> Individual separation and tight box placement remained weak in difficult scenes.</p>
+<p><strong>Hypothesis.</strong> Preserving more input detail could improve localisation and detection of closely situated animals.</p>
+<p><strong>Experiment.</strong> Started from the same generic initialization and changed input resolution to 640, retaining the full ChimpACT pool, seed, effective batch, optimizer, augmentation and validation-selection policy. Compared both selected models on the same 1,671 validation images.</p>
+<p><strong>Findings.</strong> AP50:95 rose 45.11% → 47.09% (+1.97 points), AP75 43.08% → 45.50%, and score-0.5 recall 68.95% → 76.21%. False positives rose 436 → 526. Same-session mean detector-call time rose 28.98 → 34.20 ms; this is mean call time, not whole-video pipeline latency.</p>
+<p><strong>Decision.</strong> Retain the 640 model as a useful accuracy-oriented ChimpACT reference, acknowledging extra cost and false positives. This is a measured positive result in the journey, despite later experiments often being neutral.</p>
+<p><strong>Later connection.</strong> It establishes that detail can help, while introducing the recurring need to judge performance alongside runtime.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_rfdetr_tuning.ipynb">chimp_rfdetr_tuning.ipynb</a> — section 10.2; <a href="../../notebooks/work/chimp_rfdetr_tuning_artifacts/resolution640_v1/metrics/resolution_comparison.csv">resolution_comparison.csv</a> — same-frame accuracy and call-time results.</p>
+<h2>E08. Audit and rebuild a task-aware merged dataset</h2>
+<p><strong>Status:</strong> Completed data design, builds and review workflows.</p>
+<p><strong>Problem.</strong> Combining sources can silently mix label meanings, focal-only annotations, incompatible identities and related recordings across splits.</p>
+<p><strong>Hypothesis.</strong> A versioned master index with separate task eligibility and conservative recording components would support more defensible detector, tracker and behaviour experiments.</p>
+<p><strong>Experiment.</strong> Audited the earlier merged export; developed v2/v3 builders preserving native records, label masks and provenance. Reviewed PanAf viewpoints/background relationships, locked recording components, added deterministic releases and independent rebuild checks, and kept unknown labels distinct from negatives.</p>
+<p><strong>Findings.</strong> ChimpACT is sparsely labelled, PanAf is dense, and ChimpBehave's native boxes cover the focal animal rather than every visible chimp. The earlier behaviour merge also allowed near-perfect dataset-only shortcut AP for some mapped motion classes. V3 records 1,543 videos, retains one unresolved PanAf clip as holdout, and allocates ChimpACT components 16/3/4 and PanAf 121/26/26 across train/validation/test. The detector pool later used 20,326 training and 22,044 validation frames from ChimpACT/PanAf; ChimpBehave was excluded from ordinary native full-scene detector training.</p>
+<p><strong>Decision.</strong> Use the frozen v3 detector view and source-aware evaluation. Do not invent missing behaviour negatives, treat focal-only labels as complete scenes, or assume the same native ID denotes the same biological animal across videos.</p>
+<p><strong>Later connection.</strong> This data work supports every later RF-DETR/MobileNet comparison and explains why older scores or checkpoints cannot automatically be reused as clean controls under a new split.</p>
+<p><strong>Evidence:</strong> <a href="../../docs/primate_merge_design/README.md">README.md</a> — source semantics and task-view design; <a href="../../docs/merged_chimpwatch_audit/summary.json">summary.json</a> — historical merge audit and dataset-only shortcut; <a href="../../data/chimp_merge_v3/build_merged_dataset.ipynb">build_merged_dataset.ipynb</a> — build, split review and reproduction; <a href="../../data/chimp_merge_v3/README.md">README.md</a> — final recording-component policy.</p>
+<h2>E09. Merged RF-DETR 512 baseline and fit diagnostic</h2>
+<p><strong>Status:</strong> Completed; selected epoch 12 of 17 completed.</p>
+<p><strong>Problem.</strong> Assess detector performance across zoo-like ChimpACT and wild PanAf under the revised recording split and a manageable training budget.</p>
+<p><strong>Hypothesis.</strong> Source-balanced training could support both domains, but a high training fit might still fail to transfer to new recordings.</p>
+<p><strong>Experiment.</strong> Trained fresh RF-DETR Small at 512 using equal-source replacement sampling, 15,264 presentations per epoch, effective batch 16 and full validation. Ran a no-training diagnostic using recording-covering train/validation samples and a condition-matched subset.</p>
+<p><strong>Findings.</strong> The standalone validation report gives ChimpACT AP50:95 68.03%, PanAf 69.49% and equal-source mean 68.76%. The matched diagnostic still shows train-minus-validation gaps of 21.17 points for ChimpACT and 6.54 for PanAf. These diagnose a gap conditional on the sampled bins; they do not prove a single overfitting cause. The old ChimpACT-only 640 checkpoint had trained on 900 of the new 1,900 ChimpACT validation frames.</p>
+<p><strong>Decision.</strong> Use the new 512 run as the matched baseline for further v3 experiments. Keep the old 640 model explicitly historical; do not attribute cross-protocol score changes solely to adding PanAf. Investigate generalisation, geometric robustness and training efficiency.</p>
+<p><strong>Later connection.</strong> The fit-gap and source-balance questions reappear later in MobileNet experiments. Earlier merged-640 folders contain setup artifacts but no completed-model evidence sufficient for a separate result claim in this audit.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_rfdetr_merged_training.ipynb">chimp_rfdetr_merged_training.ipynb</a> — sections 1–13; <a href="../../notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/metrics/validation_detectors.csv">validation_detectors.csv</a> — original v3 standalone evaluation; <a href="../../notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/diagnostics/fit_gap/0bc45b1a73015ece/gaps.csv">gaps.csv</a> — broad and matched fit gaps.</p>
+<h2>E10. RF-DETR training-efficiency screens: batching, cloud and freezing</h2>
+<p><strong>Status:</strong> Completed timing/smoke diagnostics; no separate full cloud accuracy run.</p>
+<p><strong>Problem.</strong> Long training runs limited the number of hypotheses that could be tested.</p>
+<p><strong>Hypothesis.</strong> Larger physical batches, a cloud execution path or partial encoder freezing might reduce iteration time while preserving a declared training recipe.</p>
+<p><strong>Experiment.</strong> Ran native local batch/validation-batch probes with effective batch 16; checked a cloud smoke run and actual resume, then a bounded two-epoch speed run. Separately used disposable epoch-12 copies for fully trainable versus embeddings plus the first two encoder blocks frozen, with matched draws/augmentation and opposite-order repetitions.</p>
+<p><strong>Findings.</strong> Local batch 4 improved measured training throughput about 15.6% over batch 2, while validation batch 8 reached 36.62 images/s versus about 22.55–22.78 at batch 2 in short 640-resolution probes. A longer bounded thermal probe stopped at its duration limit, not a completed full run. The historical local/cloud projections were 25.94/23.24 hours for 30 epochs, but used different data populations, so the projected 1.12× speedup was not a matched measured full-run result. Cloud smoke/resume passed and the report explicitly says the full run was not started. The repeated freezing screen measured 1.199/1.214 seconds per update unfrozen versus 1.159/1.187 frozen, only about 2–3% saving; final accuracy was not evaluated by these screens.</p>
+<p><strong>Decision.</strong> Use measured batch settings as an engineering input to the local RF-DETR recipe, with full-run limits acknowledged. Do not present cloud smoke as a trained detector result or add freezing to the next accuracy experiment solely for its small timing benefit.</p>
+<p><strong>Later connection.</strong> The 512 RF-DETR baseline uses batch 4/accumulation 4 and validation batch 8. These engineering screens explain the effort to shorten iteration cost; later MobileNet batch/worker settings have their own parity checks and are not inherited automatically.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_rfdetr_merged_training.ipynb">chimp_rfdetr_merged_training.ipynb</a> — sections 3 and 14; <a href="../../notebooks/work/chimp_rfdetr_merged_training_artifacts/local_batch_probe_v2/report.json">report.json</a> — paired native batch-size throughput screen; <a href="../../notebooks/work/chimp_rfdetr_merged_training_artifacts/runpod_downloads/local_vs_runpod_estimate.json">local_vs_runpod_estimate.json</a> — historical projection and unmatched-data limitation; <a href="../../notebooks/work/chimp_rfdetr_merged_training_artifacts/runpod_downloads/smoke_speed_backup_verification.json">smoke_speed_backup_verification.json</a> — smoke/resume passed; full run not started; <a href="../../notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/diagnostics/freeze_speed/1606b91073d99efb/trial_summary.csv">trial_summary.csv</a> — opposite-order repeated freezing screen.</p>
+<h2>E11. RF-DETR targeted crop and varied context</h2>
+<p><strong>Status:</strong> Completed; selected epoch 13 of 18 completed.</p>
+<p><strong>Problem.</strong> Small/overlapping animals and recording-specific context remained plausible limits to generalisation.</p>
+<p><strong>Hypothesis.</strong> Occasional closer, varied-context views could improve useful animal detail and reduce dependence on familiar backgrounds.</p>
+<p><strong>Experiment.</strong> Started from the same generic RF-DETR initialization and retained the 512 v3 baseline recipe. Attempted targeted crops on 20% of training draws, selecting small animals or whole overlap groups and rejecting crops that newly truncated any annotated animal. Fallback used native augmentation.</p>
+<p><strong>Findings.</strong> In the original matched evaluation, source-mean AP50:95 rose 68.76% → 69.04% (+0.28 points): PanAf improved +1.05, while ChimpACT fell −0.50. AP75 source mean improved +0.48. This is a modest source-dependent trade-off, not a generalisation-gap fix. Twenty percent attempted crops is not the actual applied rate.</p>
+<p><strong>Decision.</strong> Retain the model and report both sources rather than claiming an unqualified win. Its selected checkpoint later served as the RF-DETR Small native-recipe reference in the seven-model comparison.</p>
+<p><strong>Later connection.</strong> Targeted augmentation was already explored here; the later MobileNet augmentation work changed the intervention to explicit obstruction, lighting and foreground-chimp perturbations.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_rfdetr_merged_training.ipynb">chimp_rfdetr_merged_training.ipynb</a> — section 15; <a href="../../notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_contextcrop20_v1/metrics/baseline_delta_percentage_points.csv">baseline_delta_percentage_points.csv</a> — matched source-specific deltas.</p>
+<h1>November: broader detector comparison and MobileNet diagnostics</h1>
+<h2>E12. Seven-detector accuracy and cost benchmark</h2>
+<p><strong>Status:</strong> Completed recipe comparison.</p>
+<p><strong>Problem.</strong> A strong detector is not automatically the most practical model for local video processing, and the earlier three-model pilot did not cover lightweight alternatives.</p>
+<p><strong>Hypothesis.</strong> A lighter detector might provide a useful latency/cost trade-off while leaving room for targeted improvement.</p>
+<p><strong>Experiment.</strong> Compared YOLO26n/s/m, Faster R-CNN MobileNet/ResNet, RF-DETR Nano and the existing RF-DETR Small reference on frozen v3 validation frames at 512. Recorded source-specific AP, equal-source AP, operating-point recall at a false-positive budget, parameters, training provenance and common-machine FP32 batch-1 latency.</p>
+<p><strong>Findings.</strong> MobileNet achieved 46.11% source-mean AP50:95 and 20.07 ms median detector latency, the fastest measured path. RF-DETR Nano achieved 66.86% at 24.69 ms, and Small 69.14% at 26.09 ms. Small retained its separate native augmentation/EMA/context-crop recipe, so this is not a pure architecture-only ablation. Hardware varied during training; latency was measured on a common machine.</p>
+<p><strong>Decision.</strong> The project pivoted to developing the fast MobileNet-based Faster R-CNN detector. Present this as a development/efficiency choice, not an accuracy victory: RF-DETR remained substantially more accurate and remains a deployment candidate if that quality is needed.</p>
+<p><strong>Later connection.</strong> The weaker but faster MobileNet baseline motivated detailed pipeline diagnostics and controlled experiments rather than assuming more epochs would close the gap.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/detector_model_comparison.ipynb">detector_model_comparison.ipynb</a> — sections 9–13; recipe provenance is explicit; <a href="../../notebooks/work/detector_model_comparison_artifacts/seven_models_512_v1/compatible_analysis_v1/78fe7681766b/comparison.csv">comparison.csv</a> — seven-model accuracy, latency and provenance.</p>
+<h2>E13. Trace MobileNet proposals, refinement, scores and suppression</h2>
+<p><strong>Status:</strong> Completed inference diagnostics.</p>
+<p><strong>Problem.</strong> Missed or loosely boxed animals can result from different stages; aggregate AP cannot identify which change is likely to help.</p>
+<p><strong>Hypothesis.</strong> Accurate candidate boxes may already exist but be outranked or suppressed, especially in crowded scenes.</p>
+<p><strong>Experiment.</strong> First traced 104 frames from difficult clips plus a successful control, then broadened the audit with 128 representative validation frames per source and separate geometry stress cases. Recorded RPN filtering, RoI refinement, scores and final NMS, with normal-forward parity and one-to-one geometric matching.</p>
+<p><strong>Findings.</strong> On the representative control audit, ChimpACT tight-candidate recall at IoU .75 was about 73.46% before final NMS and 48.76% at the native final floor; PanAf was 76.61% → 63.88%. Other targets lacked accurate candidates before suppression. These are conditional geometric opportunity estimates, not attainable AP or a claim that every miss is NMS.</p>
+<p><strong>Decision.</strong> Investigate suppression and quality-aware scoring while preserving missing-candidate/refinement as a separate bottleneck. Keep successful cases alongside failures and distinguish true visual occlusion from intersecting rectangles.</p>
+<p><strong>Later connection.</strong> This evidence motivates Soft-NMS, the frozen quality head and modified losses; later postmortems return to the same mechanisms.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/detector_model_comparison.ipynb">detector_model_comparison.ipynb</a> — sections 12C–12F; <a href="../../notebooks/mobilenet_boxquality.ipynb">mobilenet_boxquality.ipynb</a> — section 11 reproduces control stage estimates.</p>
+<h2>E14. Soft-NMS without retraining</h2>
+<p><strong>Status:</strong> Completed sampled replay and full-validation evaluation.</p>
+<p><strong>Problem.</strong> Hard NMS can abruptly remove useful overlapping boxes, including accurately placed alternatives.</p>
+<p><strong>Hypothesis.</strong> Decaying competitor scores rather than deleting them could preserve useful detections without changing learned weights or geometry.</p>
+<p><strong>Experiment.</strong> Replayed fixed linear/Gaussian Soft-NMS variants on saved pre-NMS candidates, then evaluated linear Soft-NMS on the complete 22,044-frame validation set within the quality-head comparison. Used the original native-loss control weights.</p>
+<p><strong>Findings.</strong> Full-validation equal-source AP50:95 rose 46.11% → 47.07% (+0.97 points), AP75 46.69% → 49.14%, and AR100 54.18% → 60.64%. AP50 fell 78.35% → 77.78%. At the reported high-score operating point, recall did not change: a gain in low-score AP need not improve every deployment threshold.</p>
+<p><strong>Decision.</strong> Keep linear Soft-NMS as a measured low-training-cost option, with validation operating-point and runtime checks before adoption. It cannot create missing boxes, tighten coordinates or recover invisible visual evidence.</p>
+<p><strong>Later connection.</strong> This was a positive result, and later ranking-loss diagnostics reaffirmed suppression as a remaining issue. Combining it with later trained models remains unmeasured.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/detector_model_comparison.ipynb">detector_model_comparison.ipynb</a> — section 12D sampled replay; <a href="../../notebooks/detector_box_quality_head.ipynb">detector_box_quality_head.ipynb</a> — section 7 complete-validation Soft-NMS comparison.</p>
+<h2>E15. A frozen-detector box-quality head</h2>
+<p><strong>Status:</strong> Completed head training, full evaluation and latency measurement.</p>
+<p><strong>Problem.</strong> Chimp classification confidence does not necessarily rank refined boxes by localisation quality.</p>
+<p><strong>Hypothesis.</strong> A small quality predictor trained on cached RoI features might choose better boxes cheaply while leaving the detector frozen.</p>
+<p><strong>Experiment.</strong> Extracted frozen features from 4,096 training frames and a separate 256-frame monitor, trained only a small quality head and selected epoch 5. Compared quality score replacement and cluster-based score/box selection on the full validation set, then measured added latency.</p>
+<p><strong>Findings.</strong> Replacing scores with quality-aware scores reduced source-mean AP50:95 to 43.85%. Cluster-based scoring reached 46.32%, only +0.21 above native, below linear Soft-NMS at 47.07%. Median latency rose from 22.76 to 28.87 ms in the paired local benchmark. Better correlation with IoU did not translate into a strong accuracy/cost result.</p>
+<p><strong>Decision.</strong> Do not adopt the additional head as a clear improvement. Investigate the supervision and selection mechanism before adding inference complexity.</p>
+<p><strong>Later connection.</strong> The inexpensive frozen-feature idea was tested directly; subsequent loss experiments sought to change the native detector's scores without adding an inference head.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/detector_box_quality_head.ipynb">detector_box_quality_head.ipynb</a> — sections 4–9.</p>
+<h2>E16. Quality-aware classification loss and sampler investigation</h2>
+<p><strong>Status:</strong> Completed matched training and follow-up diagnostics.</p>
+<p><strong>Problem.</strong> Native hard foreground classification does not explicitly distinguish a tight chimp box from a looser positive box.</p>
+<p><strong>Hypothesis.</strong> Using detached refined IoU as a soft positive target could align confidence with box quality and reduce harmful score ordering.</p>
+<p><strong>Experiment.</strong> Retrained from the original generic initialization with the original sampler, augmentation, optimization and full-validation selection, changing the classification objective. Followed up with actual training-mode RoI sampling probes, target reconstruction and frozen validation traces.</p>
+<p><strong>Findings.</strong> Selected-model source-mean AP50:95 was 45.93% versus control 46.11% (−0.18 points), with no useful broad gain. Soft CE reduces the upward foreground push relative to target 1, and proposal assignment can disagree with a refined box's best animal. Fresh probes also showed that eligibility, GT-appended proposals and stochastic sampling matter; inference candidates are not a replay of historical training RoIs.</p>
+<p><strong>Decision.</strong> Reject this particular replacement as an improvement. Keep native losses as the reference; if testing ranking again, add a conservative auxiliary objective rather than assuming every native positive should be softened.</p>
+<p><strong>Later connection.</strong> Together with the later sampling postmortem, this feeds the promotion-only ranking experiment. The notebook's temporary AP50:75 analysis was subsequently superseded by the user's chosen primary AP50:95.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_boxquality.ipynb">mobilenet_boxquality.ipynb</a> — sections 9, 11, 16–18.</p>
+<h1>November: generalisation and controlled training experiments</h1>
+<h2>E17. Human-reviewed external evaluation and a larger fit-gap check</h2>
+<p><strong>Status:</strong> Completed frozen-model evaluation and diagnostics.</p>
+<p><strong>Problem.</strong> Strong fit to familiar recordings might not transfer to genuinely new footage or enclosure conditions.</p>
+<p><strong>Hypothesis.</strong> The selected control could perform materially worse on held-out recordings, and a small initial train sample might overstate or understate the gap.</p>
+<p><strong>Experiment.</strong> Evaluated the frozen epoch-20 control on 46,604 human-reviewed ChimpBehave frames from the collaborators' exports, after the user's confirmation that every visible chimp was checked. Expanded original train/validation diagnostics to 512 frames per source/split with recording coverage and clustered summaries. Also made new fixed-checkpoint, no-update loss measurements.</p>
+<p><strong>Findings.</strong> External pooled AP50:95 was 28.12%, versus original validation source AP 38.55% ChimpACT and 53.66% PanAf. External pooled AP and equal-source validation AP are different summaries. Recording-balanced train-minus-validation mean-recording AP gaps were about 40.57 points for ChimpACT and 19.45 for PanAf. Historical training saved training loss and validation AP, not validation loss each epoch; new loss probes cannot reconstruct the old 25-epoch loss trajectory.</p>
+<p><strong>Decision.</strong> Describe a substantial generalisation gap and investigate causes; do not claim that the gap uniquely proves overfitting rather than recording/domain/annotation differences. Preserve untouched test footage for a final frozen assessment; already inspected external results are developmental evidence.</p>
+<p><strong>Later connection.</strong> The exposure imbalance hypothesis and source-specific checks become explicit next experiments, using native training/validation data rather than training on the friend-labelled external cases.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_external_evaluation.ipynb">mobilenet_external_evaluation.ipynb</a> — sections 4, 8A, 9–10; <a href="../../notebooks/mobilenet_experiment_rankingloss.ipynb">mobilenet_experiment_rankingloss.ipynb</a> — section 9 reproduces historical-control recording gap.</p>
+<h2>E18. Recording-balanced sampling and its postmortem</h2>
+<p><strong>Status:</strong> Completed matched epoch-12 comparison.</p>
+<p><strong>Problem.</strong> Long or densely labelled recordings receive more training exposure under uniform frame sampling within a source.</p>
+<p><strong>Hypothesis.</strong> Equalising recording-component exposure could reduce memorisation of familiar recording conditions and improve unseen-recording performance.</p>
+<p><strong>Experiment.</strong> Kept equal source probability but changed within-source sampling to equal component probability and uniform frames within a component. Retained original initialization and native training recipe. Compared balanced epoch 12 with the original epoch-12 checkpoint, then traced representative cases and reconstructed actual draw exposure.</p>
+<p><strong>Findings.</strong> Source-mean AP50:95 fell 45.24% → 42.07%; ChimpACT 38.36% → 31.45%, PanAf 52.12% → 52.69%. Fit gaps did not shrink. ChimpACT pre-NMS tight-candidate availability stayed near 70%, but final retention deteriorated. An oracle ordering replay largely removed the selection difference, identifying score ordering as a mechanism, not a deployable fix. Overlap exposure actually increased; a simple shortage of overlap frames does not explain the regression.</p>
+<p><strong>Decision.</strong> Reject this hard component-balancing policy for this matched pilot and retain original sampling. Equalising recordings also redistributes pose, lighting, crowding and background exposure; which redistribution caused the learned regression remains unisolated.</p>
+<p><strong>Later connection.</strong> The postmortem strengthens the case for native CE plus targeted ranking rather than another broad exposure change. Later budget selection deliberately preserves approximate original recording proportions.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_experiment_sampling.ipynb">mobilenet_experiment_sampling.ipynb</a> — sections 8–9 and completed section-12 postmortem.</p>
+<h2>E19. Promotion-only quality ranking loss</h2>
+<p><strong>Status:</strong> Completed 25-epoch experiment; selected epoch 20.</p>
+<p><strong>Problem.</strong> The previous quality-target replacement weakened foreground supervision, while useful accurate boxes could still lose to looser same-animal competitors.</p>
+<p><strong>Hypothesis.</strong> Retaining native losses and promoting only an accurate candidate above a harmful looser competitor might improve score ordering without directly demoting valid chimp detections.</p>
+<p><strong>Experiment.</strong> Started from the original COCO initialization with original sampling and settings. Added a scheduled hinge penalty on sampled RPN-origin foreground pairs: same assigned animal, tighter IoU ≥.75, both IoUs ≥.5, quality gap ≥.1 and mutual overlap above final NMS threshold. Detached the loose score and geometry; retained native loss for all RoIs. Used full validation every epoch and the original selected-checkpoint policy.</p>
+<p><strong>Findings.</strong> Source-mean AP50:95 was 46.16% versus 46.11% (+0.06 points). ChimpACT was essentially unchanged and the recording fit gaps persisted. Loss and pair logs established that the term was active, but did not prove the desired inference ordering had been learned.</p>
+<p><strong>Decision.</strong> Do not claim a reliable improvement or a fix for generalisation. Investigate what changed in actual inference before spending more epochs or sweeping another loss weight.</p>
+<p><strong>Later connection.</strong> The neutral result motivates the matched-condition comparison and the paired mechanism audit rather than an unsupported claim that the model simply needs more training.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_experiment_rankingloss.ipynb">mobilenet_experiment_rankingloss.ipynb</a> — sections 4, 7–9.</p>
+<h2>E20. Match ChimpACT/PanAf conditions and audit the ranking mechanism</h2>
+<p><strong>Status:</strong> Completed statistical and visual diagnostics.</p>
+<p><strong>Problem.</strong> PanAf consistently scored better than deployment-relevant ChimpACT, and the ranking experiment barely changed AP.</p>
+<p><strong>Hypothesis.</strong> Different crowding/size/overlap mixtures, restricted ranking eligibility or missing accurate candidates could explain why a seemingly relevant loss had little effect.</p>
+<p><strong>Experiment.</strong> Compared common geometric conditions with ordinary controls and visually reviewed real overlap/obstruction examples. Then compared control/ranking checkpoints on 64 training and 64 validation images matched within source, condition, count, size and edge bins, plus illustrations. Traced NMS suppressors, sampled true training-mode RoIs and measured a small no-update gradient probe.</p>
+<p><strong>Findings.</strong> Correct inference ordering did not improve consistently even on training images: ChimpACT 71.88% → 67.19%, PanAf 60.47% → 55.81% among shared comparable targets. Validation changes were mixed. Accurate targets still disappeared at NMS; some relevant competitors fell outside the pair gates, and some targets lacked accurate refined candidates. The auxiliary gradient was measurable, so inactivity was not the explanation. Mixed physical conditions and annotation ambiguity required visual review; rectangle overlap alone was insufficient.</p>
+<p><strong>Decision.</strong> The simple story 'ranking learned on train but failed to transfer' is unsupported. Keep suppression, limited pair coverage and missing-candidate robustness as distinct branches. Another ranking-weight sweep was lower priority than testing a more directly supported mechanism.</p>
+<p><strong>Later connection.</strong> This audit links earlier scoring evidence to the later focus on targeted augmentation and efficient use of data, while preserving Soft-NMS as a useful no-training option.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_experiment_rankingloss.ipynb">mobilenet_experiment_rankingloss.ipynb</a> — sections 13–24, especially 21–24.</p>
+<h1>November: efficiency and final domain augmentation</h1>
+<h2>E21. Inexpensive inventory of training-frame redundancy</h2>
+<p><strong>Status:</strong> Completed CPU inventory and visual review.</p>
+<p><strong>Problem.</strong> Training time limited experimentation, while densely sampled videos might contain similar views that add little diversity per epoch.</p>
+<p><strong>Hypothesis.</strong> Refreshing visually distinct training views could preserve useful coverage with fewer image presentations.</p>
+<p><strong>Experiment.</strong> Inventoried all 20,326 frozen training frames across 137 components and 364 clips using inexpensive appearance/geometry descriptors, temporal locality and strict/balanced/exploratory similarity gates. Inspected 14 retained/omitted examples and simulated refreshed sampling coverage, with no detector forward or training.</p>
+<p><strong>Findings.</strong> Strict candidate-redundancy rates were 14.8% ChimpACT and 30.7% PanAf; balanced rates 28.0% and 38.8%. Similarity sometimes hid real head/limb/viewpoint changes, so candidate redundancy was not proof that frames were disposable. A refreshed 75% budget looked more defensible than halving the budget; freezing one permanent informative core harmed longer-term coverage.</p>
+<p><strong>Decision.</strong> Test random and informed reduced-budget arms, preserve source/condition quotas, refresh choices every epoch and keep random exploration. The inventory justified an experiment, not an AP-preservation claim.</p>
+<p><strong>Later connection.</strong> This is different from E18: preserve approximate original recording exposure while reducing repetition, rather than equalising long and short recordings.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_training_redundancy_inventory.ipynb">mobilenet_training_redundancy_inventory.ipynb</a> — sections 3–8; <a href="../../notebooks/video_pipeline/mobilenet_redundancy_decision.json">mobilenet_redundancy_decision.json</a> — saved inventory findings and selection decision.</p>
+<h2>E22. Reduced random versus informed training budget</h2>
+<p><strong>Status:</strong> Both new arms completed 25 epochs.</p>
+<p><strong>Problem.</strong> A useful efficiency method must retain performance, not merely show fewer selected frames.</p>
+<p><strong>Hypothesis.</strong> Under the same reduced update budget, diversity-aware frame selection could recover performance lost by ordinary random sampling.</p>
+<p><strong>Experiment.</strong> Compared 11,440 presentations/715 updates per epoch with the historical control's 15,264/954. Both new arms shared source/recording/condition/size/edge quotas and fresh initialization. Random sampled without replacement; informed used up to 80% fresh strict visual groups with random representatives, then exploration. Retained native losses, augmentation, optimizer and full validation every epoch.</p>
+<p><strong>Findings.</strong> Selected AP50:95 was 46.11% full control, 44.40% reduced random and 45.76% informed. Informed gained +1.36 points over matched random but remained −0.35 overall and −0.97 on ChimpACT versus full control, failing the predeclared 0.5-point ChimpACT safeguard. All recordings were seen; informed missed only two ChimpACT frame IDs over 25 epochs. This was not mainly wholesale exclusion of videos. Fewer updates, altered repetition and the epoch-based LR schedule remain coupled explanations.</p>
+<p><strong>Decision.</strong> Call this a partial success in information use, not demonstrated equivalence to full training or a generalisation fix. Consider the accuracy/cost trade-off explicitly and retain the original model for stronger ChimpACT performance.</p>
+<p><strong>Later connection.</strong> The unexpected informed runtime required a separate execution audit; scientific update budget and elapsed wall time are different measurements.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_experiment_budget.ipynb">mobilenet_experiment_budget.ipynb</a> — sections 3–4 and 8–10; <a href="../../notebooks/work/mobilenet_experiment_budget_artifacts/budget75_seed42_v1/runs/51632351877d7e70/reports/completed_budget_analysis/3cbde4459ef7a6fb/interpretation.json">interpretation.json</a> — completed comparison interpretation.</p>
+<h2>E23. Explain the reduced-budget runtime anomaly</h2>
+<p><strong>Status:</strong> Completed timing audit; historical trigger unresolved.</p>
+<p><strong>Problem.</strong> Informed training used 25% fewer updates but took almost as long as the historical full-budget control.</p>
+<p><strong>Hypothesis.</strong> Selection overhead, duplicated training work or a change in execution speed could erase expected wall-time savings.</p>
+<p><strong>Experiment.</strong> Audited saved epochs, exact update/draw counts, selection time, validation-shard timing, CPU scoring and runtime code. Used disposable matched timing probes and re-scored the same cached predictions; production detector weights were unchanged.</p>
+<p><strong>Findings.</strong> Update counts were genuinely reduced: 23,850 control versus 17,875 in each reduced arm. Informed selection cost only 9.54 seconds across 25 epochs. A slow stretch affected training, validation chunks and CPU scoring by approximately 4.8–4.9×. Actual recorded train-plus-validation work was 8.60 h control, 4.22 h random and 8.48 h informed. Current matched probes gave almost identical seconds/update across selection methods. The exact historical trigger was not logged.</p>
+<p><strong>Decision.</strong> Do not claim that informed selection itself costs as much as full training, or claim a measured clean wall-time saving for that session. Report reduced compute exposure separately from observed time and instrument future runs. Do not assert screen-off, battery, throttling or competing load as proven causes.</p>
+<p><strong>Later connection.</strong> This reinforces why the later team augmentation comparison records GPUs and runtime provenance rather than attributing different hours solely to augmentation.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_experiment_budget.ipynb">mobilenet_experiment_budget.ipynb</a> — section 11 and its saved report; <a href="../../notebooks/work/mobilenet_experiment_budget_artifacts/budget75_seed42_v1/runs/51632351877d7e70/reports/timing_diagnosis/b97e259785dd83c7/conclusions.json">conclusions.json</a> — confirmed slowdown, update counts and unresolved trigger.</p>
+<h2>E24. Three shared domain-augmentation experiments</h2>
+<p><strong>Status:</strong> All three completed 25 epochs.</p>
+<p><strong>Problem.</strong> The models still struggled with partially hidden and overlapping chimps; ChimpACT-like enclosure conditions are especially relevant to the intended zoo use case.</p>
+<p><strong>Hypothesis.</strong> Training-only perturbations resembling branches/foliage, uneven lighting and foreground animals could improve robustness without extending the update budget.</p>
+<p><strong>Experiment.</strong> Built one portable notebook and asset package for three runs. Friend 1 ran obstruction, Friend 2 lighting and the owner overlap plus appearance, including eight reviewed training-derived cutouts. All started from the same original COCO initialization with original sampling, native losses, 25 fixed epochs and full validation every epoch. Recorded actual augmentation application, not only attempt probabilities.</p>
+<p><strong>Findings.</strong> Compared with 46.11% control source-mean AP50:95, obstruction reached 45.61% (−0.49), lighting 46.14% (+0.03), and overlap plus appearance 46.18% (+0.07). There was no convincing overall gain. Lighting improved the dim PanAf proxy +2.42 AP points but hurt bright PanAf −1.41; no ChimpACT frames were in the dim bin. Overlap improved the ChimpACT rectangle-overlap proxy +0.93 points, but that proxy is not a clean physical-overlap label.</p>
+<p><strong>Decision.</strong> Do not select a broad augmentation winner from tiny macro differences. Evaluate intended real conditions, ordinary controls, source/recording variation and concrete gains/losses; keep the combined nature of overlap plus appearance explicit.</p>
+<p><strong>Later connection.</strong> The domain-specific hypotheses were plausible, but their overall results required distinguishing synthetic learning from real difficult-case transfer.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_augmentation.ipynb">mobilenet_augmentation.ipynb</a> — shared protocol, cutout preparation, training and recovery; <a href="../../notebooks/mobilenet_augmentation_comparison.ipynb">mobilenet_augmentation_comparison.ipynb</a> — sections 3–12 and complete run provenance.</p>
+<h2>E25. Real versus synthetic difficult-case evaluation</h2>
+<p><strong>Status:</strong> Completed frozen four-model evaluation.</p>
+<p><strong>Problem.</strong> An augmentation model might learn the injected visual pattern without helping genuinely occluded animals; broad AP can also hide local benefits.</p>
+<p><strong>Hypothesis.</strong> Separate real affected-target recall and fixed synthetic perturbations can show whether targeted learning transfers, with AP guarding against extra false or loose boxes.</p>
+<p><strong>Experiment.</strong> Froze visually reviewed real and synthetic panels before new four-model inference. Retained native GT, counted affected original chimps at confidence/IoU ≥.5 using one-to-one matching against all GT, and separately reported whole-frame AP50:95 and pasted-donor detections. Reviewed labels are assistant visual assessments, not new independent expert annotations.</p>
+<p><strong>Findings.</strong> On real targets, obstruction improved 7/20 → 9/20 (frame AP 41.58 → 42.26), lighting 7/16 → 9/16 (36.70 → 41.51), and overlap 15/31 → 16/31 (31.95 → 33.60). Synthetic original-host hits improved 34/40 → 38/40, 34/41 → 35/41 and 31/39 → 35/39 respectively. Synthetic overlap frame AP rose 28.35 → 53.19, but familiar pasted donors rose 2/39 → 33/39 detections; 31 of 35 net extra correct detections were pasted foregrounds. Real overlap recall at IoU .75 remained 4/31 → 4/31.</p>
+<p><strong>Decision.</strong> Report targeted diagnostic benefits with small selected-panel limits, not a broad deployment win. Large synthetic overlap gains mostly demonstrate recognition of the reused donor distribution; they are not evidence of an equally large improvement on unseen physical overlap. Keep a visible regression and persistent failures alongside successes.</p>
+<p><strong>Later connection.</strong> The final synthesis is that targeted augmentation can change specific behaviours, while broad generalisation, tight localisation and severe occlusion remain unresolved. These become future-work threads rather than retroactive claims of success.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_augmentation_comparison.ipynb">mobilenet_augmentation_comparison.ipynb</a> — sections 15–18; <a href="../../notebooks/work2/aug_test/aba6c64a63/requested_table.csv">requested_table.csv</a> — primary real/synthetic results; <a href="../../notebooks/work2/aug_test/aba6c64a63/documentation/compact_real_case_evidence.png">compact_real_case_evidence.png</a> — two gains and one regression with fixed display thresholds.</p>
+<h1>What the augmentation results support</h1>
+<p>The full validation benchmark is the primary broad-performance result. The table below describes small selected diagnostic panels, with control → corresponding augmentation model. A target is detected when confidence ≥.5 and IoU ≥.5. Counts concern affected original chimps; AP uses all annotated objects in those frames, including pasted donors in synthetic scenes. The real and synthetic columns are different panels and must not be subtracted to estimate transfer.</p>
+<table>
+<thead>
+<tr>
+<th>Augmentation</th>
+<th>Real affected chimps detected</th>
+<th>Real frame AP50:95</th>
+<th>Synthetic original-host chimps detected</th>
+<th>Synthetic frame AP50:95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Obstruction</td>
+<td>7/20 → 9/20</td>
+<td>41.58 → 42.26 (+0.67)</td>
+<td>34/40 → 38/40</td>
+<td>59.01 → 69.71 (+10.70)</td>
+</tr>
+<tr>
+<td>Lighting</td>
+<td>7/16 → 9/16</td>
+<td>36.70 → 41.51 (+4.81)</td>
+<td>34/41 → 35/41</td>
+<td>58.76 → 59.47 (+0.71)</td>
+</tr>
+<tr>
+<td>Overlap + appearance</td>
+<td>15/31 → 16/31</td>
+<td>31.95 → 33.60 (+1.65)</td>
+<td>31/39 → 35/39</td>
+<td>28.35 → 53.19 (+24.84)</td>
+</tr>
+</tbody>
+</table>
+<p>Real panels contain 18/11/17 frames and 20/16/31 affected targets respectively, each spanning seven recording components. Real lighting examples are PanAf only. These are visually assessed, selected validation cases with nearby frames and mixed conditions—not independent final-test estimates. Synthetic panels contain 40/41/39 frames and reuse training-derived donor assets. In the overlap panel, pasted donors account for 31 of 35 net additional correct detections; this is a detection-count breakdown, not an AP decomposition. A possible annotation ambiguity was retained under native GT in the primary result; exclusion was a sensitivity check only.</p>
+<p><strong>Best compact visual evidence:</strong> <a href="../../notebooks/work2/aug_test/aba6c64a63/documentation/compact_real_case_evidence.png">annotated real-case comparison</a>. It shows an obstruction gain, a lighting gain and an overlap-model regression at the same detection cutoff. It illustrates mechanisms, not their frequency. For presentation, pair it with the overall results and the real-case count table rather than showing synthetic successes alone.</p>
+<figure><img src="../../notebooks/work2/aug_test/aba6c64a63/documentation/compact_real_case_evidence.png" style="width:100%;height:auto" alt="Two real-case augmentation gains and an overlap regression"><figcaption>Outcome-selected real-case illustrations; fixed confidence and IoU thresholds. See the result tables for frequency.</figcaption></figure><h1>Contributions to present</h1>
+<p>Describe the contribution as adapting, integrating, designing experiments and producing evidence around established models. Grounding DINO, Privi, RF-DETR, Faster R-CNN/MobileNet, ByteTrack, OC-SORT and Soft-NMS are existing methods; novelty in this project lies in the application, experimental design, focused modifications and evaluation workflow.</p>
+<table>
+<thead>
+<tr>
+<th>Contribution</th>
+<th>Concrete work to claim</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem decomposition</td>
+<td>Distinguished scene-level behaviour, individual crops, localisation and anonymous association; separated tracker-only from detector-driven errors.</td>
+<td>E02–E05.</td>
+</tr>
+<tr>
+<td>Model development and selection</td>
+<td>Built transfer-learning baselines, the nine-pipeline pilot, full RF-DETR experiments and seven-recipe detector comparison.</td>
+<td>E04–E12.</td>
+</tr>
+<tr>
+<td>Dataset curation and correctness</td>
+<td>Investigated native labels, box scope, identities, video alignment and recording relationships; built task-aware releases and frozen splits.</td>
+<td>E08–E09 and the v2/v3 build notebooks. Attribute shared data work accurately.</td>
+</tr>
+<tr>
+<td>Mechanism-level investigation</td>
+<td>Instrumented RPN/RoI stages, suppression, actual native sampling and auxiliary gradients; checked observer parity and inspected gains, losses and ambiguous cases.</td>
+<td>E13, E16, E18, E20.</td>
+</tr>
+<tr>
+<td>Controlled hypothesis tests</td>
+<td>Tested quality prediction, soft quality targets, additive ranking, exposure balancing, reduced-budget selection and three domain augmentations.</td>
+<td>E14–E25. Neutral/negative outcomes are reported rather than hidden.</td>
+</tr>
+<tr>
+<td>Efficient and recoverable engineering</td>
+<td>Cached images/features/predictions, verified identities, isolated runs, built resumable training/validation and portable team packages, and audited runtime anomalies.</td>
+<td>The pilot, merged, budget and augmentation notebooks and their helpers. Recovery guarantees differ: older RF/pilot loops resume completed epochs; newer MobileNet loops save finer durable boundaries and validation shards.</td>
+</tr>
+<tr>
+<td>Evaluation and communication</td>
+<td>Compared AP50:95, AP75, recall/FP trade-offs, source/recording slices, latency and real/synthetic cases; produced annotated evidence and reusable viewers.</td>
+<td>Comparison notebooks and saved reports.</td>
+</tr>
+<tr>
+<td>Team experimental coordination</td>
+<td>Prepared the shared augmentation protocol/assets, ran overlap + appearance, verified returned models and analysed all arms. Collaborators ran obstruction/lighting and supplied manually checked external annotations.</td>
+<td>E17, E24–E25. Distinguish design/integration/analysis from every training run being personally executed.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A defensible contribution statement.</strong> “I developed the detector experimentation and evaluation workflow, compared model and tracker alternatives, investigated the dominant failure mechanisms, and tested targeted changes under explicit controls. I also made experiments recoverable and shareable so three people could run the final augmentation study. The strongest outcomes were evidence-based model trade-offs, a resolution improvement, a training-free suppression improvement, a partial reduction-budget result, and a clearer account of which difficult cases remain unresolved.”</p>
+<h1>Future work from the remaining threads</h1>
+<p>These are uncompleted research questions supported by the journey, not measured improvements or a requirement to run every experiment before presenting.</p>
+<table>
+<thead>
+<tr>
+<th>Remaining thread</th>
+<th>Why it remains open</th>
+<th>A bounded future test and decision rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Final detector choice</td>
+<td>RF-DETR is substantially more accurate; MobileNet is faster in the measured detector path. The intended end-to-end latency requirement has not resolved that trade-off here.</td>
+<td>Compare finalists through one fixed tracker, crop policy and behaviour model on target footage; select against a stated accuracy/latency requirement.</td>
+</tr>
+<tr>
+<td>Detector → tracker → behaviour</td>
+<td>Detector AP and sparse-frame HOTA do not measure downstream action quality or deployment-rate identity continuity.</td>
+<td>Compare GT-assisted inputs with detector/tracker-generated inputs using the same corrected-label classifier; include missed animals in coverage.</td>
+</tr>
+<tr>
+<td>Suppression versus scoring</td>
+<td>Linear Soft-NMS helped the original control; ranking did not consistently fix native ordering. Its effect with later trained models is unmeasured.</td>
+<td>Reuse frozen candidate predictions where possible; compare full-validation AP, calibrated operating points and latency before adoption.</td>
+</tr>
+<tr>
+<td>Missing accurate candidates and severe occlusion</td>
+<td>Some animals fail before NMS, and tight overlap recall remained weak. Suppression changes cannot create geometry that is absent.</td>
+<td>Review trustworthy visible boundaries first, then test one geometry/detail or obstruction intervention with ordinary controls and source safeguards.</td>
+</tr>
+<tr>
+<td>Augmentation transfer</td>
+<td>Large synthetic overlap gains largely involved familiar pasted donors; small real gains did not improve the overall benchmark.</td>
+<td>Separate appearance from copy-paste, use training-only donor diversity, and assess a frozen, independently reviewed real panel.</td>
+</tr>
+<tr>
+<td>Training-budget efficiency</td>
+<td>Informed selection improved over reduced random but missed the ChimpACT tolerance; wall time was confounded by a system slowdown.</td>
+<td>Run a small matched-engine repeat with stable telemetry and a predeclared quality tolerance; distinguish epoch-based schedule from total-update effects.</td>
+</tr>
+<tr>
+<td>Generalisation uncertainty</td>
+<td>One seed, only three ChimpACT validation components and repeated validation reuse limit conclusions. A fit gap does not identify its cause.</td>
+<td>Freeze the final choice, assess reserved recordings once, and repeat only the most promising intervention if the result warrants the cost. Group uncertainty by recording.</td>
+</tr>
+<tr>
+<td>Historical behaviour baseline</td>
+<td>Whole-video raw-label handling conflicts with the corrected convention; per-chimp corrected-format artifacts exist but still use GT crops and clip-level splits.</td>
+<td>Repair/rerun the whole-video labels only if those scores are needed; use a consistent recording protocol for any new behaviour comparison.</td>
+</tr>
+<tr>
+<td>Enrichment-object context</td>
+<td>Grounding DINO produced inventories but no supervised accuracy benchmark or object–chimp interaction result.</td>
+<td>Treat enrichment detection/interaction cues as a separate future feature with checked object labels and explicit evaluation.</td>
+</tr>
+<tr>
+<td>Architectural and loss alternatives</td>
+<td>The tested quality objectives were narrow interventions, not exhaustive tests of all ranking/localisation losses.</td>
+<td>Any new objective should target an observed uncovered failure and preserve native-task controls; avoid presenting an unrun idea as an established fix.</td>
+</tr>
+</tbody>
+</table>
+<h1>Presentation evidence and reporting boundaries</h1>
+<table>
+<thead>
+<tr>
+<th>Use in a short presentation</th>
+<th>Where to take the evidence</th>
+<th>What to say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One early pipeline figure</td>
+<td>Detector/tracker baseline sections 7–9 or the nine-combination comparison.</td>
+<td>Missed/false detections materially affect tracks; anonymous IDs are not named-animal recognition.</td>
+</tr>
+<tr>
+<td>One model-selection table</td>
+<td>Seven-model table above and comparison notebook sections 9–12.</td>
+<td>RF-DETR accuracy versus MobileNet speed, with recipe provenance.</td>
+</tr>
+<tr>
+<td>One mechanism example</td>
+<td>Sampling notebook section 12B or ranking notebook section 23.</td>
+<td>A tight candidate exists but loses to a looser/high-score box; another case lacks a good candidate. The example is outcome-selected.</td>
+</tr>
+<tr>
+<td>One intervention-results table</td>
+<td>Quantitative milestones above.</td>
+<td>Resolution and Soft-NMS helped under stated protocols; balancing regressed; ranking was neutral; informed budget was partial.</td>
+</tr>
+<tr>
+<td>One final robustness figure/table</td>
+<td>Augmentation comparison sections 16–18 and compact real-case figure.</td>
+<td>Real targeted benefits were small; synthetic success and overall generalisation are different conclusions.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Keep the comparisons honest.</strong> Use AP50:95 as the final primary detector metric; earlier AP50:75 exploratory outputs are not silently interchangeable. Do not compare losses across model architectures or modified objectives as equivalent quantities. Original MobileNet per-epoch validation loss was not saved. Full validation AP, selected stress-panel AP and recording-mean AP have different denominators. Native box overlap and scene brightness are proxies, not certified physical occlusion or target illumination. Historical reference exposure, seed/hardware variation and annotation uncertainty belong beside the affected claim.</p>
+<p><strong>What has not been established.</strong> The evidence does not show a universally best detector for the complete deployed system, a definitive single cause of the fit gap, successful elimination of overfitting, population-level severe-occlusion improvement, or an independent final-test win from the augmentation study. These limits do not cancel the completed engineering, comparisons and diagnostic findings.</p>
+<h1>Source coverage and chronology</h1>
+<p>The source inventory covers 27 notebook paths, including data-build notebooks and duplicate snapshots. Five legacy exploration files are empty/unparseable in the current checkout and provide no current-cell results; copy notebooks are not counted as separate experiments. Git milestones place Grounding DINO results on 7 October, whole-video Privi work on 13–15 October, per-chimp work on 16–21 October, detector/tracker development on 18–24 October, RF-DETR tuning in late October/early November, v2/v3 data work in early November, the merged detector comparison by 13 November, and consolidated MobileNet/augmentation commits on 24–25 November. Consolidation dates do not date every individual experiment.</p>
+<p>The detailed source paths and section/cell references sit beside each experiment. The local evidence index retains saved notebook Markdown, text outputs, execution counts and image counts; source notebooks and trained artifacts were not changed for this compilation. It includes stale outputs as historical evidence, so the interpreted records prefer explicit saved result/status artifacts where available. Static inventory: <a href="../../docs/detector_journey_audit/notebook_evidence.json">notebook evidence index</a>; structured ledger: <a href="../../docs/detector_journey_audit/journey_records.json">25 experiment records</a>. The per-chimp label check compared cached targets with the current manifest and read checkpoint metadata; it did not retrain or re-extract Privi features.</p>
+</main></body></html>

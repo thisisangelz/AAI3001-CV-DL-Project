@@ -1,5 +1,7 @@
 # MobileNet quality-aware loss experiment
 
+> **Scope:** Historical objective protocol and follow-up audits. AP50:95 is the project primary detector metric; the section-18 AP50:75 report is a distinct historical secondary metric. Actual results and the decision are summarised in the root README.
+
 Run `notebooks/mobilenet_boxquality.ipynb` in the existing **cvdl** environment.
 Reusable code: `video_pipeline/mobilenet_boxquality.py` and
 `video_pipeline/mobilenet_boxquality_eval.py`. Original datasets, comparison

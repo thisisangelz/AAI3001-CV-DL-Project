@@ -219,6 +219,8 @@ def run_inference(video_path, output_dir, profile, report_progress):
                 progress=lambda done, total: report_progress(
                     50 + int(45*done/total), f"Classifying chimp clip {done}/{total}"),
             )
+            rows = v3_classifier.smooth_results(                       # anti-flicker, per tracked chimp
+                rows, metadata["fps"], float(classifier_settings.get("smoothing_seconds", 8.4)))
     elif not action_detections.empty:
         report_progress(45, "Loading the frozen PriVi backbone")
         checkpoint = Path(weights["action_encoder"])

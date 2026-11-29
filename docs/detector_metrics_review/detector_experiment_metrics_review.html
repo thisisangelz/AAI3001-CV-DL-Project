@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detector experiment metrics review for README planning</title>
+<style>
+:root{--ink:#1c2e3c;--accent:#22657f;--pale:#f0f5f7;--rule:#cedce2}
+*{box-sizing:border-box}body{margin:0;font:16px/1.58 'Segoe UI',Arial,sans-serif;color:var(--ink);background:#fff}
+nav{position:fixed;width:260px;top:0;bottom:0;overflow:auto;padding:24px 18px;background:var(--pale);border-right:1px solid var(--rule);font-size:13px}
+nav strong{display:block;font-size:16px;margin-bottom:12px}nav a{display:block;margin:0 0 10px;text-decoration:none}
+main{margin-left:260px;max-width:1250px;padding:38px 44px 80px}h1{font-size:32px;line-height:1.2;margin:0 0 22px}h2{margin-top:50px;padding-top:14px;border-top:2px solid var(--rule);font-size:25px;line-height:1.3}h3{font-size:20px;margin-top:28px}
+a{color:var(--accent);overflow-wrap:anywhere}p,li{max-width:100ch}li{margin-bottom:8px}code{font-size:.86em;overflow-wrap:anywhere}strong{font-weight:650}
+.table-scroll{overflow-x:auto;margin:20px 0;border:1px solid var(--rule);border-radius:4px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}th,td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}th{background:#e9f0f3;color:#203f4c}tr:nth-child(even) td{background:#f8fafb}td{min-width:70px}td:first-child{min-width:140px}img{max-width:100%;height:auto;border:1px solid var(--rule)}
+@media(max-width:1000px){nav{position:static;width:auto;max-height:260px;border-right:0;border-bottom:1px solid var(--rule)}main{margin-left:0;padding:25px 20px}}@media print{nav{display:none}main{margin:0;max-width:none;padding:0}body{font-size:10pt}h2{break-after:avoid}table{font-size:8pt}tr,img{break-inside:avoid}.table-scroll{overflow:visible}a{color:inherit;text-decoration:none}}
+</style></head><body><nav><strong>Detector metrics review</strong><a href="#top">Overview and metric guide</a><a href="#e04">E04 First supervised detector baseline</a><a href="#e05">E05 Three detectors and three trackers</a><a href="#e06">E06 RF-DETR with the full eligible ChimpACT pool</a><a href="#e07">E07 RF-DETR input resolution from 512 to 640</a><a href="#e08">E08 Task-aware dataset audit and rebuild</a><a href="#e09">E09 Fresh merged RF-DETR baseline and fit gap</a><a href="#e10">E10 RF-DETR training efficiency screens</a><a href="#e11">E11 RF-DETR targeted context crops</a><a href="#e12">E12 Seven detector recipes and the MobileNet pivot</a><a href="#e13">E13 Trace where accurate MobileNet candidates disappear</a><a href="#e14">E14 Soft NMS and the false positive trade off</a><a href="#e15">E15 Frozen detector box quality head</a><a href="#e16">E16 Quality aware classification targets</a><a href="#e17">E17 External evaluation and a larger generalisation check</a><a href="#e18">E18 Recording balanced exposure and postmortem</a><a href="#e19">E19 Promotion only ranking supervision</a><a href="#e20">E20 Comparable conditions and the ranking mechanism audit</a><a href="#e21">E21 Training frame redundancy inventory</a><a href="#e22">E22 Reduced budget random versus informed sampling</a><a href="#e23">E23 Why the informed budget run was not faster in elapsed work time</a><a href="#e24">E24 Three domain specific augmentation runs</a><a href="#e25">E25 Real versus synthetic difficult case evaluation</a><a href="#readme">README claims and evidence gaps</a></nav><main id="top"><h1>Detector experiment metrics review for README planning</h1>
+<p>Reviewed 28 November 2026. Scope: the first supervised detector baseline, <strong>E04</strong>, through the final augmentation analysis, <strong>E25</strong>. Grounding DINO and earlier classifier explorations sit outside this detector-training baseline.</p>
+<p>The detector work established useful accuracy, association, efficiency and failure-analysis results. It did <strong>not</strong> establish that every successive experiment improved the model. A README should explain the question each experiment answered, the appropriate metrics, the trade-offs, and the resulting decision.</p>
+<p>The professor's feedback changes the emphasis: <strong>a better AP score alone does not establish a better operating detector</strong>. Soft-NMS is the clearest example. It improved equal-source AP50:95 by 0.97 points, but at confidence 0.05 ChimpACT recall rose by 2.90 points while false positives per frame more than doubled. At confidence 0.50, the saved TP/FP/FN counts were unchanged. Both findings belong beside the AP result.</p>
+<p>This review uses saved notebook outputs and report files. No model was retrained and no new detector predictions were generated. The metric checklist below is a retrospective assessment; it should not be presented as though every criterion was specified before the experiments. The budget experiment's ChimpACT safeguard was specified in its protocol.</p>
+<h2>How to read the numbers</h2>
+<ul>
+<li><strong>AP50:95</strong> is the current main detection metric: average precision across IoU thresholds 0.50 to 0.95. It tests confidence ranking and localization together. <strong>AP50</strong>, <strong>AP75</strong>, and the historically reported <strong>AP50:75</strong> answer different questions and are not interchangeable.</li>
+<li><strong>Recall50 at confidence 0.50</strong> counts ground-truth animals recovered under a fixed operating cutoff and one-to-one matching at IoU 0.50. It is not AR100. <strong>AR100</strong> averages recall across IoU thresholds with a per-image detection limit, under the evaluator's candidate policy.</li>
+<li><strong>Precision = TP / (TP + FP)</strong>; <strong>recall = TP / (TP + FN)</strong>; <strong>FP/frame = FP / evaluated frames</strong>. Here FP means unmatched under that report's ground truth and matching rules. If annotations are incomplete, unmatched predictions are not automatically verified real-world false alarms. Background, duplicate-animal and poorly localized detections can all contribute.</li>
+<li>A <strong>geometric opportunity</strong> asks whether candidates can be matched to ground truth without applying the normal score decision. It is a mechanism diagnostic, not AP, normal detector recall, or a deployable oracle.</li>
+<li>All AP, precision, recall, AR and tracking quality scores below use a <strong>0–100 scale</strong>, unless stated otherwise. A change from 46.11 to 47.07 is <strong>+0.97 percentage points</strong>, not +0.97 percent relative. Throughput and runtime changes use relative percentages.</li>
+<li><strong>Equal-source macro AP</strong> averages ChimpACT and PanAf AP with equal weight. <strong>Pooled counts</strong> sum animals across frames; <strong>mean-recording AP</strong> gives recordings equal weight. These summaries have different denominators. In particular, 20,144 PanAf validation frames should not silently outweigh 1,900 ChimpACT frames when the intended setting is zoo-like.</li>
+<li>Historical stages used different splits, frame pools, recipes and thresholds. Do not plot all their AP values as one cumulative improvement curve. Use matched within-experiment comparisons. Unsupported COCO size bins reported as −1 mean unavailable, not negative accuracy.</li>
+<li>Confidence changes, score calibration and postprocessing can change the FP rate. Compare the same numeric cutoff <strong>and</strong>, where possible, recall at a matched FP budget. Choose that operating policy using development data before a final independent evaluation.</li>
+<li>Adjacent video frames are correlated. Group uncertainty estimates by recording/component, retain the source breakdown, and distinguish recording-sampling uncertainty from variation across training seeds. Most training comparisons here are single-seed comparisons with a historical control.</li>
+</ul>
+<h2>Which metrics fit which question</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Experiment question</th>
+<th>Main evidence</th>
+<th>Safeguards and reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First detector baseline</td>
+<td>Recall, precision, FP/frame, complete-frame recovery</td>
+<td>Show what is missed and what is falsely passed downstream; establish detector versus tracker errors.</td>
+</tr>
+<tr>
+<td>Detector or input-resolution selection</td>
+<td>AP50:95, AP75, fixed-cutoff recall; common-machine latency</td>
+<td>Precision/FP, source-specific results and memory prevent choosing an expensive or noisy detector from one accuracy score.</td>
+</tr>
+<tr>
+<td>Tracker selection</td>
+<td>HOTA, AssA, IDF1, ID switches and fragmentation</td>
+<td>DetA, MOTA, tracked FP/FN expose whether stronger association comes from retaining more wrong tracks.</td>
+</tr>
+<tr>
+<td>Scores, NMS, or loss changes</td>
+<td>AP/AP75, score ordering, accurate-candidate survival</td>
+<td>Precision, FP/frame and recall at matched FP budgets test whether extra boxes are useful. Include latency for extra heads/postprocessing.</td>
+</tr>
+<tr>
+<td>Generalisation</td>
+<td>Same-checkpoint train/validation gap and reviewed external performance</td>
+<td>Matched conditions, recording variation and source coverage; a gap is not proof that training longer caused overfitting.</td>
+</tr>
+<tr>
+<td>Sampling or training efficiency</td>
+<td>AP/recall retained per optimizer update and measured time</td>
+<td>Source-specific safeguards, coverage, validation overhead and hardware/runtime conditions; fewer draws are not necessarily fewer elapsed hours.</td>
+</tr>
+<tr>
+<td>Domain augmentation</td>
+<td>Overall AP plus real intended-case hit counts/recall and AP</td>
+<td>Ordinary-case regression, FP/precision, source breakdown and synthetic donor/host separation guard against learning only the synthetic task.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Decisions supported by the evidence</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Appropriate README conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF-DETR won the early detector comparison and remained much stronger on v3 AP</td>
+<td>The later MobileNet focus was an efficiency and experimentation choice, not an AP victory over RF-DETR.</td>
+</tr>
+<tr>
+<td>Resolution and broader training recovered more animals but added FPs</td>
+<td>Describe coverage gains together with their precision and cost trade-offs.</td>
+</tr>
+<tr>
+<td>Soft-NMS improved AP, with strongly cutoff-dependent FP costs</td>
+<td>Treat it as an operating-policy candidate, not an unconditional detector upgrade.</td>
+</tr>
+<tr>
+<td>Quality loss, ranking loss and recording balancing did not establish reliable overall gains</td>
+<td>Retain their diagnostic findings without describing them as successful fixes for generalisation.</td>
+</tr>
+<tr>
+<td>Informed reduced-budget sampling beat its random comparator but missed the ChimpACT safeguard</td>
+<td>It is a partial efficiency result, not demonstrated equivalence to the full-budget model.</td>
+</tr>
+<tr>
+<td>Augmentation improved selected difficult cases but overall AP barely changed or regressed</td>
+<td>Claim targeted evidence, identify source and ordinary-case trade-offs, and avoid a general robustness claim.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The sections below retain the E04–E25 audit labels so each result can be traced to its original experiment. They need not all become separate README headings.</p>
+<p><a id="e04"></a></p>
+<h2>E04 First supervised detector baseline</h2>
+<p><strong>Purpose and setup.</strong> Establish how well a project-trained detector works and separate detection failures from tracking association failures. This was an exploration, not a formal intervention hypothesis. A COCO-pretrained Faster R-CNN ResNet-50/FPN used a 2,000-frame fast training subset and a simple IoU tracker, with recording-group splits.</p>
+<p><strong>Metrics and why.</strong> Precision, recall and FP/frame expose the coverage/noise trade-off. Complete-frame recovery matters because downstream per-chimp analysis needs every visible animal. Tracking coverage and identity errors help locate the bottleneck.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Saved population</th>
+<th>Cutoff</th>
+<th>TP / FP / FN</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>FP/frame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Validation, 372 frames</td>
+<td>0.85</td>
+<td>432 / 453 / 338</td>
+<td>48.81</td>
+<td>56.10</td>
+<td>52.21</td>
+<td>1.218</td>
+</tr>
+<tr>
+<td>Historical test, 400 frames</td>
+<td>0.85</td>
+<td>945 / 403 / 530</td>
+<td>70.10</td>
+<td>64.07</td>
+<td>66.95</td>
+<td>1.008</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only 17.47% of validation positive frames contained all chimps recovered. In the custom tracker diagnostic, ground-truth boxes gave observation coverage 1.000 versus 0.561 with detector boxes; missed observations rose from 0 to 338 and identity switches from 7 to 24.</p>
+<p><strong>Finding and decision.</strong> Missing and noisy boxes were a substantial upstream bottleneck. Compare detector/tracker alternatives next, instead of attributing all failures to association. Ground-truth-box tracking is diagnostic rather than attainable deployed performance. These early custom tracking measures are not interchangeable with later TrackEval scores.</p>
+<p><strong>Reporting boundary.</strong> E04 did not save a full COCO AP50:95 baseline. Do not invent one or compare its confidence-0.85 recall directly to later confidence-0.50 recall. The historical test result belongs to this early protocol; it is not the final v3 test result. Saved notebook cells 21 and 30 contain the numbers above.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_detector_tracker_baseline.ipynb">chimp_detector_tracker_baseline</a>.</p>
+<p><a id="e05"></a></p>
+<h2>E05 Three detectors and three trackers</h2>
+<p><strong>Purpose and hypothesis.</strong> Determine whether a stronger detector or tracker addresses the E04 bottleneck. Three detectors were paired with IoU, ByteTrack and OC-SORT on shared cached validation frames. True test evaluation remained disabled.</p>
+<p><strong>Metrics and why.</strong> Use AP50:95 and operating recall/FP to choose detector quality. Use HOTA, AssA, IDF1 and identity switches to assess association; check MOTA and tracked FP/FN because maintaining extra tracks can improve association while adding noise.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Detector, 579 validation frames</th>
+<th>AP50:95</th>
+<th>Recall at 0.50</th>
+<th>Precision</th>
+<th>FP/frame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faster R-CNN ResNet</td>
+<td>28.52</td>
+<td>71.20</td>
+<td>38.56</td>
+<td>2.865</td>
+</tr>
+<tr>
+<td>YOLO26m</td>
+<td>23.92</td>
+<td>46.24</td>
+<td>79.06</td>
+<td>0.309</td>
+</tr>
+<tr>
+<td>RF-DETR Small</td>
+<td>54.94</td>
+<td>68.26</td>
+<td>87.09</td>
+<td>0.256</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>RF-DETR tracker</th>
+<th>HOTA</th>
+<th>AssA</th>
+<th>IDF1</th>
+<th>MOTA</th>
+<th>ID switches</th>
+<th>Tracked FP / FN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bytetrack</td>
+<td>52.49</td>
+<td>56.54</td>
+<td>58.88</td>
+<td>48.56</td>
+<td>28</td>
+<td>279 / 445</td>
+</tr>
+<tr>
+<td>iou</td>
+<td>52.41</td>
+<td>49.62</td>
+<td>55.52</td>
+<td>52.60</td>
+<td>81</td>
+<td>148 / 464</td>
+</tr>
+<tr>
+<td>ocsort</td>
+<td>49.94</td>
+<td>52.03</td>
+<td>56.32</td>
+<td>53.90</td>
+<td>34</td>
+<td>115 / 525</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> RF-DETR Small was a clear detector-quality improvement on this pilot. ByteTrack reduced identity switches from 81 to 28 and improved association compared with IoU tracking, but tracked FPs increased from 148 to 279 and MOTA decreased from 52.60 to 48.56. Its HOTA advantage was only 0.08 points. It was an association trade-off, not a win on every tracking metric.</p>
+<p>Carry RF-DETR forward for detector development and retain the tracker trade-off explicitly. Tracker CLR_FP counts follow tracker lifecycle/low-score policies and are not automatically the same as detector FPs. The detector table is in saved cell 41; the disabled-test boundary is in cell 55.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_detector_tracker_comparison.ipynb">chimp_detector_tracker_comparison</a>; <a href="evidence/e05_tracking.csv">e05_tracking</a>.</p>
+<p><a id="e06"></a></p>
+<h2>E06 RF-DETR with the full eligible ChimpACT pool</h2>
+<p><strong>Purpose and hypothesis.</strong> Test whether expanding beyond the pilot training subset improves animal coverage. Re-evaluate the pilot and the full-pool model on the same 1,671 validation frames.</p>
+<p><strong>Metrics and why.</strong> AP50:95 summarizes detection quality; recall and complete-frame recovery test the coverage hypothesis. Precision, FP counts and AP75 check whether the extra coverage brings noise or weaker localization.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>AP50:95</th>
+<th>AP75</th>
+<th>Recall at 0.50</th>
+<th>Precision</th>
+<th>TP / FP / FN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pilot</td>
+<td>44.82</td>
+<td>43.93</td>
+<td>63.29</td>
+<td>86.20</td>
+<td>2,336 / 374 / 1,355</td>
+</tr>
+<tr>
+<td>full_baseline</td>
+<td>45.11</td>
+<td>43.08</td>
+<td>68.95</td>
+<td>85.37</td>
+<td>2,545 / 436 / 1,146</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> Recall rose 5.66 points and complete-positive-frame recovery rose from 33.27% to 45.47%, while AP50:95 rose only 0.29 points. The model added 209 TPs and 62 FPs; precision fell 0.83 points and AP75 fell 0.85 points. This supports better coverage, with a measurable trade-off. The selected full-pool checkpoint was epoch 5; longer exposure was not automatically better.</p>
+<p>Retain the fuller training pool and investigate geometry/resolution. Mean matched IoU fell from 0.821 to 0.810, but the matched animal set changed: recovering harder animals can lower this conditional average without proving the previously detected boxes worsened.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_rfdetr_tuning.ipynb">chimp_rfdetr_tuning</a>; <a href="evidence/e06_full_training.csv">e06_full_training</a>.</p>
+<p><a id="e07"></a></p>
+<h2>E07 RF-DETR input resolution from 512 to 640</h2>
+<p><strong>Purpose and hypothesis.</strong> Higher resolution may recover animals whose geometry is difficult at 512. Fresh initialization and the training recipe were held consistent; both selected models were evaluated on the same 1,671 frames.</p>
+<p><strong>Metrics and why.</strong> AP75 and AP50:95 address box precision; recall/FN address recovered animals. FP/precision and measured call time determine whether that gain is practical.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Resolution</th>
+<th>AP50:95</th>
+<th>AP75</th>
+<th>Recall</th>
+<th>Precision</th>
+<th>FP / FN</th>
+<th>Mean call ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>512</td>
+<td>45.11</td>
+<td>43.08</td>
+<td>68.95</td>
+<td>85.37</td>
+<td>436 / 1,146</td>
+<td>28.98</td>
+</tr>
+<tr>
+<td>640</td>
+<td>47.09</td>
+<td>45.50</td>
+<td>76.21</td>
+<td>84.25</td>
+<td>526 / 878</td>
+<td>34.20</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> AP50:95 improved 1.97 points and recall improved 7.26 points, with 268 additional TPs. FPs rose by 90, precision fell 1.13 points, and mean detector-call time increased about 18.0%. AR100 fell slightly, 71.78 to 71.38, despite the fixed-cutoff recall gain; those recall definitions answer different questions.</p>
+<p>Keep 640 as a measured accuracy/cost option. The subsequent merged-data baseline returned to 512 for its own comparison protocol; it did not inherit every earlier intervention. Call time is not end-to-end video pipeline FPS.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_rfdetr_tuning.ipynb">chimp_rfdetr_tuning</a>; <a href="evidence/e07_resolution.csv">e07_resolution</a>.</p>
+<p><a id="e08"></a></p>
+<h2>E08 Task-aware dataset audit and rebuild</h2>
+<p><strong>Purpose and hypothesis.</strong> Improve dataset validity and source coverage before judging model generalisation. Preserve native labels, unknown-versus-negative semantics and provenance; group known recording relationships to reduce leakage.</p>
+<p><strong>Metrics and why.</strong> This is a data-validity intervention. Source counts, eligible labels, component splits, duplicate/exposure checks and reproducible rebuilds are the relevant evidence. An AP change across a rebuilt split cannot isolate the effect of merging.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Frozen v3 detector pool</th>
+<th>ChimpACT</th>
+<th>PanAf</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training frames</td>
+<td>11,362</td>
+<td>8,964</td>
+<td>20,326</td>
+</tr>
+<tr>
+<td>Validation frames</td>
+<td>1,900</td>
+<td>20,144</td>
+<td>22,044</td>
+</tr>
+<tr>
+<td>Training components</td>
+<td>16</td>
+<td>121</td>
+<td>137</td>
+</tr>
+<tr>
+<td>Validation components</td>
+<td>3</td>
+<td>26</td>
+<td>29</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> The master dataset covered 1,543 videos. Native ChimpBehave focal-animal boxes were unsuitable as complete-scene training labels; later external evaluation used separately human-reviewed exports. ChimpACT labels roughly one frame in ten whereas PanAf labels every frame, so raw frame count and video duration do not represent equivalent temporal diversity. The frozen detector training view already temporally thinned PanAf with a <strong>0.4-second minimum gap</strong>, selecting <strong>8,964 of 89,628 eligible training frames</strong>. Validation retained all eligible native frames. This is part of the training-data recipe, not evidence of an attributable accuracy gain.</p>
+<p>Crucially, the old 640 checkpoint had trained on 900 frames now belonging to the 1,900-frame v3 ChimpACT validation pool. It could not serve as a clean v3 control. Train the merged 512 baseline from fresh generic initialization. The grouping audit addresses known hashes, parents and reviewed recording relationships; it does not certify unseen biological identities or entirely unseen sites.</p>
+<p><strong>Evidence:</strong> <a href="evidence/e08_v3_dataset.md">e08_v3_dataset</a>; <a href="evidence/e08_merge_design.md">e08_merge_design</a>; <a href="evidence/e12_control_provenance.json">e12_control_provenance</a>.</p>
+<p><a id="e09"></a></p>
+<h2>E09 Fresh merged RF-DETR baseline and fit gap</h2>
+<p><strong>Purpose and hypothesis.</strong> Establish a valid v3 RF-DETR baseline, then test whether it generalises similarly across sources. The 512 recipe used equal-source replacement sampling and 15,264 presentations per epoch; the selected checkpoint was epoch 12.</p>
+<p><strong>Metrics and why.</strong> Equal-source AP and source-specific recall/FP prevent the larger PanAf validation pool from dominating. Compare train and validation performance under matched conditions to test whether a gap persists beyond simple condition composition.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>AP50:95</th>
+<th>Recall at 0.50</th>
+<th>Precision</th>
+<th>TP / FP / FN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChimpACT</td>
+<td>68.03</td>
+<td>83.33</td>
+<td>94.23</td>
+<td>5,799 / 355 / 1,160</td>
+</tr>
+<tr>
+<td>PanAf</td>
+<td>69.49</td>
+<td>91.98</td>
+<td>91.04</td>
+<td>20,068 / 1,975 / 1,750</td>
+</tr>
+</tbody>
+</table></div>
+<p>Equal-source AP50:95 was <strong>68.76</strong>. The condition-matched fit diagnostic gave ChimpACT AP 89.28 on training versus 68.10 on validation, a <strong>21.17-point gap</strong>; PanAf was 75.35 versus 68.82, a <strong>6.54-point gap</strong>. These diagnostic samples are distinct from the full-validation table.</p>
+<p><strong>Finding and decision.</strong> Good pooled performance did not remove a source-specific generalisation problem. Retain ChimpACT-specific reporting and examine efficiency and difficult geometries before assuming more epochs are the solution. The merged baseline is not directly comparable with E06/E07 AP because the validation dataset changed.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_rfdetr_merged_training.ipynb">chimp_rfdetr_merged_training</a>; <a href="evidence/e09_merged_rf.csv">e09_merged_rf</a>; <a href="evidence/e09_rf_gap.csv">e09_rf_gap</a>.</p>
+<p><a id="e10"></a></p>
+<h2>E10 RF-DETR training efficiency screens</h2>
+<p><strong>Purpose and hypothesis.</strong> Increase experiment throughput without changing the learning problem. Separate short batching/freezing probes from full accuracy experiments and cloud projections.</p>
+<p><strong>Metrics and why.</strong> Measure images/sec, time per optimizer update, memory and resume correctness; preserve effective batch and training behavior. Final validation AP is still needed before claiming a change preserves accuracy. A short throughput test is not a full-epoch benchmark.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Local batching probe</th>
+<th>Training images/sec</th>
+<th>Validation images/sec</th>
+<th>Peak allocated training GiB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Batch 2, accumulation 8, eval 2; two baselines averaged</td>
+<td>10.90</td>
+<td>22.66</td>
+<td>2.10</td>
+</tr>
+<tr>
+<td>Batch 4, accumulation 4, eval 8</td>
+<td>12.64</td>
+<td>36.62</td>
+<td>3.46</td>
+</tr>
+</tbody>
+</table></div>
+<p>Training throughput improved <strong>16.1%</strong> and validation throughput <strong>61.6%</strong> in this short native probe. For equal image counts, that corresponds to about <strong>13.8% less training compute time</strong> and <strong>38.1% less validation compute time</strong>, excluding fixed overhead. These are derived probe estimates, not measured full-epoch savings.</p>
+<p>Freezing embeddings plus two early encoder blocks reduced mean update time from about <strong>1.207 to 1.173 seconds</strong>, only <strong>2.8%</strong>; the saved whole-epoch estimate was about <strong>1.69%</strong> if validation stayed unchanged. Trainable parameters fell from 31.79M to 27.55M. No final AP result established an acceptable accuracy trade-off for freezing.</p>
+<p><strong>Finding and decision.</strong> Larger tested batches offered a useful engineering direction. Freezing offered little demonstrated wall-time benefit. Cloud smoke/resume checks passed, but projected 30-epoch times of 25.94 versus 23.24 hours were not a matched complete training experiment. Do not report those projections as a measured cloud speed-up or claim AP was preserved by the screens.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_rfdetr_merged_training.ipynb">chimp_rfdetr_merged_training</a>; <a href="evidence/e10_batch_probe.json">e10_batch_probe</a>; <a href="evidence/e10_freezing.csv">e10_freezing</a>; <a href="evidence/e10_cloud_projection.json">e10_cloud_projection</a>; <a href="evidence/e10_cloud_verification.json">e10_cloud_verification</a>.</p>
+<p><a id="e11"></a></p>
+<h2>E11 RF-DETR targeted context crops</h2>
+<p><strong>Purpose and hypothesis.</strong> Give small animals and overlap groups more useful scale/context variation without truncating other annotated animals. Attempt targeted crops on 20% of training draws, with rejection/fallback to native augmentation. Compare fresh selected checkpoints on the same v3 pool.</p>
+<p><strong>Metrics and why.</strong> Source AP and AP75 test geometry; recall and FP expose whether tighter context preserves whole-scene detection, especially on zoo-like ChimpACT. Attempt probability is not the actual successful-crop rate.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Model/source</th>
+<th>AP50:95</th>
+<th>Recall</th>
+<th>TP / FP / FN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline / ChimpACT</td>
+<td>68.03</td>
+<td>83.33</td>
+<td>5,799 / 355 / 1,160</td>
+</tr>
+<tr>
+<td>Context crop / ChimpACT</td>
+<td>67.53</td>
+<td>82.94</td>
+<td>5,772 / 402 / 1,187</td>
+</tr>
+<tr>
+<td>Baseline / PanAf</td>
+<td>69.49</td>
+<td>91.98</td>
+<td>20,068 / 1,975 / 1,750</td>
+</tr>
+<tr>
+<td>Context crop / PanAf</td>
+<td>70.54</td>
+<td>93.14</td>
+<td>20,321 / 2,001 / 1,497</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> Equal-source AP increased only <strong>0.28 points</strong>, 68.76 to 69.04. PanAf gained 1.05 points while ChimpACT lost 0.50 points and gained 47 FPs. Pooled across sources, 226 extra TPs came with 73 extra FPs. This is not a uniform improvement for the intended environment.</p>
+<p>The crop-trained RF-DETR model became a reference in the seven-recipe comparison, with its distinct training recipe stated. Later MobileNet experiments began from MobileNet's original pretrained initialization; the RF-DETR crop intervention was not inherited by them. The saved call-FPS columns in this comparison use different timing contexts and should not be treated as a controlled crop latency benchmark.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/chimp_rfdetr_merged_training.ipynb">chimp_rfdetr_merged_training</a>; <a href="evidence/e11_context_crop.csv">e11_context_crop</a>.</p>
+<p><a id="e12"></a></p>
+<h2>E12 Seven detector recipes and the MobileNet pivot</h2>
+<p><strong>Purpose and hypothesis.</strong> Reassess the accuracy/cost choices before investing in more training. Seven detector recipes were evaluated on frozen v3 validation; latency used a common machine, FP32 and batch size one.</p>
+<p><strong>Metrics and why.</strong> Use source-macro AP, source AP, recall at a stated FP budget, latency and memory. This is a recipe comparison, not a pure architecture ablation: RF-DETR Small includes its prior crop/EMA recipe and training hardware differed between runs.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Detector</th>
+<th>Macro AP50:95</th>
+<th>ChimpACT AP</th>
+<th>PanAf AP</th>
+<th>Median call ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YOLO26n</td>
+<td>45.31</td>
+<td>34.59</td>
+<td>56.03</td>
+<td>22.24</td>
+</tr>
+<tr>
+<td>YOLO26s</td>
+<td>44.03</td>
+<td>34.78</td>
+<td>53.29</td>
+<td>22.01</td>
+</tr>
+<tr>
+<td>YOLO26m</td>
+<td>38.53</td>
+<td>29.50</td>
+<td>47.55</td>
+<td>25.05</td>
+</tr>
+<tr>
+<td>Faster R-CNN MobileNetV3-Large FPN</td>
+<td>46.11</td>
+<td>38.55</td>
+<td>53.66</td>
+<td>20.07</td>
+</tr>
+<tr>
+<td>Faster R-CNN ResNet-50 FPN</td>
+<td>56.23</td>
+<td>50.88</td>
+<td>61.58</td>
+<td>76.29</td>
+</tr>
+<tr>
+<td>RF-DETR Nano</td>
+<td>66.86</td>
+<td>64.31</td>
+<td>69.42</td>
+<td>24.69</td>
+</tr>
+<tr>
+<td>RF-DETR Small</td>
+<td>69.14</td>
+<td>67.73</td>
+<td>70.55</td>
+<td>26.09</td>
+</tr>
+</tbody>
+</table></div>
+<p>The saved validation threshold sweep used an example <strong>source-mean FP/frame budget of 0.20</strong>. Achieved rates matter, rather than only quoting that upper limit:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Detector</th>
+<th>Selected cutoff</th>
+<th>Macro recall at selected cutoff</th>
+<th>Actual source-mean FP/frame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YOLO26n</td>
+<td>0.50</td>
+<td>62.83</td>
+<td>0.168</td>
+</tr>
+<tr>
+<td>YOLO26s</td>
+<td>0.55</td>
+<td>54.86</td>
+<td>0.199</td>
+</tr>
+<tr>
+<td>YOLO26m</td>
+<td>0.50</td>
+<td>45.98</td>
+<td>0.198</td>
+</tr>
+<tr>
+<td>Faster R-CNN MobileNetV3-Large FPN</td>
+<td>0.90</td>
+<td>62.99</td>
+<td>0.191</td>
+</tr>
+<tr>
+<td>Faster R-CNN ResNet-50 FPN</td>
+<td>0.97</td>
+<td>75.38</td>
+<td>0.187</td>
+</tr>
+<tr>
+<td>RF-DETR Nano</td>
+<td>0.55</td>
+<td>86.05</td>
+<td>0.155</td>
+</tr>
+<tr>
+<td>RF-DETR Small</td>
+<td>0.45</td>
+<td>88.96</td>
+<td>0.177</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> MobileNet was a fast two-stage detector with useful pipeline access for diagnosing scores and NMS. It was not the accuracy winner. RF-DETR Nano provided <strong>20.76 more AP points for about 4.62 ms additional median call time</strong>; RF-DETR Small remained strongest on AP. MobileNet became the efficiency/experimentation path, while the stronger RF-DETR reference remained relevant for deployment choice.</p>
+<p>The 0.20 FP/frame allowance was a development example, not an established deployment requirement. Thresholds were chosen on these validation data and need independent confirmation; source-mean FP can also conceal worse behavior on one source. Common-machine inference timings support this comparison. Cross-GPU training hours do not support an architecture-only training-speed ranking. The RF-DETR numbers differ slightly from E11's standalone report because this table belongs to the later common evaluation protocol.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/detector_model_comparison.ipynb">detector_model_comparison</a>; <a href="evidence/e12_seven_detectors.csv">e12_seven_detectors</a>; <a href="evidence/e12_operating_points.csv">e12_operating_points</a>.</p>
+<p><a id="e13"></a></p>
+<h2>E13 Trace where accurate MobileNet candidates disappear</h2>
+<p><strong>Purpose and hypothesis.</strong> Determine whether errors arise because no accurate candidate exists, refinement fails, confidence ranks it badly, or NMS removes it. Start with 104 diagnostic frames, then broaden to 128 representative validation frames per source plus separate stress cases. Normal-forward parity checked that tracing reproduced native outputs.</p>
+<p><strong>Metrics and why.</strong> Track one-to-one geometric opportunity at each stage and the quality/score ordering of competitors. AP alone cannot locate a pipeline failure. Use representative samples for rates and reviewed stress cases for mechanisms.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Representative weighted diagnostic</th>
+<th>Refined candidates at IoU 0.75</th>
+<th>Final native output at IoU 0.75</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChimpACT</td>
+<td>73.46%</td>
+<td>48.76%</td>
+</tr>
+<tr>
+<td>PanAf</td>
+<td>76.61%</td>
+<td>63.88%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> Useful geometry often existed before final output, supporting tests of score ordering and suppression. Other animals lacked accurate candidates and cannot be rescued by score ranking alone. These percentages are geometric diagnostic opportunities, not AP or deployable oracle performance. The stage difference should not all be attributed to NMS without the per-target score/filter/suppressor trace.</p>
+<p>Test postprocessing and box-quality supervision, while retaining candidate-generation/refinement limitations as a separate future direction.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/detector_model_comparison.ipynb">detector_model_comparison</a>; <a href="../../notebooks/mobilenet_boxquality.ipynb">mobilenet_boxquality</a>.</p>
+<p><a id="e14"></a></p>
+<h2>E14 Soft NMS and the false positive trade off</h2>
+<p><strong>Purpose and hypothesis.</strong> Preserve overlapping accurate boxes by decaying competitors' scores rather than deleting them, using the same trained weights. Sampled replays were followed by a complete 22,044-frame linear Soft-NMS evaluation.</p>
+<p><strong>Metrics and why.</strong> AP/AP75 measure the ranked-detection outcome. Fixed-cutoff recall <strong>must</strong> be paired with precision, TP/FP/FN and FP/frame, because retaining more candidates can generate many duplicates or other unmatched predictions. Compare matched-FP operating points before deciding deployment utility.</p>
+<p>Equal-source <strong>AP50:95 rose 46.11 → 47.07 (+0.97 points)</strong> and AP75 rose 46.69 → 49.14 (+2.45), while AP50 fell 78.35 → 77.78 (−0.56). The operating-point results show why that is not the whole conclusion:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Cutoff</th>
+<th>NMS</th>
+<th>Recall</th>
+<th>Precision</th>
+<th>FP/frame</th>
+<th>TP / FP / FN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChimpACT</td>
+<td>0.05</td>
+<td>Hard</td>
+<td>76.56</td>
+<td>52.85</td>
+<td>2.502</td>
+<td>5,328 / 4,754 / 1,631</td>
+</tr>
+<tr>
+<td>ChimpACT</td>
+<td>0.05</td>
+<td>Soft</td>
+<td>79.47</td>
+<td>33.50</td>
+<td>5.777</td>
+<td>5,530 / 10,976 / 1,429</td>
+</tr>
+<tr>
+<td>ChimpACT</td>
+<td>0.50</td>
+<td>Hard</td>
+<td>64.88</td>
+<td>74.25</td>
+<td>0.824</td>
+<td>4,515 / 1,566 / 2,444</td>
+</tr>
+<tr>
+<td>ChimpACT</td>
+<td>0.50</td>
+<td>Soft</td>
+<td>64.88</td>
+<td>74.25</td>
+<td>0.824</td>
+<td>4,515 / 1,566 / 2,444</td>
+</tr>
+<tr>
+<td>PanAf</td>
+<td>0.05</td>
+<td>Hard</td>
+<td>86.38</td>
+<td>72.77</td>
+<td>0.350</td>
+<td>18,846 / 7,052 / 2,972</td>
+</tr>
+<tr>
+<td>PanAf</td>
+<td>0.05</td>
+<td>Soft</td>
+<td>87.30</td>
+<td>42.89</td>
+<td>1.259</td>
+<td>19,048 / 25,359 / 2,770</td>
+</tr>
+<tr>
+<td>PanAf</td>
+<td>0.50</td>
+<td>Hard</td>
+<td>80.91</td>
+<td>89.52</td>
+<td>0.103</td>
+<td>17,653 / 2,067 / 4,165</td>
+</tr>
+<tr>
+<td>PanAf</td>
+<td>0.50</td>
+<td>Soft</td>
+<td>80.91</td>
+<td>89.52</td>
+<td>0.103</td>
+<td>17,653 / 2,067 / 4,165</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="figures/soft_nms_recall_fp.png" alt="Recall versus false positives at saved confidence cutoffs" /></p>
+<p><strong>Finding and decision.</strong> At confidence 0.05, pooled TPs increased <strong>24,174 → 24,578</strong>, recovering 404 additional animals, while FPs increased <strong>11,806 → 36,335</strong>, adding 24,529 unmatched predictions. These are derived sums of the two source rows, not source-macro metrics. At confidence 0.50, the report's TP/FP/FN counts were identical for hard and linear Soft-NMS in both sources. In this implementation, linear decay applies when box overlap exceeds 0.50 and multiplies score by <code>1 − IoU</code>; a decayed probability is therefore below 0.50. Its rescued competitors enter the lower-confidence region, which explains why the low-cutoff trade-off is central.</p>
+<p>The saved coarse matched-FP sweep also gives identical hard/linear recall, <strong>62.99%</strong>, at cutoff 0.90 and source-mean FP/frame <strong>0.191</strong>. It does not demonstrate an operating recall win at that FP budget. A finer independently assessed operating curve could change the choice, but is not established by these saved points.</p>
+<p><strong>README-safe conclusion:</strong> Soft-NMS improved ranked AP and low-score candidate recovery, with a strong cutoff-dependent FP cost and no count improvement at the saved 0.50 cutoff. Do not describe it as a free recall improvement. Its extra runtime and final detector/tracker threshold policy also need a matched measurement before a deployment recommendation.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/detector_model_comparison.ipynb">detector_model_comparison</a>; <a href="../../notebooks/detector_box_quality_head.ipynb">detector_box_quality_head</a>; <a href="evidence/e14_e15_full_validation.csv">e14_e15_full_validation</a>; <a href="evidence/e14_confidence_sweep.csv">e14_confidence_sweep</a>; <a href="evidence/e15_matched_fp.csv">e15_matched_fp</a>; <a href="../../notebooks/video_pipeline/detector_soft_nms.py">e14_soft_nms_code</a>.</p>
+<p><a id="e15"></a></p>
+<h2>E15 Frozen detector box quality head</h2>
+<p><strong>Purpose and hypothesis.</strong> Learn a cheap box-quality signal without retraining the backbone. A head used frozen features from 4,096 training frames and a 256-frame monitor; selected epoch 5. Quality-led suppression chose boxes, then either retained each selected box's native class score (<code>quality_keep_score</code>) or used the maximum native class score in its suppressed overlap cluster (<code>quality_cluster_score</code>). Predicted IoU was not directly substituted for detection confidence.</p>
+<p><strong>Metrics and why.</strong> A correlation with IoU is a surrogate, not the end result. Evaluate full AP, matched-FP recall and added latency to see whether the head helps actual detection at an acceptable cost.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Macro AP50:95</th>
+<th>AP75</th>
+<th>AR100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>native_hard_nms</td>
+<td>46.11</td>
+<td>46.69</td>
+<td>54.18</td>
+</tr>
+<tr>
+<td>soft_linear</td>
+<td>47.07</td>
+<td>49.14</td>
+<td>60.64</td>
+</tr>
+<tr>
+<td>quality_keep_score</td>
+<td>43.85</td>
+<td>43.78</td>
+<td>54.97</td>
+</tr>
+<tr>
+<td>quality_cluster_score</td>
+<td>46.32</td>
+<td>47.17</td>
+<td>54.97</td>
+</tr>
+</tbody>
+</table></div>
+<p>At the saved source-mean FP/frame budget near 0.191, native recall was <strong>62.99%</strong>, quality selection with the chosen box's own score <strong>57.20%</strong>, and cluster-score selection <strong>63.17%</strong>. Their thresholds differed; matching only numeric confidence would be misleading.</p>
+<p><strong>Finding and decision.</strong> Cluster-score selection gained just <strong>0.21 AP points</strong>, while keeping the quality-selected box's own class score lost <strong>2.25</strong>. In its same-session benchmark, cluster-score selection increased median call time <strong>22.76 → 28.87 ms</strong>, about <strong>26.9%</strong>. A 0.18-point matched-budget recall increase does not establish a worthwhile accuracy/cost improvement from this one sweep. Do not promote the extra head as a successful final upgrade; use the finding to motivate a training-time quality objective. This latency session is distinct from E12's benchmark.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/detector_box_quality_head.ipynb">detector_box_quality_head</a>; <a href="evidence/e14_e15_full_validation.csv">e14_e15_full_validation</a>; <a href="evidence/e15_matched_fp.csv">e15_matched_fp</a>; <a href="evidence/e15_head_latency.csv">e15_head_latency</a>; <a href="../../notebooks/video_pipeline/box_quality_evaluation.py">e15_postprocessing_code</a>.</p>
+<p><a id="e16"></a></p>
+<h2>E16 Quality aware classification targets</h2>
+<p><strong>Purpose and hypothesis.</strong> Align chimp confidence with refined-box quality. Retrain from the original generic initialization using the original sampler/settings, replacing hard foreground classification targets with detached IoU-derived soft targets while retaining native box objectives.</p>
+<p><strong>Metrics and why.</strong> AP and AP75 test whether score-quality alignment improves final detection; AR and source results check for lost candidate coverage. Foreground/background score distributions, precision/FP and actual RoI eligibility are mechanism safeguards.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Macro AP50:95</th>
+<th>AP75</th>
+<th>AR100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reference</td>
+<td>46.11</td>
+<td>46.69</td>
+<td>54.18</td>
+</tr>
+<tr>
+<td>quality_ce</td>
+<td>45.93</td>
+<td>46.55</td>
+<td>54.08</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> AP fell <strong>0.18 points</strong> overall, with ChimpACT −0.09 and PanAf −0.27. No final AP improvement was demonstrated. Lower soft targets can also weaken foreground confidence; the subsequent sampler/target probes were relevant to that mechanism, but did not prove a unique cause of the result.</p>
+<p>Retain native classification pressure in the next loss test and add a bounded ranking term instead of replacing its targets. Fresh 16-batch training-mode RoI probes describe sampled behavior at the audited checkpoint; they are not a replay of all historical training RoIs. The AP table alone cannot establish that FP/precision was preserved.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_boxquality.ipynb">mobilenet_boxquality</a>; <a href="evidence/e16_quality_ce.csv">e16_quality_ce</a>.</p>
+<p><a id="e17"></a></p>
+<h2>E17 External evaluation and a larger generalisation check</h2>
+<p><strong>Purpose and hypothesis.</strong> Test frozen MobileNet performance beyond familiar recordings and check that the train/validation gap is not an artifact of a tiny sample. Human reviewers confirmed every visible chimp was checked in the external exports.</p>
+<p><strong>Metrics and why.</strong> Report external AP together with recall, precision and FP, grouped by parent recording. For the train/validation comparison, use the same checkpoint, preprocessing, metrics and recording coverage; compare similar conditions and bootstrap recordings rather than adjacent frames.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Population</th>
+<th>Frames</th>
+<th>AP50:95</th>
+<th>Recall at 0.50</th>
+<th>Precision</th>
+<th>TP / FP / FN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChimpACT validation</td>
+<td>1,900</td>
+<td>38.55</td>
+<td>64.88</td>
+<td>74.25</td>
+<td>4,515 / 1,566 / 2,444</td>
+</tr>
+<tr>
+<td>PanAf validation</td>
+<td>20,144</td>
+<td>53.66</td>
+<td>80.91</td>
+<td>89.52</td>
+<td>17,653 / 2,067 / 4,165</td>
+</tr>
+<tr>
+<td>Reviewed external, pooled</td>
+<td>46,604</td>
+<td>28.12</td>
+<td>54.75</td>
+<td>65.15</td>
+<td>43,914 / 23,487 / 36,288</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>512-frame/source/split recording diagnostic</th>
+<th>Mean training-recording AP</th>
+<th>Mean validation-recording AP</th>
+<th>Gap and recording-bootstrap 95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChimpACT; 16 train / 3 validation components</td>
+<td>79.16</td>
+<td>38.58</td>
+<td>40.57 [35.08, 46.43]</td>
+</tr>
+<tr>
+<td>PanAf; 116 sampled train / 26 validation components</td>
+<td>71.71</td>
+<td>52.26</td>
+<td>19.45 [10.04, 29.39]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> A substantial generalisation gap was supported, especially on ChimpACT. The external score also demonstrates deployment-relevant difficulty, but a pooled external AP of 28.12 and equal-source validation AP of 46.11 are different populations, not a controlled estimate of overfitting caused by epoch count.</p>
+<p>Original validation loss was not saved across the 25 training epochs. The training-loss curve plus validation AP did not show a clear late-epoch validation collapse. New fixed-checkpoint loss measurements cannot reconstruct that missing progression. It is defensible to describe a generalisation gap and investigate its causes; it is not necessary to claim definitive epoch-wise overfitting.</p>
+<p>Recording intervals are conditional on these samples/checkpoints and do not measure seed uncertainty; three ChimpACT validation components limit generality. Once external failures were inspected to guide development, this set ceased to be an untouched final test. Use it transparently as external development evidence and reserve a new final holdout if making a final unbiased generalisation claim. Saved cell 21 supplies the external table.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_external_evaluation.ipynb">mobilenet_external_evaluation</a>; <a href="../../notebooks/mobilenet_experiment_rankingloss.ipynb">mobilenet_experiment_rankingloss</a>; <a href="evidence/e17_recording_gaps.csv">e17_recording_gaps</a>.</p>
+<p><a id="e18"></a></p>
+<h2>E18 Recording balanced exposure and postmortem</h2>
+<p><strong>Purpose and hypothesis.</strong> Reduce domination by recordings contributing many frames. Retain equal source probability, but choose components uniformly within each source and then frames uniformly within a component. Compare the balanced run with the original checkpoint at the same completed epoch 12.</p>
+<p><strong>Metrics and why.</strong> Matched-epoch source AP, AR and recording-level fit gaps test the generalisation hypothesis. Exposure counts check what changed. Candidate availability and NMS traces help distinguish geometry failure from ordering failure when performance regresses.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Epoch-12 result</th>
+<th>Original sampler</th>
+<th>Recording balanced</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Macro AP50:95</td>
+<td>45.24</td>
+<td>42.07</td>
+<td>−3.18 points</td>
+</tr>
+<tr>
+<td>ChimpACT AP50:95</td>
+<td>38.36</td>
+<td>31.45</td>
+<td>−6.91 points</td>
+</tr>
+<tr>
+<td>PanAf AP50:95</td>
+<td>52.12</td>
+<td>52.69</td>
+<td>+0.56 points</td>
+</tr>
+<tr>
+<td>Macro AR100</td>
+<td>53.49</td>
+<td>52.16</td>
+<td>−1.33 points</td>
+</tr>
+<tr>
+<td>ChimpACT recording fit gap</td>
+<td>38.12</td>
+<td>46.09</td>
+<td>+7.96 points, worse</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> This recipe did not reduce the target gap and substantially worsened ChimpACT. It should not replace the original sampler. Balancing components changes the image/scene mixture; it does not guarantee greater useful diversity. Reconstructed expected exposure to ChimpACT box-overlap frames actually rose from <strong>41.60% to 45.14%</strong>, so a simple lack-of-overlap explanation is unsupported.</p>
+<p>In the diagnostic ChimpACT sample, pre-NMS IoU-0.75 opportunity stayed near <strong>69.96% → 70.46%</strong>, while native final opportunity fell <strong>44.33% → 39.55%</strong>. A ground-truth oracle replay recovered about 70%, implicating score/suppression decisions for part of this sample's loss. It is not a usable postprocessor or proof of the cause across all validation frames. This postmortem uses a distinct enriched sample from E13. Test score ranking directly while restoring the original sampler.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_experiment_sampling.ipynb">mobilenet_experiment_sampling</a>; <a href="evidence/e18_sampling_oracle.csv">e18_sampling_oracle</a>.</p>
+<p><a id="e19"></a></p>
+<h2>E19 Promotion only ranking supervision</h2>
+<p><strong>Purpose and hypothesis.</strong> Promote tighter boxes above poorer competing boxes without weakening native foreground classification. Start from original pretrained initialization, keep native losses/sampler/augmentation, and add a scheduled small hinge ranking term on eligible same-animal foreground pairs. Full validation ran each epoch for 25 epochs; selected epoch 20.</p>
+<p><strong>Metrics and why.</strong> Final AP/AP75 establish actual utility; AR alone does not. Source scores guard the intended environment. Mechanism checks must establish improved ordering and survival at the FP budget, rather than merely a nonzero auxiliary loss.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Macro AP50:95</th>
+<th>AP50</th>
+<th>AP75</th>
+<th>AR100</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>historical_control</td>
+<td>46.11</td>
+<td>78.35</td>
+<td>46.69</td>
+<td>54.18</td>
+</tr>
+<tr>
+<td>ranking</td>
+<td>46.16</td>
+<td>78.16</td>
+<td>46.59</td>
+<td>54.74</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> AP50:95 changed <strong>+0.06 points</strong>, AP50 <strong>−0.19</strong>, AP75 <strong>−0.10</strong>, and AR100 <strong>+0.56</strong>. ChimpACT AP changed only <strong>+0.005 points</strong>. This does not establish a useful overall improvement or a fixed generalisation gap. Keep the original control as reference and investigate what the term actually changed before changing its strength or training longer.</p>
+<p>The eligibility gates required a tight box IoU ≥0.75, both candidates IoU ≥0.50, a quality gap ≥0.10, shared assigned animal, RPN-origin candidates and sufficient mutual overlap. Those gates protect unrelated examples but can omit harmful competitors.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_experiment_rankingloss.ipynb">mobilenet_experiment_rankingloss</a>; <a href="evidence/e19_ranking.csv">e19_ranking</a>.</p>
+<p><a id="e20"></a></p>
+<h2>E20 Comparable conditions and the ranking mechanism audit</h2>
+<p><strong>Purpose and hypothesis.</strong> Separate source composition from genuine failure modes, then check whether ranking improved its intended mechanism. Use single/chimp-count, size, edge and overlap strata with ordinary controls; distinguish visible physical overlap/obstruction from box-overlap proxies. Compare 64 matched training and 64 matched validation images, plus selected illustrations.</p>
+<p><strong>Metrics and why.</strong> Measure accurate-candidate existence, score ordering on shared comparable targets, survival through NMS, suppressor eligibility and the auxiliary/native gradient scale. Use training versus validation to test transfer. Conditional mechanism rates need their own denominators; they are not whole-dataset AP.</p>
+<p><strong>Source comparison.</strong> The original control's PanAf advantage shrank after matching available frame conditions, but persisted. Chimp count/size/edge and box-overlap matching does not control all visibility, annotation or recording differences.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Control comparison</th>
+<th>ChimpACT frames / components</th>
+<th>ChimpACT AP50:95</th>
+<th>PanAf frames / components</th>
+<th>PanAf AP50:95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temporally spaced, all</td>
+<td>1,900 / 3</td>
+<td>38.55</td>
+<td>2,016 / 26</td>
+<td>53.79</td>
+</tr>
+<tr>
+<td>Strict common support, all</td>
+<td>352 / 2</td>
+<td>44.14</td>
+<td>352 / 17</td>
+<td>51.92</td>
+</tr>
+<tr>
+<td>Strict, single animal</td>
+<td>158 / 2</td>
+<td>50.95</td>
+<td>158 / 17</td>
+<td>54.01</td>
+</tr>
+<tr>
+<td>Strict, substantial box overlap</td>
+<td>44 / 2</td>
+<td>32.64</td>
+<td>44 / 7</td>
+<td>37.78</td>
+</tr>
+</tbody>
+</table></div>
+<p>The control gap was <strong>15.24 points</strong> in the spaced pool and <strong>7.78 points</strong> in strict common support. Three prediction-blind strict frame selections gave gaps <strong>6.96–7.78 points</strong>; these are selection sensitivity checks, not confidence intervals or different training seeds. Strict separated-crowd support had only <strong>nine frames/source</strong>, including one ChimpACT component, so that control cannot settle all crowding questions. Box overlap is not itself proof of physical occlusion; the reviewed frames separate genuine overlap from posts, vegetation, truncation and incomplete scene labels.</p>
+<p><strong>Ranking mechanism.</strong> On targets with comparable candidates shared by the control and ranking checkpoints:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Shared comparable targets</th>
+<th>Targets</th>
+<th>Correct ordering: control</th>
+<th>Correct ordering: ranking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training / ChimpACT</td>
+<td>64</td>
+<td>71.88%</td>
+<td>67.19%</td>
+</tr>
+<tr>
+<td>Training / PanAf</td>
+<td>43</td>
+<td>60.47%</td>
+<td>55.81%</td>
+</tr>
+<tr>
+<td>Validation / ChimpACT</td>
+<td>75</td>
+<td>36.00%</td>
+<td>34.67%</td>
+</tr>
+<tr>
+<td>Validation / PanAf</td>
+<td>38</td>
+<td>52.63%</td>
+<td>55.26%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding.</strong> There was no consistent training-ordering improvement to transfer. A fresh eight-batch no-update gradient probe had six nonzero ranking batches; among active batches the median ranking/native classification-head gradient-norm ratio was <strong>13.1%</strong>. The term was active, but activity does not prove it corrected relevant mistakes. In the ranking validation audit, <strong>42</strong> targets lost accurate boxes; only <strong>20</strong> had an inference-time pair satisfying the reconstructed loss-scope rules. These are hypothetical checkpoint-time eligibility checks, not evidence that the same pairs were sampled during historical training. Other targets lacked accurate candidates: ranking cannot promote a box that does not exist.</p>
+<p>The audit also replayed postprocessing on the sampled checkpoints. Examples below use <strong>32 validation frames per source</strong>, not full validation. Here “recall at score 0.5” follows the report's <code>score05</code> field.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Checkpoint / source</th>
+<th>Postprocess</th>
+<th>AP50:95</th>
+<th>Recall at 0.50</th>
+<th>FP/frame at 0.50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>original_control / ChimpACT</td>
+<td>native</td>
+<td>43.57</td>
+<td>71.43</td>
+<td>0.688</td>
+</tr>
+<tr>
+<td>original_control / ChimpACT</td>
+<td>linear</td>
+<td>44.20</td>
+<td>71.43</td>
+<td>0.688</td>
+</tr>
+<tr>
+<td>original_control / PanAf</td>
+<td>native</td>
+<td>42.49</td>
+<td>70.15</td>
+<td>0.125</td>
+</tr>
+<tr>
+<td>original_control / PanAf</td>
+<td>linear</td>
+<td>42.77</td>
+<td>70.15</td>
+<td>0.125</td>
+</tr>
+<tr>
+<td>ranking / ChimpACT</td>
+<td>native</td>
+<td>43.73</td>
+<td>70.48</td>
+<td>0.812</td>
+</tr>
+<tr>
+<td>ranking / ChimpACT</td>
+<td>linear</td>
+<td>44.45</td>
+<td>70.48</td>
+<td>0.812</td>
+</tr>
+<tr>
+<td>ranking / PanAf</td>
+<td>native</td>
+<td>42.87</td>
+<td>73.13</td>
+<td>0.125</td>
+</tr>
+<tr>
+<td>ranking / PanAf</td>
+<td>linear</td>
+<td>43.61</td>
+<td>73.13</td>
+<td>0.125</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decision.</strong> Do not assume a stronger version of the same ranking loss will fix the bottleneck. Broader pair coverage, candidate/refinement robustness, or domain augmentation are separate hypotheses. Soft-NMS was already replayed with the ranking checkpoint on this sample; a <strong>full-validation evaluation of Soft-NMS with the final augmentation model</strong> was not established here. The direction moved toward data efficiency and realistic augmentation rather than longer training with an unverified mechanism.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_experiment_rankingloss.ipynb">mobilenet_experiment_rankingloss</a>; <a href="evidence/e20_condition_metrics.csv">e20_condition_metrics</a>; <a href="evidence/e20_matching_sensitivity.csv">e20_matching_sensitivity</a>; <a href="evidence/e20_postprocessing_replay.csv">e20_postprocessing_replay</a>.</p>
+<p><a id="e21"></a></p>
+<h2>E21 Training frame redundancy inventory</h2>
+<p><strong>Purpose and hypothesis.</strong> Check whether many adjacent training frames offer little additional information, so a smaller per-epoch budget could preserve performance. Build an inexpensive training-only appearance/geometry inventory with temporal locality; no detector inference or optimization.</p>
+<p><strong>Metrics and why.</strong> Inventory coverage, similarity-gate sensitivity, visual retained/omitted checks and preparation cost decide whether a budget experiment is plausible. Similarity percentages are not model-performance measurements or certificates that frames can be discarded safely.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Candidate redundancy gate</th>
+<th>ChimpACT</th>
+<th>PanAf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strict</td>
+<td>14.8%</td>
+<td>30.7%</td>
+</tr>
+<tr>
+<td>Balanced</td>
+<td>28.0%</td>
+<td>38.8%</td>
+</tr>
+<tr>
+<td>Exploratory</td>
+<td>38.8%</td>
+<td>43.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> The inventory covered <strong>20,326 frames, 137 components and 364 clips</strong>. CPU image-feature extraction took about <strong>3.4 minutes</strong>, with the complete core inventory about <strong>19.3 minutes</strong>. Fourteen visual checks still showed changes in heads/limbs among similar frames. This supported a controlled trial, not permanent deletion.</p>
+<p>Compare reduced-budget random and informed sampling under shared quotas, refresh selection over epochs, and include preparation/selection time in cost reporting. Account for the sources' different annotation cadence rather than choosing frames solely from video duration or raw frame count.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_training_redundancy_inventory.ipynb">mobilenet_training_redundancy_inventory</a>; <a href="evidence/e21_inventory_decision.json">e21_inventory_decision</a>.</p>
+<p><a id="e22"></a></p>
+<h2>E22 Reduced budget random versus informed sampling</h2>
+<p><strong>Purpose and hypothesis.</strong> Determine whether informed frame selection preserves more performance than random selection at the same reduced update budget. Both new arms kept common source/recording/condition/size/edge quotas. Informed selection combined fresh strict visual groups with exploration; selection refreshed each epoch.</p>
+<p><strong>Metrics and why.</strong> AP per source, AR and the predeclared ChimpACT safeguard assess retained performance. Updates, presentations and frame/component coverage establish the actual budget. The full-budget run is a historical reference; the strongest direct comparison is informed versus random.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Selected checkpoint</th>
+<th>Macro AP50:95</th>
+<th>ChimpACT AP</th>
+<th>PanAf AP</th>
+<th>AR100</th>
+<th>Selected epoch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>historical_control</td>
+<td>46.11</td>
+<td>38.55</td>
+<td>53.66</td>
+<td>54.18</td>
+<td>20</td>
+</tr>
+<tr>
+<td>budget_random</td>
+<td>44.40</td>
+<td>35.71</td>
+<td>53.09</td>
+<td>52.75</td>
+<td>18</td>
+</tr>
+<tr>
+<td>budget_informed</td>
+<td>45.76</td>
+<td>37.58</td>
+<td>53.93</td>
+<td>54.06</td>
+<td>13</td>
+</tr>
+</tbody>
+</table></div>
+<p>All runs completed 25 epochs. Full budget used <strong>15,264 presentations / 954 updates per epoch</strong>, versus <strong>11,440 / 715</strong> in each reduced arm: <strong>23,850 → 17,875 updates</strong>, about <strong>25.1% fewer</strong>. Full validation still ran every epoch, so total time should not be expected to fall by 25% automatically.</p>
+<p><strong>Finding and decision.</strong> Informed selection improved AP <strong>+1.36 points versus random</strong> and was <strong>−0.35 versus the full reference</strong>. However ChimpACT remained <strong>−0.97 points</strong>, exceeding the predeclared maximum tolerated 0.50-point drop. It recovered much of random sampling's loss but did not meet the full acceptance condition. AP75 improved <strong>+1.02 points</strong> against the historical control while AP50:95 remained lower; this is another reason not to cherry-pick one IoU metric.</p>
+<p>All 16 ChimpACT and 121 PanAf training components were seen in every arm. Informed sampling left just two ChimpACT frame IDs unseen across the completed run; fewer repeated presentations, rather than wholesale omission of videos, drove most of the exposure reduction. Fewer updates also change how much optimization occurs before epoch-based learning-rate changes, so this does not isolate frame content from schedule/update volume. Treat it as a partial result, not statistical equivalence or a demonstrated fix for generalisation.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_experiment_budget.ipynb">mobilenet_experiment_budget</a>; <a href="evidence/e22_budget_accuracy.csv">e22_budget_accuracy</a>; <a href="evidence/e22_budget_exposure.csv">e22_budget_exposure</a>.</p>
+<p><a id="e23"></a></p>
+<h2>E23 Why the informed budget run was not faster in elapsed work time</h2>
+<p><strong>Purpose and hypothesis.</strong> Investigate why fewer draws appeared to take almost as long as the full run. Audit saved update counts, selection cost, validation shards, CPU scoring and disposable matched timing probes, without changing production weights.</p>
+<p><strong>Metrics and why.</strong> Separate compute volume, seconds/update, validation cost, selection overhead and recorded active work from calendar time. Otherwise a machine slowdown can be misdiagnosed as a poor sampling algorithm.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>25-epoch run</th>
+<th>Recorded training hours</th>
+<th>Recorded validation hours</th>
+<th>Combined work hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historical full budget</td>
+<td>4.95</td>
+<td>3.64</td>
+<td>8.60</td>
+</tr>
+<tr>
+<td>Reduced random</td>
+<td>2.47</td>
+<td>1.74</td>
+<td>4.22</td>
+</tr>
+<tr>
+<td>Reduced informed</td>
+<td>4.97</td>
+<td>3.51</td>
+<td>8.48</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding and decision.</strong> The informed run genuinely used fewer updates. Its selection cost was only about <strong>9.54 seconds in total</strong>, versus 0.73 seconds for random. Its slow stretch showed roughly <strong>4.80×</strong> slower training, <strong>4.82×</strong> slower validation chunks and <strong>4.90×</strong> slower CPU-only scoring. Current matched probes were about <strong>0.372 seconds/update for both reduced arms</strong>, close to the historical fast rate of 0.373.</p>
+<p>The evidence supports a broad runtime/environment slowdown, not expensive informed selection as the crux. The precise trigger remained unresolved; screen-off, throttling or another program should not be asserted as the cause. Report actual work hours honestly, plus the update reduction and matched probe. Do not promise a 25% end-to-end speed-up from these logs. Recorded training/validation work excludes pauses; it is not total calendar duration.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_experiment_budget.ipynb">mobilenet_experiment_budget</a>; <a href="evidence/e23_budget_runtime.csv">e23_budget_runtime</a>; <a href="evidence/e23_timing_diagnosis.json">e23_timing_diagnosis</a>.</p>
+<p><a id="e24"></a></p>
+<h2>E24 Three domain specific augmentation runs</h2>
+<p><strong>Purpose and hypothesis.</strong> Improve deployment-relevant obstruction, lighting and chimp-overlap robustness without increasing the training budget. Three people used the same portable training notebook, original pretrained initialization, original sampler/native losses and 25 epochs with full validation each epoch. Runs used obstruction, lighting, or overlap plus appearance augmentation; the last included eight reviewed training-derived chimp cutouts.</p>
+<p><strong>Metrics and why.</strong> Report overall and source-specific AP, fixed-cutoff TP/FP/FN/precision/recall, real difficulty-specific performance, ordinary-case regression and actual augmentation exposure. Synthetic success alone cannot establish transfer. Use recording-level uncertainty and keep GPU/runtime differences separate from augmentation effects.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Macro AP50:95</th>
+<th>Change</th>
+<th>ChimpACT AP</th>
+<th>PanAf AP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>original_control</td>
+<td>46.11</td>
+<td>0.00</td>
+<td>38.55</td>
+<td>53.66</td>
+</tr>
+<tr>
+<td>obstruction</td>
+<td>45.61</td>
+<td>-0.49</td>
+<td>38.08</td>
+<td>53.15</td>
+</tr>
+<tr>
+<td>lighting</td>
+<td>46.14</td>
+<td>0.03</td>
+<td>38.19</td>
+<td>54.09</td>
+</tr>
+<tr>
+<td>chimp_overlap</td>
+<td>46.18</td>
+<td>0.07</td>
+<td>39.13</td>
+<td>53.23</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fixed-cutoff safeguards.</strong> The following counts are newly aggregated from the already saved per-frame cache, retaining <code>target=all</code> once per method/frame. Matching is at IoU 0.50 and confidence 0.50; no new model inference was required. The cache's matching differs by one PanAf TP from earlier reports, so compare <strong>within this table</strong>, not across evaluators.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Model / source</th>
+<th>TP / FP / FN</th>
+<th>Recall</th>
+<th>Precision</th>
+<th>FP/frame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>original_control / ChimpACT</td>
+<td>4,515 / 1,566 / 2,444</td>
+<td>64.88</td>
+<td>74.25</td>
+<td>0.824</td>
+</tr>
+<tr>
+<td>original_control / PanAf</td>
+<td>17,652 / 2,068 / 4,166</td>
+<td>80.91</td>
+<td>89.51</td>
+<td>0.103</td>
+</tr>
+<tr>
+<td>obstruction / ChimpACT</td>
+<td>4,451 / 1,653 / 2,508</td>
+<td>63.96</td>
+<td>72.92</td>
+<td>0.870</td>
+</tr>
+<tr>
+<td>obstruction / PanAf</td>
+<td>17,588 / 1,253 / 4,230</td>
+<td>80.61</td>
+<td>93.35</td>
+<td>0.062</td>
+</tr>
+<tr>
+<td>lighting / ChimpACT</td>
+<td>4,605 / 1,624 / 2,354</td>
+<td>66.17</td>
+<td>73.93</td>
+<td>0.855</td>
+</tr>
+<tr>
+<td>lighting / PanAf</td>
+<td>17,616 / 1,663 / 4,202</td>
+<td>80.74</td>
+<td>91.37</td>
+<td>0.083</td>
+</tr>
+<tr>
+<td>chimp_overlap / ChimpACT</td>
+<td>4,540 / 1,562 / 2,419</td>
+<td>65.24</td>
+<td>74.40</td>
+<td>0.822</td>
+</tr>
+<tr>
+<td>chimp_overlap / PanAf</td>
+<td>17,338 / 1,952 / 4,480</td>
+<td>79.47</td>
+<td>89.88</td>
+<td>0.097</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Finding.</strong> Obstruction lost <strong>0.49 overall AP points</strong>. It reduced pooled FPs from 3,634 to 2,906, but also lost TPs; on ChimpACT alone, FPs <strong>increased 1,566 → 1,653</strong> and TPs <strong>fell 4,515 → 4,451</strong>. A pooled FP reduction is not a zoo-domain win. Lighting was <strong>+0.03 AP points</strong> overall; ChimpACT recall rose 1.29 points with FPs rising 1,566 → 1,624. Overlap plus appearance was <strong>+0.07 AP points</strong> overall, improving ChimpACT AP by 0.58 while reducing PanAf AP by 0.43 and PanAf recall by 1.44 points. These models changed operating behavior; none established a clear overall AP improvement.</p>
+<p>PanAf dim-image frames showed a lighting AP gain of <strong>2.42 points</strong> across <strong>2,540 frames / 11 recordings</strong>, versus <strong>−1.41 points</strong> on 6,725 bright frames. The brightness proxy contained no ChimpACT dim cohort, so it cannot establish the same zoo-lighting benefit. Rectangle-overlap subsets are useful broad proxies, but physical overlap and heavy obstruction require the reviewed examples in E25.</p>
+<p><strong>Uncertainty.</strong> Saved paired recording-bootstrap intervals exist for recall, not a completed AP bootstrap. All-animal ChimpACT recall changes and 95% intervals were obstruction <strong>−0.92 [−1.82, +0.89]</strong>, lighting <strong>+1.29 [−0.31, +2.92]</strong>, and overlap <strong>+0.36 [−0.71, +1.04]</strong> points. They include zero and rely on only three validation components. They do not measure training-seed variation or prove equivalence.</p>
+<p><strong>Exposure and cost.</strong> Actual application was <strong>23.67%</strong> for obstruction, <strong>29.98%</strong> for lighting, and <strong>40.33% any augmentation</strong> in the overlap arm, including <strong>14.82% paste</strong> and <strong>29.99% appearance</strong> (categories overlap). All runs used <strong>381,600 presentations / 23,850 updates</strong>; selected epochs were obstruction 17, lighting 20, overlap 20. The RTX 3060, desktop 4060 and laptop 4060 runs cannot supply a controlled augmentation-speed ranking.</p>
+<p><strong>Decision.</strong> Retain overlap plus appearance as a demonstrated domain-focused variant, with its source trade-off, rather than label it the statistically superior detector. Report lighting's conditional benefit and obstruction's mixed result. Decide final deployment by the intended environment and FP/recall/latency requirements; keep the control visible. The combined overlap/appearance arm cannot attribute effects uniquely to copy-paste.</p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_augmentation.ipynb">mobilenet_augmentation</a>; <a href="../../notebooks/mobilenet_augmentation_comparison.ipynb">mobilenet_augmentation_comparison</a>; <a href="evidence/e24_augmentation_ap.csv">e24_augmentation_ap</a>; <a href="evidence/e24_derived_counts.csv">e24_derived_counts</a>; <a href="evidence/e24_recall_uncertainty.csv">e24_recall_uncertainty</a>; <a href="evidence/e24_run_audit.csv">e24_run_audit</a>; <a href="evidence/e24_actual_augmentation.csv">e24_actual_augmentation</a>; <a href="evidence/e24_lighting_proxy.csv">e24_lighting_proxy</a>; <a href="evidence/e24_training_times.csv">e24_training_times</a>.</p>
+<p><a id="e25"></a></p>
+<h2>E25 Real versus synthetic difficult case evaluation</h2>
+<p><strong>Purpose and hypothesis.</strong> Check whether each augmentation learned real difficult cases, rather than only recognizable pasted donors or synthetic artifacts. Freeze reviewed panels before this new four-model inference; preserve native ground truth. Count affected original animals separately from all-frame AP and donor detections.</p>
+<p><strong>Metrics and why.</strong> Target hit counts directly answer whether the obscured/dim/overlapping original chimp was recovered. Whole-frame AP measures the complete frame and must not be called AP for only those affected targets. IoU 0.75 checks tighter geometry; ordinary examples and FPs are regression safeguards.</p>
+<p>Counts below require confidence ≥0.50 and one-to-one IoU ≥0.50. Each row compares the intended augmentation model with the control on the same panel.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Augmentation</th>
+<th>Real affected animals detected</th>
+<th>Real whole-frame AP50:95</th>
+<th>Synthetic original animals detected</th>
+<th>Synthetic whole-frame AP50:95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>obstruction</td>
+<td>7 → 9 / 20</td>
+<td>41.58 → 42.26 (+0.67)</td>
+<td>34 → 38 / 40</td>
+<td>59.01 → 69.71 (+10.70)</td>
+</tr>
+<tr>
+<td>lighting</td>
+<td>7 → 9 / 16</td>
+<td>36.70 → 41.51 (+4.81)</td>
+<td>34 → 35 / 41</td>
+<td>58.76 → 59.47 (+0.71)</td>
+</tr>
+<tr>
+<td>chimp_overlap</td>
+<td>15 → 16 / 31</td>
+<td>31.95 → 33.60 (+1.65)</td>
+<td>31 → 35 / 39</td>
+<td>28.35 → 53.19 (+24.84)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Real panels contained <strong>18 obstruction frames / 20 affected animals</strong>, <strong>11 lighting frames / 16 animals</strong>, and <strong>17 overlap frames / 31 animals</strong>. They were selected reviewed panels spanning seven recording components per difficulty, not a representative prevalence estimate. The difficulty review was an assistant visual assessment, not independent new expert annotation; some cases mix obstruction, truncation and other difficulties.</p>
+<p><strong>Finding and decision.</strong> Each intended model recovered a few more real affected animals at IoU 0.50. These are concrete targeted examples, not evidence that normal performance was preserved or all severe cases were fixed. Real overlap recovery at IoU 0.75 remained <strong>4/31 → 4/31</strong>. A reviewed ordinary example regressed <strong>4/4 → 3/4</strong> at IoU 0.50 and <strong>2/4 → 1/4</strong> at IoU 0.75.</p>
+<p>Synthetic overlap showed a large whole-frame AP gain, but donor detections rose <strong>2/39 → 33/39</strong>. Donors accounted for 31 of the 35 net extra matched animals, while affected original hosts improved only <strong>31/39 → 35/39</strong>. This is a count decomposition, not a decomposition of AP. It is misleading to present the +24.84 synthetic AP points as a solved real overlap problem.</p>
+<p>Use the real annotated examples as illustrations alongside counts and full-validation safeguards. Do not assign a frame-level FP count separately to every target and sum it repeatedly. Larger representative difficulty cohorts and a final untouched evaluation remain future evidence needs, rather than completed successes.</p>
+<p><img src="evidence/e25_visual_examples.png" alt="Selected real examples with fixed display thresholds; illustrations rather than a representative sample" /></p>
+<p><strong>Evidence:</strong> <a href="../../notebooks/mobilenet_augmentation_comparison.ipynb">mobilenet_augmentation_comparison</a>; <a href="evidence/e25_real_synthetic.csv">e25_real_synthetic</a>; <a href="evidence/e25_visual_examples.png">e25_visual_examples</a>.</p>
+<p><a id="readme"></a></p>
+<h2>What to carry into the README</h2>
+<p>Use a few stages in the main narrative and keep the detailed experiment table linked as supporting evidence:</p>
+<ol>
+<li><strong>Establish the detector bottleneck.</strong> E04's 56.10% validation recall and the ground-truth-box tracking comparison motivated a detector/tracker reassessment. State the early split and cutoff.</li>
+<li><strong>Choose a stronger supervised detector.</strong> E05 favored RF-DETR Small; ByteTrack improved association with an FP/MOTA trade-off. E06/E07 demonstrated coverage gains from fuller training and higher resolution, with added FPs and runtime.</li>
+<li><strong>Build a valid multi-source benchmark.</strong> E08/E09 repaired task views and split provenance, reset the baseline where the old model had seen new validation frames, and exposed a source-specific fit gap. Treat this as a new benchmark stage.</li>
+<li><strong>Reassess accuracy and efficiency.</strong> E10/E12 quantified compute options. RF-DETR remained the AP leader; Faster R-CNN MobileNetV3-Large FPN became the efficient diagnostic and experimental path. State both facts.</li>
+<li><strong>Diagnose and test the bottlenecks.</strong> E13–E20 showed that candidate absence, score ordering and suppression are distinct. Soft-NMS improved AP but had cutoff-dependent FP costs; the frozen head, quality classification, balanced sampling and ranking loss did not establish reliable general improvements. Negative results helped reject simple fixes.</li>
+<li><strong>Test a smaller training budget.</strong> E21–E23 showed informative selection beat random at the same reduced budget, but missed the ChimpACT safeguard. Separate update savings from runtime instability.</li>
+<li><strong>Test domain-specific robustness.</strong> E24/E25 showed small, inspectable real-case gains and strong synthetic gains in some conditions, with overall and source trade-offs. Avoid claiming the deployed augmentation variant is a proven universal winner.</li>
+</ol>
+<h3>Suggested result wording</h3>
+<p>“We evaluated interventions against the specific problem they targeted. Alongside AP50:95, we used operating recall, false positives, precision, association metrics, recording-level generalisation checks and measured compute cost. Improvements were conditional: higher resolution improved coverage with more false positives and latency; Soft-NMS improved AP but its low-cutoff recall gain added many unmatched detections. Informed sampling recovered much of the performance lost by reduced random sampling, while domain augmentation improved selected real difficult cases without a clear overall AP gain. These findings guided model and deployment choices rather than supporting a claim of continuous accuracy improvement.”</p>
+<h3>Claims to avoid</h3>
+<ul>
+<li>“All experiments improved the detector” or one continuous AP progression across changed datasets.</li>
+<li>“We solved overfitting” from a tiny AP change, AR gain or missing historical validation-loss curve.</li>
+<li>“Soft-NMS gives free recall” without its cutoff, FP/precision and latency evidence.</li>
+<li>“RF-DETR was worse than MobileNet” when the switch prioritized efficiency and investigation.</li>
+<li>“25% fewer draws saved 25% wall time” or cross-GPU augmentation hours prove a method is faster.</li>
+<li>“Augmentation improved overlap by 24.84 AP points” without identifying the synthetic panel, donor contribution and real overlap result.</li>
+<li>“No regression” or “equivalent performance” from a single seed or an interval that includes zero.</li>
+</ul>
+<h2>Evidence gaps that matter for a final result</h2>
+<p>These are follow-up evidence priorities, not a request to rerun every experiment before documenting the project.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Missing or limited evidence</th>
+<th>Why it matters and a bounded next check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High</td>
+<td>Final deployed detector/postprocessor operating policy</td>
+<td>Compare candidate final models at the deployment cutoff and matched FP budgets on a locked development pool. Include TP/FP/FN, precision, recall and same-machine latency; then evaluate the chosen policy on a reserved holdout.</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Soft-NMS with final augmentation model on complete validation</td>
+<td>E14's full result belongs to control weights; E20's later replay is sampled ranking data. Reuse cached candidates where available, measure FP/recall and runtime, and do not transfer the control's AP gain automatically.</td>
+</tr>
+<tr>
+<td>High</td>
+<td>FP categories and tracking effects</td>
+<td>Visually review a recording-stratified sample of extra unmatched predictions: duplicate chimps, background and localization errors. Quantify downstream false tracks and ID errors at fixed tracker settings. The current FP totals do not identify those categories.</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Representative real difficulty cohorts</td>
+<td>The selected real panels show mechanisms, not difficulty prevalence. Build a fixed reviewed validation inventory, include ordinary cases and source/recording denominators, and keep any genuinely independent final set untouched.</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>AP uncertainty and repeat-training variability</td>
+<td>Paired recording-bootstrap recall is available for augmentation; a completed AP bootstrap and multiple independent training seeds are not. These would help assess small changes. Do not label current 0.03–0.07 AP gains significant.</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Controlled runtime comparison</td>
+<td>Normalize hardware, precision, image size, batch and warm-up. Record training, validation, selection and preparation separately. The budget anomaly and cross-GPU augmentation logs do not support a clean total-time ranking.</td>
+</tr>
+<tr>
+<td>Historical boundary</td>
+<td>E04 AP and original epoch-wise validation loss</td>
+<td>They were not saved. Clearly report the metrics that exist. Re-evaluating a saved checkpoint can add present-day AP, but cannot reconstruct historical per-epoch validation loss or turn it into a pre-existing baseline.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>A compact template for each README experiment</h2>
+<p><strong>Problem and hypothesis:</strong> what failure or cost was targeted? <strong>Change and controls:</strong> what changed, and what initialization/data/selection policy stayed shared? <strong>Primary metric and population:</strong> AP, operating recall, association or time, with source and frame/recording counts. <strong>Safeguards:</strong> FP/precision, ordinary cases, source trade-offs, memory and latency as appropriate. <strong>Measured result:</strong> before → after and the correct unit. <strong>Decision:</strong> accept, retain as conditional option, reject, or investigate further. <strong>Limit:</strong> single seed, historical comparator, selected cases, incomplete labels or changed protocol where it affects interpretation. <strong>Evidence:</strong> notebook section and saved report.</p>
+<h2>Source and calculation notes</h2>
+<p>The companion <code>source_manifest.json</code> records original paths and SHA-256 hashes. Small primary reports are copied into <code>evidence/</code> so the key tables remain inspectable if ignored working caches are absent. The complete current saved-output extraction is <code>notebook_evidence.json</code>; compact baseline/external excerpts are in <code>evidence/saved_output_excerpts.json</code>. All 14 reviewed notebook hashes matched the prior journey audit at review time; this review adds metric selection and trade-off analysis rather than treating old narrative conclusions as new measurements.</p>
+<p>New calculations are restricted to arithmetic on saved evidence: throughput/time ratios, source sums, AP deltas, the Soft-NMS plot, and augmentation fixed-cutoff aggregation. For the last, the source was <code>notebooks/work2/aug_compare/9bb01cde4d41/frame_detection_counts.csv</code>, filtered to <code>target=all</code> exactly once per method/sample ID; sums use <code>hit50</code>, <code>hit75</code> and <code>unmatched_predictions</code>. The original large cache is not duplicated. The derived CSV and its recipe are retained. No new bootstrap, training or detector forward pass was run for this review.</p>
+<p>Small numerical discrepancies across older reports reflect their evaluators and matching implementations. For example, the historical PanAf control count is 17,653 TPs in the external/Soft-NMS report and 17,652 in the augmentation cache. Keep each comparison within its own evaluator instead of mixing its counts. The same care applies to standalone versus later seven-recipe RF-DETR AP.</p>
+<h3>Evidence index</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Original project path</th>
+<th>Retained report</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e05_tracking</td>
+<td><code>notebooks/work/chimp_detector_tracker_comparison_artifacts/pilot_10ep/metrics/validation_nine_combinations.csv</code></td>
+<td><a href="evidence/e05_tracking.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e06_full_training</td>
+<td><code>notebooks/work/chimp_rfdetr_tuning_artifacts/full_baseline_v1/metrics/full_validation_detector_comparison.csv</code></td>
+<td><a href="evidence/e06_full_training.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e07_resolution</td>
+<td><code>notebooks/work/chimp_rfdetr_tuning_artifacts/resolution640_v1/metrics/resolution_comparison.csv</code></td>
+<td><a href="evidence/e07_resolution.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e08_v3_dataset</td>
+<td><code>data/chimp_merge_v3/README.md</code></td>
+<td><a href="evidence/e08_v3_dataset.md">Open evidence</a></td>
+</tr>
+<tr>
+<td>e08_merge_design</td>
+<td><code>docs/primate_merge_design/README.md</code></td>
+<td><a href="evidence/e08_merge_design.md">Open evidence</a></td>
+</tr>
+<tr>
+<td>e09_merged_rf</td>
+<td><code>notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/metrics/validation_detectors.csv</code></td>
+<td><a href="evidence/e09_merged_rf.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e09_rf_gap</td>
+<td><code>notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/diagnostics/fit_gap/0bc45b1a73015ece/gaps.csv</code></td>
+<td><a href="evidence/e09_rf_gap.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e10_batch_probe</td>
+<td><code>notebooks/work/chimp_rfdetr_merged_training_artifacts/local_batch_probe_v2/report.json</code></td>
+<td><a href="evidence/e10_batch_probe.json">Open evidence</a></td>
+</tr>
+<tr>
+<td>e10_freezing</td>
+<td><code>notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/diagnostics/freeze_speed/1606b91073d99efb/trial_summary.csv</code></td>
+<td><a href="evidence/e10_freezing.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e10_cloud_projection</td>
+<td><code>notebooks/work/chimp_rfdetr_merged_training_artifacts/runpod_downloads/local_vs_runpod_estimate.json</code></td>
+<td><a href="evidence/e10_cloud_projection.json">Open evidence</a></td>
+</tr>
+<tr>
+<td>e10_cloud_verification</td>
+<td><code>notebooks/work/chimp_rfdetr_merged_training_artifacts/runpod_downloads/smoke_speed_backup_verification.json</code></td>
+<td><a href="evidence/e10_cloud_verification.json">Open evidence</a></td>
+</tr>
+<tr>
+<td>e11_context_crop</td>
+<td><code>notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_contextcrop20_v1/metrics/validation_detectors.csv</code></td>
+<td><a href="evidence/e11_context_crop.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e12_seven_detectors</td>
+<td><code>notebooks/work/detector_model_comparison_artifacts/seven_models_512_v1/compatible_analysis_v1/78fe7681766b/comparison.csv</code></td>
+<td><a href="evidence/e12_seven_detectors.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e12_operating_points</td>
+<td><code>notebooks/work/detector_model_comparison_artifacts/seven_models_512_v1/compatible_analysis_v1/78fe7681766b/operating_points.csv</code></td>
+<td><a href="evidence/e12_operating_points.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e14_e15_full_validation</td>
+<td><code>notebooks/work/detector_box_quality_head_artifacts/frozen_mobile_quality_v1/runs/873efbdbe52c5688/evaluation/full_validation_e116f4838cc9/comparison.csv</code></td>
+<td><a href="evidence/e14_e15_full_validation.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e14_confidence_sweep</td>
+<td><code>notebooks/work/detector_box_quality_head_artifacts/frozen_mobile_quality_v1/runs/873efbdbe52c5688/evaluation/full_validation_e116f4838cc9/confidence_sweep_by_source.csv</code></td>
+<td><a href="evidence/e14_confidence_sweep.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e15_matched_fp</td>
+<td><code>notebooks/work/detector_box_quality_head_artifacts/frozen_mobile_quality_v1/runs/873efbdbe52c5688/evaluation/full_validation_e116f4838cc9/matched_FP_operating_points.csv</code></td>
+<td><a href="evidence/e15_matched_fp.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e15_head_latency</td>
+<td><code>notebooks/work/detector_box_quality_head_artifacts/frozen_mobile_quality_v1/runs/873efbdbe52c5688/latency/c5f2fb6f6ea2/summary.csv</code></td>
+<td><a href="evidence/e15_head_latency.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e12_control_provenance</td>
+<td><code>notebooks/work/detector_box_quality_head_artifacts/frozen_mobile_quality_v1/runs/873efbdbe52c5688/provenance.json</code></td>
+<td><a href="evidence/e12_control_provenance.json">Open evidence</a></td>
+</tr>
+<tr>
+<td>e16_quality_ce</td>
+<td><code>notebooks/work/mobilenet_boxquality_artifacts/quality_loss_epoch0_seed42_v1/runs/850a0270ef9e423c/ranking_investigation/615f6ba6f2b45424/full_validation_AP.csv</code></td>
+<td><a href="evidence/e16_quality_ce.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e17_recording_gaps</td>
+<td><code>notebooks/work/mobilenet_external_evaluation_artifacts/control_epoch20_reviewed_v1/runs/ee1710cbcf7ce1f1/recording_gap_check/21a6694df68454a3/gaps.csv</code></td>
+<td><a href="evidence/e17_recording_gaps.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e18_sampling_oracle</td>
+<td><code>notebooks/work/mobilenet_experiment_sampling_artifacts/recording_balance_seed42_v1/pilot/runs/9aff61c73fec5e73/sampling_postmortem/9db552e55f40b1eb/oracle_nms_summary.csv</code></td>
+<td><a href="evidence/e18_sampling_oracle.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e19_ranking</td>
+<td><code>notebooks/work/mobilenet_experiment_rankingloss_artifacts/ranking_seed42_v1/runs/8d5fedbadbdcd1ae/reports/full_validation/comparison.csv</code></td>
+<td><a href="evidence/e19_ranking.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e20_postprocessing_replay</td>
+<td><code>notebooks/work/mobilenet_experiment_rankingloss_artifacts/ranking_seed42_v1/runs/8d5fedbadbdcd1ae/reports/ranking_pipeline_audit/3cd4f3993d6172ea/postprocessing_replay.csv</code></td>
+<td><a href="evidence/e20_postprocessing_replay.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e20_condition_metrics</td>
+<td><code>notebooks/work/mobilenet_experiment_rankingloss_artifacts/ranking_seed42_v1/runs/8d5fedbadbdcd1ae/reports/condition_comparison/c3109afc1744eff9/metrics.csv</code></td>
+<td><a href="evidence/e20_condition_metrics.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e20_matching_sensitivity</td>
+<td><code>notebooks/work/mobilenet_experiment_rankingloss_artifacts/ranking_seed42_v1/runs/8d5fedbadbdcd1ae/reports/condition_comparison/c3109afc1744eff9/matching_sensitivity.csv</code></td>
+<td><a href="evidence/e20_matching_sensitivity.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e21_inventory_decision</td>
+<td><code>notebooks/video_pipeline/mobilenet_redundancy_decision.json</code></td>
+<td><a href="evidence/e21_inventory_decision.json">Open evidence</a></td>
+</tr>
+<tr>
+<td>e22_budget_accuracy</td>
+<td><code>notebooks/work/mobilenet_experiment_budget_artifacts/budget75_seed42_v1/runs/51632351877d7e70/reports/completed_budget_analysis/3cbde4459ef7a6fb/selected_checkpoint_metrics.csv</code></td>
+<td><a href="evidence/e22_budget_accuracy.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e22_budget_exposure</td>
+<td><code>notebooks/work/mobilenet_experiment_budget_artifacts/budget75_seed42_v1/runs/51632351877d7e70/reports/completed_budget_analysis/3cbde4459ef7a6fb/exposure_summary.csv</code></td>
+<td><a href="evidence/e22_budget_exposure.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e23_budget_runtime</td>
+<td><code>notebooks/work/mobilenet_experiment_budget_artifacts/budget75_seed42_v1/runs/51632351877d7e70/reports/completed_budget_analysis/3cbde4459ef7a6fb/actual_runtime.csv</code></td>
+<td><a href="evidence/e23_budget_runtime.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e23_timing_diagnosis</td>
+<td><code>notebooks/work/mobilenet_experiment_budget_artifacts/budget75_seed42_v1/runs/51632351877d7e70/reports/timing_diagnosis/b97e259785dd83c7/conclusions.json</code></td>
+<td><a href="evidence/e23_timing_diagnosis.json">Open evidence</a></td>
+</tr>
+<tr>
+<td>e24_augmentation_ap</td>
+<td><code>notebooks/work2/aug_compare/9bb01cde4d41/overall_metrics.csv</code></td>
+<td><a href="evidence/e24_augmentation_ap.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e24_run_audit</td>
+<td><code>notebooks/work2/aug_compare/9bb01cde4d41/run_audit.csv</code></td>
+<td><a href="evidence/e24_run_audit.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e24_actual_augmentation</td>
+<td><code>notebooks/work2/aug_compare/9bb01cde4d41/augmentation_exposure.csv</code></td>
+<td><a href="evidence/e24_actual_augmentation.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e24_lighting_proxy</td>
+<td><code>notebooks/work2/aug_compare/9bb01cde4d41/lighting_proxy_metrics.csv</code></td>
+<td><a href="evidence/e24_lighting_proxy.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e24_recall_uncertainty</td>
+<td><code>notebooks/work2/aug_compare/9bb01cde4d41/target_recall.csv</code></td>
+<td><a href="evidence/e24_recall_uncertainty.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e24_training_times</td>
+<td><code>notebooks/work2/aug_compare/9bb01cde4d41/timing.csv</code></td>
+<td><a href="evidence/e24_training_times.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e24_derived_counts</td>
+<td><code>docs/detector_metrics_review/augmentation_operating_points.csv</code></td>
+<td><a href="evidence/e24_derived_counts.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e25_real_synthetic</td>
+<td><code>notebooks/work2/aug_test/aba6c64a63/requested_table.csv</code></td>
+<td><a href="evidence/e25_real_synthetic.csv">Open evidence</a></td>
+</tr>
+<tr>
+<td>e25_visual_examples</td>
+<td><code>notebooks/work2/aug_test/aba6c64a63/documentation/compact_real_case_evidence.png</code></td>
+<td><a href="evidence/e25_visual_examples.png">Open evidence</a></td>
+</tr>
+</tbody>
+</table></div>
+</main></body></html>

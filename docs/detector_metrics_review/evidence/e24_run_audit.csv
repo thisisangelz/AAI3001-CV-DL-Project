@@ -1,0 +1,4 @@
+method,selected_epoch,completed_epochs,frames,presentations,updates,gpu,checksum_and_GT,run_folder
+obstruction,17,25,22044,381600,23850,NVIDIA GeForce RTX 3060,verified,C:\Users\tzhik\OneDrive\Documents\SIT\Y2T1\AAI3001 Computer Vision and Deep Learning\CVDL_Assignment\AAI3001-CV-DL-Project\notebooks\work2\chimp_aug\obstruction\runs\51d0468809c45871
+lighting,20,25,22044,381600,23850,NVIDIA GeForce RTX 4060,verified,C:\Users\tzhik\OneDrive\Documents\SIT\Y2T1\AAI3001 Computer Vision and Deep Learning\CVDL_Assignment\AAI3001-CV-DL-Project\notebooks\work2\chimp_aug\lighting\runs\ebf2b83b7f99a0e4
+chimp_overlap,20,25,22044,381600,23850,NVIDIA GeForce RTX 4060 Laptop GPU,verified,C:\Users\tzhik\OneDrive\Documents\SIT\Y2T1\AAI3001 Computer Vision and Deep Learning\CVDL_Assignment\AAI3001-CV-DL-Project\notebooks\work\mobilenet_augmentation_artifacts\overlap_appearance_seed42_v2\chimp_overlap\runs\879ac472a88ceee9

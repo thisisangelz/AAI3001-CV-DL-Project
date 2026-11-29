@@ -76,4 +76,4 @@ val or test are rare; their scores are reported but treated as anecdotal.
 - Primary metric: **macro-F1** over the 16 classes; also macro-F1 over the well-supported classes.
 - Secondary: balanced accuracy, per-class F1, confusion matrix, macro AP (comparison with older results).
 - Uncertainty: bootstrap over chimps (validation has only 3 recordings).
-- Everything is chosen on validation; test is used once at the end.
+- That was the original protocol intention. Later work used recording-based CV over pooled train/validation and examined test in several reporting stages. See [actual evaluation history](PROJECT_EVIDENCE.md); the project test is not never-inspected. The label rule is unchanged.

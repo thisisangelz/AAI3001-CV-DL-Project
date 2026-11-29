@@ -2,7 +2,7 @@
 
 Audit date: 11 November 2026 (Asia/Singapore). Scope: all 62 cells of `chimp_rfdetr_merged_training.ipynb`, the `video_pipeline` implementations reached by them, the frozen baseline configuration, and relevant defaults in the installed RF-DETR 1.11.2 package. Reading was static; no training, inference, export or notebook cell execution was used for this audit.
 
-Each entry identifies a distinct decision or a tightly coupled set of operations. Ordinary assignments, imports and plotting lines are accounted for in the cell coverage map in README.md. An alternative is a hypothesis or implementation possibility, not a promised improvement. The code usually establishes **what was chosen**, not the author's motivation; explanations of its effect below are analysis.
+Each entry identifies a distinct decision or a tightly coupled set of operations. Ordinary assignments, imports and plotting lines are accounted for in the cell coverage map in decision_audit.md. An alternative is a hypothesis or implementation possibility, not a promised improvement. The code usually establishes **what was chosen**, not the author's motivation; explanations of its effect below are analysis.
 
 Kinds: **Train** changes learning; **Data** changes inputs or supervision; **Architecture** changes the network; **Protocol** changes what is measured or selected; **Diagnostic** changes which evidence is inspected; **Engineering** primarily changes execution/cost; **Guard** protects correctness or comparison validity. Priority **A** means a useful near-term investigation, **B** means conditional on diagnosed failure, **C** means more involved or lower priority, and **Keep** means preserve for the current comparison. Related entries are not independent experiments.
 

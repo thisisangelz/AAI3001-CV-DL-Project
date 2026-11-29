@@ -52,4 +52,4 @@ failure of known related events crossing protected splits.
 Initial alignment/full-scene approvals remain false. No training or model test
 inference was performed. Before training, inspect decoded overlays/crop strips,
 record justified approvals, and rebuild. PanAf event/site claims require further
-metadata/screening. See the notebook and `inputs/README.md`.
+metadata/screening. See the notebook and `inputs/ANNOTATION_INPUTS.md`.
