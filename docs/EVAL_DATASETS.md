@@ -1,4 +1,7 @@
 
+
+> **Archive/reference boundary (29 November 2026):** Upstream dataset-evaluation reference. Its source-specific protocol is not the task-aware v3 merged detector or single-label classifier protocol. See the project evidence and reproduction guides before comparing scores. [Current project](../README.md) · [Reproduction](REPRODUCIBILITY.md) · [Exploration index](EXPLORATION_INDEX.md).
+
 # Primate Behavior Evaluation
 
 For most primate behavior datasets, there are currently no reference implementations for evaluation code available, which hinders community adaption. To mitigate this issue, we provide reference implementations for ChimpACT and PanAf500 in this repo.

@@ -1,5 +1,7 @@
 # PriVi
 
+> **Archive/reference boundary (29 November 2026):** Upstream/reference documentation, not this project's current application setup. Paths and commands refer to the upstream package layout. See the project README and reproduction guide for the integrated system. [Current project](../README.md) · [Reproduction](REPRODUCIBILITY.md) · [Exploration index](EXPLORATION_INDEX.md).
+
 [[Project page]](https://privi.eckerlab.org/) [[Paper]](https://arxiv.org/abs/2511.09675) [[Dataset]](https://doi.org/10.25625/YC3UQU)
 
 This is code for our CVPR 2026 paper [PriVi: Towards a General-Purpose Video Model for Primate Behavior in the Wild](https://arxiv.org/abs/2511.09675).

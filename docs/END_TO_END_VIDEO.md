@@ -1,5 +1,7 @@
 # End-to-end raw-video chimp inference
 
+> **Archive/reference boundary (29 November 2026):** Historical pose/object-fusion pipeline, not the current Canopy v3 architecture. The former `python -m privi.*` commands below describe the old layout and are not verified on this checkout. See the current application/reproduction guide instead. [Current project](../README.md) · [Reproduction](REPRODUCIBILITY.md) · [Exploration index](EXPLORATION_INDEX.md).
+
 The end-to-end baseline turns a raw video into anonymous chimp tracks, action
 predictions, object/social interaction tables, and an annotated MP4.
 

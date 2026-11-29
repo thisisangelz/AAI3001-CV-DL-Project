@@ -7,87 +7,76 @@ sdk: docker
 app_port: 7860
 ---
 
-# ChimpWatch on Hugging Face Spaces
+# Canopy on Hugging Face Docker Spaces
 
-This Docker Space serves the Canopy dashboard and FastAPI on the same URL. It uses Canopy's existing single-run queue, upload and playback routes, progress updates, and result viewer. The two dropdowns select a detector and classifier independently. The supported baseline combines the ChimpACT pose detector, calibrated IoU tracker, and the mean-pooled PriVi MLP classifier.
+**[Live demo](https://yanggss-cvdl.hf.space/).** Homepage/health/config returned HTTP 200 on 29 November 2026. Live detector IDs/names differ from this source registry: Fast, MobileNet 2, YOLO26n and RF-DETR Small. The team confirms MobileNet 2 is appearance-plus-overlap. This check did not run inference or establish binary identity. This directory packages hosting; it is not an exact manifest of the current live deployment. See the [project README](../../README.md) and [verification boundaries](../../docs/REPRODUCIBILITY.md).
 
-## 1. Prepare the Space folder
+## Current source configuration
 
-From the ChimpWatch Git checkout, on macOS or Linux:
+[models.json](models.json) enables four detectors: augmented ChimpACT pose baseline, Faster R-CNN MobileNet, YOLO26n and RF-DETR Small. They use the shared IoU tracker. It enables PriVi/logreg, fine-tuned VideoMAE-B, their equal-weight probability average, and MobileNet/logreg classifiers. Local `UI/models.json` enables fewer detectors.
 
-```sh
-bash deployment/space/stage.sh /tmp/chimpwatch-space
-```
+Classifier v3 takes one tracked chimp's 16-frame/0.8-second crop, predicts 16 behaviours, then smooths probabilities within each ID before choosing a label. Default smoothing is approximately ±4 seconds. It reduces flicker but worsened main-model test macro-F1; see [evidence](../../docs/PROJECT_EVIDENCE.md). It is not the old 23-class PriVi/MLP or pose/object fusion classifier. The current v3 entries do not use the old per-action threshold CSV.
 
-Choose a path that does not already exist. The bundle takes the dashboard and model adapter from the current checkout's `UI/` folder. It gets the matching Python inference helpers and calibration from the pinned `yc` commit `e7083e68dc5aa9f5a80f2673e561964349e0839c`. If the checkout lacks that commit, fetch `yc` first with `git fetch origin yc`. Staging applies the hosting patch only to the copied dashboard. It requires neither a branch merge nor a model download. Run the staging command again into a fresh directory after changing the overlay.
+Grounding DINO is not deployed, as confirmed by the team. The team identifies live MobileNet 2 as the overlap/appearance experiment; the generic source filename alone would not establish that. Record the deployed commit/registry and hashes, including which Fast baseline and RF-DETR recipe is loaded.
 
-## 2. Test locally on macOS
+## Prepare a fresh bundle
 
-With Docker running, build a Linux CPU image for the web smoke test. On Apple Silicon the command uses x86-64 emulation, which can make the build and inference slower.
+From the repository root on a compatible macOS/Linux shell:
 
 ```sh
-cd /tmp/chimpwatch-space
-docker build --platform linux/amd64 --build-arg TORCH_INDEX=https://download.pytorch.org/whl/cpu -t chimpwatch:cpu .
-docker run --rm --platform linux/amd64 -p 127.0.0.1:7860:7860 chimpwatch:cpu
+bash deployment/space/stage.sh /tmp/canopy-space
 ```
 
-Open `http://localhost:7860`. Check `/healthz` and `/api/config`. Upload a short H.264 MP4 and verify playback. Confirm that both the Detector and Classifier dropdowns appear. Each baseline component reports a configuration requirement until its checkpoint sources are set. The health check indicates that the web service is running.
+Choose a destination that does not exist. The script copies current UI/adapters/static assets and this deployment registry, retrieves supporting pipeline/PriVi code and legacy calibration from pinned `yc` commit `e7083e68dc5aa9f5a80f2673e561964349e0839c`, then applies `ui.patch` to the copy. The selected commit must be available locally. Staging is a mixed-provenance bundle, not a branch merge or a weight download. The old calibration is retained by staging for compatibility; v3 does not require it.
 
-For a checkpoint-free API test using an existing Python environment with the serving dependencies, PyTorch, and `httpx`, run these commands from the ChimpWatch checkout:
+Regenerate into a new destination after source changes. Do not assume an old ZIP or already deployed Space acquired the current cadence/smoothing automatically. Staging/Docker commands are prepared instructions; they were not exercised end to end in the 29 November README audit.
+
+## Test the web container locally
+
+With Docker available:
 
 ```sh
-PYTHONPATH=/tmp/chimpwatch-space/UI:/tmp/chimpwatch-space python -P deployment/space/test_space.py
-python -m unittest discover -s /tmp/chimpwatch-space/UI -p test_dashboard.py
+cd /tmp/canopy-space
+docker build --platform linux/amd64 --build-arg TORCH_INDEX=https://download.pytorch.org/whl/cpu -t canopy:cpu .
+docker run --rm --platform linux/amd64 -p 127.0.0.1:7860:7860 canopy:cpu
 ```
 
-## 3. Prepare the baseline checkpoints
+Open `http://localhost:7860`, `/healthz` and `/api/config`. The cloud patch adds `/healthz`; the ordinary local app does not have it. Health/config responses establish web/configuration behavior, not model compatibility or inference. CPU/Apple Silicon emulation may be slow. No checkpoint is required to open the UI; models remain unavailable until configured.
 
-Use an organization-owned private Hugging Face **model repository** and files from the team or an authorized upstream source. The existing loaders deserialize trusted PyTorch checkpoints. Give repository write access only to trusted team members.
+## Model assets
 
-| File in the model repository | Expected content |
+Use an authorised model repository. The [registry resolver](registry.py) requires a repository ID and a full 40-character commit revision, inherited from variables or specified per asset. Tokens are read from hosting secrets.
+
+| Registry filename | Required content |
 | --- | --- |
-| `chimpact_pose_stage1_augmented.pth` | Trained ChimpACT Keypoint R-CNN checkpoint, containing `model_state` and `num_keypoints: 16` |
-| `privi_original_with_epoch.pth` | PriVi ViT-L checkpoint with the `epoch` field expected by the vendored loader |
-| `mlp_head.pt` | Trained mean-pooled PriVi MLP head matching the bundled 23-action threshold CSV |
+| `chimpact_pose_stage1_augmented.pth` | Pose-trained detector format accepted by the historical pipeline |
+| `detectors/fasterrcnn_mobile_best.pt` | Two-class 512-pixel benchmark-format MobileNet detector; verify control/augmentation provenance |
+| `detectors/yolo26n_best.pt` | One-class 512-pixel benchmark-format YOLO26n |
+| `detectors/rfdetr_small_merged512_best.pth` | One-class 512-pixel RF-DETR checkpoint; verify training recipe |
+| `privi_original_with_epoch.pth` | Prepared PriVi backbone with metadata expected by its loader |
+| `classifiers/privi_logreg.pt` | Final 16-class PriVi logistic-regression head, refitted on the 19 development recordings |
+| `classifiers/videomae_b_finetuned_all.pt` | Final all-recordings VideoMAE weights, not a held-out-fold checkpoint |
+| `classifiers/mobilenet_v3_large_logreg.pt` | Final 16-class MobileNet behaviour head |
 
-If you already have the original encoder and need to add the `epoch` field, run the existing helper once from the staged bundle in your project Python environment. Keep the source and output outside the bundle.
+`TODO_VERIFY_ASSET_DOWNLOAD_LOCATION`: supply approved access information. Do not publish tokens, copy weights into Git or infer lineage from names. First use can download additional pretrained configuration/weights.
 
-```sh
-cd /tmp/chimpwatch-space
-python -c 'import sys; from notebooks.video_pipeline import prepare_privi_checkpoint; prepare_privi_checkpoint(*sys.argv[1:])' \
-  /path/to/privi_original.pth /path/to/privi_original_with_epoch.pth
-```
+## Configure and verify the Space
 
-Confirm you have permission to store a copy of the backbone. Upload the files using the model repository's upload interface or Hub CLI, then copy its full 40-character commit SHA. The bundled threshold CSV comes from the calibrated MLP baseline on `yc`. Include a separate threshold CSV for any head using different calibration. [Hub file downloads and revisions](https://huggingface.co/docs/huggingface_hub/guides/download)
+1. Create/configure the intended Docker Space and copy the staged bundle to its root.
+2. Set `CHIMPWATCH_MODEL_REPO` and `CHIMPWATCH_MODEL_REVISION`. Put read access credentials in the `HF_TOKEN` **secret**, not repository content. `CHIMPWATCH_DEVICE` can override both selected components' devices.
+3. Verify startup/config and a real short upload-to-export run. Record model IDs/hashes, settings, device, time, frame count, overlays and CSV; compare with a trusted local result if available.
+4. Keep the live URL and access requirements in the project README current. A configured-ready entry can still fail checkpoint compatibility/download at runtime.
 
-## 4. Configure a private Docker Space
+Defaults are full video, `tracking_stride: 1`, `frame_stride: 1`, `max_samples: null`. At 25 fps a fresh classifier anchor occurs every 0.04 seconds for each detected chimp; each still uses the temporal clip. `max_samples=30` now covers roughly 1.2 seconds, not the older stride-10 smoke test. Boxes are detected per frame; misses do not create interpolated boxes. Inference can be expensive and the centred smoothing uses future observations.
 
-1. Create a **private** Space with the Docker SDK and keep it on CPU Basic for the web smoke check. Access is shared among users authorized for the Space. This version shows a shared run list and stores uploads and results on the instance.
-2. Copy the staged files, including `.dockerignore` and this README, to the **root of the Space repository**. The Space builds the image for Linux. The default Docker build installs the CUDA 11.8 PyTorch wheels. They can also start on a CPU instance.
-3. In Space Settings, add Variables `CHIMPWATCH_MODEL_REPO=your-org/chimpwatch-weights` and `CHIMPWATCH_MODEL_REVISION=<full commit SHA>`. Add `HF_TOKEN` as a **Secret** with read access to that model repository. For the CPU web smoke check, these settings can be left unset.
-4. Check `/healthz` and `/api/config`, then test dashboard upload and playback. When approved to use paid hardware, select a GPU, set `CHIMPWATCH_DEVICE=cuda`, select the baseline in both dropdowns, and run one short clip. Check the resulting tracks and labels against the existing baseline output. Pause the Space or set its sleep timer after testing. GPU billing is for time the Space runs, including idle time. [Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker) · [GPU Spaces and billing](https://huggingface.co/docs/hub/spaces-gpus)
+The Docker upload limit defaults to 100 MB; local app default is 500 MB. The queue is a single in-process worker. Runtime/cache storage may be ephemeral; do not promise persistence across instance replacement or multi-user isolation. Document any live hardware/storage overrides. Updating settings does not retroactively extend old saved runs.
 
-The selected detector, encoder, and head download when a run starts. Subsequent jobs reuse the Hub disk cache and the process retains one CPU-resident PriVi backbone. The detector and backbone use the GPU in sequence. The first run can take longer. On ephemeral Space storage, caches, uploads, and results can disappear when the instance is replaced. The default upload limit is 100 MB. All four detector entries now analyse the full video with max_samples: null, tracking_stride: 1 and frame_stride: 1: detection/tracking and behaviour classification run on every frame. Each classifier still uses its normal temporal input clip. Boxes use actual frame-specific detections, with no position holding or interpolation; missing detections produce no box. The IoU missed-detection allowance remains tied to its original stride-10 calibration rather than the classifier cadence. Full-video, every-frame classification takes longer than the previous 30-sample smoke test. An explicit positive max_samples remains available for optional short tests. Regenerate the staged bundle and rebuild/redeploy after changing these files, then start a new analysis; previously saved runs are unchanged. Alternate registries must use the same settings if they are selected through CANOPY_MODELS or CHIMPWATCH_MODELS.
+## API and extension points
 
-## Model registry and API
+- `GET /healthz`: hosting startup only.
+- `GET /api/config`: independent detector/classifier entries and configured readiness.
+- `POST /api/videos`: video body with `X-Filename` header.
+- `POST /api/runs`: `video_id`, `detector_id`, `classifier_id`.
+- Poll `GET /api/runs/{id}`; retrieve `GET /api/runs/{id}/result` and the export route.
 
-Edit `deployment/space/models.json` before staging to persist changes. The registry has separate `detectors` and `classifiers` lists. Each component has an ID, adapter, settings, and artifact sources. The detector supplies the detector checkpoint. The classifier supplies the encoder, head, ordered class taxonomy, and matching calibration CSV.
-
-An artifact can be a local path (absolute or relative to `UI/`) or a Hub object with `filename` and optional `repo_id` and `revision`. Omitted Hub settings use the Space variables. Set `CANOPY_MODELS` to an alternate registry file, such as a locally mounted copy with local checkpoint paths. The staged app also accepts `CHIMPWATCH_MODELS` as a fallback. The alternate file must use the split detector/classifier format. Use a server-side `CHIMPWATCH_DEVICE` override to set the same device on both selected components.
-
-- `GET /healthz` checks startup. `GET /api/config` exposes separate detector and classifier lists and their readiness. Checkpoint access and compatibility are verified during the run.
-- `POST /api/videos` accepts a raw video body and an `X-Filename` header.
-- `POST /api/runs` accepts `{"video_id":"…","detector_id":"baseline","classifier_id":"baseline"}` and returns a job ID. Poll `GET /api/runs/{id}`, then get `GET /api/runs/{id}/result` when complete.
-- The classifier uses the `privi_mean` adapter. The existing mean-pooled PriVi adapter accepts the baseline-compatible linear or MLP head format. A different head needs its matching class order and threshold CSV. Other architectures need an inference adapter. Unfinished entries stay disabled.
-
-## Trained detector options
-
-The baseline ChimpACT detector and the PriVi classifier are still available. To enable the three additional detectors, include the following files in the same private model repository, then set the Space's `CHIMPWATCH_MODEL_REVISION` to the commit containing them.
-
-| Dropdown option | Path in the model repository |
-| --- | --- |
-| Faster R-CNN MobileNet | `detectors/fasterrcnn_mobile_best.pt` |
-| YOLO26n | `detectors/yolo26n_best.pt` |
-| RF-DETR Small | `detectors/rfdetr_small_merged512_best.pth` |
-
-The two benchmark checkpoints restore their saved model state and use the benchmark's 512-pixel preprocessing. The native RF-DETR loader restores the saved one-class configuration. All three send original-image boxes and scores to the existing IoU tracker and can be paired with **Baseline · PriVi + MLP**. Their confidence threshold starts at 0.50. Set a detector's `score_threshold` to the operating point chosen by the team after reviewing results. Use the same short clip to check each detector and the original baseline after deployment.
+The staged app accepts `CANOPY_MODELS` or `CHIMPWATCH_MODELS` for another registry. Local-path assets resolve relative to staged `UI/`; Hub dictionaries use `repo_id`, `revision` and `filename`. New architectures need matching inference adapters and taxonomy. Check [requirements-serving.txt](requirements-serving.txt) against the actual build rather than assuming the research environment is identical.

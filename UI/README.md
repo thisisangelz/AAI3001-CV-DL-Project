@@ -1,5 +1,7 @@
 # Canopy · Chimpanzee behaviour dashboard
 
+> **Verification boundary, 29 November 2026:** local/cloud registries differ. The local adapter imports `notebooks/predict_privi_raw_video.py`, absent here; detector/final-head assets must be supplied. The setup below is not a newly verified clean install/full inference. [Verification guide](../docs/REPRODUCIBILITY.md). The historical 24 November smoke run used an earlier baseline/cadence.
+
 A local-first video workspace with independent detector and classifier selection, video upload,
 frame-aligned boxes/IDs/actions, a clickable
 behaviour timeline, per-track statistics, CSV export and saved model runs.
@@ -24,7 +26,7 @@ requirements (the existing project environment already has these versions):
 Open **http://127.0.0.1:8000**. Stop the server with Ctrl+C.
 If the port is occupied, add `--port 8001`.
 This application uses a Python server; opening index.html directly will not connect
-uploads or analysis. No Node/npm build or internet connection is needed at runtime.
+uploads or analysis. No Node/npm build is needed. First use may download pretrained configs/weights; offline use requires cached assets.
 
 ## What works now
 
@@ -40,7 +42,7 @@ uploads or analysis. No Node/npm build or internet connection is needed at runti
 - Inspect an exact evidence frame, filter by chimp, toggle overlays, inspect
   sample-based statistics, and export the demo's statistics.
 - Select a detector and a classifier independently from two separate dropdowns.
-  The baseline entries are connected; Candidates A and B remain disabled placeholders.
+  Local configuration enables the pose baseline and four v3 classifiers; detector candidates remain disabled. Cloud configuration additionally enables three comparison detectors.
   Identification and track-ID display retain the existing behaviour. No skeleton
   output is required by the UI.
 - Real baseline inference, progress, saved runs, refresh recovery and CSV exports
@@ -94,6 +96,8 @@ most probable behaviour, and each observation also carries all 16 probabilities.
 used. The old PriVi + MLP classifier (23 classes, several labels at once) was trained before v3
 and is no longer listed; its `privi_mean` adapter is kept for older registries.
 
+The v3 runtime then smooths the 16 probabilities within each track before choosing a label: nominal `smoothing_seconds=8.4` means approximately ±4 seconds, including future observations. It may average across missing-detection gaps under a continuing ID. The CV table above describes component selection, not a smoothed application score. The saved smoothed test shows less flicker but lower macro-F1 for PriVi, VideoMAE and their combination; [results](../docs/PROJECT_EVIDENCE.md#latest-smoothing-evidence).
+
 The default local and deployment configurations analyse the **full video on every frame**:
 detection/tracking uses tracking_stride: 1, behaviour classification uses frame_stride: 1,
 and max_samples: null removes the sample cap. Omitting the cap also means unlimited analysis.
@@ -144,9 +148,9 @@ Sparse boxes are visible only on their exact observed source frames. Use the
 previous/next evidence buttons to inspect them. Missing boxes are not evidence
 that a chimp is absent. The original dataset is optional for the upload workspace.
 
-## Connect the final models
+## Extend the model configuration
 
-Only **two files** need model-specific edits:
+Registry and adapter edits are required; a new architecture may need its own inference helper as well:
 
 1. **models.json**: rename/add entries under `detectors` and `classifiers`, supply
    checkpoint paths for each component, set the

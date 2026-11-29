@@ -1,5 +1,7 @@
 # ChimpACT pose + object fusion baseline
 
+> **Archive/reference boundary (29 November 2026):** Historical joint pose/object/count/proximity exploration, not the current RGB classifier. Commands below assume the former root `privi` package and are not current application setup. Relocated scripts retain imports needing consolidation; their existence does not prove completed evaluation. [Current project](../README.md) · [Reproduction](REPRODUCIBILITY.md) · [Exploration index](EXPLORATION_INDEX.md).
+
 This baseline joins three signals at each annotated ChimpACT keyframe:
 
 1. **Chimp pose and track:** the 16 keypoints, bounding box, identity and

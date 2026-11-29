@@ -1,5 +1,7 @@
 # Guide to the two Colab notebooks: evaluation and prediction
 
+> **Archive/reference boundary (29 November 2026):** Historical guide to earlier Colab tooling. Its notebook paths, head, taxonomy, optional pacing/object/pose features and inability-to-resume statements are not current v3 application specifications. Some underlying notebooks are unhydrated LFS pointers; do not quote their old outputs as current accuracy. [Current project](../README.md) · [Reproduction](REPRODUCIBILITY.md) · [Exploration index](EXPLORATION_INDEX.md).
+
 This guide explains what the two notebooks do, how to run them, what they produce, and how to read the results. It is written so that someone who has not seen the code can follow it. Key terms are explained in Section 2, and you can come back to that section whenever a word is unfamiliar.
 
 ## 1. The two notebooks in one minute
