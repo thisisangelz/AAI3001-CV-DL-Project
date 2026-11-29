@@ -1500,6 +1500,21 @@ For every tracked chimp, the classifier looks at a **0.8-second clip of that chi
 
 ### 5.1 Early exploration: input, layer and head
 
+**Earlier joint exploration: explicit social context.** Our early fusion
+implementation included the number of other chimps, nearest-neighbour distance,
+nearby-chimp count and bounding-box overlap. These features could provide useful
+context for recognising social behaviours.
+
+**Why they were not carried forward — retrospective rationale:** After separating
+detector and classifier development, we prioritised a consistent comparison of
+visual representations. Counts and distances depend on surrounding detections,
+so missed animals or inaccurate boxes could distort these inputs. Proximity alone
+also does not establish an interaction. Their benefit was not established under
+the final evaluation protocol, so they were not included in the deployed classifier.
+[Early social-context implementation](notebooks/exploration/fusion_baseline.py).
+
+**Visual classifier experiments:**
+
 **Purpose:** Find a workable prediction unit, PriVi layer and head on a small multi-label ChimpACT subset (4,633 / 718 / 697 clips, 23 behaviours, the official split).
 
 **Finding:** One crop per chimp, PriVi's last layer, the crop without whole-scene features and a simple head held up. Two problems surfaced: head rankings on the small validation split did not hold on test, and the official split let test recording days leak into training.
@@ -1842,6 +1857,7 @@ The classifier is limited mainly by data (one zoo group, 23 recordings, few soci
 | **A fast model is much weaker.** MobileNetV3 is 15× faster but 10 points lower in CV. | No time for distillation. | Distil PriVi (or the combination) into a small student trained on its probabilities over all windows. | One-off training cost; then MobileNet-level speed per clip. |
 | **Fine-tuning only reached PriVi's level.** | PriVi (305 M parameters) per fold did not fit T4 time and memory. | Parameter-efficient fine-tuning of PriVi (adapters or LoRA, or unfreezing the last blocks) on larger GPUs. | 4 folds × several GPU-hours each; inference cost unchanged. |
 | **Social behaviours fail on new recordings** (grooming, embracing, playing near zero on test). | A crop around one chimp often cuts off the partner; 0.8 s is short for slow social acts. | Pair-aware input (both chimps' crops or the joint box), longer clips, scene context gated by attention rather than concatenated. | Longer clips and second crops multiply backbone cost; feature caching per window keeps it linear. |
+| **The final classifier has no explicit count or proximity inputs.** These may help with social behaviours. | Early fusion implemented these features, but no controlled comparison established their benefit under the final protocol. | Add chimp counts, normalised neighbour distances and overlap to the visual features. Compare with the same classifier without them, using both reference and predicted boxes. | Small feature-computation and head-training cost; reliability depends on detector quality. Existing cached visual features could be reused. |
 | **Hand, mouth and object behaviours are missed** (manipulating object, eating, nursing). | Crops are 224 × 224 of a whole chimp; ChimpACT's keypoints were not used. | Higher-resolution head and hand crops, or keypoint features, alongside the clip. | Extra crops per chimp; keypoints come from the existing pose annotations or a pose model. |
 | **One zoo group, four test recordings.** | Only ChimpACT has per-chimp tracks and all 16 behaviours. | Label more recordings, including other zoos; use the app's reviewed outputs as new labels (active learning); map ChimpBehave and PanAf postures where the mapping holds. | Annotation time is the bottleneck; the training pipeline is unchanged. |
 | **Smoothing hurt test accuracy.** | The window was fixed before test and not re-tuned on it. | Choose a shorter or adaptive window, or a transition model learned from annotated bout lengths, on cross-validation; a causal version for live use. | Negligible compute; the risk is tuning on the test recordings. |
