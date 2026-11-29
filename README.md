@@ -33,23 +33,54 @@ The optional built-in **annotation demo displays ground truth** from its known C
 
 ## System and model choices
 
-The live demo is the primary review entry point. Its detector list differs from the checked-in registries; use the live names below when reproducing the presentation. Source: [local registry](UI/models.json), [cloud registry](deployment/space/models.json), [pipeline adapter](UI/model_adapter.py), [detector adapters](UI/detector_runtime.py), [classifier implementation](UI/v3_classifier.py).
+### How the application works
 
-| Component | Live entry / inspected implementation | Role and practical reason |
-| --- | --- | --- |
-| Live detectors | **Faster R-CNN Fast**, **Faster R-CNN MobileNet 2**, **YOLO26n**, **RF-DETR Small**; all report ready in the live API. | E04 is the report's detector baseline. MobileNet 2 is the **appearance-plus-overlap augmentation variant**, as confirmed by the team. YOLO/RF-DETR remain comparison options spanning cost and accuracy. |
-| Tracker | Shared IoU tracker in the application, associating overlapping boxes over time. | Retains the calibrated application policy. ByteTrack and OC-SORT were evaluated separately, not deployed by this adapter. |
-| Default classifier | Frozen PriVi features plus logistic regression; one of 16 behaviours per chimp. | Highest point estimate among the frozen models in recording-based cross-validation, with a simple head. It does not win every test comparison. |
-| Classifier options | Fine-tuned VideoMAE-B; equal-weight average of PriVi and VideoMAE-B probabilities; frozen MobileNetV3-Large plus logistic regression. | VideoMAE offers a different accuracy/cost option; averaging tests complementary errors but runs both models; MobileNet is faster and lower-scoring. This MobileNet classifier is distinct from the MobileNet detector. |
-| Temporal postprocessing | Average probabilities within a track, then choose the highest-scoring class. Default `smoothing_seconds=8.4` gives a centred approximately ±4-second neighbourhood. | Reduces flicker, but worsened held-out macro-F1 for the main classifiers. Uses future context, appropriate to recorded-video analysis rather than causal streaming. |
+Canopy analyses uploaded videos to locate chimpanzees, associate detections across frames and predict behaviour for each tracked chimp. Users select the detector and behaviour classifier independently, allowing different model combinations to be explored through the same interface. Local and cloud use share the model lineup documented below.
 
-Each video classifier receives **one tracked chimp's 16-frame, 0.8-second RGB clip**. A fixed square crop encloses that chimp's tracked boxes across the clip, with 15% padding per side, resized to 224 × 224. The ensemble averages probabilities **before** smoothing. Default registries detect, track and classify every frame without a sample cap; training/evaluation windows were spaced 0.4 seconds apart. Cadence and predicted-track quality therefore affect transfer to the application.
+```text
+Upload video and select models
+            ↓
+Detect chimps and associate detections across frames
+            ↓
+Extract a short video crop for each tracked chimp
+            ↓
+Predict behaviour and smooth predictions over time
+            ↓
+Inspect video overlays, per-track summaries and exports
+```
 
-Current classification does not consume explicit pose, object-count or proximity features, jointly classify huddled groups, or enforce grooming/being-groomed output pairs. Distinguish these from historical fusion features, one chimp's temporal crop and the training-label rule. The UI uses actual frame-specific boxes, without interpolating missed detections. Smoothing remains within a track ID but can average across a short detection gap under that same ID.
+| Stage | Implemented behaviour |
+| --- | --- |
+| Video upload | The application checks the video and prepares browser-compatible playback where necessary. |
+| Detection and tracking | The selected detector produces chimp bounding boxes. A shared IoU tracker associates detections across frames and assigns track IDs. Boxes come from frame-specific detections; missed detections are not filled with interpolated boxes. |
+| Clip preparation | For each classified observation, the v3 pipeline extracts 16 frames over a 0.8-second window. One fixed square crop encloses the target chimp's tracked boxes across that window, with 15% padding per side, and is resized to 224 × 224. |
+| Behaviour classification | The selected classifier produces probabilities for 16 behaviours. The highest-probability behaviour becomes the predicted label. The combined PriVi–VideoMAE option averages the two models' probabilities before smoothing. |
+| Temporal smoothing | Probabilities from neighbouring observations of the same track are averaged before selecting the final label. Default `smoothing_seconds=8.4` uses approximately four seconds on either side. It can average across a short detection gap within that track. |
+| Results and export | Users inspect bounding boxes and behaviour labels during playback, review per-track summaries, and export results as CSV or JSON. Behaviour durations are estimates derived from predictions. |
 
-**Status and provenance:** Grounding DINO is early exploration, not deployed. The team identifies live MobileNet 2 as the appearance-plus-overlap model; that lineage is team-confirmed, while binary hashes were not independently checked. The live Fast entry's exact checkpoint mapping to E04 and the RF-DETR recipe still need recording. E04 remains the evaluation baseline regardless of UI naming. Local source currently enables a legacy pose integration detector; it must not inherit E04's scores just because its registry calls it “baseline”.
+The configured full-video workflow detects, tracks and classifies on every frame without a sample cap. Processing runs as a background task with progress updates. Training/evaluation windows were spaced 0.4 seconds apart, so application cadence and predicted-track quality differ from the classifier's benchmark inputs.
 
-The other seven-model benchmark candidates are comparison references, not all live profiles. Recording balancing and quality-target replacement were not adopted as recommended control replacements under their tested recipes. Ranking/quality-head experiments did not establish a useful overall upgrade. Soft-NMS is an evaluated postprocessing option, not an extra step enabled in the inspected runtime code. Implemented legacy fusion ideas are indexed separately from completed evaluations.
+Track IDs represent associations within the video, not verified biological identities or an exact count of unique animals. Detection failures and identity switches can affect classification crops, smoothing and summaries. The centred smoothing uses future observations, making this a recorded-video workflow rather than causal streaming; its accuracy trade-offs are reported in [classifier development](#classifier-development).
+
+### Available models
+
+The following lineup is used for both local and cloud operation. Display names follow the [recorded cloud configuration check](docs/readme_support/cloud_status.json).
+
+| Task | Available models |
+| --- | --- |
+| Chimp detection | **Faster R-CNN Fast**, **Faster R-CNN MobileNet 2**, **YOLO26n** and **RF-DETR Small**. The team identifies MobileNet 2 as the appearance-plus-overlap augmentation variant. |
+| Behaviour classification | Frozen **PriVi + logistic regression**; **fine-tuned VideoMAE-B**; an equal-weight average of **PriVi and VideoMAE-B** probabilities; and frozen **MobileNetV3-Large + logistic regression**. The MobileNet classifier and MobileNet detector are separate models. |
+| Tracking | A shared **IoU tracker** across detector choices. ByteTrack and OC-SORT were evaluated in experiments but are not enabled by this application adapter. |
+
+These alternatives expose different accuracy and computational trade-offs. Their measured results and the experiments informing their use are documented in [detector development](#detector-development) and [classifier development](#classifier-development). Availability in the application does not establish that a model won every benchmark.
+
+**Model provenance:** Grounding DINO belongs to early exploration and is not deployed. MobileNet 2's augmentation lineage is team-confirmed; checkpoint hashes have not been independently verified. The Fast entry's exact mapping to the E04 checkpoint and the deployed RF-DETR training recipe still need recording. E04 remains the report's detector evaluation baseline regardless of dropdown naming.
+
+### Application architecture
+
+A browser interface built with HTML, CSS and JavaScript communicates with a FastAPI backend. The backend manages uploads, inference jobs, saved results and exports. Local execution and the Docker-based Hugging Face deployment use shared application code. See the [pipeline adapter](UI/model_adapter.py), [detector adapters](UI/detector_runtime.py), [classifier implementation](UI/v3_classifier.py) and [deployment instructions](deployment/space/README.md).
+
+The current v3 classifier uses RGB video crops, without explicit pose, object-count or proximity features, joint group classification, or enforced grooming/being-groomed pairs. These are separate from the [historical exploration](docs/EXPLORATION_INDEX.md). Soft-NMS was evaluated experimentally but is not enabled in the inspected inference adapter.
 
 ## Data and evaluation integrity
 
