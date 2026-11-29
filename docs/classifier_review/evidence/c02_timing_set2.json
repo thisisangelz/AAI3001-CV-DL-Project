@@ -1,0 +1,30 @@
+{
+  "videomae_b": {
+    "parameters": 86225664,
+    "clips_timed": 46978,
+    "gpu_seconds": 1539.43,
+    "ms_per_clip": 32.77,
+    "device": "Tesla T4"
+  },
+  "dinov2_vitb14": {
+    "parameters": 86580480,
+    "clips_timed": 46978,
+    "gpu_seconds": 3236.02,
+    "ms_per_clip": 68.88,
+    "device": "Tesla T4"
+  },
+  "x3d_m": {
+    "parameters": 2089938,
+    "clips_timed": 46978,
+    "gpu_seconds": 2754.74,
+    "ms_per_clip": 58.64,
+    "device": "Tesla T4"
+  },
+  "vjepa_vitl": {
+    "parameters": 305490944,
+    "clips_timed": 46978,
+    "gpu_seconds": 4527.0,
+    "ms_per_clip": 96.36,
+    "device": "Tesla T4"
+  }
+}

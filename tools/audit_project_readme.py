@@ -53,7 +53,7 @@ for name in DOCS:
             broken.append(dict(document=name, target=url, reason="missing heading"))
 
 tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8").split("\0")
-paths = set(tracked) | set(DOCS) | {"UI/README.md", "docs/CLASSIFIER_V3.md", "tools/audit_project_readme.py"}
+paths = set(tracked) | set(DOCS) | {"UI/README.md", "tools/audit_project_readme.py"}
 findings, scanned = [], 0
 for name in sorted(paths):
     path = ROOT / name
@@ -69,7 +69,7 @@ for name in sorted(paths):
             findings.append(dict(path=name, line=text.count("\n", 0, match.start())+1, kind=kind))
 
 source_paths = ["UI/models.json", "UI/model_adapter.py", "UI/v3_classifier.py", "UI/detector_runtime.py",
-                "deployment/space/models.json", "deployment/space/stage.sh", "docs/v3_single_label_rule.md",
+                "deployment/space/models.json", "deployment/space/stage.sh", "notebooks/video_pipeline/v3_windows.py",
                 "data/chimp_merge_v3/PROTOCOL.md"]
 source_paths += [str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "docs/detector_metrics_review/evidence").glob("*.csv")]
 notebook_names = ["classifier_v3_phase_a_cv_recordings", "classifier_v3_phase_a2_finetune_test",

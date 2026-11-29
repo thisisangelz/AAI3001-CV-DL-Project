@@ -1,7 +1,7 @@
 """Single-label evaluation for the v3 behaviour classifier (agreed with the single-label rule).
 
 Every model, frozen-feature head or fine-tuned network, is scored with the same functions so
-results are comparable across phases (docs/v3_single_label_rule.md):
+results are comparable across phases (README: Classifier v3 / dataset preparation):
 
 - primary: **macro-F1** over the classes present in the split;
 - also: macro-F1 over the *well-supported* classes, balanced accuracy, accuracy, per-class
