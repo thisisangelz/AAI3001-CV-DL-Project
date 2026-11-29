@@ -51,7 +51,6 @@ The application accepts a video and independently selected detector and classifi
 - [7. Repository and reproducibility](#7-repository-and-reproducibility)
 - [8. Limitations and future work](#8-limitations-and-future-work)
 - [9. Credits](#9-credits)
-- Individual contributions (section to be added)
 
 ## 1. Access the application
 
