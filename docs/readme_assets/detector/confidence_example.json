@@ -1,0 +1,96 @@
+{
+  "sample_id": "panaf500_chimp__e6b2c8ec1e0da205a95533ac",
+  "gt_index": 0,
+  "high_iou": 0.355199461817982,
+  "low_iou": 0.8788881224276633,
+  "high_score": 0.8160241842269897,
+  "low_score": 0.06172738969326019,
+  "hi": 1,
+  "li": 2,
+  "record": {
+    "sample_id": "panaf500_chimp__e6b2c8ec1e0da205a95533ac",
+    "source_id": "panaf500_chimp",
+    "video_id": "panaf500_chimp/mAUYhAXFdH",
+    "centre_frame": 20,
+    "component_uid": "panaf500_chimp/AUTO-037",
+    "width": 720,
+    "height": 404,
+    "gt_boxes": [
+      [
+        498.0,
+        187.0,
+        714.0,
+        385.0
+      ]
+    ],
+    "pred_boxes": [
+      [
+        629.5686149597168,
+        212.06606125831604,
+        716.7759418487549,
+        384.10340666770935
+      ],
+      [
+        497.30382442474365,
+        189.95877814292908,
+        590.5136346817017,
+        354.6035268306732
+      ],
+      [
+        504.4818449020386,
+        183.84267687797546,
+        705.9102487564087,
+        376.38360714912415
+      ],
+      [
+        626.2395429611206,
+        130.70054078102112,
+        714.6480703353882,
+        330.12236189842224
+      ],
+      [
+        501.358380317688,
+        223.00604391098022,
+        570.6247758865356,
+        328.5631880760193
+      ],
+      [
+        553.1835079193115,
+        132.20157277584076,
+        712.0572280883789,
+        298.25921964645386
+      ],
+      [
+        480.48478603363037,
+        192.7051216363907,
+        532.1045637130737,
+        320.289831161499
+      ]
+    ],
+    "scores": [
+      0.9093634486198425,
+      0.8160241842269897,
+      0.06172738969326019,
+      0.009142219088971615,
+      0.006305763032287359,
+      0.0049196998588740826,
+      0.0029808059334754944
+    ]
+  },
+  "checkpoint": "17853bd501c45ffeb950f01ca2bd3bd43efc6f0b7156ab34165e38942b9b876d",
+  "image_sha256": "5ccf78a5f43dbad90b5f6ff302ad5330563021306ae33e1cae50b4b7463c77a7",
+  "crop": [
+    360,
+    90,
+    720,
+    404
+  ],
+  "cutoffs": [
+    0.5,
+    0.05
+  ],
+  "prediction_source": "notebooks/work/detector_model_comparison_artifacts/seven_models_512_v1/compatible_analysis_v1/14274c74e47a/models/fasterrcnn_mobile/prediction_cache/17853bd501c45ffeb950f01ca2bd3bd43efc6f0b7156ab34165e38942b9b876d.json",
+  "figure": "confidence_box_quality.png",
+  "note": "Saved predictions on the same crop at two display cutoffs. In-figure legend; each box labelled with chimp confidence and IoU against the shown GT. No new inference.",
+  "image_source": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged640_v3_v1/data/images/panaf500_chimp__e6b2c8ec1e0da205a95533ac.jpg"
+}

@@ -1,0 +1,49 @@
+{
+  "description": "README figures derived from existing project outputs; no new model evaluation.",
+  "assets": [
+    {
+      "file": "context_crop_examples.png",
+      "source": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_contextcrop20_v1/figures/preflight/context_crop_preflight.png",
+      "source_sha256": "f9606c007dad9c64404b17c3c7648520ffcc9dac1d2b3f3dce76d8cbcb935cd8",
+      "crop": [
+        0,
+        0,
+        1560,
+        955
+      ],
+      "purpose": "Two saved training geometry previews, not model predictions.",
+      "sha256": "084d4901d22249df17a87fbdb63d594982327150599fadf3b67f24b94626aecc"
+    },
+    {
+      "file": "confidence_box_quality.png",
+      "transformation": "Identical image crop and scale in both panels; saved GT/prediction coordinates redrawn with score/IoU labels and embedded legend.",
+      "metadata": "confidence_example.json",
+      "sha256": "0714aa6a837352993d086bf6fbe74945db6926ff5ac88d19ab554e026cb09594",
+      "source": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged640_v3_v1/data/images/panaf500_chimp__e6b2c8ec1e0da205a95533ac.jpg",
+      "source_sha256": "5ccf78a5f43dbad90b5f6ff302ad5330563021306ae33e1cae50b4b7463c77a7"
+    },
+    {
+      "file": "resolution_training_times.csv",
+      "method": "Median per-epoch train/validation seconds; sum of train+validation work; no claim of controlled hardware-normalised timing.",
+      "sha256": "9eeb3ccd224f55d38b210de397876d820a2b689e8d9093455a5634efe529041d"
+    },
+    {
+      "file": "rfdetr_difficult_overlap.png",
+      "sha256": "daf2d48f40316570007bc12383f84eece7b65179b263ca6ac31752208f48cd15",
+      "metadata": "difficult_cases.json",
+      "method": "Same-frame GT/prediction layout from saved outputs; first and third reuse existing annotated panels."
+    },
+    {
+      "file": "rfdetr_difficult_obstruction.png",
+      "sha256": "21f493eb08bc3fe5b83fb0a868610e8ae5ebfe594e1f0412571a9e346354da43",
+      "metadata": "difficult_cases.json",
+      "method": "Same-frame GT/prediction layout from saved outputs; first and third reuse existing annotated panels."
+    },
+    {
+      "file": "rfdetr_difficult_small.png",
+      "sha256": "8eee91f841b30b3abed36335095ed3eb69d0b87c3c6a4f36d4e114d653cc6eeb",
+      "metadata": "difficult_cases.json",
+      "method": "Same-frame GT/prediction layout from saved outputs; first and third reuse existing annotated panels."
+    }
+  ]
+}

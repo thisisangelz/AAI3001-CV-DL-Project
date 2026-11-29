@@ -1,0 +1,121 @@
+{
+  "description": "Outcome-selected illustrations from cached RF-DETR evaluation. Full frame on both sides; no model inference. Not estimates of error prevalence.",
+  "confidence_threshold": 0.5,
+  "match_iou": 0.5,
+  "legend": {
+    "green": "native ground truth; G numbers are panel labels, not identity predictions",
+    "cyan": "one-to-one matched prediction",
+    "magenta": "unmatched prediction; FP includes localization and duplicate errors, not only background"
+  },
+  "examples": [
+    {
+      "file": "rfdetr_difficult_overlap.png",
+      "stage": "ChimpACT-only RF-DETR 512 full-pool baseline",
+      "video": "Azibo_ObsNatascha_2018_06_29_a_clip_16000_17000",
+      "frame": 170,
+      "counts": {
+        "GT": 4,
+        "TP": 1,
+        "FP": 1,
+        "FN": 3
+      },
+      "prediction_source": "notebooks/work/chimp_rfdetr_tuning_artifacts/full_baseline_v1/predictions/full_baseline_val.json",
+      "image_source": "notebooks/work/chimp_rfdetr_tuning_artifacts/full_baseline_v1/data/images/val/013427.jpg",
+      "source_panels": [
+        "docs/detector_presentation/gt_prediction_pairs/rfdetr_full_gt.png",
+        "docs/detector_presentation/gt_prediction_pairs/rfdetr_full_predictions.png"
+      ],
+      "sha256": "daf2d48f40316570007bc12383f84eece7b65179b263ca6ac31752208f48cd15",
+      "source_panel_hashes": {
+        "docs/detector_presentation/gt_prediction_pairs/rfdetr_full_gt.png": "9baf9698ddc48b101755788c87e8c54b913c84a507b4dc9a5472c9a45b61474f",
+        "docs/detector_presentation/gt_prediction_pairs/rfdetr_full_predictions.png": "5df9171c5a0798f53afea421cfc752f56bc76045c87529e01406f200b9f64dcb"
+      }
+    },
+    {
+      "file": "rfdetr_difficult_obstruction.png",
+      "stage": "ChimpACT-only RF-DETR 512 full-pool baseline",
+      "video": "Azibo_ObsChimp_2016_10_27_c_clip_9000_10000",
+      "frame": 210,
+      "sample_id": "Azibo_ObsChimp_2016_10_27_c_clip_9000_10000__f000210",
+      "counts": {
+        "GT": 2,
+        "TP": 0,
+        "FP": 3,
+        "FN": 2
+      },
+      "prediction_source": "notebooks/work/chimp_rfdetr_tuning_artifacts/full_baseline_v1/predictions/full_baseline_val.json",
+      "prediction_sha256": "47ef07ed814192145978117017ec0e54486fd78cd37fd994714b99f572581b38",
+      "image_source": "notebooks/work/chimp_rfdetr_tuning_artifacts/full_baseline_v1/data/images/val/012311.jpg",
+      "image_sha256": "e473debaee61061bf7784738f5f4f9021197e05fceaa23e852b4d55c40e8e5b8",
+      "gt_boxes": [
+        [
+          174.71376,
+          0.0,
+          342.23544,
+          205.636608
+        ],
+        [
+          172.13832,
+          2.6317440000000003,
+          563.50008,
+          576.0
+        ]
+      ],
+      "predictions_at_threshold": [
+        {
+          "box": [
+            173.1617889404297,
+            0.5771598815917969,
+            481.51025390625,
+            330.98040771484375
+          ],
+          "score": 0.8968232274055481
+        },
+        {
+          "box": [
+            307.1261291503906,
+            259.809814453125,
+            567.3893432617188,
+            575.9951782226562
+          ],
+          "score": 0.8399994373321533
+        },
+        {
+          "box": [
+            171.6028594970703,
+            256.1282958984375,
+            567.470703125,
+            538.271240234375
+          ],
+          "score": 0.5846477746963501
+        }
+      ],
+      "matching": "Descending-IoU one-to-one greedy matching, as notebooks/video_pipeline/detection.py:greedy_iou_match",
+      "sha256": "21f493eb08bc3fe5b83fb0a868610e8ae5ebfe594e1f0412571a9e346354da43",
+      "source_panel_hashes": {}
+    },
+    {
+      "file": "rfdetr_difficult_small.png",
+      "stage": "Later merged-data RF-DETR 512 plain control; not the earlier ChimpACT-only model",
+      "video": "panaf500_chimp/JvpDr2iiKP",
+      "frame": 251,
+      "sample_id": "panaf500_chimp__f7e8afc345f73c3ccaa12707",
+      "counts": {
+        "GT": 2,
+        "TP": 1,
+        "FP": 0,
+        "FN": 1
+      },
+      "prediction_source": "notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/predictions/merged_512_val.json",
+      "source_panels": [
+        "docs/detector_presentation/followup_assets/ctx7_gt.png",
+        "docs/detector_presentation/followup_assets/ctx7_control.png"
+      ],
+      "sha256": "8eee91f841b30b3abed36335095ed3eb69d0b87c3c6a4f36d4e114d653cc6eeb",
+      "source_panel_hashes": {
+        "docs/detector_presentation/followup_assets/ctx7_gt.png": "0b3925eb6d7201f5576be3e50c36fbef3f7a4c87d92800be3ccc901b5466a01c",
+        "docs/detector_presentation/followup_assets/ctx7_control.png": "b855b4f90f40f9a5cb6db286cc143e67b89c03840e90acaf1b205aa607385f8c"
+      }
+    }
+  ]
+}
