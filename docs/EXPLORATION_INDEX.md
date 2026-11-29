@@ -30,3 +30,15 @@ The later [local-plus-global classifier](../notebooks/privi_local_global_context
 ## Reopening this material
 
 Start with [reproduction instructions](REPRODUCIBILITY.md), not Run all across exploration. `TODO_VERIFY` LFS recovery and moved-path tracking rules after organisation. Prioritise the README-linked evidence notebooks. Preserve historical protocols and obsolete-output notices instead of silently relabelling old results.
+
+## Retired historical guides
+
+The long Colab evaluation/prediction, pose/object-fusion and raw-video setup
+guides were retired during consolidation. Their project-level contribution and
+limitations are now in the root README; the original notebooks/scripts remain
+the primary implementation record. Old commands refer to a former package layout
+and old classifier/cadence, not current v3 setup. Historical quoted Colab scores
+were not revalidated from the unhydrated notebooks and are not current accuracy
+evidence. The duplicate dataset-evaluation reference is retained in the upstream
+PriVi package. The earlier README-only consolidation record is superseded by
+the all-Markdown audit record.

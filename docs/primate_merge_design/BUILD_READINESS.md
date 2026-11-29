@@ -1,5 +1,7 @@
 # Readiness for a new merge notebook
 
+> **Scope:** Historical prebuild design checklist. Proposal-stage wording and protected-source-split recommendations below are superseded by the implemented v3 protocol; they are not the current project status.
+
 Reviewed 3 November 2026. This records design decisions and outstanding verification; no new merged dataset or notebook has been built.
 
 We have enough source files and a coherent design to implement the notebook now. We have identified the major defects demonstrated by the old merger and the major differences in the native sources. This does not establish that every annotation error or leakage path has been found. Metadata/fingerprint checks have not yet been followed by independent decoded-video alignment/completeness checks or a full perceptual/event screening pass.

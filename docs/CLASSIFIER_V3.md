@@ -110,7 +110,7 @@ F1 per behaviour on held-out recordings (partition 1), sorted by number of train
 | frozen MobileNetV3-Large + logreg | 0.119 | 0.185 | 0.133 | 0.149 | −0.038 [−0.080, +0.008] |
 
 - **Every model scores lower on test** (0.12–0.18) than in cross-validation (0.15–0.25). This supports substantial recording dependence; intrinsic difficulty versus other distribution/selection effects was not isolated.
-- **The combination is the only model reliably above frozen PriVi on test,** by a hair (unrounded interval [+0.0004, +0.049]). In cross-validation it was +0.012 [−0.008, +0.040]. Both point the same way: a small, credible gain.
+- **The unsmoothed combination has a small positive test estimate under the track bootstrap** (unrounded interval [+0.0004, +0.049]), while its CV interval includes zero: +0.012 [−0.008, +0.040]. Four test recordings and the different resampling units limit a general superiority claim; this does not establish a universal ensemble advantage or apply to the smoothed application.
 - **The fine-tuned VideoMAE-B trained on all 19 recordings** scores 0.183, much better than its 4 fold models averaged (0.138), and level with or above frozen PriVi (interval includes zero).
 - **Per behaviour, test differs from cross-validation.** Grooming, being groomed, embracing and playing fall to 0.01–0.02 for PriVi on test (0.34, 0.21, 0.40 and 0.18 in cross-validation), and stay at 0.14 or below for every model. Moving (0.62), resting (0.47), solitary object playing (0.33) and touching (0.26) hold up. Six behaviours have too few chimp-tracks or recordings in test to score reliably (eating, nursing, being nursed, manipulating object, carrying, being carried).
 - **The decision is unchanged,** as fixed before the test: frozen PriVi + logistic regression stays the default, chosen on the 19 cross-validation recordings. Fine-tuned VideoMAE-B and the combination are offered as UI options.
@@ -146,7 +146,7 @@ With the fold models, fine-tuning did not beat frozen PriVi on test, and frozen 
 | Temporal heads | `classifier_v3_temporal_heads.ipynb` → Drive `full/temporal_heads/` |
 | Final models (all 19 recordings) | `classifier_v3_final_models.ipynb` → Drive `full/final_models/`; fine-tuned VideoMAE-B in `full/finetune/videomae_b/all/` |
 | Final test | `classifier_v3_final_test.ipynb` → Drive `full/final_test/` |
-| UI integration | `UI/v3_classifier.py`, `UI/models.json`, `UI/README.md` (section "Classifier v3") |
+| UI integration | `UI/v3_classifier.py`, `UI/models.json`; current classifier summary in the root README and operational instructions in `UI/README.md` |
 
 ## 10. Current smoothing and its trade-off
 

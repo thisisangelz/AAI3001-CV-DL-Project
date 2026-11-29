@@ -44,7 +44,7 @@ add(5,'How did you reduce train–validation leakage?',
  [['Protection','Saved implementation / boundary'],['Recording components','Known parent footage, hashes and reviewed links remain together'],['Split allocation','ChimpACT components: 16 train / 3 val / 4 test'],['Split allocation','PanAf components: 121 train / 26 val / 26 test'],['Training-only processing','Selection descriptors and donor assets use training data'],['Limits','Unseen identities, sites and unknown shared events are not certified']],
  'The frozen manifest and task eligibility are part of the experiment. A frame-level random split would allow related scenes into both training and validation.',
  'Test is reserved by protocol. A final untouched-test claim still requires checking how the actual recordings were used.',
- ['data/chimp_merge_v3/README.md','data/chimp_merge_v3/inputs/split_manifest.json'],[11,15,16,44])
+ ['data/chimp_merge_v3/PROTOCOL.md','data/chimp_merge_v3/inputs/split_manifest.json'],[11,15,16,44])
 
 add(6,'Why not carry the old 640 checkpoint forward?',
  'The v3 split changed. The old checkpoint had already trained on part of the new validation population.',

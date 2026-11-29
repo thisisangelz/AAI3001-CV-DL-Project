@@ -70,7 +70,7 @@ for name in sorted(paths):
 
 source_paths = ["UI/models.json", "UI/model_adapter.py", "UI/v3_classifier.py", "UI/detector_runtime.py",
                 "deployment/space/models.json", "deployment/space/stage.sh", "docs/v3_single_label_rule.md",
-                "data/chimp_merge_v3/README.md"]
+                "data/chimp_merge_v3/PROTOCOL.md"]
 source_paths += [str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "docs/detector_metrics_review/evidence").glob("*.csv")]
 notebook_names = ["classifier_v3_phase_a_cv_recordings", "classifier_v3_phase_a2_finetune_test",
                   "classifier_v3_final_test", "classifier_v3_temporal_smoothing",

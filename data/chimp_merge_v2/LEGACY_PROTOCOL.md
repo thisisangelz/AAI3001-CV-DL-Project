@@ -1,5 +1,7 @@
 # Chimp Merge v2
 
+> **Scope:** Historical v2 builder protocol, retained for old run provenance. New project work uses chimp_merge_v3; do not substitute v2 assignments for a pinned v3 experiment. [Project overview](../../README.md).
+
 Open **build_merged_dataset.ipynb** and run its cells in order. The canonical
 builder uses Python's standard library; optional decoded review uses PyAV and
 Pillow. No cell installs packages or downloads data automatically.

@@ -1,5 +1,7 @@
 # Chimp RF-DETR merged-training decision audit
 
+> **Scope:** Historical static audit of RF-DETR code and saved metadata. Suggested interventions are hypotheses unless later evaluated; this is not the current project setup guide. [Project overview](../../README.md).
+
 Prepared 11 November 2026, Asia/Singapore. The audit covers the current on-disk `notebooks/chimp_rfdetr_merged_training.ipynb`, including sections 13–15 added after the original baseline, the `video_pipeline` functions those sections call, saved resolved configurations, and relevant installed RF-DETR 1.11.2 implementations. It reads code and saved metadata; it does not execute notebook cells or start GPU work. Existing model, data and training files are unchanged.
 
 The guiding question is: **“Another reasonable method exists here; what did this pipeline choose, how could that affect results, and what controlled experiment would test an alternative?”** Many choices are implicit defaults rather than comments saying “because this is a baseline.” This audit identifies the chosen behavior without inventing the author's rationale. Suggested gains are hypotheses, not measured results.

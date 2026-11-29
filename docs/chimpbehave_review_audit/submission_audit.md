@@ -1,5 +1,7 @@
 # ChimpBehave submission audit
 
+> **Scope:** Dated submission audit. Full-scene completeness was confirmed later for the declared external scope; the original approval-field findings below remain historical. See the root README for the final evaluation role. [Project overview](../../README.md).
+
 Audit date: 15 November 2026. This is an audit of the four files in
 `data/chimp_merge_v4`, against the frozen v3 build whose ID begins `c94a42cc`.
 The submissions have not been applied to that build. Training, dataset inputs,

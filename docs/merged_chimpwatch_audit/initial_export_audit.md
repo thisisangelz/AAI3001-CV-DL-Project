@@ -1,5 +1,7 @@
 # Review of merged_chimpwatch_seed42_v1
 
+> **Scope:** Historical audit of the first merge export. The source-only AP figures diagnose that old label/evaluation design; they are not current model accuracy. The final system uses separate task semantics and the v3 protocol. [Project overview](../../README.md).
+
 Reviewed 30 October 2026. The exported split protects the inferred original recordings for ChimpACT and ChimpBehave. Recording groups were **not ignored** for those two sources. However, the export has substantial evaluation problems, and PanAf500 recording-event leakage remains unresolved.
 
 The consolidated current findings, including the later notebook and original-track-ID checks, are in [the prioritized issue list](PRIORITIZED_ISSUES.md).

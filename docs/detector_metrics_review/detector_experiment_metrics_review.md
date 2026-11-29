@@ -619,8 +619,8 @@ Small numerical discrepancies across older reports reflect their evaluators and 
 | e05_tracking | `notebooks/work/chimp_detector_tracker_comparison_artifacts/pilot_10ep/metrics/validation_nine_combinations.csv` | [Open evidence](evidence/e05_tracking.csv) |
 | e06_full_training | `notebooks/work/chimp_rfdetr_tuning_artifacts/full_baseline_v1/metrics/full_validation_detector_comparison.csv` | [Open evidence](evidence/e06_full_training.csv) |
 | e07_resolution | `notebooks/work/chimp_rfdetr_tuning_artifacts/resolution640_v1/metrics/resolution_comparison.csv` | [Open evidence](evidence/e07_resolution.csv) |
-| e08_v3_dataset | `data/chimp_merge_v3/README.md` | [Open evidence](evidence/e08_v3_dataset.md) |
-| e08_merge_design | `docs/primate_merge_design/README.md` | [Open evidence](evidence/e08_merge_design.md) |
+| e08_v3_dataset | `data/chimp_merge_v3/PROTOCOL.md` | [Open evidence](evidence/e08_v3_dataset.md) |
+| e08_merge_design | `docs/primate_merge_design/source_design.md` | [Open evidence](evidence/e08_merge_design.md) |
 | e09_merged_rf | `notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/metrics/validation_detectors.csv` | [Open evidence](evidence/e09_merged_rf.csv) |
 | e09_rf_gap | `notebooks/work/chimp_rfdetr_merged_training_artifacts/merged512_v3_draw75_v1/diagnostics/fit_gap/0bc45b1a73015ece/gaps.csv` | [Open evidence](evidence/e09_rf_gap.csv) |
 | e10_batch_probe | `notebooks/work/chimp_rfdetr_merged_training_artifacts/local_batch_probe_v2/report.json` | [Open evidence](evidence/e10_batch_probe.json) |

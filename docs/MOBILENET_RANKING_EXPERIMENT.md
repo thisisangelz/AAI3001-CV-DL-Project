@@ -1,5 +1,7 @@
 # MobileNet promotion-only ranking experiment
 
+> **Scope:** Historical ranking protocol. The friend-reviewed external set later informed development, so its old final-assessment recommendation below must not be read as a claim that it remains an untouched test set.
+
 Use `notebooks/mobilenet_experiment_rankingloss.ipynb` with the existing **cvdl**
 kernel. Training and expensive optional phases are off by default. The notebook
 is standalone and uses separate helpers/artifacts; earlier runs remain intact.

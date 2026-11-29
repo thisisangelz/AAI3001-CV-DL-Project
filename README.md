@@ -8,7 +8,7 @@ The application accepts a video and independently selected detector and classifi
 
 ![Configured pipeline: video, detection, IoU tracking, individual chimp clips, classification, within-track smoothing and review dashboard](docs/readme_assets/pipeline.svg)
 
-**Draft status, 29 November 2026:** content is being consolidated before repository reorganisation. `TODO_VERIFY` marks information still requiring confirmation. The live URL and model names are checked below; exact checkpoint hashes, local integration and contributor names still need consolidation. See [submission checks](docs/SUBMISSION_CHECKLIST.md).
+**Draft status, 29 November 2026:** content is being consolidated before repository reorganisation. `TODO_VERIFY` marks information still requiring confirmation. The live URL and model names are checked below; exact checkpoint hashes, local integration and contributor names still need consolidation. Outstanding setup, asset, checkpoint-identity and contributor checks are stated in this README.
 
 ## Contents
 
@@ -30,13 +30,13 @@ The application accepts a video and independently selected detector and classifi
 <details>
 <summary>Demo access checks</summary>
 
-On 29 November 2026, read-only checks of its homepage, `/healthz` and `/api/config` returned HTTP 200. Its public configuration reports the model entries below as ready. This verifies web/configuration access, not a new inference or accuracy test. [Recorded check](docs/readme_support/cloud_status.json) · [hosting code](deployment/space/README.md).
+On 29 November 2026, read-only checks of its homepage, `/healthz` and `/api/config` returned HTTP 200. Its public configuration reports the model entries below as ready. This verifies web/configuration access, not a new inference or accuracy test. [Recorded check](docs/readme_support/cloud_status.json).
 
 </details>
 
 Upload a short H.264 MP4, choose a detector and classifier, run analysis, inspect a track's boxes and timeline, then export the CSV. An absent box means no displayed detection on that frame. Track IDs are anonymous association segments, not verified individual chimp identities.
 
-The optional built-in **annotation demo displays ground truth** from its known ChimpACT video, not model predictions. Uploaded videos use inference. [Local instructions](#local-setup-and-usage) and [verification status](docs/REPRODUCIBILITY.md#what-has-been-verified) distinguish application checks from measured accuracy.
+The optional built-in **annotation demo displays ground truth** from its known ChimpACT video, not model predictions. Uploaded videos use inference. [Local instructions and verification limits](#local-setup-and-usage) distinguish application checks from measured accuracy.
 
 ## System and model choices
 
@@ -99,9 +99,9 @@ The MobileNet augmentation lineage is team-confirmed; exact deployed checkpoint 
 
 ### Application architecture
 
-A browser interface built with HTML, CSS and JavaScript communicates with a FastAPI backend. The backend manages uploads, inference jobs, saved results and exports. Local execution and the Docker-based Hugging Face deployment use shared application code. See the [pipeline adapter](UI/model_adapter.py), [detector adapters](UI/detector_runtime.py), [classifier implementation](UI/v3_classifier.py) and [deployment instructions](deployment/space/README.md).
+A browser interface built with HTML, CSS and JavaScript communicates with a FastAPI backend. The backend manages uploads, inference jobs, saved results and exports. Local execution and the Docker-based Hugging Face deployment use shared application code. See the [pipeline adapter](UI/model_adapter.py), [detector adapters](UI/detector_runtime.py), [classifier implementation](UI/v3_classifier.py) and the deployment package under `deployment/space/`.
 
-The current v3 classifier uses RGB video crops, without explicit pose, object-count or proximity features, joint group classification, or enforced grooming/being-groomed pairs. These are separate from the [historical exploration](docs/EXPLORATION_INDEX.md). Soft-NMS was evaluated experimentally but is not enabled in the inspected inference adapter.
+The current v3 classifier uses RGB video crops, without explicit pose, object-count or proximity features, joint group classification, or enforced grooming/being-groomed pairs. These belong to earlier feasibility work, summarised in [classifier development](#classifier-development). Soft-NMS was evaluated experimentally but is not enabled in the inspected inference adapter.
 
 ## Data and evaluation integrity
 
@@ -150,9 +150,9 @@ exposure. Nearby frames are highly repetitive, motivating temporal thinning and
 the later training-budget experiments. ChimpBehave's many short segments make a
 blanket minimum-length filter costly: **502 of 1,021 are shorter than 2.5 s**.
 Its native focal boxes also cannot directly evaluate full-scene detection.
-Published ChimpBehave segment counts differ from our local package; the
-[source audit](docs/dataset_review/README.md#published-scope-versus-the-supplied-files)
-records that unresolved discrepancy.
+The [earlier ChimpBehave paper](https://arxiv.org/html/2405.20025v1) reports **1,121 segments**, while our local
+package has **1,021**; the reason for this difference remains unverified. The
+later expanded release also differs. We report the local measurements above.
 
 <details open>
 <summary>Dataset examples: environments and annotation differences</summary>
@@ -194,19 +194,16 @@ native focal annotations cannot be treated as complete-scene detector labels.
 
 Additional local measurements:
 
-- **ChimpACT:** 23 parent recordings; 96.32 minutes in total; 20–40 s clips; 128 clips at 25 fps and 35
-  at 50 fps. Resolutions are 720×576 or 1280×720. Frame-rate differences require
-  time-aware sampling rather than assuming every clip is 25 fps.
-- **PanAf chimp:** 89.72 minutes in total; 14.625–15 s clips at 24 fps, mostly 720×404. There are
-  **25,481 explicitly empty frames** and 25,440 frames with multiple boxes.
-  Empty scenes are useful detector negatives; frames lacking annotations are a
-  different case.
-- **ChimpBehave:** 128.91 minutes in total; 0.08–284.68 s clips, all 25 fps and 1920×1080; 126 clips are
-  shorter than the 0.8 s classifier window. One segment's many adjacent frames
-  are not independent scenes.
+| Characteristic | ChimpACT | PanAf chimp | ChimpBehave |
+| --- | --- | --- | --- |
+| Total video duration | 96.32 minutes | 89.72 minutes | 128.91 minutes |
+| Clip duration range | 20–40 s | 14.625–15 s | 0.08–284.68 s |
+| Frame rate | 128 clips at 25 fps; 35 at 50 fps | 24 fps | All 25 fps |
+| Resolution | 720×576 or 1280×720 | Mostly 720×404 | 1920×1080 |
+| Additional characteristics | 23 parent recordings | **25,481 explicitly empty frames**; 25,440 frames with multiple boxes | 126 clips shorter than the 0.8 s classifier window |
+| Implication for the project | Sample by time rather than assuming every clip is 25 fps. | Explicitly empty scenes provide detector negatives; missing annotations do not establish an empty scene. | Adjacent frames within a segment are not independent scenes; short clips can lack support for a full classifier window. |
 
-See the [fresh source audit](docs/dataset_review/README.md),
-[per-video inventory](docs/dataset_review/native_video_inventory.csv),
+See the [per-video inventory](docs/dataset_review/native_video_inventory.csv),
 [label/count statistics](docs/dataset_review/native_statistics.json) and
 [exact example provenance](docs/dataset_review/example_manifest.json).
 
@@ -217,6 +214,26 @@ See the [fresh source audit](docs/dataset_review/README.md),
 The shared builder preserves original annotations and provenance while standardising frame references and box coordinates. Detector training combines ChimpACT and chimp-only PanAf; the final behaviour classifier uses ChimpACT with the documented 16-class single-label rule. Missing annotations remain unknown rather than invented negatives.
 
 <details>
+<summary>Why the first dataset merge needed redesign</summary>
+
+The audit of the initial export identified supervision/evaluation issues beyond
+ordinary file merging. These are historical diagnostics, not final model scores.
+
+| Problem | Evidence and implication | Approach retained in the project |
+| --- | --- | --- |
+| Pooling incompatible action supervision could reward source recognition | A rule using only dataset membership achieved **100% test AP for climbing** under the old pooled unknown-mask evaluator, without analysing behaviour. | Preserve native vocabularies and task-specific labels; report by source. External locomotion labels do not supply ChimpACT social-action negatives. |
+| A large row count hid unsupported behaviours | Of 23 classes, the old validation export lacked positives for **10**, and test lacked positives for **11**. | Define an evaluable 16-class ChimpACT task and require supported windows in each v3 partition, keeping rare/excluded native labels in the master. |
+| Numeric IDs could mix different appearances | ChimpACT numeric ID 23 was shared by distinct same-frame boxes; the original appearance UUIDs distinguished them. | Preserve appearance tracks separately from biological/source identity; do not manufacture identity or partner labels. |
+
+The final classifier uses ChimpACT, rather than treating this old pooled AP as
+evidence of successful behaviour transfer. Changing the data protocol is not
+itself a measured model-performance improvement.
+[Shortcut calculation](docs/merged_chimpwatch_audit/dataset_shortcut_baseline.csv).
+
+</details>
+
+
+<details>
 <summary>Preparation: conversions, fixes and classifier windows</summary>
 
 | Source | Transformation | Role in the project |
@@ -225,7 +242,7 @@ The shared builder preserves original annotations and provenance while standardi
 | **PanAf chimp** | Filter by species; convert one-based frame numbers to zero-based; preserve per-animal actions and video-local tracks. The frozen detector training view applies a **0.4 s minimum temporal gap**; validation retains eligible native frames. | Broaden detector training/evaluation beyond one zoo environment. Its nine actions are retained separately; they do not establish missing ChimpACT social-action negatives. |
 | **ChimpBehave** | Read segment labels and native focal boxes; normalize geometry/frame references. Separately import collaborator-reviewed, full-scene box annotations for the declared external scope. | Native focal data are indexed for review and separate task views, but excluded from ordinary full-scene detector training. The reviewed subset supplies **external detector evaluation**, not training for the frozen control. It is not a training source for the final 16-class classifier. |
 
-The [versioned builder](data/chimp_merge_v3/README.md) retains raw annotations,
+The [versioned builder notebook](data/chimp_merge_v3/build_merged_dataset.ipynb) retains raw annotations,
 effective clipped boxes, label vocabularies and provenance. Boundary clipping
 handles **225 PanAf / 1,693 ChimpBehave out-of-image boxes** without deleting the
 original coordinates. Two identical ChimpBehave label rows are deduplicated.
@@ -240,8 +257,34 @@ includes additional sparse pose resources outside our local package.
 
 For classifier clips, the builder supports 0.8 s windows, 16 time-aligned samples,
 0.4 s stride and a track-union crop with 15% padding, excluding unsupported gaps
-or boundaries. The [single-label rule](docs/v3_single_label_rule.md) chooses one
-target per animal/window; it does not enforce paired predictions for two chimps.
+or boundaries. **Single-label conversion.** The final classifier predicts one behaviour per
+chimp/window, while native ChimpACT allows co-occurring actions. A fixed priority
+keeps a specific activity from being replaced by a concurrent posture or general
+contact label. The 16 outputs and their priority are:
+
+| Priority | Behaviour(s); roles remain separate classes |
+| --- | --- |
+| 1 | nursing / being nursed |
+| 2 | grooming / being groomed |
+| 3 | carrying / being carried |
+| 4 | eating |
+| 5 | embracing |
+| 6 | playing |
+| 7 | manipulating object |
+| 8 | solitary object playing |
+| 9 | touching |
+| 10 | moving / climbing / sleeping / resting |
+
+For example, review of eating-plus-embracing clips showed an infant clinging to
+an eating adult: eating takes priority for the adult; the infant retains its own
+label. This is a per-animal target rule, not joint group classification or an
+enforced pair of outputs.
+
+**516 training windows were excluded:** 422 with grooming and being groomed on
+the same chimp, 93 containing only excluded labels, and one moving/resting
+contradiction. Validation and test windows were unchanged by this exclusion.
+The original multilabel annotations remain preserved.
+[Target implementation](notebooks/video_pipeline/v3_windows.py).
 
 </details>
 
@@ -259,6 +302,16 @@ counts of individually hand-drawn dense boxes.
 
 <details>
 <summary>Annotation workflow and validation checks</summary>
+
+The optional [missing-chimp review notebook](data/chimp_merge_v2/chimpbehave_missing_detections.ipynb)
+can compare full-frame detector proposals with native focal boxes to prioritise
+suspected omissions. Proposals are review candidates, not ground truth or AP;
+the focal animal's action must not be copied onto an added chimp.
+
+The recorded missing-label pilot processed **245 frames in nine clips** and
+flagged **135 candidate review frames**. These are suspicion counts, not verified
+extra animals or detector accuracy; that pilot did not establish full-source
+coverage. The collaborator deliveries below are separately reviewed annotations.
 
 The reusable process is:
 
@@ -283,10 +336,10 @@ every visible chimp was checked in the intended scope. After removing repeated
 parent-frame endpoints, that scope contains **46,604 frames / 80,202 boxes**.
 The reviewed submissions remain separate from the frozen v3 training build;
 the local `chimp_merge_v4` folder is not a completed merged release. See the
-[submission audit](docs/chimpbehave_review_audit/README.md),
+[submission-check record](docs/chimpbehave_review_audit/audit.json),
 [external import](notebooks/video_pipeline/mobilenet_external_evaluation.py),
 [review viewer](notebooks/video_viewer.ipynb) and
-[repeatable correction format](data/chimp_merge_v3/ANNOTATION_INPUTS.md).
+[correction implementation](data/chimp_merge_v3/merge_core.py).
 
 ### Splits, leakage precautions and evaluation roles
 
@@ -313,11 +366,30 @@ training.
 <details>
 <summary>Split construction, task-view counts and protocol history</summary>
 
+The PanAf review grouped **188 viewpoint IDs into 173 effective split components**.
+A background-only screen of **17,558 representative pairs** led to three additional
+human-approved links. Background similarity proposed candidates; humans decided
+which relationships to retain. This controls known recording/viewpoint dependence,
+not unseen animals or sites. The split search requires positive supported windows
+for all 16 ChimpACT outputs in every partition.
+
 A frozen seed-42 search considers class support, recordings, volume and
 visual proxies; subsequent annotation revisions retain the split lock. Known
 links are controlled, but unseen animal identities/sites and all re-encoded
-overlaps are not certified. See the [full split policy](data/chimp_merge_v3/README.md)
-and [release validation](data/chimp_merge_v3/VALIDATION.md).
+overlaps are not certified. See the [split implementation](data/chimp_merge_v3/split_policy.py)
+and [release-verification record](data/chimp_merge_v3/VERIFICATION.json).
+
+**Approval scope:** structural eligibility is not human approval. The master
+retains separate alignment/full-scene flags; the detector's native-benchmark view
+uses original ChimpACT/PanAf annotations rather than claiming every frame received
+exhaustive team review. The collaborator-reviewed external scope has its own
+confirmation. Some behaviours have only one independent held-out recording:
+positive class coverage does not make every per-class estimate precise.
+
+The saved v3 verification records an independent byte-identical rebuild and
+checksum checks of **577 release payload files**. These check reproducibility
+and structure, not exhaustive semantic annotation correctness.
+[Recorded verification](data/chimp_merge_v3/VERIFICATION.json).
 
 Experiments pin their own task views, so master totals differ from training totals:
 
@@ -332,7 +404,7 @@ Experiments pin their own task views, so master totals differ from training tota
 An older RF-DETR model had seen 900 frames subsequently assigned to v3 validation,
 so the valid merged baseline used fresh generic initialization. Historical
 classifier outputs affected by our zero-based/one-based action-ID parsing bug
-are excluded; see [corrected-label boundaries](docs/PROJECT_EVIDENCE.md).
+are excluded. The corrected rerun is identified in the classifier narrative below.
 
 </details>
 
@@ -346,7 +418,7 @@ should account for recording groups, not treat adjacent frames as independent.
 
 ## Detector development
 
-The [early joint feasibility work](docs/EXPLORATION_INDEX.md) already used detectors, including prompted Grounding DINO for chimps/enrichment objects, and contained pose-training code. **E04 starts the focused detector evaluation narrative; it is not claimed to be the first detector use or first-ever training.**
+Early joint feasibility work already used detectors, including prompted Grounding DINO for chimps/enrichment objects, and contained pose-training code. **E04 starts the focused detector evaluation narrative; it is not claimed to be the first detector use or first-ever training.**
 
 Detector AP scores use a 0–100 scale; **pp** means percentage points. Operating recall/precision require a confidence cutoff and match IoU, stated with their results. Different evaluation protocols are not one cumulative improvement curve.
 
@@ -392,6 +464,11 @@ The full eligible ChimpACT pool improved matched-validation recall **63.29 → 6
 | --- | ---: | ---: | ---: | ---: | ---: |
 | RF-DETR 512 | 45.11 | 43.08 | 68.95 | 436 | 28.98 |
 | RF-DETR 640 | **47.09** | **45.50** | **76.21** | 526 | 34.20 |
+
+The RF-DETR control already used native random cropping. Targeted context crops
+changed the framing/detail mixture; they were actually applied on about **6.35%**
+of draws. The modest AP change does not establish reduced background memorisation
+as its cause. [Crop experiment](notebooks/chimp_rfdetr_merged_training.ipynb).
 
 640 improved coverage/localization, with 90 extra FPs and about **18% more call time**. The fresh merged baseline established a new data protocol rather than extending that score curve. Targeted context crops changed merged macro AP **68.76 → 69.04**, but **ChimpACT lost 0.50 points while PanAf gained 1.05**: a conditional option. Batching probes helped throughput; freezing early blocks saved only about 2.8% per update without establishing final accuracy retention. [Tuning](notebooks/chimp_rfdetr_tuning.ipynb), [512/640 report](docs/detector_metrics_review/evidence/e07_resolution.csv), [merged/crop experiments](notebooks/chimp_rfdetr_merged_training.ipynb).
 
@@ -450,7 +527,51 @@ Traces showed some accurate boxes existed before score filtering/NMS, while othe
 
 The **+0.97 AP-point** gain had a large low-confidence FP cost and no saved count improvement at confidence 0.50. Across sources at cutoff 0.05, 404 extra TPs came with **24,529 extra unmatched predictions**. This was not an unconditional deployment upgrade. [Full comparison](notebooks/detector_box_quality_head.ipynb), [sweep](docs/detector_metrics_review/evidence/e14_confidence_sweep.csv).
 
-Related quality-head, quality-target and ranking experiments did not establish useful overall gains. Ranking retained native losses and added a small same-animal ordering penalty; AP changed only **+0.06 points**, without consistent ordering improvement in its sampled audit. Recording balancing worsened matched epoch-12 macro AP by **3.18 points**. These findings limited support for simply strengthening that loss or training longer; they did not disprove every loss/sampling strategy. [Ranking audit](notebooks/mobilenet_experiment_rankingloss.ipynb), [sampling investigation](notebooks/mobilenet_experiment_sampling.ipynb), [full E04–E25 history](docs/detector_metrics_review/detector_experiment_metrics_review.md).
+The score-quality experiments tested different mechanisms, rather than simply
+training the same model for longer:
+
+| Experiment | Change and purpose | Full-validation source-macro AP50:95 | Finding / decision |
+| --- | --- | --- | --- |
+| Frozen box-quality head | Train only an extra IoU predictor from cached frozen features; use predicted quality to choose geometry. | Control **46.11**; retain selected box's own score **43.85**; cluster-score variant **46.32**. | The best variant gained only **0.21 pp**; its paired median call time increased **22.76 → 28.87 ms**. No worthwhile overall accuracy/cost upgrade established. |
+| Quality-aware classification targets | Replace hard foreground targets with soft targets `[1−q, q]`, where `q` is detached refined-box IoU; keep native box objectives. | **46.11 → 45.93** | No overall gain. Softening targets can weaken foreground confidence; the audit did not isolate a unique cause. |
+| Recording-balanced exposure | Keep equal source probabilities, then sample components uniformly before frames. | At **fixed epoch 12**, **45.24 → 42.07 (−3.18 pp)** from unrounded scores | ChimpACT lost **6.91 pp**. Restore the original frame sampler; equal exposure is not automatically useful diversity. |
+| Promotion-only ranking | Keep native losses and add a small penalty promoting a tighter box above a poorer same-animal competitor. | **46.11 → 46.16**; **+0.06 pp** from unrounded scores | No useful overall gain established. Investigate actual ordering and pair coverage instead of assuming a stronger weight will work. |
+
+The ranking addition is `L = L_native + λ max(0, 0.2 + stopgrad(s_loose) − s_tight)`
+on eligible sampled pairs, using chimp-minus-background logits. The weight ramps
+to 0.02. Geometry and the loose score are detached for this term; native losses
+still train both boxes. Shared features can change other predictions, so this is
+not a guarantee of unchanged ordinary-case performance. These are single-seed
+comparisons with historical controls; the epoch-12 sampling row is not a
+best-checkpoint comparison. The quality-head latency session is separate from
+the earlier detector latency table. Changed loss definitions also make raw loss
+magnitudes unsuitable as a common success metric.
+
+**What the mechanism checks established:**
+
+- In a temporally spaced diagnostic pool (1,900 ChimpACT / 2,016 PanAf frames),
+  matching available count/size/edge/box-overlap conditions reduced the control's
+  PanAf advantage from **15.24 to 7.78 AP points**. The strict comparison used
+  352 frames/source, from two ChimpACT and 17 PanAf components. Composition explains
+  part of the difference; visibility, annotation and recording effects remain.
+- The ranking audit did not show consistent ordering improvement even on training
+  examples, so a simple “learned on train, failed to transfer” explanation was
+  unsupported. The auxiliary gradient was active; activity alone was insufficient.
+- Of 42 audited targets losing accurate boxes, only 20 had an inference-time pair
+  satisfying the reconstructed ranking gates. This is checkpoint-time eligibility,
+  not a replay of historical training pairs. Other targets lacked accurate
+  candidates before final suppression and could not be rescued by ranking alone.
+
+These findings support separating candidate quality, score ordering and suppression,
+then testing data efficiency and realistic augmentation. Box overlap and brightness
+are proxies: selected frames were also inspected for true physical overlap,
+obstructions and confounds. A diagnostic subset or GT-assisted oracle is not a
+whole-validation score or a deployable improvement.
+[Head experiment](notebooks/detector_box_quality_head.ipynb) ·
+[Quality-target experiment](notebooks/mobilenet_boxquality.ipynb) ·
+[Ranking/mechanism audit](notebooks/mobilenet_experiment_rankingloss.ipynb) ·
+[Sampling postmortem](notebooks/mobilenet_experiment_sampling.ipynb).
+
 
 </details>
 
@@ -500,6 +621,37 @@ Full-validation AP50:95 changes are relative to the control above. Target counts
 <details>
 <summary>Evidence: annotated cases and evaluation safeguards</summary>
 
+**What the augmentations did.**
+
+| Arm | Project-specific intervention | Measured exposure during training |
+| --- | --- | --- |
+| Obstruction | Synthetic branch/foliage-shaped occluders inside eligible chimp boxes, with geometric coverage/edge safeguards. Existing hidden anatomy is unknown, so box-area coverage is not a visible-body percentage. | Applied on **23.67%** of presentations. |
+| Lighting | Smooth spatial shadow/gain variation and mild gamma changes, without moving boxes. | Applied on **29.98%** of presentations. |
+| Overlap + appearance | Paste from **eight reviewed training-derived chimp cutouts**, adding a donor box while preserving original labels; also vary appearance. | Paste **14.82%**, appearance **29.99%**, any augmentation **40.33%**; categories overlap. |
+
+Each run used **381,600 presentations / 23,850 updates** over 25 epochs, not that
+many unique images. Training hardware differed, so these runs do not establish
+a controlled augmentation-speed ranking. The combined overlap/appearance arm
+does not isolate which of its two changes caused an effect.
+
+**Operating-point check for the deployed overlap/appearance variant.** Same
+full validation and cache evaluator; confidence **0.50**, match IoU **0.50**.
+Recall/precision use a 0–100 scale. Compare within this table.
+
+| Source / model | Recall | Precision | TP | FP |
+| --- | ---: | ---: | ---: | ---: |
+| ChimpACT / control | 64.88 | 74.25 | 4,515 | 1,566 |
+| ChimpACT / overlap + appearance | 65.24 | 74.40 | 4,540 | 1,562 |
+| PanAf / control | 80.91 | 89.51 | 17,652 | 2,068 |
+| PanAf / overlap + appearance | 79.47 | 89.88 | 17,338 | 1,952 |
+
+The small ChimpACT point gain comes with lost PanAf recall. ChimpACT's paired
+recording-bootstrap recall-change interval was **−0.71 to +1.04 pp**, including
+zero and based on only three validation components; this is not a training-seed
+uncertainty estimate. It does not establish a reliable overall upgrade.
+[Operating counts](docs/detector_metrics_review/evidence/e24_derived_counts.csv) ·
+[Recorded augmentation exposure](docs/detector_metrics_review/evidence/e24_actual_augmentation.csv).
+
 ![Selected real validation examples: paired control and augmentation predictions against the same target ground truth, with two gains and an overlap/log regression](docs/readme_assets/augmentation_real_cases.png)
 
 *Same frame/crop within each column, unchanged exposure. Orange: target GT; dashed green: qualifying prediction; grey: retained box below confidence 0.50, not a counted detection. Scores/IoUs are labelled. Matching uses all native GT, although only the focus target is drawn. Outcome-selected illustrations include confounds—post plus frame edge; overlap plus log—and do not estimate frequency.* [Comparison notebook](notebooks/mobilenet_augmentation_comparison.ipynb), [full-validation AP](docs/detector_metrics_review/evidence/e24_augmentation_ap.csv), [real/synthetic counts](docs/detector_metrics_review/evidence/e25_real_synthetic.csv).
@@ -512,9 +664,22 @@ Full-validation AP50:95 changes are relative to the control above. Target counts
 
 ### From feasibility to one behaviour per chimp
 
-Joint feasibility work explored whole-video predictions, pose/object fusion and inferred social context. Later experiments used individual RGB clips, testing heads, layers and local-plus-global visual context. Early count/proximity features and later full-scene visual features revisited context differently; neither is a current classifier input. Without valid comparative evidence, earlier approaches are **not carried forward**, not experimentally disproven.
+Before responsibilities and protocols settled, the team explored several routes:
 
-The first per-chimp/original attention outputs have corrected-label notices and are excluded. The [corrected attention rerun](notebooks/privi_baseline_attentive_head_v2.ipynb) did not establish a reliable overall attentive-head advantage on its fast, 23-class multilabel subset. Current classification instead uses 16 single-label behaviours and a defined track-union crop: its F1 is not directly comparable to early AP. [Classifier history/evidence boundaries](docs/PROJECT_EVIDENCE.md#classifier-history-and-result-boundaries).
+| Route | Purpose and implemented work | What can be concluded |
+| --- | --- | --- |
+| Prompted detection | Grounding DINO located chimps/enrichment objects and produced inventories before the focused detector evaluation. | Feasibility and descriptive model output, not a supervised accuracy benchmark. |
+| Pose/object/social-feature fusion | Combined keypoints, box/displacement, detected objects and chimp count/distance/overlap; inferred nearby partners geometrically. | Implemented historical approach, not current classifier inputs. Inferred partners are not annotated interaction edges or enforced grooming pairs. |
+| Whole-video to per-chimp RGB clips | Explored the prediction unit, heads/layers and later local-plus-global visual context before the recording-based v3 comparison. | Current classification is one target chimp/window. Earlier unverified outputs do not establish controlled rejection of every previous approach. |
+
+Historical Colab/demo tooling also explored object proximity and rule-based pacing.
+Those are not current deployed behaviour outputs or validated welfare measures.
+Some early notebooks remain unhydrated Git LFS pointers; their old quoted metrics
+are not promoted here. The original scripts/notebooks preserve the implementation
+history. **Not carried forward** does not mean experimentally disproven.
+
+
+The first per-chimp/original attention outputs have corrected-label notices and are excluded. The [corrected attention rerun](notebooks/privi_baseline_attentive_head_v2.ipynb) did not establish a reliable overall attentive-head advantage on its fast, 23-class multilabel subset. Current classification instead uses 16 single-label behaviours and a defined track-union crop: its F1 is not directly comparable to early AP. Those early multilabel AP results are not comparable to current single-label macro-F1.
 
 ### Recording-based selection, fine-tuning and combination
 
@@ -532,7 +697,13 @@ Macro-F1 weights behaviours equally. Scores below use a 0–100 scale.
 | VideoMAE tuning; partition 1, four held-out folds | Frozen VideoMAE: **19.3** | Fine-tuned: **24.0** | **+4.7 pp**, interval [+2.1, +8.0]. Improves its own backbone, not established superiority to matched PriVi (**25.5**). |
 | Equal probability averaging; same partition 1 | PriVi: **25.5** | PriVi + fine-tuned VideoMAE: **26.7** | **+1.2 pp**, interval [−0.8, +4.0]. Offer the combination; retain PriVi as the source-configured default. |
 
-24.9 averages three partitions; 25.5 is the matched partition-1 result. Settings were selected using CV, so these are development estimates. [CV](notebooks/classifier_v3_phase_a_cv_recordings.ipynb), [fine-tuning comparison](notebooks/classifier_v3_phase_a2_finetune_test.ipynb), [final test](notebooks/classifier_v3_final_test.ipynb), [detailed report](docs/CLASSIFIER_V3.md).
+The architecture-matched frozen **PriVi versus V-JEPA** comparison favoured
+PriVi by **4.5 macro-F1 points**, with a recording-bootstrap 95% interval
+**[1.2, 7.2]**. This supports using its primate-trained features in this protocol;
+it does not isolate every upstream pretraining difference. Logistic regression
+was retained because the head comparisons did not establish a reliable MLP gain.
+
+24.9 averages three partitions; 25.5 is the matched partition-1 result. Settings were selected using CV, so these are development estimates. [CV](notebooks/classifier_v3_phase_a_cv_recordings.ipynb), [fine-tuning comparison](notebooks/classifier_v3_phase_a2_finetune_test.ipynb), [final test](notebooks/classifier_v3_final_test.ipynb).
 
 <details>
 <summary>Evidence: recording validation and backbone selection</summary>
@@ -542,6 +713,25 @@ A backbone is the pretrained feature extractor; frozen means its weights stay un
 </details>
 
 
+
+<details>
+<summary>Classifier errors and unevaluated ideas</summary>
+
+The retained per-class analysis identifies eating and object manipulation as
+weaknesses relative to resting and moving. Fine hand/object detail may be
+difficult in a 224×224 whole-chimp crop; that explanation was not isolated
+experimentally. Class/recording imbalance also limits interpretation. These
+selected class observations are not a second overall performance estimate.
+
+The ordered-versus-shuffled temporal-CNN comparison exists as code, but its
+notebook has no executed outputs in this checkout. It is not a completed null
+result or evidence that motion/order is irrelevant. Recover run evidence or
+complete a controlled experiment before making that claim. Later local-plus-global
+context used visual features; early count/proximity fusion was a different idea.
+[CV/per-class evidence](notebooks/classifier_v3_phase_a_cv_recordings.ipynb) ·
+[Temporal-head implementation](notebooks/classifier_v3_temporal_heads.ipynb).
+
+</details>
 
 ### Smoother labels are not necessarily more accurate
 
@@ -581,7 +771,7 @@ python -m pip install -r UI/requirements.txt
 python -B UI/app.py
 ```
 
-The CUDA command targets compatible NVIDIA systems; choose the CPU wheel index for CPU-only use. Optional comparison detectors need their additional packages from [requirements-detector-model-comparison.txt](requirements-detector-model-comparison.txt). See [reproduction instructions](docs/REPRODUCIBILITY.md) for platform and verification boundaries.
+The CUDA command targets compatible NVIDIA systems; choose the CPU wheel index for CPU-only use. Optional comparison detectors need their additional packages from [requirements-detector-model-comparison.txt](requirements-detector-model-comparison.txt). Fresh-install and current-inference limitations are stated below; specialist reproduction instructions are optional at the end of this section.
 
 Open **http://127.0.0.1:8000**, upload a short MP4, select ready models and run analysis. No Node/npm build is needed. Readiness checks establish file presence, not complete compatibility/inference. Generated uploads/results go under `UI/runtime/`.
 
@@ -600,9 +790,29 @@ Obtain authorised weights from **`TODO_VERIFY_ASSET_DOWNLOAD_LOCATION`**, then p
 
 </details>
 
-**`TODO_VERIFY_LOCAL_INFERENCE_HELPER`:** the adapter imports `notebooks/predict_privi_raw_video.py`, absent from this checkout. Cloud staging retrieves it from a pinned historical commit. Restore/update the local dependency and test it during consolidation. Required detector/final-head assets are also missing here. [Verification status](docs/REPRODUCIBILITY.md#what-has-been-verified) records actual checks rather than assuming a successful inference run.
+**`TODO_VERIFY_LOCAL_INFERENCE_HELPER`:** the adapter imports `notebooks/predict_privi_raw_video.py`, absent from this checkout. Cloud staging retrieves it from a pinned historical commit. Restore/update the local dependency and test it during consolidation. Required detector/final-head assets are also missing here. The application-verification summary below distinguishes actual checks from an assumed successful inference run.
 
 Cloud assets use different filenames in the [cloud registry](deployment/space/models.json). Large weights, source videos and caches are not included in Git; some pretrained configuration/weights download on first use.
+
+<details>
+<summary>Application operation and verification boundaries</summary>
+
+- Uploaded source videos are preserved; browser playback may use a cached H.264
+  copy. The annotation demo shows ground truth, while uploaded-video runs use models.
+- Completed results persist locally under `UI/runtime/`. Interrupted inference
+  must be rerun; it does not use the training notebooks' checkpoint recovery.
+- Full-video/every-frame processing can be expensive. Existing results retain
+  their original settings; changing cadence or models requires a new run.
+- Earlier application contract checks passed **25/25 tests**. The historical
+  24 November smoke run covered 30 samples; it does not verify the current
+  every-frame/smoothed pipeline. Current live checks establish web/config access,
+  not a newly tested upload-to-export inference or end-to-end accuracy result.
+- Hosting stages the UI and supporting code, uses pinned model assets, then
+  requires a real upload-to-export check. A successful Docker start or health
+  response does not establish model compatibility. Detailed commands are for
+  maintainers; optional technical instructions are linked below.
+
+</details>
 
 ## Repository and reproducibility
 
@@ -623,11 +833,26 @@ tools/                     Analysis, verification and notebook-generation tools
 
 </details>
 
-- [Evaluation and retraining](docs/REPRODUCIBILITY.md): prerequisites, entry points, recovery and protocol boundaries.
-- [Project evidence and classifier history](docs/PROJECT_EVIDENCE.md): claims, sources and obsolete-output notices.
-- [Early exploration index](docs/EXPLORATION_INDEX.md): joint feasibility, implementation/evaluation status and LFS pointers.
-- [Full detector review, E04–E25](docs/detector_metrics_review/detector_experiment_metrics_review.md): metrics, trade-offs and negative results.
-- [Dataset protocol](data/chimp_merge_v3/README.md), [label rule](docs/v3_single_label_rule.md), [classifier results](docs/CLASSIFIER_V3.md), [UI guide](UI/README.md), [cloud guide](deployment/space/README.md).
+The assessment narrative, main findings and limitations are in this README.
+Notebook, CSV/JSON and source-code links provide primary evidence or exact
+implementation details; the professor does not need another narrative document.
+
+<details>
+<summary>Optional technical instructions: evaluation, retraining and deployment</summary>
+
+- [Evaluation and retraining](docs/REPRODUCIBILITY.md): assets, notebook entry
+  points, recovery and exact protocol references for someone reproducing the work.
+- [Cloud deployment](deployment/space/README.md): staging/Docker commands, pinned
+  assets and hosting configuration for maintainers.
+
+To reproduce an experiment: restore its pinned data/assets, run setup and inspect
+the recorded configuration, run a bounded preflight, then train/evaluate into a
+separate result directory. Resume using that notebook's recovery mechanism after
+restoring setup; changes to data/code/settings require an explicit new run.
+Cached results must be complete before reporting them. A smoke test verifies
+interfaces, not convergence or accuracy.
+
+</details>
 
 <details>
 <summary>Reference: metrics and comparison boundaries</summary>
@@ -637,20 +862,6 @@ tools/                     Analysis, verification and notebook-generation tools
 </details>
 
 Training scripts, completed evaluations and deployed functionality are recorded separately. A script is not a completed run, an inventory is not accuracy, and upload/export success is an integration check. Supporting documents track exact evidence and unresolved items before final path cleanup.
-
-## Individual contributions
-
-Names/responsibility boundaries are **`TODO_VERIFY_WITH_TEAM`**. This describes deliverables without inferring ownership from commit or line counts.
-
-| Work package | Substantial deliverables | Member(s) |
-| --- | --- | --- |
-| Early feasibility | Data/model loading, prompted detection, pose/object/social-feature exploration, initial inference/statistics | Joint; confirm contributors |
-| Detector | E04 evaluation, detector/tracker comparisons, RF-DETR/MobileNet experiments, diagnostics, budget/augmentation analysis and annotated evidence | TODO_VERIFY name(s) |
-| Classifier | Corrected-label comparisons, heads/layers/context, single-label task, backbone CV, fine-tuning, combination and smoothing | TODO_VERIFY name(s) |
-| Dataset/annotation | Source audit, recording/viewpoint review, splits/builds, label-quality investigation and manual external annotation/verification | TODO_VERIFY name(s)/scope |
-| Application/deployment | Dashboard, exports, adapters, assets, local/cloud integration and demonstration | TODO_VERIFY name(s) |
-
-Our contributions are project-specific preparation, experiments, diagnostics, integration and evaluation. Pretrained models and source annotations are reused foundations credited below.
 
 ## Limitations and future work
 
@@ -672,6 +883,6 @@ Detector misses, fragmentation and identity swaps propagate into clips and behav
 
 ## Credits
 
-Foundations include [PriVi](https://github.com/ecker-lab/privi), [V-JEPA](https://github.com/facebookresearch/jepa), [VideoMAE](https://github.com/MCG-NJU/VideoMAE), [TorchVision](https://github.com/pytorch/vision), [RF-DETR](https://github.com/roboflow/rf-detr), [Ultralytics](https://github.com/ultralytics/ultralytics) and [Grounding DINO](https://github.com/IDEA-Research/GroundingDINO), plus the tracking/evaluation libraries recorded with experiments. ChimpACT, PanAf500 and ChimpBehave retain source attribution/terms; see [dataset provenance](docs/primate_merge_design/README.md).
+Foundations include [PriVi](https://github.com/ecker-lab/privi), [V-JEPA](https://github.com/facebookresearch/jepa), [VideoMAE](https://github.com/MCG-NJU/VideoMAE), [TorchVision](https://github.com/pytorch/vision), [RF-DETR](https://github.com/roboflow/rf-detr), [Ultralytics](https://github.com/ultralytics/ultralytics) and [Grounding DINO](https://github.com/IDEA-Research/GroundingDINO), plus the tracking/evaluation libraries recorded with experiments. ChimpACT, PanAf500 and ChimpBehave retain source attribution/terms; see the official sources in [the dataset section](#sources-and-what-we-received).
 
 `TODO_VERIFY` final bibliography, data/weight access links and project licence before publication. Credentials belong in environment/hosting secrets, never committed cells or this README.

@@ -91,7 +91,7 @@ reason to rewrite source labels. Use only corrected-run results identified in
 
 ## Human work, validation and limits
 
-The [submission audit](../chimpbehave_review_audit/README.md) documents the original
+The [submission audit](../chimpbehave_review_audit/submission_audit.md) documents the original
 manual annotation delivery and its checks. Its warning that completeness was
 unconfirmed was accurate at that time. The later
 [external evaluation adapter](../../notebooks/video_pipeline/mobilenet_external_evaluation.py)
@@ -135,7 +135,7 @@ explicit new protocol rather than silently moving test data.
 
 ## Split and task-view boundaries
 
-The [v3 policy](../../data/chimp_merge_v3/README.md) allocates 70/15/15 by independent
+The [v3 policy](../../data/chimp_merge_v3/PROTOCOL.md) allocates 70/15/15 by independent
 component count. It keeps 23 ChimpACT parents and 50 ChimpBehave parents intact.
 PanAf's 188 reviewed viewpoint IDs form 176 blocks; three approved additional
 links reduce these to 173 components. Background screening proposed links using

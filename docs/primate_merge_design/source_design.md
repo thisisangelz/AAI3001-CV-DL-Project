@@ -1,5 +1,7 @@
 # Fresh design for a combined primate dataset
 
+> **Scope:** Historical design proposal and native-source profile. Its protected-source-split recommendations and proposed auxiliary heads are not the final v3 split or deployed classifier. Use the root README for the implemented system. [Project overview](../../README.md).
+
 Reviewed 2 November 2026; window-alignment decision updated 3 November 2026. Goal confirmed with the user: support detection, tracking and behavior together, preserve native labels, and add a common broad behavior task. This is a design and source profile, not a newly published merged dataset. The old merger and its output are not inputs to the new profiling script. See `BUILD_READINESS.md` for remaining checks and the initial build contract.
 
 **Recommendation: one versioned master index with separate task views.**
