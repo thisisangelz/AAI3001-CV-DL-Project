@@ -44,6 +44,12 @@
       "sha256": "8eee91f841b30b3abed36335095ed3eb69d0b87c3c6a4f36d4e114d653cc6eeb",
       "metadata": "difficult_cases.json",
       "method": "Same-frame GT/prediction layout from saved outputs; first and third reuse existing annotated panels."
+    },
+    {
+      "file": "augmentation_training_examples.png",
+      "sha256": "c0df6b1041319bb37e96584cc4a89d5239cc108467faf0f3fb95648846d5ff68",
+      "metadata": "augmentation_examples.json",
+      "method": "Arrange three pairs of saved augmentation-code preview crops; verify each crop against its original saved preview."
     }
   ]
 }

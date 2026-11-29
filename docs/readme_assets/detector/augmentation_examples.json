@@ -1,0 +1,130 @@
+{
+  "description": "Saved augmentation-code previews, not AI-generated illustrations or model predictions. Equal scale/exposure within each before/after pair. Display labels rearranged; source pixels and boxes unchanged except uniform resizing.",
+  "preview_protocol": "Training-only rows; probability/overlap attempts forced in preview, not the measured training application rate. Original column already includes shared resize/flip. Overlap row uses an equal focused crop to show the donor.",
+  "figure": "augmentation_training_examples.png",
+  "sha256": "c0df6b1041319bb37e96584cc4a89d5239cc108467faf0f3fb95648846d5ff68",
+  "examples": [
+    {
+      "arm": "obstruction",
+      "training_sample_id": "chimpact__6101aa79001e5289bcbf0a7e",
+      "preview_row": 1,
+      "preview_metadata": {
+        "sample_id": "chimpact__6101aa79001e5289bcbf0a7e",
+        "applied": "True",
+        "kind": "branch",
+        "coverage": "0.05573230820907157",
+        "added": "0"
+      },
+      "source_preview": "notebooks/work/mobilenet_augmentation_artifacts/friend_audit_v2/obstruction/augmentation_preview.png",
+      "source_preview_sha256": "6fc8e04f7cc58399b5c2542f8d3cd0f6bb87fc90f3604f0534e3d2743fc497fe",
+      "panels": [
+        {
+          "source": "docs/detector_presentation/review_assets/obstruction_preview_0.png",
+          "sha256": "f3602f285057385ef076fc43e961bb4d67926dbc633cf984b87ac5681eecd5cc",
+          "crop_from_preview": [
+            67,
+            445,
+            418,
+            796
+          ]
+        },
+        {
+          "source": "docs/detector_presentation/review_assets/obstruction_preview_1.png",
+          "sha256": "5b912b6df3e9f4ff722e7c042a00d9ee7e9954015b130caf9f14f61eda3eae62",
+          "crop_from_preview": [
+            482,
+            445,
+            833,
+            796
+          ]
+        }
+      ],
+      "focused_crop": false
+    },
+    {
+      "arm": "lighting",
+      "training_sample_id": "chimpact__66b1c87dbeeb6e906ed38bac",
+      "preview_row": 5,
+      "preview_metadata": {
+        "sample_id": "chimpact__66b1c87dbeeb6e906ed38bac",
+        "applied": "True",
+        "kind": "lighting",
+        "coverage": "0.0",
+        "added": "0"
+      },
+      "source_preview": "notebooks/work/mobilenet_augmentation_artifacts/friend_audit_v2/lighting/augmentation_preview.png",
+      "source_preview_sha256": "f3b30e35efbcd53ff0ffb56d0f9bdd519f71bf121249a0cc6517239bdd249a4b",
+      "panels": [
+        {
+          "source": "docs/detector_presentation/review_assets/lighting_preview_0.png",
+          "sha256": "b8400f33afb320c66f71d63c68fe13cb629deda187696881a1a4cd0c2ca75718",
+          "crop_from_preview": [
+            67,
+            2038,
+            418,
+            2389
+          ]
+        },
+        {
+          "source": "docs/detector_presentation/review_assets/lighting_preview_1.png",
+          "sha256": "051636da7b6e7c18c7ab7970c9227b30ebe6cf613c913e0a69add2d265b35ec0",
+          "crop_from_preview": [
+            482,
+            2038,
+            833,
+            2389
+          ]
+        }
+      ],
+      "focused_crop": false
+    },
+    {
+      "arm": "overlap",
+      "training_sample_id": "chimpact__29041b93b120ba00d7cbc37b",
+      "preview_row": 0,
+      "preview_metadata": {
+        "sample_id": "chimpact__29041b93b120ba00d7cbc37b",
+        "applied": "True",
+        "kind": "chimp_overlap+photometric",
+        "coverage": "0.040475655325616304",
+        "added": "1",
+        "donor_file": "cutout_046_refined_1.png",
+        "donor_hflip": "True",
+        "donor_scale_fraction": "0.5166614134782056",
+        "donor_width": "50.0",
+        "donor_height": "42.0",
+        "paste_left": "202.0",
+        "paste_top": "234.0",
+        "photometric_applied": "True",
+        "brightness": "1.0408852483505315",
+        "contrast": "0.9397186708418839",
+        "gamma": "0.9801582312146654"
+      },
+      "source_preview": "notebooks/work/mobilenet_augmentation_artifacts/overlap_appearance_seed42_v2/chimp_overlap/runs/879ac472a88ceee9/augmentation_preview.png",
+      "source_preview_sha256": "ccb15e8f2b1ded5448be264c0f97343c37fe655761b05df1b15af7bbea55375e",
+      "panels": [
+        {
+          "source": "docs/detector_presentation/review_assets/overlap_preview_0.png",
+          "sha256": "27b2f2f0d9601a6b5177976fb69959eca67007e1b892501b65b384bb4459eecf",
+          "crop_from_preview": [
+            174,
+            137,
+            319,
+            347
+          ]
+        },
+        {
+          "source": "docs/detector_presentation/review_assets/overlap_preview_1.png",
+          "sha256": "5395f08e61f8bf23084e2fb4a1f29d03434dd3567100c5f9bb8f53ed7a6e54c9",
+          "crop_from_preview": [
+            589,
+            137,
+            734,
+            347
+          ]
+        }
+      ],
+      "focused_crop": true
+    }
+  ]
+}

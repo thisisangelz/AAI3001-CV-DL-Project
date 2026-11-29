@@ -36,6 +36,8 @@ The application accepts a video and independently selected detector and classifi
   - [4.7 Can better box selection prioritise accurate detections?](#47-can-better-box-selection-prioritise-accurate-detections)
   - [4.8 Can informative frames preserve performance with less training?](#48-can-informative-frames-preserve-performance-with-less-training)
   - [4.9 Can domain-specific augmentation help difficult zoo scenes?](#49-can-domain-specific-augmentation-help-difficult-zoo-scenes)
+  - [4.10 In the app: which detectors and why](#410-in-the-app-which-detectors-and-why)
+  - [4.11 Extensions and future work](#411-extensions-and-future-work)
 - [5. Classifier development](#5-classifier-development)
   - [5.1 Early exploration: input, layer and head](#51-early-exploration-input-layer-and-head)
   - [5.2 Classifier v3: one behaviour per 0.8-second clip](#52-classifier-v3-one-behaviour-per-08-second-clip)
@@ -969,9 +971,10 @@ ChimpACT at confidence 0.05, recall increased **76.56 → 79.47%** while precisi
 fell **52.85 → 33.50%** and FP/frame rose **2.502 → 5.777**. At confidence 0.50,
 the saved ChimpACT TP/FP counts were unchanged.
 
-**Decision:** Retain Soft-NMS as a conditional operating-policy option, not an
-unconditional model upgrade. Its AP gain does not by itself justify the extra
-low-confidence detections or establish a downstream tracking benefit.
+**Decision:** Keep native hard NMS for the final application. The tested Soft-NMS
+configuration added many low-confidence false positives for a modest recall gain,
+while the saved confidence-0.50 and matched-FP comparisons showed no recall
+benefit. Its AP gain did not justify adopting it for this project.
 
 <details>
 <summary>Evidence: Soft-NMS recall, precision and false positives</summary>
@@ -991,9 +994,11 @@ poorly located boxes; FP totals alone do not classify their cause. At the
 source-macro FP-budget operating point near 0.191 FP/frame, the saved threshold
 grid gave native and linear Soft-NMS the same **62.99% recall**.
 
-Full-validation results belong to control weights. They do not establish the
-same gain for the final augmentation checkpoint. Matched-FP utility, added
-runtime and effects on false tracks/identity errors still matter before adoption.
+This decision applies to the tested control weights and operating points, not
+every possible Soft-NMS configuration. The final augmentation checkpoint was not
+evaluated with Soft-NMS, and no Soft-NMS benefit is claimed for it. Downstream
+tracking effects were not measured; they are not needed to justify retaining
+the existing hard-NMS policy on the available evidence.
 
 [Soft-NMS notebook](notebooks/detector_box_quality_head.ipynb) ·
 [Confidence sweep](docs/detector_metrics_review/evidence/e14_confidence_sweep.csv) ·
@@ -1250,6 +1255,28 @@ augmentation arm changed:
 | Lighting | Smooth spatial shadow/gain fields and mild gamma variation. | Preserve geometry and boxes. |
 | Overlap + appearance | Paste from eight reviewed **training-derived** chimp cutouts, plus mild appearance variation. | Check placement/coverage, preserve original labels and add the pasted chimp's box. This is a combined intervention. |
 
+<details>
+<summary>Examples: what the three augmentations actually changed</summary>
+
+![Actual augmentation-code previews: original training views beside synthetic obstruction, lighting changes, and chimp paste plus appearance changes](docs/readme_assets/detector/augmentation_training_examples.png)
+
+*Saved outputs from the augmentation code on training frames. Left: the shared
+resize/flip view; right: the same view with the specified augmentation. Cyan
+boxes retain the original chimp labels; yellow marks the pasted chimp's new
+label. These are training labels, not model predictions.*
+
+The obstruction example adds a synthetic brown occluder; the lighting example
+shows the deliberately mild spatial illumination change. The overlap row uses
+the **same focused crop on both sides** to make the small pasted chimp visible;
+its accompanying appearance adjustment is also retained. These previews explain
+the interventions, not their effectiveness on severe real-world occlusion.
+
+Preview generation forces augmentation attempts for inspection. Actual training
+application rates are reported in the evaluation evidence below.
+[Preview sources and metadata](docs/readme_assets/detector/augmentation_examples.json).
+
+</details>
+
 **Evaluation:** First use **full validation** for overall and source AP. Then
 separately compare each variant with control on real reviewed examples of its
 intended difficulty and fixed synthetic challenges, using the same images and
@@ -1340,12 +1367,100 @@ independently certified pure-difficulty cases.*
 
 </details>
 
+### 4.10 In the app: which detectors and why
+
+**Purpose:** Offer the initial reference, a compact comparison model, an
+accuracy-oriented alternative and the final augmentation experiment through the
+same video-review workflow.
+
+**Finding:** RF-DETR remained the strongest AP reference. MobileNet provided the
+practical platform for repeated diagnostics/training experiments; its final
+overlap/appearance variant showed a small ChimpACT gain with a PanAf trade-off.
+The deployed choices therefore represent different roles, rather than four
+equivalent or progressively better models.
+
+**Decision:** Keep four detector options in the cloud configuration, using the
+shared IoU tracker. MobileNet retains native hard NMS; the quality head,
+quality-target loss, ranking loss and Soft-NMS were not adopted in its final
+augmentation recipe.
+
+| App option | Why it is offered | Supporting development evidence |
+| --- | --- | --- |
+| **Faster R-CNN ResNet-50 FPN (initial baseline)** | Show the starting supervised detector and its limitations. | Historical baseline: **56.10% recall** at confidence 0.85 on 372 ChimpACT frames; not directly comparable with later merged AP. |
+| **Faster R-CNN MobileNetV3-Large FPN — overlap + appearance** | Retain the targeted zoo-scene experiment on the efficient detector architecture. | Macro AP **46.18 versus 46.11 control**; ChimpACT **+0.58 pp**, PanAf **−0.43 pp**. No reliable overall gain established. |
+| **YOLO26n** | A compact single-stage comparison option for the same application. | The seven-recipe benchmark measured macro AP **45.31** and median detector-call time **22.24 ms**. It was not the accuracy winner. |
+| **RF-DETR Small** | An accuracy-oriented alternative to the MobileNet investigation path. | The strongest benchmark recipe reached **69.14 macro AP**. That score belongs to the crop/EMA reference, not a newly verified evaluation of the served checkpoint. |
+
+These are **development results**, not an accuracy certificate for the live
+application. The MobileNet control's **20.07 ms** benchmark is not a new timing
+measurement of the served augmentation weights. Detector-call latency also
+excludes decoding, tracking, classification and export.
+
+<details>
+<summary>Evidence: configured runtime, model lineage and verification boundaries</summary>
+
+The [cloud registry](deployment/space/models.json) enables these four detectors.
+It sets confidence **0.85 for the initial baseline / 0.50 for the other three**,
+IoU tracking threshold **0.30**, and a maximum of **five missed frames**. Detection
+and tracking are configured on every frame. These cutoffs are not calibrated to
+the same FP rate, so the demo is not a matched-FP detector comparison.
+
+The team identifies the MobileNet asset as the overlap/appearance checkpoint;
+the cloud registry now describes overlap augmentation. Exact served checkpoint
+hashes still need to be reconciled with the experiment manifests before assigning
+benchmark scores to live assets. The local `UI/models.json` retains an older
+pose-detector configuration; it does not establish that a fresh local checkout
+already exposes the same four cloud options.
+
+The shared app tracker is IoU, even though the earlier tracker study also tested
+ByteTrack and OC-SORT. Grounding DINO belongs to early feasibility work and is not
+one of these configured cloud detectors. The original MobileNet control and the
+other augmentation arms remain evaluation references. No detector-only result
+establishes behaviour-classification accuracy or the quality of the complete
+deployed pipeline.
+
+[Detector adapters](UI/detector_runtime.py) ·
+[Seven-recipe comparison](notebooks/detector_model_comparison.ipynb) ·
+[Augmentation comparison](notebooks/mobilenet_augmentation_comparison.ipynb).
+
+</details>
+
+### 4.11 Extensions and future work
+
+The remaining work follows from **missing accurate candidates, limited ranking
+coverage, weak transfer to real difficult cases and uncertain practical cost**.
+The table distinguishes completed diagnostics/prototypes from follow-ups that
+have not demonstrated an improvement. Several directions reuse the existing
+training data; they do not depend on simply collecting more frames or increasing
+the epoch count.
+
+| Limitation found | Why it remains open | Next step | Cost / scalability |
+| --- | --- | --- | --- |
+| **Some animals have no accurate box before final selection.** Ranking cannot promote a missing candidate. | Tracing located the failure; no controlled proposal/refinement training intervention followed. | Separate proposal coverage from refinement failure by size/overlap. Test the implicated stage, such as proposal matching/coverage or box-regression supervision, one change at a time. Check pre-NMS IoU-0.75 opportunity, AP75, recall and FPs. | Reuse cached traces to shortlist a change before training. More proposals or extra refinement can increase memory and inference work. |
+| **Ranking gates covered only 20/42 audited targets losing accurate boxes; ordering did not consistently improve.** | This was one conservative same-animal ranking design, not a completed search over quality objectives. | Audit actual training-pair coverage first. Test assignment-aware supervision that includes relevant excluded competitors while protecting genuine neighbouring chimps. Preserve native foreground learning; require ordering improvement before a full run. | Cap pairs per animal/image to bound cost. Broader supervision risks harmful gradients; a larger weight alone is not justified. |
+| **Synthetic gains transferred weakly to real obstruction/overlap.** Real overlap recall at IoU 0.75 stayed **4/31 → 4/31**. | No severity ablation established the right augmentation strength; only eight reviewed paste cutouts were used, and paste/appearance were bundled. | Test more varied **training-derived** occluders/cutouts and controlled strengths with label/visibility checks. Separate paste from appearance, and score original animals separately from donors. Include ordinary-case controls. | Mainly asset review and CPU augmentation cost; no extra inference network. Stronger occlusion can make labels ambiguous or damage ordinary cases. |
+| **Informed selection recovered performance but missed the ChimpACT safeguard and did not demonstrate wall-time savings.** | A sampler prototype exists; its timing was affected by a broad slowdown, and fewer updates also changed exposure before the epoch-based learning-rate drop. | Rebenchmark controlled runtime, then test a less aggressive reduction or revised diversity quotas. Examine learning-rate milestones in update counts as a separate ablation. Require retained ChimpACT AP and total measured time. | Cached inventory can be reused. Selection is cheap, but preparation and unchanged validation cost must be included. |
+| **The app processes every frame; detector benchmarks are not end-to-end speed measurements.** | The comparison adapter currently loops over frames individually; batching/precision/cadence changes were not evaluated through the full app. | Test batched inference and reduced precision with output/quality checks. Only test lower detection cadence with explicit tracking/crop handling between detections. Measure total video time, misses, FPs, ID errors and downstream behaviour quality. | Batching uses more memory; reduced cadence can save work but creates tracking/crop gaps unless the pipeline is adapted. |
+| **The stronger RF-DETR reference is more accurate than the compact experimental detector.** | Teacher–student distillation is a possible additional extension, not an implemented or evaluated detector experiment. | Test whether RF-DETR features or soft predictions can supervise a compact student alongside ground truth, using **training frames only**. Compare against the same student trained without distillation. | Extra teacher/cache cost during training; an unchanged student architecture need not add inference work. Teacher mistakes may transfer. |
+| **Small gains are uncertain across recordings and real difficulties.** ChimpACT validation has only three recording components. | Reviewed panels illustrate mechanisms; they are not representative difficulty cohorts or independent final tests. | Build a fixed, reviewed cohort from existing development frames, including ordinary cases. Use paired recording-level uncertainty and repeat seeds for finalists. Reserve new independent recordings, if available, for a frozen final assessment. | Reviewing/caching can precede retraining. Repeated seeds multiply training cost; new-site annotation is a separate longer-term requirement. |
+
+**Priority:** use the existing traces and reviewed real cases to choose between
+candidate/refinement work and a better-targeted augmentation test. Check ranking
+eligibility before proposing another ranking run. Keep the tested Soft-NMS result
+as a decision to retain hard NMS, rather than a required unfinished experiment.
+
+Zoo-relevant augmentation is legitimate when assets come from training data and
+settings are chosen on development data; it does not demonstrate generalisation
+by itself. Both sources and ordinary cases must still be checked. The inspected
+ChimpBehave external set has already informed development, so it cannot serve as
+a fresh untouched final test.
+
+
 <details>
 <summary>What the evidence does not yet establish—and which measurements matter next</summary>
 
 | Remaining question | Existing evidence / missing check | Why it matters |
 | --- | --- | --- |
-| Should Soft-NMS be used in the final application? | Control-weight AP, precision/recall/FP sweeps exist. Full-validation Soft-NMS on the final augmentation checkpoint, matched-FP utility, added latency and downstream false-track/ID effects are not established. | The control's gain cannot be transferred automatically to different weights or a tracker policy. Extra unmatched boxes may create false tracks. |
 | What are the additional false positives? | Totals are available; a recording-stratified classification of extras into duplicates, background and localization errors is missing. | Different FP causes need different interventions; a count alone cannot explain the mechanism. |
 | Did small AP differences reliably improve real difficulties? | Selected real/synthetic panels and some recording-bootstrap recall intervals exist; representative reviewed difficulty cohorts, a completed paired AP bootstrap and repeated training seeds are missing. | The 0.03–0.07 pp macro changes cannot support a significance or robust-improvement claim. |
 | Does informed selection save practical time? | Update savings, logged work and short matched probes exist; a controlled complete runtime rerun is missing. | Include preparation/selection and unchanged validation cost before claiming an end-to-end speedup. |
@@ -1359,7 +1474,7 @@ set informed later development, so it is no longer an untouched final holdout.
 
 </details>
 
-
+[↑ Back to contents](#contents)
 
 ## 5. Classifier development
 
@@ -1843,12 +1958,14 @@ Training scripts, completed evaluations and deployed functionality are recorded 
 
 | Observed bottleneck | Justified next step; not completed here |
 | --- | --- |
-| Missing accurate candidates, ordering mistakes and crowded suppression coexist | Test candidate/refinement robustness separately from ranking; assess any Soft-NMS policy at matched FP budgets, latency and downstream false tracks. |
+| Missing accurate candidates, ordering mistakes and crowded suppression coexist | Test candidate/refinement robustness separately from ranking; assess any new selection policy using false positives and downstream false tracks as well as AP. |
 | Selected augmentation gains did not establish overall robustness | Use a larger fixed real-difficulty cohort with ordinary-case safeguards and new recordings; separate donor recognition from host recovery. |
 | Smoothing reduced flicker but hurt main-model test F1 | Evaluate shorter/adaptive or causal smoothing on development data, including short-action recall and gap/ID sensitivity; do not tune on the displayed test. |
 | Strong recording effects and rare behaviours | Keep recording-based evaluation and per-class support; obtain an independently collected holdout before stronger generalisation claims. |
 | Expensive every-frame inference and variable historical runtime | Benchmark cadence/batching with controlled hardware and end-to-end quality; reduced-update sampling remains a partial result. |
 | Single in-process queue; potentially ephemeral cloud storage | Durable jobs, persistent storage and access controls are needed for a larger shared service. Model adapters are an extension point, not demonstrated multi-user scalability. |
+
+Detector-specific proposals, evidence gaps and computational trade-offs are in [detector extensions and future work](#411-extensions-and-future-work).
 
 Classifier-specific extensions, with why each was not done and how it scales, are in [classifier extensions and future work](#510-extensions-and-future-work).
 
