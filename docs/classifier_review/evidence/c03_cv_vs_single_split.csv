@@ -1,0 +1,9 @@
+backbone,CV macro-F1 (best head),single-split validation,test (val-chosen head),CV macro-F1 (best head) rank,single-split validation rank,test (val-chosen head) rank
+privi,0.249,0.264,0.119,1,1,5
+vjepa_vitl,0.204,0.239,0.143,2,3,2
+videomae_b,0.201,0.241,0.097,3,2,7
+mvit_v2_s,0.199,0.198,0.154,4,5,1
+x3d_m,0.181,0.202,0.12,5,4,4
+dinov2_vitb14,0.174,0.176,0.138,6,6,3
+r2plus1d_18,0.173,0.149,0.119,7,8,6
+mobilenet_v3_large,0.148,0.158,0.075,8,7,8

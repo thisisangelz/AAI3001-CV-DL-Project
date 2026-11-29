@@ -1,0 +1,30 @@
+{
+  "mobilenet_v3_large": {
+    "parameters": 2971952,
+    "clips_timed": 46978,
+    "gpu_seconds": 289.83,
+    "ms_per_clip": 6.17,
+    "device": "Tesla T4"
+  },
+  "r2plus1d_18": {
+    "parameters": 31300125,
+    "clips_timed": 46978,
+    "gpu_seconds": 554.58,
+    "ms_per_clip": 11.81,
+    "device": "Tesla T4"
+  },
+  "mvit_v2_s": {
+    "parameters": 34230144,
+    "clips_timed": 46978,
+    "gpu_seconds": 2307.17,
+    "ms_per_clip": 49.11,
+    "device": "Tesla T4"
+  },
+  "privi": {
+    "parameters": 305490944,
+    "clips_timed": 46978,
+    "gpu_seconds": 4184.87,
+    "ms_per_clip": 89.08,
+    "device": "Tesla T4"
+  }
+}

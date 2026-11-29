@@ -12,28 +12,59 @@ The application accepts a video and independently selected detector and classifi
 
 ## Contents
 
-- [Access the application](#access-the-application)
-- [System and model choices](#system-and-model-choices)
-- [Data and evaluation integrity](#data-and-evaluation-integrity)
-- [Detector development](#detector-development)
-- [Classifier development](#classifier-development)
-- [Local setup and usage](#local-setup-and-usage)
-- [Repository and reproducibility](#repository-and-reproducibility)
-- [Limitations and future work](#limitations-and-future-work)
-- [Credits](#credits)
+- [1. Access the application](#1-access-the-application)
+  - [1.1 Try a video analysis](#11-try-a-video-analysis)
+  - [1.2 Read the results](#12-read-the-results)
+- [2. System and model choices](#2-system-and-model-choices)
+  - [2.1 How the application works](#21-how-the-application-works)
+  - [2.2 Available models](#22-available-models)
+  - [2.3 Application architecture](#23-application-architecture)
+- [3. Data and evaluation integrity](#3-data-and-evaluation-integrity)
+  - [3.1 Sources and what we received](#31-sources-and-what-we-received)
+  - [3.2 How much usable data is there?](#32-how-much-usable-data-is-there)
+  - [3.3 How we prepared and used each source](#33-how-we-prepared-and-used-each-source)
+  - [3.4 ChimpBehave annotation review in Label Studio](#34-chimpbehave-annotation-review-in-label-studio)
+  - [3.5 Cleanlab label-quality audit](#35-cleanlab-label-quality-audit)
+  - [3.6 Splits, leakage precautions and evaluation roles](#36-splits-leakage-precautions-and-evaluation-roles)
+- [4. Detector development](#4-detector-development)
+  - [4.1 Establishing a baseline: can a trained detector support the pipeline?](#41-establishing-a-baseline-can-a-trained-detector-support-the-pipeline)
+  - [4.2 Model selection: which detector works best with our trackers?](#42-model-selection-which-detector-works-best-with-our-trackers)
+  - [4.3 Which difficult cases motivated further RF-DETR experiments?](#43-which-difficult-cases-motivated-further-rf-detr-experiments)
+  - [4.4 RF-DETR: can more detail and targeted context justify their cost?](#44-rf-detr-can-more-detail-and-targeted-context-justify-their-cost)
+  - [4.5 Reassessment: which detector is suitable for continued development?](#45-reassessment-which-detector-is-suitable-for-continued-development)
+  - [4.6 Why can a high-confidence box be worse than a low-confidence box?](#46-why-can-a-high-confidence-box-be-worse-than-a-low-confidence-box)
+  - [4.7 Can better box selection prioritise accurate detections?](#47-can-better-box-selection-prioritise-accurate-detections)
+  - [4.8 Can informative frames preserve performance with less training?](#48-can-informative-frames-preserve-performance-with-less-training)
+  - [4.9 Can domain-specific augmentation help difficult zoo scenes?](#49-can-domain-specific-augmentation-help-difficult-zoo-scenes)
+- [5. Classifier development](#5-classifier-development)
+  - [5.1 Early exploration: input, layer and head](#51-early-exploration-input-layer-and-head)
+  - [5.2 Classifier v3: one behaviour per 0.8-second clip](#52-classifier-v3-one-behaviour-per-08-second-clip)
+  - [5.3 Choosing a backbone: three validation recordings were not enough](#53-choosing-a-backbone-three-validation-recordings-were-not-enough)
+  - [5.4 Heads and time order: a linear head is enough](#54-heads-and-time-order-a-linear-head-is-enough)
+  - [5.5 Fine-tuning and combining models](#55-fine-tuning-and-combining-models)
+  - [5.6 Per behaviour: whole-body easy, hands and objects hard](#56-per-behaviour-whole-body-easy-hands-and-objects-hard)
+  - [5.7 The test recordings](#57-the-test-recordings)
+  - [5.8 Smoothing: steadier labels, lower test accuracy](#58-smoothing-steadier-labels-lower-test-accuracy)
+  - [5.9 In the app: which classifiers and why](#59-in-the-app-which-classifiers-and-why)
+  - [5.10 Extensions and future work](#510-extensions-and-future-work)
+- [6. Local setup and usage](#6-local-setup-and-usage)
+- [7. Repository and reproducibility](#7-repository-and-reproducibility)
+- [8. Limitations and future work](#8-limitations-and-future-work)
+- [9. Credits](#9-credits)
+- Individual contributions (section to be added)
 
-## Access the application
+## 1. Access the application
 
 **[Open the Canopy cloud demo](https://yanggss-cvdl.hf.space/)** · [Download the sample MP4](https://github.com/thisisangelz/AAI3001-CV-DL-Project/raw/refs/heads/main/data/external_videos/my_chimp_video.mp4)
 
-### Try a video analysis
+### 1.1 Try a video analysis
 
 1. Download the sample MP4 from the repository. The source clip is about 68 seconds long. For a quicker first run, trim a copy to 5–10 seconds around the chimps visible at 00:13.
 2. Open Canopy, click **Upload video**, and select your clip.
 3. Choose **Faster R-CNN ResNet-50 FPN (initial baseline)** as the detector and **Classifier v3 · PriVi + logistic regression** as the classifier, then click **Run analysis**. This pair demonstrates the project's initial detector and its primate-video behaviour classifier. You can change either model and rerun the same clip to compare results.
 4. Play or scrub the video, or click a marker in the **Activity timeline** to jump to its source frame. Use **Export CSV** to download the behaviour summary.
 
-### Read the results
+### 1.2 Read the results
 
 - **Boxes and track IDs.** A box marks a chimp detection in that frame. Track IDs follow detections within the clip and can change after a tracking break. A missing box indicates that the app has no detection to display at that frame.
 - **Behaviour labels and timeline.** Labels are model predictions for each tracked chimp. The timeline shows when those predictions were recorded. Gaps are unobserved.
@@ -41,7 +72,7 @@ The application accepts a video and independently selected detector and classifi
 
 A keeper reviewing a long recording could jump to predicted grooming or feeding events, check the footage, and use the CSV to support observation notes.
 
-**Explore demo** opens the optional ChimpACT ground-truth preview when its source files are available. Upload the sample MP4 to try model inference. See [local setup and usage](#local-setup-and-usage) for the local workflow.
+**Explore demo** opens the optional ChimpACT ground-truth preview when its source files are available. Upload the sample MP4 to try model inference. See [local setup and usage](#6-local-setup-and-usage) for the local workflow.
 
 <details>
 <summary>Demo access checks</summary>
@@ -50,9 +81,11 @@ On 29 November 2026, read-only checks of the cloud homepage, `/healthz` and `/ap
 
 </details>
 
-## System and model choices
+[↑ Back to contents](#contents)
 
-### How the application works
+## 2. System and model choices
+
+### 2.1 How the application works
 
 Canopy analyses uploaded videos to locate chimpanzees, associate detections across frames and predict behaviour for each tracked chimp. Users select the detector and behaviour classifier independently, allowing different model combinations to be explored through the same interface. Local and cloud use share the model lineup documented below.
 
@@ -82,13 +115,13 @@ Inspect video overlays, per-track summaries and exports
 
 The configured full-video workflow detects, tracks and classifies on every frame without a sample cap. Processing runs as a background task with progress updates. Training/evaluation windows were spaced 0.4 seconds apart, so application cadence and predicted-track quality differ from the classifier's benchmark inputs.
 
-Track IDs represent associations within the video, not verified biological identities or an exact count of unique animals. Detection failures and identity switches can affect classification crops, smoothing and summaries. The centred smoothing uses future observations, making this a recorded-video workflow rather than causal streaming; its accuracy trade-offs are reported in [classifier development](#classifier-development).
+Track IDs represent associations within the video, not verified biological identities or an exact count of unique animals. Detection failures and identity switches can affect classification crops, smoothing and summaries. The centred smoothing uses future observations, making this a recorded-video workflow rather than causal streaming; its accuracy trade-offs are reported in [classifier development](#5-classifier-development).
 
 </details>
 
 Track IDs are anonymous associations, and centred smoothing uses future observations. This is a recorded-video review workflow; detector/tracker errors can affect its summaries.
 
-### Available models
+### 2.2 Available models
 
 The following lineup is used for both local and cloud operation. Display names follow the [recorded cloud configuration check](docs/readme_support/cloud_status.json).
 
@@ -98,7 +131,7 @@ The following lineup is used for both local and cloud operation. Display names f
 | Behaviour classification | Frozen **PriVi + logistic regression**; **fine-tuned VideoMAE-B**; an equal-weight average of **PriVi and VideoMAE-B** probabilities; and frozen **MobileNetV3-Large + logistic regression**. The MobileNet classifier and MobileNet detector are separate models. |
 | Tracking | A shared **IoU tracker** across detector choices. ByteTrack and OC-SORT were evaluated in experiments but are not enabled by this application adapter. |
 
-These alternatives expose different accuracy and computational trade-offs. Their measured results and the experiments informing their use are documented in [detector development](#detector-development) and [classifier development](#classifier-development). Availability in the application does not establish that a model won every benchmark.
+These alternatives expose different accuracy and computational trade-offs. Their measured results and the experiments informing their use are documented in [detector development](#4-detector-development) and [classifier development](#5-classifier-development). Availability in the application does not establish that a model won every benchmark.
 
 The MobileNet augmentation lineage is team-confirmed; exact deployed checkpoint hashes and some model mappings still need verification.
 
@@ -109,20 +142,22 @@ The MobileNet augmentation lineage is team-confirmed; exact deployed checkpoint 
 
 </details>
 
-### Application architecture
+### 2.3 Application architecture
 
 A browser interface built with HTML, CSS and JavaScript communicates with a FastAPI backend. The backend manages uploads, inference jobs, saved results and exports. Local execution and the Docker-based Hugging Face deployment use shared application code. See the [pipeline adapter](UI/model_adapter.py), [detector adapters](UI/detector_runtime.py), [classifier implementation](UI/v3_classifier.py) and the deployment package under `deployment/space/`.
 
-The current v3 classifier uses RGB video crops, without explicit pose, object-count or proximity features, joint group classification, or enforced grooming/being-groomed pairs. These belong to earlier feasibility work, summarised in [classifier development](#classifier-development). Soft-NMS was evaluated experimentally but is not enabled in the inspected inference adapter.
+The current v3 classifier uses RGB video crops, without explicit pose, object-count or proximity features, joint group classification, or enforced grooming/being-groomed pairs. These belong to earlier feasibility work, summarised in [classifier development](#5-classifier-development). Soft-NMS was evaluated experimentally but is not enabled in the inspected inference adapter.
 
-## Data and evaluation integrity
+[↑ Back to contents](#contents)
+
+## 3. Data and evaluation integrity
 
 We use three datasets with different environments and annotation scopes. **Having
 an action label or a focal-animal box does not mean every chimp in the scene is
 labelled.** Our preparation preserves those differences instead of treating the
 sources as interchangeable.
 
-### Sources and what we received
+### 3.1 Sources and what we received
 
 | Dataset | Environment and native labels | Main project role |
 | --- | --- | --- |
@@ -143,12 +178,12 @@ Native ChimpBehave boxes do not cover every visible chimp. The reviewed addition
 
 </details>
 
-#### Native behaviour classes
+#### 3.1.1 Native behaviour classes
 
 The table lists the original classes in the releases used in this project.
 ChimpACT labels appear in raw ID order (0 to 22). Raw ID 0 is `moving`.
 The final 16-class ChimpACT classifier vocabulary is described in the
-[dataset preparation section](#how-we-prepared-and-used-each-source).
+[dataset preparation section](#33-how-we-prepared-and-used-each-source).
 
 | Dataset | Native behaviour classes |
 | --- | --- |
@@ -158,7 +193,7 @@ The final 16-class ChimpACT classifier vocabulary is described in the
 
 [Native label statistics](docs/dataset_review/native_statistics.json)
 
-### How much usable data is there?
+### 3.2 How much usable data is there?
 
 These are **local native-file counts**, before task filtering, sampling or manual
 additions. A box observation is one animal in one annotated frame, not a unique
@@ -236,7 +271,7 @@ See the [per-video inventory](docs/dataset_review/native_video_inventory.csv),
 
 </details>
 
-### How we prepared and used each source
+### 3.3 How we prepared and used each source
 
 The [Chimp Merge v3 protocol](data/chimp_merge_v3/PROTOCOL.md) brings the
 three sources into a shared index by standardising frame references and
@@ -325,10 +360,17 @@ contact label. The 16 outputs and their priority are:
 | 9 | touching |
 | 10 | moving / climbing / sleeping / resting |
 
-For example, review of eating-plus-embracing clips showed an infant clinging to
-an eating adult: eating takes priority for the adult; the infant retains its own
-label. This is a per-animal target rule, not joint group classification or an
-enforced pair of outputs.
+**How the order was set.** We listed every label combination that occurs: 6,713
+windows (14.3%) fall into 55 combinations, and the ten most common cover 68% of
+them, mostly a posture or touching alongside a more specific act (resting +
+touching, solitary object playing + touching, sleeping + being groomed)
+([combination counts](docs/classifier_review/evidence/c02_label_combinations.csv)).
+The order follows one principle: a specific social act beats an object activity,
+which beats general contact (touching); posture and movement are the background
+state and come last. An uncertain pair was settled by watching its clips: in
+eating + embracing, an infant clings to an eating adult, so eating takes priority
+for the adult and the infant keeps its own label. This is a per-animal target
+rule, not joint group classification or an enforced pair of outputs.
 
 **516 training windows were excluded:** 422 with grooming and being groomed on
 the same chimp, 93 containing only excluded labels, and one moving/resting
@@ -338,7 +380,7 @@ The original multilabel annotations remain preserved.
 
 </details>
 
-### ChimpBehave annotation review in Label Studio
+### 3.4 ChimpBehave annotation review in Label Studio
 
 ChimpBehave's native boxes follow a focal chimp. When other visible chimps lack
 boxes, a valid detection can be counted as a false positive. We used Label Studio
@@ -395,7 +437,7 @@ the local `chimp_merge_v4` folder is not a completed merged release. See the
 [review viewer](notebooks/video_viewer.ipynb) and
 [correction implementation](data/chimp_merge_v3/merge_core.py).
 
-### Cleanlab label-quality audit
+### 3.5 Cleanlab label-quality audit
 
 We used Cleanlab to flag possible behaviour-label errors in ChimpACT and
 chimp-only PanAf500. We generated out-of-fold predictions on the respective
@@ -410,7 +452,7 @@ manual review confirmed **2 flags**, rejected **20**, and left **5 unresolved**
 selected review batches. We used Cleanlab to propose examples for human review
 and made no automatic label corrections.
 
-### Splits, leakage precautions and evaluation roles
+### 3.6 Splits, leakage precautions and evaluation roles
 
 We created a **joint 70/15/15 train/validation/test protocol by independent
 recording component count**, rather than reusing each source's supplied split.
@@ -492,7 +534,9 @@ set also informed later investigations after initial evaluation; it is now
 should account for recording groups, not treat adjacent frames as independent.
 
 
-## Detector development
+[↑ Back to contents](#contents)
+
+## 4. Detector development
 
 The detector must find **each chimp and provide a useful crop for tracking and
 behaviour classification**, including in crowded zoo scenes. We first established
@@ -517,7 +561,7 @@ R-CNN MobileNet.
 Most training interventions are single-seed
 comparisons with a historical control; tiny differences are not established gains.
 
-### Establishing a baseline: can a trained detector support the pipeline?
+### 4.1 Establishing a baseline: can a trained detector support the pipeline?
 
 **Purpose:** Initial testing of detection and tracking, rather than a formal
 intervention hypothesis.
@@ -539,7 +583,7 @@ point.
 
 [Baseline notebook](notebooks/chimp_detector_tracker_baseline.ipynb).
 
-### Model selection: which detector works best with our trackers?
+### 4.2 Model selection: which detector works best with our trackers?
 
 **Purpose:** Test whether a stronger detector, improved association, or both
 address the baseline's limitations.
@@ -585,7 +629,7 @@ pilot results, not evaluations of every current deployed checkpoint.
 
 </details>
 
-### Which difficult cases motivated further RF-DETR experiments?
+### 4.3 Which difficult cases motivated further RF-DETR experiments?
 
 After model selection, we examined missed individuals in close-contact scenes,
 overlapping chimps, and boxes that did not fit or separate individual animals
@@ -654,7 +698,7 @@ below determine whether the proposed interventions helped.
 [RF-DETR failure analysis and resolution test](notebooks/chimp_rfdetr_tuning.ipynb) ·
 [Merged-data diagnostics and targeted crops](notebooks/chimp_rfdetr_merged_training.ipynb).
 
-### RF-DETR: can more detail and targeted context justify their cost?
+### 4.4 RF-DETR: can more detail and targeted context justify their cost?
 
 **Purpose:** Improve animal coverage and box quality while keeping training and
 processing practical. RF-DETR is transformer-based, but these experiments did
@@ -731,7 +775,7 @@ comparison established that freezing retained performance.
 
 </details>
 
-### Reassessment: which detector is suitable for continued development?
+### 4.5 Reassessment: which detector is suitable for continued development?
 
 **Purpose:** Reconsider accuracy and practical cost before spending the remaining
 training budget, rather than assuming RF-DETR was the only sensible choice.
@@ -775,7 +819,7 @@ Selected checkpoints maximise full-validation source-macro AP50:95.
 
 </details>
 
-### Why can a high-confidence box be worse than a low-confidence box?
+### 4.6 Why can a high-confidence box be worse than a low-confidence box?
 
 **Purpose:** Locate the failure before changing the loss: is the animal missing
 from candidate boxes, poorly refined, scored below a worse box, or removed during
@@ -846,7 +890,7 @@ visual review.
 
 </details>
 
-### Can better box selection prioritise accurate detections?
+### 4.7 Can better box selection prioritise accurate detections?
 
 The traces raised a specific question: **if a tighter box already exists, can we
 help it survive instead of a poorer, higher-scoring competitor?** We tested
@@ -861,7 +905,7 @@ experiments restart from the original pretrained initialization and retain the
 original sampler, augmentation, optimiser and full-validation selection policy,
 rather than extending the trained control checkpoint.
 
-#### Can a separate quality head identify better boxes?
+#### 4.7.1 Can a separate quality head identify better boxes?
 
 **Problem and hypothesis:** The detector's chimp confidence did not consistently
 identify the tightest box. Could a separate predictor estimate box quality and
@@ -911,7 +955,7 @@ classification confidence.
 
 </details>
 
-#### Can softer suppression preserve useful detections?
+#### 4.7.2 Can softer suppression preserve useful detections?
 
 **Problem and hypothesis:** Hard NMS can delete a useful lower-scoring box when
 it overlaps a higher-scoring competitor. Could reducing competitors' scores,
@@ -958,7 +1002,7 @@ runtime and effects on false tracks/identity errors still matter before adoption
 
 </details>
 
-#### Can classification targets teach confidence to reflect box quality?
+#### 4.7.3 Can classification targets teach confidence to reflect box quality?
 
 **Problem and hypothesis:** Native classification gives every positive proposal
 the same chimp target, even when the refined boxes have different accuracy.
@@ -1029,7 +1073,7 @@ loss scale; a lower raw training loss would not establish better detection.
 
 </details>
 
-#### Can an additional ranking loss promote tighter boxes?
+#### 4.7.4 Can an additional ranking loss promote tighter boxes?
 
 **Problem and hypothesis:** The quality-target test did not establish a gain,
 and it changed the pressure to recognise foreground. Could we retain that native
@@ -1118,7 +1162,7 @@ suppression before choosing another intervention.
 </details>
 
 
-### Can informative frames preserve performance with less training?
+### 4.8 Can informative frames preserve performance with less training?
 
 **Purpose:** Reduce repeated training exposure while retaining detection quality,
 especially on deployment-relevant ChimpACT. Test whether informed selection does
@@ -1190,7 +1234,7 @@ and can be amortised if reused.
 
 </details>
 
-### Can domain-specific augmentation help difficult zoo scenes?
+### 4.9 Can domain-specific augmentation help difficult zoo scenes?
 
 **Purpose:** Improve obstruction, lighting and overlap robustness without adding
 epochs, while checking that ordinary cases and overall performance do not regress.
@@ -1317,105 +1361,374 @@ set informed later development, so it is no longer an untouched final holdout.
 </details>
 
 
-## Classifier development
 
-### From feasibility to one behaviour per chimp
+## 5. Classifier development
 
-Before responsibilities and protocols settled, the team explored several routes:
+For every tracked chimp, the classifier looks at a **0.8-second clip of that chimp** and names **one of 16 behaviours**. The app's default, frozen **PriVi** video features with a **logistic-regression** head, scores a cross-validated macro-F1 of **24.9** (95% interval 17.0–29.3) over 19 development recordings and **15.7** on four held-back test recordings (**12.8** with the app's 8.4-second smoothing). Three other classifiers are offered in the app for different speed and accuracy trade-offs.
 
-| Route | Purpose and implemented work | What can be concluded |
+![Classifier v3 pipeline: tracked chimp, 16-frame clip with one square crop, frozen PriVi backbone, averaged features, logistic regression, 8.4 s smoothing per chimp](docs/readme_assets/classifier/cls_pipeline.png)
+
+**How scores are read.** Macro-F1 averages the F1 of the 16 behaviours, so a rare behaviour counts as much as resting; always predicting "resting" scores **1.9** on validation. Scores use a 0–100 scale and differences are in percentage points. Intervals are 95% bootstrap intervals over **recordings** (2,000 resamples), or over chimp-tracks on test, which has only four recordings. A difference is called **reliable** only when its whole interval is on one side of zero. The early experiments were multi-label (23 behaviours, macro AP) on a small subset; their numbers are not comparable with the v3 macro-F1.
+
+<details>
+<summary>Timeline of the classifier work</summary>
+
+![Gantt timeline from September to November 2026: early PriVi work, the per-chimp classifier and label-ID fix, head experiments, the data rebuild, classifier v3 and the app](docs/readme_assets/classifier/cls_timeline.png)
+
+</details>
+
+### 5.1 Early exploration: input, layer and head
+
+**Purpose:** Find a workable prediction unit, PriVi layer and head on a small multi-label ChimpACT subset (4,633 / 718 / 697 clips, 23 behaviours, the official split).
+
+**Finding:** One crop per chimp, PriVi's last layer, the crop without whole-scene features and a simple head held up. Two problems surfaced: head rankings on the small validation split did not hold on test, and the official split let test recording days leak into training.
+
+**Decision:** Carry the per-chimp crop, layer 23 and a simple head into v3, and rebuild the data so whole recordings are kept apart ([Chimp Merge v3](#36-splits-leakage-precautions-and-evaluation-roles)).
+
+<details>
+<summary>Evidence: layers, scene context, heads and the recording-day leak</summary>
+
+| Question | Result (macro AP) | Kept |
 | --- | --- | --- |
-| Prompted detection | Grounding DINO located chimps/enrichment objects and produced inventories before the focused detector evaluation. | Feasibility and descriptive model output, not a supervised accuracy benchmark. |
-| Pose/object/social-feature fusion | Combined keypoints, box/displacement, detected objects and chimp count/distance/overlap; inferred nearby partners geometrically. | Implemented historical approach, not current classifier inputs. Inferred partners are not annotated interaction edges or enforced grooming pairs. |
-| Whole-video to per-chimp RGB clips | Explored the prediction unit, heads/layers and later local-plus-global visual context before the recording-based v3 comparison. | Current classification is one target chimp/window. Earlier unverified outputs do not establish controlled rejection of every previous approach. |
+| Whole video or one chimp? | A whole-video baseline gives one answer per clip, which is wrong when chimps do different things | One crop per tracked chimp |
+| Which PriVi layer? \* | Validation: layer 7 **18.9**, layer 15 **24.4**, layer 23 **25.1** | Layer 23 (last) |
+| Add whole-scene features? \* | Validation: crop only **25.1**, crop + scene **23.6** | Crop only |
+| Attentive head vs linear (3 seeds) | Test: linear **26.8 ± 1.0**, attentive **23.6 ± 3.3**; well-supported 34.3 vs 29.3; 25.6k vs 220.8k parameters; ~0.2 vs ~57 minutes per run | Simple head |
+| 16 heads and poolings (phases A and B) | Validation and test rank them differently (figure below) | Simple head |
 
-Historical Colab/demo tooling also explored object proximity and rule-based pacing.
-Those are not current deployed behaviour outputs or validated welfare measures.
-Some early notebooks remain unhydrated Git LFS pointers; their old quoted metrics
-are not promoted here. The original scripts/notebooks preserve the implementation
-history. **Not carried forward** does not mean experimentally disproven.
+\* Run on 19–21 October, before the label-ID fix reached these notebooks (raw ChimpACT behaviour IDs are 0-based, the action list is 1-based). Treat them as indicative. Outputs of the first per-chimp classifier were removed for the same reason; every later experiment uses corrected labels.
 
+The attentive head helped the fine-contact behaviours, grooming **+6.4** and being groomed **+7.5** test AP points, but lost on nursing (−26.3), being carried (−19.4) and embracing (−15.7), and its gap to linear is within the seed spread.
 
-The first per-chimp/original attention outputs have corrected-label notices and are excluded. The [corrected attention rerun](notebooks/privi_baseline_attentive_head_v2.ipynb) did not establish a reliable overall attentive-head advantage on its fast, 23-class multilabel subset. Current classification instead uses 16 single-label behaviours and a defined track-union crop: its F1 is not directly comparable to early AP. Those early multilabel AP results are not comparable to current single-label macro-F1.
+![Sixteen pre-v3 heads: validation versus test macro AP; the ranking changes between the two](docs/readme_assets/classifier/cls_prev3_heads.png)
 
-### Recording-based selection, fine-tuning and combination
+*The ensemble led validation (40.6) but scored 34.5 on test; the MLP went 36.6 → 37.5. Ordered and time-shuffled temporal Transformers both scored 42.0 on validation, so time order added nothing.*
 
-**Purpose:** Select a behaviour classifier across held-out recordings and test fine-tuning and model combination.
+**Phase C** ranked the heads fairly with 5-fold cross-validation grouped by recording day: temporal Transformer **26.8**, MLP **26.8**, temporal CNN **26.5**, logistic regression **23.5**. Its main finding was a data problem: training on train + validation gave **59.5** test AP against **38.4** on train only, because validation and test share 9 recording days and 97% of test clips then came from days seen in training (61% otherwise). This led directly to the recording-disjoint rebuild.
 
-**Finding:** Recording-based validation supported PriVi as a strong frozen reference. Fine-tuning improved VideoMAE; probability averaging's advantage over matched PriVi remained uncertain.
+[Layer ablation](notebooks/privi_layer_ablation.ipynb) · [scene context](notebooks/privi_local_global_context.ipynb) · [attentive vs linear](notebooks/privi_baseline_attentive_head_v2.ipynb) ([metrics](notebooks/work/privi_baseline_attentive_head_v2_artifacts/metrics_summary.csv), [per class](notebooks/work/privi_baseline_attentive_head_v2_artifacts/per_class_ap.csv)) · [phase A](notebooks/privi_classifier_comparison_phase_a.ipynb) · phase [B](https://github.com/thisisangelz/AAI3001-CV-DL-Project/blob/post_hurdle/notebooks/privi_classifier_comparison_phase_b.ipynb) and [C](https://github.com/thisisangelz/AAI3001-CV-DL-Project/blob/post_hurdle/notebooks/privi_classifier_comparison_phase_c.ipynb) with saved outputs (`post_hurdle` branch).
 
-**Decision:** Retain PriVi as a strong frozen reference, and offer fine-tuned VideoMAE and their combination without claiming a reliable ensemble advantage.
+</details>
 
-Macro-F1 weights behaviours equally. Scores below use a 0–100 scale.
+### 5.2 Classifier v3: one behaviour per 0.8-second clip
 
-| Matched question/population | Control | Experiment | Finding and decision |
+**Purpose:** Define a single-label task on recording-disjoint data that the app can reproduce exactly.
+
+**Finding:** 85.5% of windows already carry exactly one of the 16 behaviours; a fixed priority resolves the rest. Development uses **39,395 windows from 19 recordings (663 chimp-tracks)**; test uses **7,067 windows from 4 recordings (128 chimp-tracks)**. Class sizes differ 80-fold.
+
+**Decision:** Train and evaluate on these windows with balanced class weights and macro-F1; the app cuts clips the same way, and a test checks it.
+
+<details>
+<summary>Evidence: clip design, labels and class counts</summary>
+
+- **Clip:** 16 frames from 0.40 s before to 0.35 s after the labelled frame (nearest frame, ties to the earlier one), windows 0.4 s apart along each track.
+- **Crop:** one square crop for all 16 frames: the union of the chimp's boxes over the window, longest side × 1.3 (15% padding per side), resized to 224 × 224. A fixed crop keeps the chimp's own movement visible. A [crop-review page](tools/v3_alignment_review.py) checked the crops sit on the right chimp before any training.
+- **One label:** the priority rule and the 516 dropped training windows are described in [dataset preparation](#33-how-we-prepared-and-used-each-source). Labelling mutual grooming as "grooming" instead of dropping it changed validation macro-F1 by −1.2 to +0.3 and lowered "being groomed" for VideoMAE-B (20.6 → 12.7), so it stays dropped ([comparison](docs/classifier_review/evidence/c02_mutual_grooming_comparison.csv)).
+- **The app matches training:** `UI/v3_classifier.py` picks the same 16 frames as all 46,978 v3 windows and its smoothing matches the smoothing study ([test](tests/test_v3_classifier_app.py)). During integration, app-cut clips gave PriVi features within a median 0.05% of the stored training features (same top class on 24 of 24 windows checked); that one-off check was not saved.
+
+![Six of the 16 frames of three validation clips (moving, grooming, eating), each with one fixed square crop](docs/readme_assets/classifier/cls_clip_frames.png)
+
+Windows / chimp-tracks / recordings per behaviour. \* = fewer than 5 chimp-tracks or 2 recordings in that split: scores there are anecdotal.
+
+| Behaviour | Train | Validation | Test |
 | --- | --- | --- | --- |
-| Eight frozen backbones; 19-recording, three-partition CV | PriVi/logreg: **24.9 macro-F1**, recording-bootstrap 95% interval [17.0, 29.3] | Best alternatives ranged from 14.8 to 20.4 | Highest point estimate; paired advantage over MViT-v2-S remained uncertain. Retain a simple pooled-feature head. |
-| VideoMAE tuning; partition 1, four held-out folds | Frozen VideoMAE: **19.3** | Fine-tuned: **24.0** | **+4.7 pp**, interval [+2.1, +8.0]. Improves its own backbone, not established superiority to matched PriVi (**25.5**). |
-| Equal probability averaging; same partition 1 | PriVi: **25.5** | PriVi + fine-tuned VideoMAE: **26.7** | **+1.2 pp**, interval [−0.8, +4.0]. Offer the combination; retain PriVi as the source-configured default. |
+| resting | 10,383 / 222 / 14 | 1,177 / 36 / 2 | 2,723 / 54 / 4 |
+| solitary object playing | 4,322 / 98 / 15 | 1,263 / 31 / 3 | 1,417 / 38 / 4 |
+| embracing | 2,932 / 52 / 9 | 224 / 5 / 2 | 139 / 8 / 2 |
+| playing | 2,443 / 54 / 7 | 117 / 10 / 2 | 543 / 16 / 2 |
+| eating | 2,112 / 40 / 6 | 648 / 15 / 2 | 221 / 4 / 3 \* |
+| sleeping | 1,999 / 33 / 5 | 294 / 3 / 1 \* | 449 / 9 / 2 |
+| touching | 1,956 / 66 / 15 | 429 / 15 / 3 | 311 / 16 / 3 |
+| grooming | 1,804 / 32 / 6 | 392 / 4 / 1 \* | 302 / 5 / 2 |
+| being groomed | 1,501 / 29 / 6 | 588 / 6 / 1 \* | 293 / 5 / 2 |
+| moving | 940 / 97 / 14 | 659 / 41 / 2 | 341 / 24 / 4 |
+| nursing | 614 / 7 / 3 | 294 / 3 / 2 \* | 68 / 2 / 1 \* |
+| being nursed | 528 / 7 / 3 | 196 / 2 / 1 \* | 68 / 2 / 1 \* |
+| climbing | 445 / 39 / 9 | 124 / 9 / 1 \* | 123 / 9 / 3 |
+| manipulating object | 417 / 14 / 9 | 123 / 4 / 2 \* | 17 / 2 / 2 \* |
+| carrying | 210 / 12 / 4 | 117 / 5 / 1 \* | 28 / 3 / 1 \* |
+| being carried | 128 / 8 / 3 | 16 / 3 / 1 \* | 24 / 3 / 1 \* |
 
-The architecture-matched frozen **PriVi versus V-JEPA** comparison favoured
-PriVi by **4.5 macro-F1 points**, with a recording-bootstrap 95% interval
-**[1.2, 7.2]**. This supports using its primate-trained features in this protocol;
-it does not isolate every upstream pretraining difference. Logistic regression
-was retained because the head comparisons did not establish a reliable MLP gain.
-
-24.9 averages three partitions; 25.5 is the matched partition-1 result. Settings were selected using CV, so these are development estimates. [CV](notebooks/classifier_v3_phase_a_cv_recordings.ipynb), [fine-tuning comparison](notebooks/classifier_v3_phase_a2_finetune_test.ipynb), [final test](notebooks/classifier_v3_final_test.ipynb).
-
-<details>
-<summary>Evidence: recording validation and backbone selection</summary>
-
-A backbone is the pretrained feature extractor; frozen means its weights stay unchanged while a small classifier head is fitted. Eight frozen backbones with logistic-regression/MLP heads were compared. A three-recording validation ranking did not hold on test, motivating **four recording folds repeated over three partitions**. Out-of-fold predictions exclude that recording from fitting. Macro-F1 weights each behaviour equally rather than letting frequent resting examples dominate.
-
-</details>
-
-
-
-<details>
-<summary>Classifier errors and unevaluated ideas</summary>
-
-The retained per-class analysis identifies eating and object manipulation as
-weaknesses relative to resting and moving. Fine hand/object detail may be
-difficult in a 224×224 whole-chimp crop; that explanation was not isolated
-experimentally. Class/recording imbalance also limits interpretation. These
-selected class observations are not a second overall performance estimate.
-
-The ordered-versus-shuffled temporal-CNN comparison exists as code, but its
-notebook has no executed outputs in this checkout. It is not a completed null
-result or evidence that motion/order is irrelevant. Recover run evidence or
-complete a controlled experiment before making that claim. Later local-plus-global
-context used visual features; early count/proximity fusion was a different idea.
-[CV/per-class evidence](notebooks/classifier_v3_phase_a_cv_recordings.ipynb) ·
-[Temporal-head implementation](notebooks/classifier_v3_temporal_heads.ipynb).
+[Class support](docs/classifier_review/evidence/c02_class_support.csv) · [window and label code](notebooks/video_pipeline/v3_windows.py) · [manifest](notebooks/work/privi_v3_phase_a_artifacts/manifest/meta.json).
 
 </details>
 
-### Smoother labels are not necessarily more accurate
+### 5.3 Choosing a backbone: three validation recordings were not enough
 
-**Purpose:** Reduce label flicker while checking whether behaviour accuracy transfers to held-out recordings.
+**Purpose:** Compare eight frozen pretrained backbones with the same heads, to choose the features and decide what to fine-tune.
 
-**Finding:** Smoothing greatly reduced label switching but lowered held-out macro-F1 for the main classifiers. The application's smoother labels should not be presented as a demonstrated accuracy improvement.
+**Finding:** The ranking on the three validation recordings did not hold on test: PriVi went from 1st to 5th and MViT-v2-S from 5th to 1st. Cross-validation over the 19 development recordings ranks **PriVi first at 24.9 [17.0, 29.3]**, reliably ahead of every backbone except MViT-v2-S (+5.0 [−0.5, +10.0]). PriVi beats **V-JEPA ViT-L, the same network with general-video pretraining, by +4.5 [+1.2, +7.2]**.
 
-**Decision:** Present deployed smoothing as a stability trade-off, and investigate alternatives on development data rather than tuning on the displayed test.
+**Decision:** Every later choice uses cross-validation over recordings. Frozen PriVi + logistic regression becomes the reference and the app default. VideoMAE-B and MViT-v2-S, the strongest backbones small enough to fine-tune on a T4, go to fine-tuning.
+
+![Cross-validated macro-F1 of eight frozen backbones with 95% intervals over recordings; PriVi leads](docs/readme_assets/classifier/cls_cv_leaderboard.png)
 
 <details>
-<summary>Evidence: smoothing accuracy and label stability</summary>
+<summary>Evidence: the eight backbones, validation vs test vs cross-validation, and cost</summary>
 
-Smoothing addressed flicker. The combination's development-CV macro-F1 rose **26.7 → 28.7** at its selected 21-sample window, with switches **25.29 → 3.15 per chimp-minute**. A common nominal 8.4-second setting was then reported on the four test recordings:
+Features were extracted once for all 46,978 windows. Cross-validation pools the 19 development recordings into **4 folds of recordings, repeated with 3 different partitions**; every fold contains all 16 behaviours, each model is trained on three folds and scored on the recordings of the fourth, and settings (such as the logistic-regression strength C) are chosen inside the cross-validation.
 
-| Final model; 7,067 test windows | Macro-F1 none | Macro-F1 smoothed | Switches/chimp-minute, before → after |
+| Backbone | Type | Pretrained on | Params (M) | ms per clip (T4) | Validation, best head | Test, that head | CV, best head | Ranks val / test / CV |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| **PriVi ViT-L** | video transformer | primate video (V-JEPA continued on primate footage) | 305.5 | 89 | **26.4** | 11.9 | **24.9** logreg | 1 / 5 / **1** |
+| V-JEPA ViT-L | video transformer | ~2 M general videos | 305.5 | 96 | 23.9 | 14.3 | 20.4 logreg | 3 / 2 / 2 |
+| VideoMAE-B | video transformer | Kinetics-400 | 86.2 | 33 | 24.1 | 9.7 | 20.1 MLP | 2 / 7 / 3 |
+| MViT-v2-S | video transformer | Kinetics-400 | 34.2 | 49 | 19.8 | **15.4** | 19.9 logreg | 5 / **1** / 4 |
+| X3D-M | 3D CNN | Kinetics-400 | 2.1 | 59 | 20.2 | 12.0 | 18.1 logreg | 4 / 4 / 5 |
+| DINOv2 ViT-B/14 | image transformer, per frame | 142 M images | 86.6 | 69 | 17.6 | 13.8 | 17.4 logreg | 6 / 3 / 6 |
+| R(2+1)D-18 | 3D CNN | Kinetics-400 | 31.3 | 12 | 14.9 | 11.9 | 17.3 logreg | 8 / 6 / 7 |
+| MobileNetV3-Large | image CNN, per frame | ImageNet | 3.0 | 6 | 15.8 | 7.5 | 14.8 logreg | 7 / 8 / 8 |
+
+- **Only one backbone is primate-pretrained.** V-JEPA ViT-L has the same architecture, input and layer as PriVi, so the +4.5 is the cleanest comparison in the project. It favours PriVi's primate pretraining in this protocol; it does not isolate every difference in upstream training.
+- **Other planned pairs were not different:** VideoMAE-B vs MViT-v2-S +0.2 [−1.9, +1.9]; X3D-M vs R(2+1)D-18 +0.9 [−1.9, +3.1]; DINOv2 vs MobileNetV3 +2.6 [−1.1, +5.4].
+- **Small is not always fast:** X3D-M has 2.1 M parameters but takes 59 ms per clip, more than MViT-v2-S.
+- The "test, that head" column is the first time test was scored (see [the test recordings](#57-the-test-recordings)); it is why validation was replaced by cross-validation.
+
+![CV macro-F1 against GPU time per clip: PriVi most accurate, MobileNetV3 about 15 times faster](docs/readme_assets/classifier/cls_accuracy_vs_cost.png)
+
+[Feature extraction set 1](notebooks/classifier_v3_phase_a_extract_features_set1.ipynb) and [set 2](notebooks/classifier_v3_phase_a_extract_features_set2.ipynb) · validation heads [set 1](notebooks/classifier_v3_phase_a_heads_set1.ipynb) and [set 2](notebooks/classifier_v3_phase_a_heads_set2.ipynb) · [cross-validation](notebooks/classifier_v3_phase_a_cv_recordings.ipynb) · tables: [validation](docs/classifier_review/evidence/c02_validation_backbones.csv), [CV](docs/classifier_review/evidence/c03_cv_results.csv), [pairs](docs/classifier_review/evidence/c03_cv_pairs.csv), [ranks](docs/classifier_review/evidence/c03_cv_vs_single_split.csv), [timing](docs/classifier_review/evidence/c02_timing_set1.json).
+
+</details>
+
+### 5.4 Heads and time order: a linear head is enough
+
+**Purpose:** Check whether a non-linear or time-aware head beats logistic regression on the same features.
+
+**Finding:** No head was reliably better. On PriVi, the MLP scored 23.8 (−1.1 [−3.5, +2.2]); a temporal CNN over PriVi's 8 time steps scored 24.6 (−0.2 [−2.7, +2.3]); the same CNN with its time steps shuffled scored 24.2, so order added +0.4 [−0.9, +1.9].
+
+**Decision:** Logistic regression on time-averaged features (PriVi: C = 0.001). Within 0.8 s, what is in the clip matters, not the order it happens in.
+
+<details>
+<summary>Evidence: MLP, kNN, pooling and the shuffled-order control</summary>
+
+| Head on PriVi features (CV) | Macro-F1 | vs logistic regression |
+| --- | ---: | --- |
+| **Logistic regression** (time-averaged) | **24.9** | |
+| MLP | 23.8 | −1.1 [−3.5, +2.2] |
+| Temporal CNN (8 time steps) | 24.6 | −0.2 [−2.7, +2.3] |
+| Temporal CNN, time steps shuffled | 24.2 | −0.7 [−3.7, +2.1] |
+
+- **MLP vs logistic regression across backbones (CV):** never reliably better; reliably worse for MViT-v2-S (−1.2 [−2.4, −0.1]) and R(2+1)D-18 (−0.8 [−1.9, −0.0]).
+- **kNN (validation):** worse than logistic regression for every backbone, reliably for five of eight.
+- **Pooling (validation):** mean+max or class tokens changed macro-F1 by less than 2 points, except X3D-M mean+max (+3.9 [+0.9, +6.4], reliable) and DINOv2's class token (+3.4 [−0.3, +6.8], not reliable).
+- The temporal-head notebook was run on Colab without saving its outputs in the repository; its run table is copied from the team Drive.
+
+[MLP vs logreg](docs/classifier_review/evidence/c04_mlp_vs_logreg.csv) · [temporal heads](docs/classifier_review/evidence/c04_temporal_heads.csv) ([notebook](notebooks/classifier_v3_temporal_heads.ipynb)) · validation [heads](docs/classifier_review/evidence/c02_head_comparison.csv) and [pooling](docs/classifier_review/evidence/c02_pooling_comparison.csv).
+
+</details>
+
+### 5.5 Fine-tuning and combining models
+
+**Purpose:** Test whether training a whole video network on our clips beats frozen PriVi, and whether two models' probabilities combine well.
+
+**Finding:** On the same held-out folds (CV partition 1, 19 recordings), fine-tuning lifted **VideoMAE-B from 19.3 to 24.0 (+4.7 [+2.1, +8.0])** but only drew level with frozen PriVi (25.5; −1.5 [−4.3, +2.9]). The 50/50 average of PriVi and fine-tuned VideoMAE-B scored **26.7: +1.2 [−0.8, +4.0] over PriVi, not reliable**. The two models get different behaviours right.
+
+**Decision:** The rule fixed in advance was to replace PriVi only if a model is reliably better, so PriVi stays the default; fine-tuned VideoMAE-B and the combination are app options. Fine-tuning PriVi itself (305 M parameters) did not fit the T4 budget.
+
+![Macro-F1 on the same held-out folds: frozen VideoMAE-B 19.3, fine-tuned 24.0, frozen PriVi 25.5, combination 26.7](docs/readme_assets/classifier/cls_finetune_vs_frozen.png)
+
+<details>
+<summary>Evidence: recipe, fixes and per-fold results</summary>
+
+| Setting | Value |
+| --- | --- |
+| Training | 8 epochs × 8,000 randomly drawn windows; all weights trained; one model per held-out fold |
+| Batch | 4 clips × 8 accumulation steps = 32 |
+| Optimiser | AdamW (weight decay 0.05); learning rate 5e-5 backbone, 1e-3 new head; 1 warm-up epoch, then cosine decay |
+| Regularisation | label smoothing 0.1, head dropout 0.5, augmentation, gradient clipping at 1 |
+| Loss | balanced class weight per window × label-smoothed cross-entropy, averaged over the batch |
+| Input | the v3 clips, cached once as JPEG (quality 90) and decoded on the GPU |
+| Cost | about 2–3 T4 hours per VideoMAE-B fold (3.5–4 for MViT-v2-S), plus 20–30 minutes to build the clip cache |
+
+- **Two problems fixed during the runs.** In 16-bit precision, MViT-v2-S's attention overflowed and weights became NaN: attention now runs in 32-bit, invalid steps are skipped, and the model rolls back to its last healthy copy with a halved learning rate (at most five times). The loss weights each window and then averages, because PyTorch's weighted mean divides by the batch's summed weights, which distorts class weights in small batches.
+- **MViT-v2-S** was fine-tuned on fold 1 only: +0.9 [−4.0, +4.6] over its frozen features, so the remaining GPU time went to VideoMAE-B.
+- **Combination vs fine-tuned VideoMAE-B:** +2.7 [+0.2, +4.4], reliable. The weight (50/50) was fixed in advance; tuning it on the same folds would inflate the result.
+
+[Fold notebooks](notebooks/classifier_v3_phase_a2_finetune_videomae_fold1.ipynb) (folds [2](notebooks/classifier_v3_phase_a2_finetune_videomae_fold2.ipynb), [3](notebooks/classifier_v3_phase_a2_finetune_videomae_fold3.ipynb), [4](notebooks/classifier_v3_phase_a2_finetune_videomae_fold4.ipynb), [MViT-v2-S](notebooks/classifier_v3_phase_a2_finetune_mvit_v2_s_fold1.ipynb)) · [pooled results](notebooks/classifier_v3_phase_a2_finetune_test.ipynb) · [all-data model](notebooks/classifier_v3_phase_a2_finetune_videomae_all.ipynb) · tables: [fine-tuning](docs/classifier_review/evidence/c05_finetune_summary.csv), [combination](docs/classifier_review/evidence/c05_combination_comparisons.csv).
+
+</details>
+
+### 5.6 Per behaviour: whole-body easy, hands and objects hard
+
+**Purpose:** See which behaviours each model recognises on unseen recordings.
+
+**Finding:** Postures and whole-body behaviours are recognised best (moving, resting, embracing, sleeping). Behaviours that depend on hands, mouths or objects are worst (manipulating object 2.9, eating 7.9, nursing 13.1 for PriVi). PriVi is better on sleeping, nursing and embracing; fine-tuned VideoMAE-B on eating, touching and solitary object playing.
+
+**Decision:** Report per-behaviour F1 next to macro-F1, and treat social and fine-grained behaviours as the main weakness.
+
+<details>
+<summary>Evidence: F1 per behaviour on held-out recordings (CV partition 1)</summary>
+
+| Behaviour | Development windows | Frozen PriVi + logreg | Fine-tuned VideoMAE-B | Combination |
+| --- | ---: | ---: | ---: | ---: |
+| resting | 11,560 | 47.0 | 52.4 | 52.3 |
+| solitary object playing | 5,585 | 14.2 | 24.6 | 22.1 |
+| embracing | 3,156 | 39.5 | 20.4 | 36.7 |
+| eating | 2,760 | 7.9 | 19.8 | 11.5 |
+| playing | 2,560 | 17.9 | 21.4 | 18.0 |
+| touching | 2,385 | 18.8 | 28.9 | 25.8 |
+| sleeping | 2,293 | 39.0 | 5.7 | 32.7 |
+| grooming | 2,196 | 34.1 | 31.2 | 39.0 |
+| being groomed | 2,089 | 20.8 | 10.9 | 11.4 |
+| moving | 1,599 | 49.4 | 49.9 | 53.6 |
+| nursing | 908 | 13.1 | 3.1 | 2.2 |
+| being nursed | 724 | 28.7 | 27.1 | 31.6 |
+| climbing | 569 | 27.3 | 30.4 | 31.8 |
+| manipulating object | 540 | 2.9 | 3.1 | 1.4 |
+| carrying | 327 | 18.3 | 20.4 | 18.9 |
+| being carried | 144 | 28.6 | 34.4 | 38.4 |
+
+The hand and object cues are small in a 224 × 224 crop of a whole chimp; that explanation was not isolated experimentally. [Per-class table](docs/classifier_review/evidence/c05_combination_per_class_f1.csv) · [all backbones, 3 partitions](docs/classifier_review/evidence/c03_cv_per_class_f1.csv).
+
+</details>
+
+### 5.7 The test recordings
+
+**Purpose:** Score the final models, refitted once on all 19 development recordings, on the four held-back recordings.
+
+**Finding:** Every model scores lower on test (11.9–18.3) than in cross-validation (14.8–26.7). PriVi scores **15.7**; fine-tuned VideoMAE-B **18.3** (+2.6 [−1.3, +6.5]); the combination **18.1** is the only model reliably above PriVi, by a hair (+2.4 [+0.04, +4.9]). Social behaviours collapse: grooming, being groomed, embracing and playing fall to 0.7–2.5 for PriVi.
+
+**Decision:** No choice was changed because of the test: PriVi stays the default, as fixed on cross-validation. The test recordings were scored at several stages (listed below), so they are reported as a held-back estimate, not a pristine one-shot holdout.
+
+![Cross-validation versus test macro-F1 for ten models; every model drops on test](docs/readme_assets/classifier/cls_cv_vs_test.png)
+
+<details>
+<summary>Evidence: all final models, per behaviour, fold models and how test was used</summary>
+
+Final models on 7,067 test windows, 128 chimp-tracks; intervals resample chimp-tracks. No smoothing.
+
+| Final model | Macro-F1 | Well supported | Balanced accuracy | Macro AP | vs frozen PriVi [95%] |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **Frozen PriVi + logreg (app default)** | **15.7** | 19.9 | 16.9 | 20.5 | |
+| Fine-tuned VideoMAE-B | 18.3 | 24.1 | 19.2 | 20.9 | +2.6 [−1.3, +6.5] |
+| PriVi + fine-tuned VideoMAE-B | 18.1 | 24.0 | 18.6 | 23.6 | **+2.4 [+0.0, +4.9]** |
+| Frozen V-JEPA ViT-L + logreg | 17.0 | 19.9 | 16.8 | 20.1 | +1.3 [−2.1, +4.1] |
+| Frozen MViT-v2-S + logreg | 16.2 | 19.3 | 18.7 | 16.7 | +0.5 [−2.8, +3.7] |
+| Frozen DINOv2 + logreg | 13.9 | 17.2 | 16.1 | 14.5 | −1.8 [−5.3, +1.6] |
+| Frozen VideoMAE-B + logreg | 13.1 | 17.4 | 14.1 | 15.5 | −2.5 [−5.7, +0.4] |
+| Frozen X3D-M + logreg | 12.5 | 16.9 | 17.7 | 16.4 | −3.2 [−7.1, +0.7] |
+| Frozen R(2+1)D-18 + logreg | 12.0 | 15.3 | 17.8 | 14.2 | −3.7 [−7.0, −0.4] |
+| Frozen MobileNetV3-Large + logreg | 11.9 | 18.5 | 13.3 | 14.9 | −3.8 [−8.0, +0.8] |
+
+- **Per behaviour on test:** moving (62.3), resting (47.2), solitary object playing (33.1) and touching (25.6) hold up for PriVi; six behaviours have too few chimp-tracks or recordings in test to score reliably (eating, nursing, being nursed, manipulating object, carrying, being carried).
+- **Example:** `Azibo_ObsChimp_2017_06_14_c_clip_18000_19000.mp4` is 36 s of one chimp grooming another, then embracing; PriVi calls the groomed chimp "resting" throughout. Its frame is shown in [the app section](#59-in-the-app-which-classifiers-and-why).
+- **Fine-tuned VideoMAE-B on all 19 recordings** scored 18.3, against 13.8 for its four fold models averaged: one run trained on a quarter more data.
+
+![Per-behaviour F1 of frozen PriVi, cross-validation versus test; social behaviours fall to near zero on test](docs/readme_assets/classifier/cls_per_behaviour_cv_vs_test.png)
+
+**Fold models on test** (the first look at fine-tuning on test, before the final models existed):
+
+| Model (average of fold models) | Macro-F1 | vs frozen PriVi [95%] |
+| --- | ---: | --- |
+| Frozen PriVi + logreg | 15.8 | |
+| Frozen MViT-v2-S + logreg | 16.1 | [−3.2, +3.8] |
+| Fine-tuned MViT-v2-S (fold 1) | 14.5 | [−5.2, +2.5] |
+| Fine-tuned VideoMAE-B (4 folds) | 13.8 | [−5.4, +2.0] |
+| Frozen VideoMAE-B + logreg | 12.0 | [−6.9, −0.5] |
+
+**How the test recordings were used:** (1) the validation-chosen heads of both backbone sets (the rank swap above); (2) the fine-tuning fold models; (3) the final models; (4) smoothing at its pre-chosen 8.4 s window. Each look came after the choices it reports, and none changed the default.
+
+[Final test](notebooks/classifier_v3_final_test.ipynb) · [final models](notebooks/classifier_v3_final_models.ipynb) ([model index](docs/classifier_review/evidence/c06_final_models_index.csv)) · tables: [results](docs/classifier_review/evidence/c07_final_test_results.csv), [per class](docs/classifier_review/evidence/c07_final_test_per_class.csv), [fold models](docs/classifier_review/evidence/c05_fold_models_on_test.csv).
+
+</details>
+
+### 5.8 Smoothing: steadier labels, lower test accuracy
+
+**Purpose:** Each clip is classified on its own, so labels flicker about 29 times per chimp-minute while annotated behaviour changes about twice. Averaging each chimp's probabilities over time should steady the timeline.
+
+**Finding:** At 8.4 s, label changes fell from **29.4 to 3.4** per chimp-minute in cross-validation and **29.3 to 3.8** on test for PriVi. Macro-F1 rose in cross-validation (**+2.7**, reliable) but fell on test (**−2.9 [−5.1, −0.2]**, reliably worse).
+
+**Decision:** The app smooths by default for a readable timeline and durations, and the README reports it as a stability trade-off, not an accuracy gain. Any new window is to be chosen on development data, not on this test.
+
+![Left: CV macro-F1 against smoothing window for three models. Right: label changes per chimp-minute, approaching the annotations' 2.0 as the window grows](docs/readme_assets/classifier/cls_smoothing_curve.png)
+
+<details>
+<summary>Evidence: windows, test effect and per-behaviour losses</summary>
+
+The method: for each chimp-track, replace each moment's 16 probabilities with their centred average over ±4 s (gaps in the track respected, chimps never mixed), then take the top behaviour. The window was chosen on the out-of-fold predictions of CV partition 1 and fixed before the test.
+
+| Model | CV, none | CV, 8.4 s | CV gain at its best window [95%] | Test, none | Test, 8.4 s | Test gain [95%] | Changes per chimp-minute on test |
+| --- | ---: | ---: | --- | ---: | ---: | --- | --- |
+| Frozen PriVi + logreg | 25.5 | 28.2 | +2.8 [+0.9, +4.4] at 12.4 s | 15.7 | 12.8 | **−2.9 [−5.1, −0.2]** | 29.3 → 3.8 |
+| Fine-tuned VideoMAE-B | 24.0 | 25.0 | +1.2 [+0.4, +1.8] at 4.4 s | 18.3 | 15.2 | **−3.1 [−5.7, −0.0]** | 21.7 → 2.8 |
+| Combination | 26.7 | 28.7 | +1.9 [+0.7, +3.1] at 8.4 s | 18.1 | 15.8 | −2.3 [−5.1, +0.9] | 21.6 → 2.5 |
+
+- **One shared 8.4 s window** was used for all models; it is within 0.3 points of each model's own best in cross-validation.
+- **Where test accuracy was lost (PriVi):** climbing 9.9 → 0, being carried 21.4 → 0, carrying 14.7 → 9.3 and manipulating object 13.6 → 8.2, while moving (62.3 → 63.4) and sleeping (15.3 → 16.5) improved. Carrying, being carried and manipulating object have median test bouts of 2.0–2.6 s, well under the window; climbing's median test bout is 4.0 s. Behaviours already near zero cannot gain. No single cause was isolated.
+- **Ranking quality still rose:** PriVi's test macro AP went 20.5 → 28.0 while macro-F1 fell, so the smoothed probabilities rank behaviours better but the top label is right less often.
+- **In the app** the window is set in seconds (`smoothing_seconds`), so it covers the same 8.4 s whether behaviour is classified every 0.4 s or every frame. The centred average uses up to 4 s of future frames, so it suits recorded video, not live streams; an identity swap blends two chimps' labels for a few seconds.
+
+![One test chimp: 22 label changes without smoothing, 4 with; the annotation is resting throughout](docs/readme_assets/classifier/cls_example_smoothing.png)
+
+*Chosen to show the mechanism (a long, flickering track that smoothing gets mostly right), not how often smoothing helps.*
+
+[Smoothing study](notebooks/classifier_v3_temporal_smoothing.ipynb) ([curve](notebooks/work/v3_temporal_smoothing/smoothing_curve.csv), [gains](notebooks/work/v3_temporal_smoothing/smoothing_gains.csv)) · [smoothed test](notebooks/classifier_v3_final_test_smoothed.ipynb) ([results](notebooks/work/v3_final_test_smoothed/final_test_smoothed_results.csv), [per class](notebooks/work/v3_final_test_smoothed/final_test_smoothed_per_class.csv)) · [app code](UI/v3_classifier.py).
+
+</details>
+
+### 5.9 In the app: which classifiers and why
+
+**Purpose:** Offer the classifiers that cover the useful speed and accuracy trade-offs, all with the same clip cutting and smoothing.
+
+**Finding:** No single model wins everywhere: PriVi is the best single model in cross-validation, fine-tuned VideoMAE-B has the highest test point estimate and is about three times faster, the combination is best in both but slowest, and MobileNetV3 is about 15 times faster than PriVi but weakest.
+
+**Decision:** Four classifier options, PriVi + logistic regression as the default, 8.4 s smoothing on all of them.
+
+| App option | Why it is offered | CV | Test, none / 8.4 s | Backbone ms per clip (T4) |
+| --- | --- | ---: | ---: | ---: |
+| **PriVi + logistic regression** (default) | Best single model in cross-validation; chosen before test | 24.9 | 15.7 / 12.8 | ~89 |
+| Fine-tuned VideoMAE-B | Highest test estimate; ~3× faster; strong where PriVi is weak (eating, touching) | 24.0\* | 18.3 / 15.2 | ~33 |
+| PriVi + fine-tuned VideoMAE-B | Best in CV and on test; runs both networks | 26.7\* | 18.1 / 15.8 | ~122 |
+| MobileNetV3-Large + logistic regression | Fastest; quick previews or a weak GPU | 14.8 | 11.9 / 12.1 | ~6 |
+
+\* CV partition 1 only (the fine-tuning folds); the frozen rows average three partitions. MobileNetV3 here is the behaviour classifier's backbone, separate from the MobileNet detector.
+
+<details>
+<summary>Evidence: per-clip check for the demo and example outputs</summary>
+
+Every annotated ChimpACT clip was scored against its annotations with the combination and 8.4 s smoothing, using out-of-fold predictions for development clips and the final models for test clips. A clip is "good" when at least 60% of its chimp-moments are right.
+
+| Verdict | All clips | Development | Test |
 | --- | ---: | ---: | ---: |
-| PriVi/logreg | **15.7** | 12.8 | 29.35 → 3.75 |
-| Fine-tuned VideoMAE-B | **18.3** | 15.2 | 21.74 → 2.82 |
-| Equal-weight combination | **18.1** | 15.8 | 21.56 → 2.50 |
+| Good (≥ 60% right) | 23 | 18 | 5 |
+| OK (40–60%) | 53 | 47 | 6 |
+| Poor (< 40%) | 86 | 69 | 17 |
+| **Total** | **162** | **134** | **28** |
 
-Flicker fell, but the development macro-F1 benefit did **not** transfer to these test models. PriVi's behaviour macro AP rose **20.5 → 28.0** while macro-F1 fell: ranking AP cannot replace the chosen-label metric. The app still applies smoothing; this README does not change it or present unsmoothed scores as postprocessed accuracy.
+14 of the 16 behaviours have a clip where the combination gets at least 60% of that behaviour's moments right; nursing (11%) and manipulating object (0%) have none. Demo clips were chosen from this table; they show what works, not typical accuracy.
 
-These component results use annotated crops/tracks at 0.4-second cadence; the app uses predicted tracks and every-frame anchors. This is **not measured end-to-end application F1**. Test intervals resample 128 chimp-tracks in four recordings, not training runs. Smoothing was selected on existing CV predictions, not nested evaluation. [Smoothing development](notebooks/classifier_v3_temporal_smoothing.ipynb), [smoothed test](notebooks/classifier_v3_final_test_smoothed.ipynb), [runtime](UI/v3_classifier.py).
+![The most crowded test frame: eight chimps, each box is the crop a prediction sees; 2 right, 6 wrong](docs/readme_assets/classifier/cls_example_crowded.png)
+
+*The most crowded test frame (eight annotated chimps), PriVi with smoothing: green is right, red is wrong with the true label underneath. Each box is the crop that prediction sees.*
+
+![Per-chimp timeline of the same test clip: predicted bar above annotated bar for nine chimps](docs/readme_assets/classifier/cls_example_timeline.png)
+
+![Grooming pair on test, both read as resting; the groomer is mostly hidden behind a post](docs/readme_assets/classifier/cls_example_grooming.png)
+
+*The main failure: in the grooming test clip both chimps are read as resting. The groomer is mostly hidden behind the post.*
+
+[Per-clip scores](docs/classifier_review/evidence/c09_clip_scores.csv) · [behaviour coverage](docs/classifier_review/evidence/c09_behaviour_coverage.csv) · built from saved predictions by [build_classifier_examples.py](tools/build_classifier_examples.py).
 
 </details>
 
-## Local setup and usage
+### 5.10 Extensions and future work
+
+The classifier is limited mainly by data (one zoo group, 23 recordings, few social and fine-grained examples), compute (Colab T4 GPUs) and cost at app time. These were not done, and each is costed for scale:
+
+| Limitation found | Why it was not done here | Next step | How it scales |
+| --- | --- | --- | --- |
+| **Every-frame classification is expensive.** PriVi takes ~89 ms per clip; at 25 classified frames per second and 3.4 chimps per frame on average, that is ~7.6 GPU-seconds per second of video (a 40 s clip ≈ 5 minutes). | The app classifies every frame for frame-level labels; a lower cadence was not measured end to end. | Classify every 0.4 s (the training spacing, 10× cheaper: ~0.76 GPU-s per video-second) or adaptively, batch clips across chimps, run in fp16. Smoothing is already set in seconds, so it is unchanged. | Cost grows with video length × chimps × cadence; cadence is the cheapest lever. |
+| **A fast model is much weaker.** MobileNetV3 is 15× faster but 10 points lower in CV. | No time for distillation. | Distil PriVi (or the combination) into a small student trained on its probabilities over all windows. | One-off training cost; then MobileNet-level speed per clip. |
+| **Fine-tuning only reached PriVi's level.** | PriVi (305 M parameters) per fold did not fit T4 time and memory. | Parameter-efficient fine-tuning of PriVi (adapters or LoRA, or unfreezing the last blocks) on larger GPUs. | 4 folds × several GPU-hours each; inference cost unchanged. |
+| **Social behaviours fail on new recordings** (grooming, embracing, playing near zero on test). | A crop around one chimp often cuts off the partner; 0.8 s is short for slow social acts. | Pair-aware input (both chimps' crops or the joint box), longer clips, scene context gated by attention rather than concatenated. | Longer clips and second crops multiply backbone cost; feature caching per window keeps it linear. |
+| **Hand, mouth and object behaviours are missed** (manipulating object, eating, nursing). | Crops are 224 × 224 of a whole chimp; ChimpACT's keypoints were not used. | Higher-resolution head and hand crops, or keypoint features, alongside the clip. | Extra crops per chimp; keypoints come from the existing pose annotations or a pose model. |
+| **One zoo group, four test recordings.** | Only ChimpACT has per-chimp tracks and all 16 behaviours. | Label more recordings, including other zoos; use the app's reviewed outputs as new labels (active learning); map ChimpBehave and PanAf postures where the mapping holds. | Annotation time is the bottleneck; the training pipeline is unchanged. |
+| **Smoothing hurt test accuracy.** | The window was fixed before test and not re-tuned on it. | Choose a shorter or adaptive window, or a transition model learned from annotated bout lengths, on cross-validation; a causal version for live use. | Negligible compute; the risk is tuning on the test recordings. |
+| **Forced single labels when the model is unsure.** | Not designed in. | Calibrate probabilities on cross-validation and show "uncertain" below a threshold for review. | Negligible compute; reduces reviewer time on wrong labels. |
+
+[↑ Back to contents](#contents)
+
+## 6. Local setup and usage
 
 Use **Python 3.12** and a fresh environment; existing virtual environments are machine-specific. These are intended instructions, **not a verified clean install/full inference on this checkout**:
 
@@ -1471,7 +1784,9 @@ Cloud assets use different filenames in the [cloud registry](deployment/space/mo
 
 </details>
 
-## Repository and reproducibility
+[↑ Back to contents](#contents)
+
+## 7. Repository and reproducibility
 
 <details>
 <summary>Repository folder map</summary>
@@ -1520,7 +1835,9 @@ interfaces, not convergence or accuracy.
 
 Training scripts, completed evaluations and deployed functionality are recorded separately. A script is not a completed run, an inventory is not accuracy, and upload/export success is an integration check. Supporting documents track exact evidence and unresolved items before final path cleanup.
 
-## Limitations and future work
+[↑ Back to contents](#contents)
+
+## 8. Limitations and future work
 
 <details>
 <summary>Future work: observed bottlenecks and proposed tests</summary>
@@ -1534,12 +1851,18 @@ Training scripts, completed evaluations and deployed functionality are recorded 
 | Expensive every-frame inference and variable historical runtime | Benchmark cadence/batching with controlled hardware and end-to-end quality; reduced-update sampling remains a partial result. |
 | Single in-process queue; potentially ephemeral cloud storage | Durable jobs, persistent storage and access controls are needed for a larger shared service. Model adapters are an extension point, not demonstrated multi-user scalability. |
 
+Classifier-specific extensions, with why each was not done and how it scales, are in [classifier extensions and future work](#510-extensions-and-future-work).
+
 </details>
 
 Detector misses, fragmentation and identity swaps propagate into clips and behaviour summaries. Outputs do not establish biological identity, welfare state or verified interaction partners. Predicted labels and estimated durations require human review.
 
-## Credits
+[↑ Back to contents](#contents)
 
-Foundations include [PriVi](https://github.com/ecker-lab/privi), [V-JEPA](https://github.com/facebookresearch/jepa), [VideoMAE](https://github.com/MCG-NJU/VideoMAE), [TorchVision](https://github.com/pytorch/vision), [RF-DETR](https://github.com/roboflow/rf-detr), [Ultralytics](https://github.com/ultralytics/ultralytics) and [Grounding DINO](https://github.com/IDEA-Research/GroundingDINO), plus the tracking/evaluation libraries recorded with experiments. ChimpACT, PanAf500 and ChimpBehave retain source attribution/terms; see the official sources in [the dataset section](#sources-and-what-we-received).
+## 9. Credits
+
+Foundations include [PriVi](https://github.com/ecker-lab/privi), [V-JEPA](https://github.com/facebookresearch/jepa), [VideoMAE](https://github.com/MCG-NJU/VideoMAE), [TorchVision](https://github.com/pytorch/vision), [RF-DETR](https://github.com/roboflow/rf-detr), [Ultralytics](https://github.com/ultralytics/ultralytics) and [Grounding DINO](https://github.com/IDEA-Research/GroundingDINO), plus the tracking/evaluation libraries recorded with experiments. ChimpACT, PanAf500 and ChimpBehave retain source attribution/terms; see the official sources in [the dataset section](#31-sources-and-what-we-received).
 
 `TODO_VERIFY` final bibliography, data/weight access links and project licence before publication. Credentials belong in environment/hosting secrets, never committed cells or this README.
+
+[↑ Back to contents](#contents)

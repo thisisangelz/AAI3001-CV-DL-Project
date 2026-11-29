@@ -5,7 +5,7 @@ results and usage guide. This file is only for running and maintaining the app.
 
 ## Start and verify
 
-Use Python 3.12, the [local setup](../README.md#local-setup-and-usage) and its
+Use Python 3.12, the [local setup](../README.md#6-local-setup-and-usage) and its
 required-asset list. From the repository root, in the prepared environment:
 
 ```sh

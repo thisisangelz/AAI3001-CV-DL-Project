@@ -1,0 +1,9 @@
+backbone,best head,CV macro-F1,best minus this,interval,tied with best,fine-tunable,GPU ms per clip
+privi,logreg,"0.249 [0.170, 0.293]",0.0,(best),yes,no (frozen only),89.08
+vjepa_vitl,logreg,"0.204 [0.146, 0.237]",0.04460228678555145,"[0.012, 0.072]",no,no (frozen only),96.36
+videomae_b,mlp,"0.201 [0.144, 0.226]",0.047846088048053126,"[0.008, 0.085]",no,yes,32.77
+mvit_v2_s,logreg,"0.199 [0.146, 0.226]",0.05010300745722146,"[-0.005, 0.100]",yes,yes,49.11
+x3d_m,logreg,"0.181 [0.132, 0.208]",0.06726281410192245,"[0.029, 0.100]",no,yes,58.64
+dinov2_vitb14,logreg,"0.174 [0.136, 0.190]",0.0747548215355468,"[0.022, 0.117]",no,yes,68.88
+r2plus1d_18,logreg,"0.173 [0.128, 0.193]",0.07612032135749525,"[0.030, 0.118]",no,yes,11.81
+mobilenet_v3_large,logreg,"0.148 [0.101, 0.181]",0.10056673774810004,"[0.043, 0.141]",no,yes,6.17

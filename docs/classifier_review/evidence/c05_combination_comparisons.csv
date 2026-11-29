@@ -1,0 +1,4 @@
+,difference,95% [recordings],share better,verdict
+combination minus frozen PriVi,0.012,"[-0.008, +0.040]",0.875,not different
+combination minus fine-tuned VideoMAE-B,0.027,"[+0.002, +0.044]",0.981,reliably better
+fine-tuned VideoMAE-B minus frozen PriVi,-0.015,"[-0.043, +0.029]",0.252,not different

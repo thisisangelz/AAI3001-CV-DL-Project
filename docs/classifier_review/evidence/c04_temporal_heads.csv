@@ -1,0 +1,4 @@
+head,setting,macro-F1,balanced accuracy,macro AP,"minus logreg [95%, recordings]","minus temporal_cnn_shuffled [95%, recordings]"
+logreg,C=0.001,0.24874141004641345,0.2909158262465552,0.23343686555074328,,
+temporal_cnn,epoch 8,0.24633951736405094,0.2674364106923112,0.20976225331085455,"-0.002 [-0.027, +0.023]","+0.004 [-0.009, +0.019]"
+temporal_cnn_shuffled,epoch 6,0.24211252101384098,0.2645982744780713,0.20968996235856383,"-0.007 [-0.037, +0.021]",

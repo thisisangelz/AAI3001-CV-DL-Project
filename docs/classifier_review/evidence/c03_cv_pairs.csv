@@ -1,0 +1,5 @@
+first,second,question,difference,interval,share better,verdict
+privi (logreg),vjepa_vitl (logreg),primate pretraining (same network),0.04460228678555145,"[0.012, 0.072]",0.996,first better
+videomae_b (mlp),mvit_v2_s (logreg),the two fine-tuning candidates,0.0022569194091683342,"[-0.019, 0.019]",0.5015,not different
+x3d_m (logreg),r2plus1d_18 (logreg),small video CNNs,0.0088575072555728,"[-0.019, 0.031]",0.712,not different
+dinov2_vitb14 (logreg),mobilenet_v3_large (logreg),single-frame models,0.025811916212553243,"[-0.011, 0.054]",0.9025,not different
