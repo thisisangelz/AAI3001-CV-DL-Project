@@ -3,6 +3,21 @@
 COMPARISON_DETECTORS = ("fasterrcnn_mobile", "yolo26n", "rfdetr_small")
 
 
+def load_fast_fasterrcnn(checkpoint, device):
+    """Restore the fast ResNet-50 FPN checkpoint at its original input sizes."""
+    import torch
+    from notebooks.video_pipeline import build_fasterrcnn_detector
+
+    saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
+    if saved.get("fast_mode") is not True or "model_state" not in saved:
+        raise ValueError("Expected the fast Faster R-CNN training checkpoint")
+    model = build_fasterrcnn_detector(
+        pretrained=False, trainable_backbone_layers=1, min_size=480, max_size=800,
+    )
+    model.load_state_dict(saved["model_state"], strict=True)
+    return model.to(device).eval()
+
+
 def load_comparison_detector(kind, checkpoint, device, score_threshold):
     """Return a detector compatible with the existing frame-to-tracks pipeline."""
     import torch

@@ -25,18 +25,31 @@ The application accepts a video and independently selected detector and classifi
 
 ## Access the application
 
-**[Open the Canopy cloud demo](https://yanggss-cvdl.hf.space/).** Cloud web/configuration access was checked; a new inference run was not verified.
+**[Open the Canopy cloud demo](https://yanggss-cvdl.hf.space/)** · [Download the sample MP4](https://github.com/thisisangelz/AAI3001-CV-DL-Project/raw/refs/heads/main/data/external_videos/my_chimp_video.mp4)
+
+### Try a video analysis
+
+1. Download the sample MP4 from the repository. The source clip is about 68 seconds long. For a quicker first run, trim a copy to 5–10 seconds around the chimps visible at 00:13.
+2. Open Canopy, click **Upload video**, and select your clip.
+3. Choose **Faster R-CNN ResNet-50 FPN (initial baseline)** as the detector and **Classifier v3 · PriVi + logistic regression** as the classifier, then click **Run analysis**. This pair demonstrates the project's initial detector and its primate-video behaviour classifier. You can change either model and rerun the same clip to compare results.
+4. Play or scrub the video, or click a marker in the **Activity timeline** to jump to its source frame. Use **Export CSV** to download the behaviour summary.
+
+### Read the results
+
+- **Boxes and track IDs.** A box marks a chimp detection in that frame. Track IDs follow detections within the clip and can change after a tracking break. A missing box indicates that the app has no detection to display at that frame.
+- **Behaviour labels and timeline.** Labels are model predictions for each tracked chimp. The timeline shows when those predictions were recorded. Gaps are unobserved.
+- **CSV summary.** Each row summarises one behaviour for one track and records the model choices, observation count and estimated duration in seconds.
+
+A keeper reviewing a long recording could jump to predicted grooming or feeding events, check the footage, and use the CSV to support observation notes.
+
+**Explore demo** opens the optional ChimpACT ground-truth preview when its source files are available. Upload the sample MP4 to try model inference. See [local setup and usage](#local-setup-and-usage) for the local workflow.
 
 <details>
 <summary>Demo access checks</summary>
 
-On 29 November 2026, read-only checks of its homepage, `/healthz` and `/api/config` returned HTTP 200. Its public configuration reports the model entries below as ready. This verifies web/configuration access, not a new inference or accuracy test. [Recorded check](docs/readme_support/cloud_status.json).
+On 29 November 2026, read-only checks of the cloud homepage, `/healthz` and `/api/config` returned HTTP 200. The check covered interface access and model configuration. [Recorded check](docs/readme_support/cloud_status.json).
 
 </details>
-
-Upload a short H.264 MP4, choose a detector and classifier, run analysis, inspect a track's boxes and timeline, then export the CSV. An absent box means no displayed detection on that frame. Track IDs are anonymous association segments, not verified individual chimp identities.
-
-The optional built-in **annotation demo displays ground truth** from its known ChimpACT video, not model predictions. Uploaded videos use inference. [Local instructions and verification limits](#local-setup-and-usage) distinguish application checks from measured accuracy.
 
 ## System and model choices
 

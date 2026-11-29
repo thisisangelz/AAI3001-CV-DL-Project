@@ -1,14 +1,14 @@
 {
   "detectors": [
     {
-      "id": "baseline",
-      "name": "Baseline \u00b7 augmented ChimpACT detector",
-      "description": "ChimpACT detection and IoU tracking on every frame; Behaviour updates on every detected frame.",
+      "id": "fasterrcnn_fast",
+      "name": "Faster R-CNN ResNet-50 FPN (initial baseline)",
+      "description": "ResNet-50 FPN detector from the fast ChimpACT run. Uses the shared IoU tracker.",
       "enabled": true,
-      "adapter": "chimpact_pose",
+      "adapter": "fasterrcnn_fast",
       "weights": {
         "detector": {
-          "filename": "chimpact_pose_stage1_augmented.pth"
+          "filename": "detectors/detector_fasterrcnn_fast.pt"
         }
       },
       "settings": {
@@ -17,15 +17,14 @@
         "tracking_stride": 1,
         "max_samples": null,
         "tracker": "iou",
-        "score_threshold": 0.9,
-        "nms_iou": 0.4,
+        "score_threshold": 0.85,
         "tracker_iou": 0.3,
         "tracker_max_missed": 5
       }
     },
     {
       "id": "fasterrcnn_mobile_v2",
-      "name": "Faster R-CNN MobileNet 2",
+      "name": "Faster R-CNN MobileNetV3-Large FPN",
       "description": "Faster R-CNN trained with chimp-overlap augmentation.",
       "enabled": true,
       "adapter": "fasterrcnn_mobile",

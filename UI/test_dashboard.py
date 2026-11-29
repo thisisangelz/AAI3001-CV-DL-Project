@@ -95,7 +95,9 @@ class JobLifecycleTests(unittest.TestCase):
     def test_unconfigured_profile_cannot_start_inference(self):
         import app
         from fastapi import HTTPException
-        with patch.object(app, "get_video", return_value={"filename": "input.mp4"}):
+        unconfigured = {"id": "experimental", "ready": False, "status": "Awaiting model integration"}
+        with patch.object(app, "get_video", return_value={"filename": "input.mp4"}), \
+             patch.object(app, "profiles", return_value=[unconfigured]):
             with self.assertRaises(HTTPException) as raised:
                 app.create_run(app.RunRequest(video_id="demo", detector_id="experimental", classifier_id="baseline"))
         self.assertEqual(raised.exception.status_code, 409)

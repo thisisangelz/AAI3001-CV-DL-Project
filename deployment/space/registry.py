@@ -14,15 +14,28 @@ def hub_location(source):
     )
 
 
+def local_weight_path(source):
+    if isinstance(source, str):
+        return (ROOT / source).resolve()
+    weights_dir = os.getenv("CANOPY_WEIGHTS_DIR")
+    if weights_dir and isinstance(source, dict) and source.get("filename"):
+        return (Path(weights_dir).expanduser() / source["filename"]).resolve()
+    return None
+
+
 def weight_status(weights):
     for source in weights.values():
         if not source:
             continue
-        if isinstance(source, dict):
+        local = local_weight_path(source)
+        if local is not None:
+            if not local.is_file():
+                return "A configured checkpoint is missing"
+        elif isinstance(source, dict):
             repo, revision = hub_location(source)
             if "/" not in repo or not re.fullmatch(r"[a-f0-9]{40}", revision) or not source.get("filename"):
                 return "Configure a model repository and pinned checkpoint revision"
-        elif not isinstance(source, str) or not (ROOT / source).is_file():
+        else:
             return "A configured checkpoint is missing"
     return None
 
@@ -30,7 +43,13 @@ def weight_status(weights):
 def resolve_weights(weights):
     paths = {}
     for key, source in weights.items():
-        if isinstance(source, dict):
+        if not source:
+            paths[key] = None
+            continue
+        local = local_weight_path(source)
+        if local is not None:
+            paths[key] = str(local)
+        else:
             from huggingface_hub import hf_hub_download
 
             repo, revision = hub_location(source)
@@ -46,8 +65,6 @@ def resolve_weights(weights):
                     f"Could not download the {key} file. Check the Space's model repository, "
                     "revision, filename, and read access"
                 ) from exc
-        else:
-            paths[key] = str((ROOT / source).resolve()) if source else None
     return paths
 
 

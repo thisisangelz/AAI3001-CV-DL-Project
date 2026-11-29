@@ -13,14 +13,14 @@ import sys
 import time
 
 from analysis import ACTION_NAMES
-from detector_runtime import COMPARISON_DETECTORS, load_comparison_detector
+from detector_runtime import COMPARISON_DETECTORS, load_comparison_detector, load_fast_fasterrcnn
 from v3_classifier import ADAPTER_WEIGHTS as V3_ADAPTERS
 
 
 PROJECT = Path(__file__).resolve().parent.parent
 TRACKER_CALIBRATION_STRIDE = 10  # Original calibration counted misses every ten source frames.
 REQUIRED_WEIGHTS = {
-    "detectors": {name: ("detector",) for name in ("chimpact_pose", *COMPARISON_DETECTORS)},
+    "detectors": {name: ("detector",) for name in ("chimpact_pose", "fasterrcnn_fast", *COMPARISON_DETECTORS)},
     # Classifier v3 (single label, 16 classes): see v3_classifier.py for the four adapters.
     "classifiers": {"privi_mean": ("action_encoder", "action_head", "thresholds"), **V3_ADAPTERS},
 }
@@ -183,6 +183,11 @@ def run_inference(video_path, output_dir, profile, report_progress):
         detector = pipeline._load_pose_model(checkpoint, device)
         frame_device = device
         nms_iou = float(settings.get("nms_iou", .4))
+    elif detector_kind == "fasterrcnn_fast":
+        detector = load_fast_fasterrcnn(checkpoint, device)
+        frame_device = device
+        # Torchvision already applies the native detector's class-aware NMS.
+        nms_iou = 1.0
     else:
         detector = load_comparison_detector(detector_kind, checkpoint, device, score_threshold)
         # The comparison models apply their own RGB preprocessing and box filtering.
